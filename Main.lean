@@ -1,0 +1,11 @@
+import Mukanov
+
+open Mukanov
+
+#check Mukanov.two_by_two_symplectic_identity
+#check Mukanov.phase_conjugating_cp_implies_gaussianEB
+#check Mukanov.finite_energy_tmsv_zero_iff_gaussianEB
+#check Mukanov.eb_revival_excludes_cpDivisible
+#check Mukanov.qsi_response_det_pos
+#check Mukanov.qsi_eb_persistence
+#check Mukanov.slowUpperSq_le_endpointMax
