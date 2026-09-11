@@ -30,12 +30,10 @@ theorem preparationSubsequence_eq_normalized
   · rw [Real.sign_of_pos hp, abs_of_pos hp]
     congr 2
     field_simp [ne_of_gt hp]
-    ring
   · have hn : rInf < 0 := lt_of_le_of_ne (le_of_not_gt hp) hr
     rw [Real.sign_of_neg hn, abs_of_neg hn]
     congr 2
     field_simp [hr]
-    ring
 
 /-- The explicit preparation subsequences used in Theorem 3 really run to
 arbitrarily ultraviolet preparation scales. -/
@@ -64,8 +62,9 @@ theorem preparationSubsequence_tendsto_atTop
       atTop atTop :=
     hexp.const_mul_atTop hx
   have hnorm : Tendsto (preparationSubsequenceNormalized x rInf phi) atTop atTop := by
-    simpa [preparationSubsequenceNormalized, add_comm] using hmul
-  exact hnorm.congr' (Filter.Eventually.of_forall fun j =>
-    (preparationSubsequence_eq_normalized hr j).symm)
+    simpa only [preparationSubsequenceNormalized, add_comm] using hmul
+  filter_upwards with j
+  rw [preparationSubsequence_eq_normalized hr j]
+  exact hnorm
 
 end Mukanov
