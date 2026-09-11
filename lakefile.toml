@@ -1,0 +1,11 @@
+name = "Inflation"
+version = "0.1.0"
+defaultTargets = ["Inflation"]
+
+[[lean_lib]]
+name = "Inflation"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "675c456f9e9cb98684c8bc7be19c031b660a3b1a"
