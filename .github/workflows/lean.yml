@@ -35,30 +35,16 @@ jobs:
             exit 1
           fi
 
-      - name: Verify manuscript snapshot and coverage
+      - name: Verify manuscript provenance and coverage
         run: python3 scripts/check_coverage.py
-
-      - name: Restore Lean dependencies
-        id: lean_deps
-        uses: actions/cache/restore@v5
-        with:
-          path: .lake/packages
-          key: lean-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
 
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-          use-github-cache: false
+          use-github-cache: true
           build: true
           test: false
           lint: false
-
-      - name: Save Lean dependencies on cache miss
-        if: always() && steps.lean_deps.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
-        with:
-          path: .lake/packages
-          key: lean-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
 
       - name: Smoke-check paper theorem names
         if: success()

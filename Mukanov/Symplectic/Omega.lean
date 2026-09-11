@@ -7,7 +7,7 @@ namespace Mukanov
 namespace Mat2
 
 def mul (A B : Mat2) : Mat2 := A * B
-def transpose (A : Mat2) : Mat2 := A.transpose
+def transpose (A : Mat2) : Mat2 := Matrix.transpose A
 def smul (r : ℝ) (A : Mat2) : Mat2 := r • A
 def add (A B : Mat2) : Mat2 := A + B
 def det (A : Mat2) : ℝ := Matrix.det A
@@ -18,17 +18,18 @@ def one : Mat2 := 1
 def ofEntries (a11 a12 a21 a22 : ℝ) : Mat2 := !![a11, a12; a21, a22]
 
 @[simp] theorem transpose_omega : transpose omega = smul (-1) omega := by
+  change Matrix.transpose omega = (-1 : ℝ) • omega
   ext i j
-  fin_cases i <;> fin_cases j <;> norm_num [transpose, omega, smul]
+  fin_cases i <;> fin_cases j <;> norm_num [omega]
 
 /-- Paper equation `eq:two_by_two_symplectic_identity`:
 `X Ω Xᵀ = (det X) Ω`, with no invertibility assumption. -/
 theorem mul_omega_mul_transpose (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega := by
+  change X * omega * X.transpose = X.det • omega
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mul, omega, transpose, smul, det, Matrix.mul_apply,
-      Matrix.det_fin_two] <;> ring
+    simp [omega, Matrix.mul_apply, Matrix.det_fin_two] <;> ring
 
 theorem two_by_two_symplectic_identity (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega :=

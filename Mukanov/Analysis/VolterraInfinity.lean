@@ -1,8 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Matrix
 
 namespace Mukanov
 
 open Filter Topology
+open scoped Matrix.Norms.L2Operator
 
 def IsNormalizedAtInfinity {n : Type*} [Fintype n] [DecidableEq n]
     (F : ℝ → Matrix n n ℝ) : Prop :=
