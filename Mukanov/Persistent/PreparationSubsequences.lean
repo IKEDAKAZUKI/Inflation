@@ -63,8 +63,7 @@ theorem preparationSubsequence_tendsto_atTop
     hexp.const_mul_atTop hx
   have hnorm : Tendsto (preparationSubsequenceNormalized x rInf phi) atTop atTop := by
     simpa only [preparationSubsequenceNormalized, add_comm] using hmul
-  filter_upwards with j
-  rw [preparationSubsequence_eq_normalized hr j]
-  exact hnorm
+  exact hnorm.congr' (Filter.Eventually.of_forall fun j =>
+    (preparationSubsequence_eq_normalized hr j).symm)
 
 end Mukanov
