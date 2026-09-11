@@ -1,59 +1,84 @@
-import Mathlib
+import Mukanov.Persistent.BeamSplitter
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 namespace Mukanov
 
-/-- Paper-level data for the generic ultraviolet theorem.  The structure
-matches the revised theorem hierarchy: a limiting covariance is constructed
-first, while channel-response periodicity is tracked separately. -/
-structure UVStateChannelData where
-  preparation : Type
-  covariance : preparation → ℝ
-  responseDet : preparation → ℝ
-  limitCovariance : ℝ
-  uvError : preparation → ℝ
-  shifted : preparation → preparation
+open Filter MeasureTheory Topology
+open scoped Topology
 
-/-- Explicit analytic hypotheses exposed by Theorem 2 after the manuscript
-revision.  These are deliberately stronger than prose such as "only the
-nonintegrable resonant contribution" and are meant to be discharged by the
-Mukhanov--Sasaki modules. -/
-structure UVHypotheses (d : UVStateChannelData) : Prop where
-  errorNonneg : ∀ p, 0 ≤ d.uvError p
-  covarianceBound : ∀ p, |d.covariance p - d.limitCovariance| ≤ d.uvError p
-  responsePeriodicity : ∀ p, |d.responseDet (d.shifted p) - d.responseDet p| ≤ d.uvError p
+structure UVKernelData where
+  r : ℝ → ℝ
+  rInf : ℝ
+  Kosc : ℝ → Mat4
+  Krem : ℝ → Mat4
+  Gtilde : ℝ → Mat4
+  P : ℝ → Mat4
+  gK : ℝ → ℝ
+  epsOsc : ℝ → ℝ
+  epsRem : ℝ → ℝ
+  epsTurn : ℝ → ℝ
 
-/-- Machine-checkable conclusion bundle corresponding to the generic part of
-`thm:uv_state_channel`. -/
-structure UVStateChannelConclusion (d : UVStateChannelData) : Prop where
-  covarianceControlled : ∀ p, |d.covariance p - d.limitCovariance| ≤ d.uvError p
-  responseLogPeriodic : ∀ p, |d.responseDet (d.shifted p) - d.responseDet p| ≤ d.uvError p
+def UVKernelData.epsUV (d : UVKernelData) (x : ℝ) : ℝ :=
+  d.epsOsc x + d.epsRem x + d.epsTurn x
 
-/-- Theorem 2's generic bundling step once the decomposition/Volterra/tail
-hypotheses have been established. -/
-theorem uv_state_channel
-    (d : UVStateChannelData)
-    (h : UVHypotheses d) :
-    UVStateChannelConclusion d :=
-  ⟨h.covarianceBound, h.responsePeriodicity⟩
+structure UVHypotheses (d : UVKernelData) (xMin cK : ℝ) : Prop where
+  xMin_pos : 0 < xMin
+  cK_nonneg : 0 ≤ cK
+  rInf_ne_zero : d.rInf ≠ 0
+  r_tends : Tendsto d.r atTop (𝓝 d.rInf)
+  decomposition : ∀ x ≥ xMin,
+    d.Gtilde x =
+      (d.r x / (2 * x)) • BS4.kBS4 +
+      (1 / x) • d.Kosc x + d.Krem x
+  epsOsc_nonneg : ∀ x ≥ xMin, 0 ≤ d.epsOsc x
+  epsRem_nonneg : ∀ x ≥ xMin, 0 ≤ d.epsRem x
+  epsTurn_nonneg : ∀ x ≥ xMin, 0 ≤ d.epsTurn x
+  epsOsc_tends : Tendsto d.epsOsc atTop (𝓝 0)
+  epsRem_tends : Tendsto d.epsRem atTop (𝓝 0)
+  epsTurn_tends : Tendsto d.epsTurn atTop (𝓝 0)
+  oscillatoryPrimitiveBound : ∀ x ≥ xMin, ‖d.P x‖ ≤ d.epsOsc x
+  remIntegrable : IntegrableOn d.Krem (Set.Ici xMin)
+  remTailBound : ∀ x ≥ xMin,
+    (∫ u in Set.Ici x, ‖d.Krem u‖) ≤ d.epsRem x
+  turnTail : ∀ x ≥ xMin,
+    (∫ u in Set.Ici x, |d.r u - d.rInf| / u) ≤ d.epsTurn x
+  multiplierEnvelope : ∀ u ≥ xMin,
+    ‖d.P u‖ * (‖(1 / u) • d.Kosc u‖ + ‖d.Krem u‖) ≤ d.gK u
+  multiplierNonneg : ∀ u ≥ xMin, 0 ≤ d.gK u
+  multiplierIntegrable : IntegrableOn d.gK (Set.Ici xMin)
+  multiplierTail : ∀ x ≥ xMin,
+    (∫ u in Set.Ici x, d.gK u) ≤ cK * (d.epsOsc x + d.epsRem x)
 
-/-- A reusable logical core of Theorem 3: two distinct subsequential limits
-of the same response rule are incompatible with a single common limit. -/
-theorem distinct_response_limits_exclude_common_limit
-    {a b L : ℝ}
-    (ha : a = L)
-    (hb : b = L)
-    (hab : a ≠ b) : False := by
-  apply hab
-  calc
-    a = L := ha
-    _ = b := hb.symm
+noncomputable def logPreparationPeriod (rInf : ℝ) : ℝ :=
+  2 * Real.pi / |rInf|
 
-/-- The state/channel separation used by Theorem 3, phrased as an explicit
-witness bundle. -/
-structure StateChannelNonconvergenceWitness where
-  stateLimit : ℝ
-  responseLimit₀ : ℝ
-  responseLimit₁ : ℝ
-  distinctResponse : responseLimit₀ ≠ responseLimit₁
+theorem uvError_tends_zero
+    {d : UVKernelData} {xMin cK : ℝ}
+    (h : UVHypotheses d xMin cK) :
+    Tendsto d.epsUV atTop (𝓝 0) := by
+  simpa [UVKernelData.epsUV] using
+    (h.epsOsc_tends.add h.epsRem_tends).add h.epsTurn_tends
+
+structure PersistentStateChannelData where
+  covariance : ℝ → ℝ → Mat4
+  limitCovariance : ℝ → Mat4
+  responseDet : ℝ → ℝ → ℝ
+  noiseDet : ℝ → ℝ → ℝ
+
+structure UVStateChannelConclusion
+    (d : UVKernelData) (sc : PersistentStateChannelData) (x : ℝ) : Prop where
+  covarianceConverges : Tendsto (fun x0 => sc.covariance x x0) atTop
+    (𝓝 (sc.limitCovariance x))
+  responsePeriod : ℝ
+  responsePeriod_eq : responsePeriod = logPreparationPeriod d.rInf
+  responseAsymptoticallyPeriodic :
+    Tendsto (fun x0 =>
+      sc.responseDet x (x0 * Real.exp responsePeriod) - sc.responseDet x x0)
+      atTop (𝓝 0)
+  noiseAsymptoticallyPeriodic :
+    Tendsto (fun x0 =>
+      sc.noiseDet x (x0 * Real.exp responsePeriod) - sc.noiseDet x x0)
+      atTop (𝓝 0)
 
 end Mukanov

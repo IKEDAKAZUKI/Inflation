@@ -1,51 +1,49 @@
-import Mathlib
+import Mukanov.Basic.Indices
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic
 
 namespace Mukanov
 
-/-- A concrete real `2 × 2` matrix.  This project-local representation keeps
-all one-mode algebra transparent and independent of a choice of index
-ordering in `Matrix.J`. -/
-@[ext]
-structure Mat2 where
-  a11 : ℝ
-  a12 : ℝ
-  a21 : ℝ
-  a22 : ℝ
-
 namespace Mat2
 
-def mul (A B : Mat2) : Mat2 :=
-  ⟨A.a11 * B.a11 + A.a12 * B.a21,
-   A.a11 * B.a12 + A.a12 * B.a22,
-   A.a21 * B.a11 + A.a22 * B.a21,
-   A.a21 * B.a12 + A.a22 * B.a22⟩
+def mul (A B : Mat2) : Mat2 := A * B
+def transpose (A : Mat2) : Mat2 := A.transpose
+def smul (r : ℝ) (A : Mat2) : Mat2 := r • A
+def add (A B : Mat2) : Mat2 := A + B
+def det (A : Mat2) : ℝ := Matrix.det A
+def trace (A : Mat2) : ℝ := A 0 0 + A 1 1
 
-def transpose (A : Mat2) : Mat2 := ⟨A.a11, A.a21, A.a12, A.a22⟩
-
-def smul (r : ℝ) (A : Mat2) : Mat2 :=
-  ⟨r * A.a11, r * A.a12, r * A.a21, r * A.a22⟩
-
-def det (A : Mat2) : ℝ := A.a11 * A.a22 - A.a12 * A.a21
-
-def omega : Mat2 := ⟨0, 1, -1, 0⟩
-
-def one : Mat2 := ⟨1, 0, 0, 1⟩
+def omega : Mat2 := !![0, 1; -1, 0]
+def one : Mat2 := 1
+def ofEntries (a11 a12 a21 a22 : ℝ) : Mat2 := !![a11, a12; a21, a22]
 
 @[simp] theorem transpose_omega : transpose omega = smul (-1) omega := by
-  ext <;> simp [transpose, omega, smul]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [transpose, omega, smul]
 
 /-- Paper equation `eq:two_by_two_symplectic_identity`:
-`X Ω Xᵀ = (det X) Ω`. -/
+`X Ω Xᵀ = (det X) Ω`, with no invertibility assumption. -/
 theorem mul_omega_mul_transpose (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega := by
-  ext <;> simp [mul, omega, transpose, smul, det] <;> ring
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [mul, omega, transpose, smul, det, Matrix.mul_apply,
+      Matrix.det_fin_two] <;> ring
 
-/-- Named paper-facing version of the two-by-two symplectic identity. -/
 theorem two_by_two_symplectic_identity (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega :=
   mul_omega_mul_transpose X
 
 end Mat2
+
+def omega4 : Mat4 :=
+  fun i j => if i.1 = j.1 then Mat2.omega i.2 j.2 else 0
+
+def IsPaperSymplectic (S : Mat4) : Prop :=
+  S * omega4 * S.transpose = omega4
+
+def systemBlock (M : Mat4) : Mat2 := fun i j => M (0, i) (0, j)
+def environmentBlock (M : Mat4) : Mat2 := fun i j => M (0, i) (1, j)
 
 export Mat2 (two_by_two_symplectic_identity)
 

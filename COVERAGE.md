@@ -1,185 +1,187 @@
 # Manuscript equation coverage
 
-The aligned revision contains **179 distinct `eq:` labels**. Every label is registered below so CI can detect omissions. `machine-checked core` means a Lean theorem/definition is present now; `mapped / pending closure` means the owning proof layer has been identified but the manuscript-level derivation is not yet closed; numerical claims remain certificate-pending by policy.
+The canonical aligned manuscript snapshot contains **179 distinct `eq:` labels**. CI reconstructs the source snapshot and extracts these labels directly; no independent hand-maintained label manifest is trusted.
 
-| Equation label | Status |
-|---|---|
-| `eq:eb_definition` | mapped / pending closure |
-| `eq:main_nonimplications` | mapped / pending closure |
-| `eq:box_mode` | mapped / pending closure |
-| `eq:R_vector` | mapped / pending closure |
-| `eq:one_mode_symplectic_form` | mapped / pending closure |
-| `eq:covariance_convention` | mapped / pending closure |
-| `eq:impulse` | mapped / pending closure |
-| `eq:symplectic_blocks` | mapped / pending closure |
-| `eq:response_identity` | mapped / pending closure |
-| `eq:ms_variable` | mapped / pending closure |
-| `eq:single_ms_action` | mapped / pending closure |
-| `eq:standard_ms_equation` | mapped / pending closure |
-| `eq:bd_condition` | mapped / pending closure |
-| `eq:coupled_ms_action` | mapped / pending closure |
-| `eq:ms_canonical_momenta` | mapped / pending closure |
-| `eq:coupled_ms_hamiltonian` | mapped / pending closure |
-| `eq:ms_quadrature_vector` | mapped / pending closure |
-| `eq:ms_first_order_system` | mapped / pending closure |
-| `eq:ms_fundamental_solution` | mapped / pending closure |
-| `eq:ms_covariance_decomposition` | mapped / pending closure |
-| `eq:initial_cross_covariance` | mapped / pending closure |
-| `eq:ms_channel_dictionary` | mapped / pending closure |
-| `eq:ms_single_field_check` | mapped / pending closure |
-| `eq:entropy_marginal_definition` | mapped / pending closure |
-| `eq:marginal_environment_channel` | mapped / pending closure |
-| `eq:pure_channel` | mapped / pending closure |
-| `eq:channel_characteristic_definition` | mapped / pending closure |
-| `eq:ms_channel_characteristic` | mapped / pending closure |
-| `eq:gaussian_channel` | mapped / pending closure |
-| `eq:channel_xy_from_blocks` | mapped / pending closure |
-| `eq:ms_channel_cp_factorization` | mapped / pending closure |
-| `eq:invariants` | mapped / pending closure |
-| `eq:cp_eb_scalar` | machine-checked core — `Gaussian/Channel` |
-| `eq:measure_prepare` | mapped / pending closure |
-| `eq:classical_intermediate_statistics` | mapped / pending closure |
-| `eq:dilation_identity` | machine-checked core — `Gaussian/EntanglementBreaking` |
-| `eq:pure_eb` | mapped / pending closure |
-| `eq:hamiltonian_frequency` | mapped / pending closure |
-| `eq:logarithmic_negativity` | mapped / pending closure |
-| `eq:finite_energy_eb_equivalence` | machine-checked core — `Gaussian/TMSV` |
-| `eq:uv_quadrature_rescaling` | mapped / pending closure |
-| `eq:ms_generator` | mapped / pending closure |
-| `eq:coupled_ms_second_order` | mapped / pending closure |
-| `eq:beam_splitter_generator` | mapped / pending closure |
-| `eq:tau_cycle` | mapped / pending closure |
-| `eq:free_uv_propagator` | mapped / pending closure |
-| `eq:interaction_picture_definition` | mapped / pending closure |
-| `eq:interaction_generator` | mapped / pending closure |
-| `eq:uv_tail_assumptions` | mapped / pending closure |
-| `eq:uv_one_period_main` | mapped / pending closure |
-| `eq:initialization_tail` | mapped / pending closure |
-| `eq:state_uv_bound` | mapped / pending closure |
-| `eq:ms_uv_rate_main` | mapped / pending closure |
-| `eq:bd_identification_main` | mapped / pending closure |
-| `eq:exact_bd_surface_consistency` | mapped / pending closure |
-| `eq:bd_tail_main` | mapped / pending closure |
-| `eq:nontrivial_orbit_main` | mapped / pending closure |
-| `eq:two_subsequence_state_limits` | mapped / pending closure |
-| `eq:two_subsequence_response_limits` | mapped / pending closure |
-| `eq:marginal_environment_invariant` | mapped / pending closure |
-| `eq:physical_environment_tail_main` | mapped / pending closure |
-| `eq:marginal_environment_rate` | mapped / pending closure |
-| `eq:uv_marginal_environment_main` | mapped / pending closure |
-| `eq:beam_splitter_rotation_main` | mapped / pending closure |
-| `eq:vacuum_invariance` | mapped / pending closure |
-| `eq:persistent_benchmark` | numerical certificate pending |
-| `eq:affine_invariant_distance` | mapped / pending closure |
-| `eq:persistent_nonzero_amplitude` | mapped / pending closure |
-| `eq:tubular_metric` | mapped / pending closure |
-| `eq:background_trajectory` | mapped / pending closure |
-| `eq:finite_turn_profile` | mapped / pending closure |
-| `eq:local_potential` | mapped / pending closure |
-| `eq:potential_coefficients` | mapped / pending closure |
-| `eq:mass_identity` | mapped / pending closure |
-| `eq:finite_turn_hamiltonian` | mapped / pending closure |
-| `eq:x_of_n_finite` | mapped / pending closure |
-| `eq:finite_roots` | numerical certificate pending |
-| `eq:finite_energy_reference` | mapped / pending closure |
-| `eq:curvature_purity` | mapped / pending closure |
-| `eq:qsi_mass_coarse_graining` | mapped / pending closure |
-| `eq:qsi_eb_time` | mapped / pending closure |
-| `eq:qsi_semigroup_matrices` | mapped / pending closure |
-| `eq:qsi_response_determinant` | machine-checked core — `QSI/Semigroup` |
-| `eq:qsi_gaussian_energy_set` | mapped / pending closure |
-| `eq:qsi_slow_single_exponential` | machine-checked core — `QSI/SlowBound` |
-| `eq:qsi_slow_endpoint_max` | machine-checked core — `QSI/SlowBound` |
-| `eq:qsi_true_vs_upper_main` | mapped / pending closure |
-| `eq:qsi_slow_accuracy_time_main` | machine-checked core — `QSI/SlowBound` |
-| `eq:qsi_light_hierarchy` | mapped / pending closure |
-| `eq:qsi_reverse_ordering` | mapped / pending closure |
-| `eq:response_memory_path` | mapped / pending closure |
-| `eq:two_by_two_symplectic_identity` | machine-checked core — `Symplectic/Omega` |
-| `eq:gaussian_cp_matrix_condition` | mapped / pending closure |
-| `eq:gaussian_measure_prepare_split` | mapped / pending closure |
-| `eq:gaussian_measurement_characteristic` | mapped / pending closure |
-| `eq:tmsv_covariance` | mapped / pending closure |
-| `eq:tmsv_ppt_block` | mapped / pending closure |
-| `eq:tmsv_reference_inverse` | mapped / pending closure |
-| `eq:tmsv_schur_complement` | mapped / pending closure |
-| `eq:tmsv_ppt_eb_threshold` | mapped / pending closure |
-| `eq:resonant_average` | mapped / pending closure |
-| `eq:beam_splitter_algebra` | mapped / pending closure |
-| `eq:one_period_difference` | mapped / pending closure |
-| `eq:uv_dressing` | mapped / pending closure |
-| `eq:tail_functions` | mapped / pending closure |
-| `eq:raw_to_interaction` | mapped / pending closure |
-| `eq:dressed_propagator` | mapped / pending closure |
-| `eq:covariance_pictures` | mapped / pending closure |
-| `eq:dressing_cancellation` | mapped / pending closure |
-| `eq:dressed_kernel` | mapped / pending closure |
-| `eq:rotated_remainder` | mapped / pending closure |
-| `eq:volterra_finite` | mapped / pending closure |
-| `eq:dressed_primitive` | mapped / pending closure |
-| `eq:uv_multiplier_tail` | mapped / pending closure |
-| `eq:near_identity_factorization` | mapped / pending closure |
-| `eq:near_identity_generator` | mapped / pending closure |
-| `eq:near_identity_integrability` | mapped / pending closure |
-| `eq:normalized_integrable_solution` | mapped / pending closure |
-| `eq:integrable_tail_estimate` | mapped / pending closure |
-| `eq:normalized_fundamental_factorization` | mapped / pending closure |
-| `eq:normalized_fundamental_tail` | mapped / pending closure |
-| `eq:dressed_convergence` | mapped / pending closure |
-| `eq:volterra_infinite` | mapped / pending closure |
-| `eq:sqrt_det_regular_bound` | mapped / pending closure |
-| `eq:state_uv_limit` | mapped / pending closure |
-| `eq:state_factorization_proof` | mapped / pending closure |
-| `eq:oscillatory_boundary_sign` | mapped / pending closure |
-| `eq:ms_oscillatory_tail` | mapped / pending closure |
-| `eq:bd_symplectic_normalization` | mapped / pending closure |
-| `eq:bd_dressed_mode_matrix` | mapped / pending closure |
-| `eq:free_positive_frequency_matrix` | mapped / pending closure |
-| `eq:bd_mode_volterra` | mapped / pending closure |
-| `eq:bd_mode_rate` | mapped / pending closure |
-| `eq:bd_tail_rate_proof` | mapped / pending closure |
-| `eq:exact_bd_covariance` | mapped / pending closure |
-| `eq:preparation_entropy_tail` | mapped / pending closure |
-| `eq:physical_tail_proof` | mapped / pending closure |
-| `eq:asymptotic_phase_family` | mapped / pending closure |
-| `eq:phase_family_comparison` | mapped / pending closure |
-| `eq:phase_determinant_bounds` | mapped / pending closure |
-| `eq:phase_subsequences` | mapped / pending closure |
-| `eq:slow_roll_resonant_phase` | mapped / pending closure |
-| `eq:slow_roll_phase_difference` | mapped / pending closure |
-| `eq:covariant_reduced_action` | mapped / pending closure |
-| `eq:global_metric_completion` | mapped / pending closure |
-| `eq:qsi_lyapunov` | mapped / pending closure |
-| `eq:qsi_channel` | mapped / pending closure |
-| `eq:qsi_slow_projector` | mapped / pending closure |
-| `eq:qsi_hamiltonian_quadratures` | mapped / pending closure |
-| `eq:qsi_patch_hamiltonian` | mapped / pending closure |
-| `eq:qsi_conditioned_diffusion` | mapped / pending closure |
-| `eq:qsi_channel_cp_integral` | mapped / pending closure |
-| `eq:qsi_stationary_variance` | mapped / pending closure |
-| `eq:qsi_exact_response` | mapped / pending closure |
-| `eq:qsi_scalar_reduction` | mapped / pending closure |
-| `eq:qsi_protocols` | mapped / pending closure |
-| `eq:qsi_response_difference` | mapped / pending closure |
-| `eq:qsi_two_time_response_matrices` | mapped / pending closure |
-| `eq:qsi_exact_two_time` | mapped / pending closure |
-| `eq:qsi_reduced_two_time` | mapped / pending closure |
-| `eq:qsi_bivariate_laws` | mapped / pending closure |
-| `eq:qsi_normalized_distances` | mapped / pending closure |
-| `eq:qsi_true_discrepancy` | mapped / pending closure |
-| `eq:qsi_bivariate_wasserstein` | mapped / pending closure |
-| `eq:qsi_coupling_error` | mapped / pending closure |
-| `eq:qsi_w2_certificate` | mapped / pending closure |
-| `eq:qsi_one_time_upper` | mapped / pending closure |
-| `eq:qsi_u2_reduction` | mapped / pending closure |
-| `eq:qsi_generic_upper_discrepancy` | mapped / pending closure |
-| `eq:qsi_accuracy_time_definition` | mapped / pending closure |
-| `eq:qsi_fast_left` | mapped / pending closure |
-| `eq:qsi_fast_error` | mapped / pending closure |
-| `eq:qsi_slow_coefficients` | mapped / pending closure |
-| `eq:qsi_coherent_probe` | mapped / pending closure |
-| `eq:qsi_squeezed_probes` | mapped / pending closure |
-| `eq:qsi_probe_rotation` | mapped / pending closure |
-| `eq:qsi_mtime_proof` | mapped / pending closure |
-| `eq:qsi_mtime_bound` | mapped / pending closure |
-| `eq:qsi_instantaneous_variance` | mapped / pending closure |
+Status meanings: `DEFINED` = object/formula encoded but manuscript derivation not yet proved; `ALGEBRAIC_CORE` = final scalar/algebraic layer proved but semantic derivation incomplete; `DERIVED` = displayed equation/result is derived from prior Lean definitions/hypotheses; `SEMANTICALLY_CLOSED` = paper-level meaning and derivation are closed; `NUMERICAL_PENDING` = requires interval/certificate verification; `PENDING` = mapped target not yet closed.
+
+| Equation label | Status | Lean target |
+|---|---|---|
+| `eq:eb_definition` | PENDING |  |
+| `eq:main_nonimplications` | PENDING |  |
+| `eq:box_mode` | PENDING |  |
+| `eq:R_vector` | PENDING |  |
+| `eq:one_mode_symplectic_form` | DERIVED | Symplectic/Omega |
+| `eq:covariance_convention` | PENDING |  |
+| `eq:impulse` | PENDING |  |
+| `eq:symplectic_blocks` | PENDING |  |
+| `eq:response_identity` | PENDING |  |
+| `eq:ms_variable` | PENDING |  |
+| `eq:single_ms_action` | PENDING |  |
+| `eq:standard_ms_equation` | PENDING |  |
+| `eq:bd_condition` | PENDING |  |
+| `eq:coupled_ms_action` | PENDING |  |
+| `eq:ms_canonical_momenta` | PENDING |  |
+| `eq:coupled_ms_hamiltonian` | PENDING |  |
+| `eq:ms_quadrature_vector` | PENDING |  |
+| `eq:ms_first_order_system` | PENDING |  |
+| `eq:ms_fundamental_solution` | PENDING |  |
+| `eq:ms_covariance_decomposition` | PENDING |  |
+| `eq:initial_cross_covariance` | PENDING |  |
+| `eq:ms_channel_dictionary` | PENDING |  |
+| `eq:ms_single_field_check` | PENDING |  |
+| `eq:entropy_marginal_definition` | PENDING |  |
+| `eq:marginal_environment_channel` | PENDING |  |
+| `eq:pure_channel` | PENDING |  |
+| `eq:channel_characteristic_definition` | PENDING |  |
+| `eq:ms_channel_characteristic` | PENDING |  |
+| `eq:gaussian_channel` | PENDING |  |
+| `eq:channel_xy_from_blocks` | PENDING |  |
+| `eq:ms_channel_cp_factorization` | PENDING |  |
+| `eq:invariants` | PENDING |  |
+| `eq:cp_eb_scalar` | ALGEBRAIC_CORE | Gaussian/EntanglementBreaking |
+| `eq:measure_prepare` | PENDING |  |
+| `eq:classical_intermediate_statistics` | PENDING |  |
+| `eq:dilation_identity` | ALGEBRAIC_CORE | Gaussian/EntanglementBreaking |
+| `eq:pure_eb` | PENDING |  |
+| `eq:hamiltonian_frequency` | PENDING |  |
+| `eq:logarithmic_negativity` | PENDING |  |
+| `eq:finite_energy_eb_equivalence` | ALGEBRAIC_CORE | Gaussian/TMSV |
+| `eq:uv_quadrature_rescaling` | PENDING |  |
+| `eq:ms_generator` | PENDING |  |
+| `eq:coupled_ms_second_order` | PENDING |  |
+| `eq:beam_splitter_generator` | PENDING |  |
+| `eq:tau_cycle` | PENDING |  |
+| `eq:free_uv_propagator` | PENDING |  |
+| `eq:interaction_picture_definition` | PENDING |  |
+| `eq:interaction_generator` | PENDING |  |
+| `eq:uv_tail_assumptions` | PENDING |  |
+| `eq:uv_one_period_main` | PENDING |  |
+| `eq:initialization_tail` | PENDING |  |
+| `eq:state_uv_bound` | PENDING |  |
+| `eq:ms_uv_rate_main` | PENDING |  |
+| `eq:bd_identification_main` | PENDING |  |
+| `eq:exact_bd_surface_consistency` | PENDING |  |
+| `eq:bd_tail_main` | PENDING |  |
+| `eq:nontrivial_orbit_main` | PENDING |  |
+| `eq:two_subsequence_state_limits` | PENDING |  |
+| `eq:two_subsequence_response_limits` | PENDING |  |
+| `eq:marginal_environment_invariant` | PENDING |  |
+| `eq:physical_environment_tail_main` | PENDING |  |
+| `eq:marginal_environment_rate` | PENDING |  |
+| `eq:uv_marginal_environment_main` | PENDING |  |
+| `eq:beam_splitter_rotation_main` | PENDING |  |
+| `eq:vacuum_invariance` | PENDING |  |
+| `eq:persistent_benchmark` | NUMERICAL_PENDING |  |
+| `eq:affine_invariant_distance` | PENDING |  |
+| `eq:persistent_nonzero_amplitude` | PENDING |  |
+| `eq:tubular_metric` | PENDING |  |
+| `eq:background_trajectory` | PENDING |  |
+| `eq:finite_turn_profile` | PENDING |  |
+| `eq:local_potential` | PENDING |  |
+| `eq:potential_coefficients` | PENDING |  |
+| `eq:mass_identity` | PENDING |  |
+| `eq:finite_turn_hamiltonian` | PENDING |  |
+| `eq:x_of_n_finite` | PENDING |  |
+| `eq:finite_roots` | NUMERICAL_PENDING |  |
+| `eq:finite_energy_reference` | PENDING |  |
+| `eq:curvature_purity` | PENDING |  |
+| `eq:qsi_mass_coarse_graining` | PENDING |  |
+| `eq:qsi_eb_time` | PENDING |  |
+| `eq:qsi_semigroup_matrices` | PENDING |  |
+| `eq:qsi_response_determinant` | DEFINED | QSI/Semigroup |
+| `eq:qsi_gaussian_energy_set` | PENDING |  |
+| `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowBound |
+| `eq:qsi_slow_endpoint_max` | DERIVED | QSI/SlowBound |
+| `eq:qsi_true_vs_upper_main` | PENDING |  |
+| `eq:qsi_slow_accuracy_time_main` | DERIVED | QSI/SlowBound |
+| `eq:qsi_light_hierarchy` | PENDING |  |
+| `eq:qsi_reverse_ordering` | PENDING |  |
+| `eq:response_memory_path` | DERIVED | Paper/ResponseMemory |
+| `eq:two_by_two_symplectic_identity` | DERIVED | Symplectic/Omega |
+| `eq:gaussian_cp_matrix_condition` | DEFINED | Gaussian/CompletePositivity |
+| `eq:gaussian_measure_prepare_split` | PENDING |  |
+| `eq:gaussian_measurement_characteristic` | PENDING |  |
+| `eq:tmsv_covariance` | PENDING |  |
+| `eq:tmsv_ppt_block` | PENDING |  |
+| `eq:tmsv_reference_inverse` | PENDING |  |
+| `eq:tmsv_schur_complement` | PENDING |  |
+| `eq:tmsv_ppt_eb_threshold` | PENDING |  |
+| `eq:resonant_average` | PENDING |  |
+| `eq:beam_splitter_algebra` | DERIVED | Persistent/BeamSplitter |
+| `eq:one_period_difference` | PENDING |  |
+| `eq:uv_dressing` | PENDING |  |
+| `eq:tail_functions` | PENDING |  |
+| `eq:raw_to_interaction` | PENDING |  |
+| `eq:dressed_propagator` | PENDING |  |
+| `eq:covariance_pictures` | PENDING |  |
+| `eq:dressing_cancellation` | PENDING |  |
+| `eq:dressed_kernel` | PENDING |  |
+| `eq:rotated_remainder` | PENDING |  |
+| `eq:volterra_finite` | PENDING |  |
+| `eq:dressed_primitive` | PENDING |  |
+| `eq:uv_multiplier_tail` | PENDING |  |
+| `eq:near_identity_factorization` | PENDING |  |
+| `eq:near_identity_generator` | PENDING |  |
+| `eq:near_identity_integrability` | PENDING |  |
+| `eq:normalized_integrable_solution` | PENDING |  |
+| `eq:integrable_tail_estimate` | PENDING |  |
+| `eq:normalized_fundamental_factorization` | PENDING |  |
+| `eq:normalized_fundamental_tail` | PENDING |  |
+| `eq:dressed_convergence` | PENDING |  |
+| `eq:volterra_infinite` | PENDING |  |
+| `eq:sqrt_det_regular_bound` | DERIVED | Persistent/RegularStratum |
+| `eq:state_uv_limit` | PENDING |  |
+| `eq:state_factorization_proof` | PENDING |  |
+| `eq:oscillatory_boundary_sign` | PENDING |  |
+| `eq:ms_oscillatory_tail` | PENDING |  |
+| `eq:bd_symplectic_normalization` | PENDING |  |
+| `eq:bd_dressed_mode_matrix` | PENDING |  |
+| `eq:free_positive_frequency_matrix` | PENDING |  |
+| `eq:bd_mode_volterra` | PENDING |  |
+| `eq:bd_mode_rate` | PENDING |  |
+| `eq:bd_tail_rate_proof` | PENDING |  |
+| `eq:exact_bd_covariance` | PENDING |  |
+| `eq:preparation_entropy_tail` | PENDING |  |
+| `eq:physical_tail_proof` | PENDING |  |
+| `eq:asymptotic_phase_family` | PENDING |  |
+| `eq:phase_family_comparison` | PENDING |  |
+| `eq:phase_determinant_bounds` | PENDING |  |
+| `eq:phase_subsequences` | PENDING |  |
+| `eq:slow_roll_resonant_phase` | PENDING |  |
+| `eq:slow_roll_phase_difference` | PENDING |  |
+| `eq:covariant_reduced_action` | PENDING |  |
+| `eq:global_metric_completion` | PENDING |  |
+| `eq:qsi_lyapunov` | DERIVED | QSI/Drift |
+| `eq:qsi_channel` | PENDING |  |
+| `eq:qsi_slow_projector` | PENDING |  |
+| `eq:qsi_hamiltonian_quadratures` | PENDING |  |
+| `eq:qsi_patch_hamiltonian` | PENDING |  |
+| `eq:qsi_conditioned_diffusion` | PENDING |  |
+| `eq:qsi_channel_cp_integral` | PENDING |  |
+| `eq:qsi_stationary_variance` | PENDING |  |
+| `eq:qsi_exact_response` | PENDING |  |
+| `eq:qsi_scalar_reduction` | PENDING |  |
+| `eq:qsi_protocols` | PENDING |  |
+| `eq:qsi_response_difference` | PENDING |  |
+| `eq:qsi_two_time_response_matrices` | PENDING |  |
+| `eq:qsi_exact_two_time` | PENDING |  |
+| `eq:qsi_reduced_two_time` | PENDING |  |
+| `eq:qsi_bivariate_laws` | PENDING |  |
+| `eq:qsi_normalized_distances` | PENDING |  |
+| `eq:qsi_true_discrepancy` | PENDING |  |
+| `eq:qsi_bivariate_wasserstein` | PENDING |  |
+| `eq:qsi_coupling_error` | PENDING |  |
+| `eq:qsi_w2_certificate` | PENDING |  |
+| `eq:qsi_one_time_upper` | PENDING |  |
+| `eq:qsi_u2_reduction` | PENDING |  |
+| `eq:qsi_generic_upper_discrepancy` | PENDING |  |
+| `eq:qsi_accuracy_time_definition` | PENDING |  |
+| `eq:qsi_fast_left` | PENDING |  |
+| `eq:qsi_fast_error` | PENDING |  |
+| `eq:qsi_slow_coefficients` | PENDING |  |
+| `eq:qsi_coherent_probe` | PENDING |  |
+| `eq:qsi_squeezed_probes` | PENDING |  |
+| `eq:qsi_probe_rotation` | PENDING |  |
+| `eq:qsi_mtime_proof` | PENDING |  |
+| `eq:qsi_mtime_bound` | PENDING |  |
+| `eq:qsi_instantaneous_variance` | PENDING |  |
