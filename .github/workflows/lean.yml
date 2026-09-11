@@ -1,0 +1,30 @@
+name: lean
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**/*.lean'
+      - 'lakefile.toml'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Reject placeholders
+        run: |
+          if grep -R -n -E '\b(sorry|admit|axiom)\b' --include='*.lean' Inflation Inflation.lean Main.lean; then
+            echo 'Proof placeholder or project-local axiom found.' >&2
+            exit 1
+          fi
