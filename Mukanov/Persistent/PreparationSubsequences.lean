@@ -10,10 +10,13 @@ noncomputable def preparationSubsequence
   x * Real.exp ((2 / rInf) *
     (phi + (j : ℝ) * Real.pi * Real.sign rInf))
 
+/-- Algebraically normalized form of the physical preparation sequence.  The
+linearly growing term is written first so its `atTop` limit is syntactically
+aligned with the standard `const_mul_atTop` lemma. -/
 noncomputable def preparationSubsequenceNormalized
     (x rInf phi : ℝ) (j : ℕ) : ℝ :=
-  x * Real.exp ((2 / rInf) * phi +
-    (2 * Real.pi / |rInf|) * (j : ℝ))
+  x * Real.exp ((2 * Real.pi / |rInf|) * (j : ℝ) +
+    (2 / rInf) * phi)
 
 @[simp] theorem preparationSubsequence_zero
     (x rInf phi : ℝ) :
@@ -62,7 +65,7 @@ theorem preparationSubsequence_tendsto_atTop
       atTop atTop :=
     hexp.const_mul_atTop hx
   have hnorm : Tendsto (preparationSubsequenceNormalized x rInf phi) atTop atTop := by
-    simpa only [preparationSubsequenceNormalized, add_comm] using hmul
+    simpa [preparationSubsequenceNormalized] using hmul
   exact hnorm.congr' (Filter.Eventually.of_forall fun j =>
     (preparationSubsequence_eq_normalized hr j).symm)
 
