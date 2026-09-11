@@ -11,7 +11,7 @@ def qsiDriftMatrix (mu : ℝ) : StdMat2 :=
 
 /-- Exact QSI response matrix `X(N)=exp(A N)`. -/
 noncomputable def qsiXMatrix (mu N : ℝ) : StdMat2 :=
-  Matrix.exp (N • qsiDriftMatrix mu)
+  NormedSpace.exp (N • qsiDriftMatrix mu)
 
 /-- Response part of `eq:qsi_semigroup_matrices`, proved from the matrix
 exponential rather than postulated as abstract semigroup data. -/

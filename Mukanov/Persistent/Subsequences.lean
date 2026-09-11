@@ -3,6 +3,7 @@ import Mathlib
 namespace Mukanov
 
 open Filter
+open scoped Topology
 
 /-- Generic topological core of Theorem 3: two preparation subsequences
 escaping to the ultraviolet with distinct response limits rule out a common

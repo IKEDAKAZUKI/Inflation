@@ -24,7 +24,6 @@ theorem slowRollPeriod_eq
   have habs : |r| ≠ 0 := abs_ne_zero.mpr hr
   unfold slowRollPeriod slowRollAlpha
   field_simp
-  ring
 
 /-- Equation `eq:slow_roll_phase_difference` is an exact algebraic identity. -/
 theorem slowRollTheta_sub_deSitter
@@ -33,5 +32,6 @@ theorem slowRollTheta_sub_deSitter
       (slowRollAlpha ε - 1) * r / 2 * Real.log (x0 / x) := by
   unfold slowRollTheta slowRollAlpha
   norm_num
+  ring
 
 end Mukanov
