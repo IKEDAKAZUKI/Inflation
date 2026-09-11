@@ -6,6 +6,7 @@ import Mukanov.Gaussian.TMSV
 import Mukanov.Gaussian.TMSVCovariance
 import Mukanov.Gaussian.PureEnvironment
 import Mukanov.Gaussian.CompletePositivity
+import Mukanov.Gaussian.MeasurePrepare
 import Mukanov.MS.ChannelDictionary
 import Mukanov.Persistent.UVStateChannel
 import Mukanov.Persistent.BeamSplitter
@@ -17,6 +18,7 @@ import Mukanov.FiniteTurn.Model
 import Mukanov.FiniteTurn.CPDivisibility
 import Mukanov.QSI.Drift
 import Mukanov.QSI.MatrixSemigroup
+import Mukanov.QSI.Noise
 import Mukanov.QSI.Semigroup
 import Mukanov.QSI.SlowBound
 import Mukanov.QSI.ElementaryBounds
@@ -26,8 +28,6 @@ import Mukanov.Paper.ResponseMemory
 
 namespace Mukanov
 
-/-- Import/elaboration sentinel only; unlike the previous `VerifiedCore`, this
-does not claim that paper theorems are closed merely because modules compile. -/
 structure AllModulesCompile : Prop where
   marker : True
 

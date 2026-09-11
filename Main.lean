@@ -8,6 +8,7 @@ open Mukanov
 #check Mukanov.IsGaussianCP
 #check Mukanov.gaussianCPMatrix_eq_scalar_defect
 #check Mukanov.IsQuantumCovariance
+#check Mukanov.gaussian_measure_prepare_split
 #check Mukanov.phase_conjugating_cp_implies_gaussianEB
 #check Mukanov.finite_energy_tmsv_zero_iff_gaussianEB
 #check Mukanov.tmsvCovariance
@@ -23,12 +24,16 @@ open Mukanov
 #check Mukanov.no_common_limit_of_two_subsequences
 #check Mukanov.preparationSubsequence
 #check Mukanov.slowRollPeriod_eq
+#check Mukanov.tubularMetric
+#check Mukanov.finiteTurnHamiltonian
 #check Mukanov.finitePotentialV2_factorized
 #check Mukanov.finiteX_pos
 #check Mukanov.eb_revival_excludes_cpDivisible
 #check Mukanov.qsi_drift_omega_identity
 #check Mukanov.matrixExp_sameGenerator_add
 #check Mukanov.qsiXMatrix_semigroup
+#check Mukanov.qsiNoise
+#check Mukanov.qsiNoise_zero
 #check Mukanov.qsi_response_det_pos
 #check Mukanov.qsi_eb_persistence
 #check Mukanov.slowUpperSq_le_endpointMax

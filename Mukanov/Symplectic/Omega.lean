@@ -26,7 +26,7 @@ def ofEntries (a11 a12 a21 a22 : ℝ) : Mat2 := !![a11, a12; a21, a22]
 `X Ω Xᵀ = (det X) Ω`, with no invertibility assumption. -/
 theorem mul_omega_mul_transpose (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega := by
-  change X * omega * X.transpose = X.det • omega
+  change X * omega * Matrix.transpose X = Matrix.det X • omega
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [omega, Matrix.mul_apply, Matrix.det_fin_two] <;> ring
