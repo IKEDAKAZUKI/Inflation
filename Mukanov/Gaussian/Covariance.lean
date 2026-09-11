@@ -10,6 +10,6 @@ noncomputable def covarianceUncertaintyMatrix (sigma : Mat2) : CMat2 :=
 def IsQuantumCovariance (sigma : Mat2) : Prop :=
   (covarianceUncertaintyMatrix sigma).PosSemidef
 
-def vacuumCovariance : Mat2 := (1 / 2 : ℝ) • (1 : Mat2)
+noncomputable def vacuumCovariance : Mat2 := (1 / 2 : ℝ) • (1 : Mat2)
 
 end Mukanov

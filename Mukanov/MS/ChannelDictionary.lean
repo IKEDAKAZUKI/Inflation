@@ -38,11 +38,11 @@ theorem response_defect_eq_environment
             A * Mat2.omega * A.transpose := by rw [h]
     _ = B * Mat2.omega * B.transpose := by abel
 
-/-- Determinant version of the same top-left symplectic block identity:
-`det A + det B = 1`. -/
+/-- Determinant version of the top-left symplectic identity. -/
 theorem symplectic_block_det_sum_one
     {A B : Mat2} (h : TopLeftSymplecticIdentity A B) :
     Matrix.det A + Matrix.det B = 1 := by
+  unfold TopLeftSymplecticIdentity at h
   have hA : A * Mat2.omega * A.transpose = Matrix.det A • Mat2.omega := by
     simpa [Mat2.mul, Mat2.transpose, Mat2.det, Mat2.smul] using
       Mat2.mul_omega_mul_transpose A
@@ -51,7 +51,7 @@ theorem symplectic_block_det_sum_one
       Mat2.mul_omega_mul_transpose B
   rw [hA, hB] at h
   have he := congrArg (fun M : Mat2 => M 0 1) h
-  simpa [Mat2.omega, add_smul] using he
+  simpa [Mat2.omega] using he
 
 /-- Paper identity `det B = 1-det A`. -/
 theorem dilation_response_identity
