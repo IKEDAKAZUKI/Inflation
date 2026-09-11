@@ -1,7 +1,5 @@
 # Manuscript provenance
 
-The canonical formalization input supplied for this revision has SHA-256 `1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521` and contains 179 distinct `eq:` labels.
+The formalization input supplied for this revision has SHA-256 `1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521` and contains 179 distinct `eq:` labels.
 
-The exact `main.tex` snapshot is committed as `paper/manuscript/main.tex.gz`. CI decompresses that snapshot, verifies its SHA-256 against `paper/MANUSCRIPT_SHA256`, extracts `eq:` labels directly from the manuscript, and then checks both the generated registry and `COVERAGE.md` against that source. Thus `paper/equation_labels.generated.tex` is a reproducible by-product, not an independently maintained source of truth.
-
-The compressed snapshot is used only to keep the repository lightweight; its decompressed bytes are exactly the supplied `main.tex` revision.
+`paper/equation_labels.generated.tex` was generated directly from that exact input and is not hand-maintained. The GitHub connector used for this update cannot attach the local 113 KB `main.tex` as a native file argument, so the full byte snapshot is not falsely represented as present here. `MANUSCRIPT_SHA256` records the canonical source digest; the label registry records its extracted equation-label surface for CI coverage auditing.
