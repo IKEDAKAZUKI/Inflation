@@ -17,14 +17,14 @@ theorem abs_one_sub_le_one_add_abs (τ : ℝ) :
     |1 - τ| ≤ 1 + |τ| := by
   calc
     |1 - τ| = |(1 : ℝ) + (-τ)| := by ring_nf
-    _ ≤ |(1 : ℝ)| + |-τ| := abs_add _ _
+    _ ≤ |(1 : ℝ)| + |-τ| := abs_add_le _ _
     _ = 1 + |τ| := by simp
 
 /-- The analogous bound for `|1+τ|`. -/
 theorem abs_one_add_le_one_add_abs (τ : ℝ) :
     |1 + τ| ≤ 1 + |τ| := by
   calc
-    |1 + τ| ≤ |(1 : ℝ)| + |τ| := abs_add _ _
+    |1 + τ| ≤ |(1 : ℝ)| + |τ| := abs_add_le _ _
     _ = 1 + |τ| := by simp
 
 end Mukanov

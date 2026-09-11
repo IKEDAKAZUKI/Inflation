@@ -11,7 +11,6 @@ structure Mat2 where
   a12 : ℝ
   a21 : ℝ
   a22 : ℝ
-  deriving Repr
 
 namespace Mat2
 

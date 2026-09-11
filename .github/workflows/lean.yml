@@ -5,6 +5,7 @@ on:
     paths:
       - '**/*.lean'
       - 'lakefile.toml'
+      - 'lake-manifest.json'
       - 'lean-toolchain'
       - 'COVERAGE.md'
       - 'paper/equation_labels.txt'
@@ -25,14 +26,34 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Restore Lean dependencies
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake/packages
+          key: lean-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+          test: false
+          lint: false
+
+      - name: Preserve Lean dependencies
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: .lake/packages
+          key: lean-deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+
       - name: Reject proof escapes
         run: |
           if grep -R -n -E '(^|[^A-Za-z])(sorry|admit|axiom)([^A-Za-z]|$)' Mukanov Main.lean Mukanov.lean; then
             echo 'Forbidden proof escape found.'
             exit 1
           fi
+
       - name: Check manuscript coverage registry
         run: python3 scripts/check_coverage.py

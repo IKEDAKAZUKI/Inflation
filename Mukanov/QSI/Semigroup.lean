@@ -3,7 +3,7 @@ import Mukanov.FiniteTurn.CPDivisibility
 namespace Mukanov
 
 /-- Exact response-determinant law in Proposition 8. -/
-def qsiResponseDet (N : ℝ) : ℝ := Real.exp (-3 * N)
+noncomputable def qsiResponseDet (N : ℝ) : ℝ := Real.exp (-3 * N)
 
 /-- `det X(N)=exp(-3N)>0`. -/
 theorem qsi_response_det_pos (N : ℝ) : 0 < qsiResponseDet N := by
@@ -16,7 +16,6 @@ theorem qsi_response_det_add (N h : ℝ) :
   unfold qsiResponseDet
   rw [show -3 * (N + h) = (-3 * h) + (-3 * N) by ring]
   rw [Real.exp_add]
-  ring
 
 /-- Abstract QSI patch-channel semigroup data. -/
 structure QSISemigroup (C : ChannelCalculus) where
@@ -30,7 +29,7 @@ theorem qsi_eb_persistence
     (C : ChannelCalculus)
     (S : QSISemigroup C)
     {N h : ℝ}
-    (hN : 0 ≤ N)
+    (_hN : 0 ≤ N)
     (hh : 0 ≤ h)
     (hEB : C.IsEB (S.patch N)) :
     C.IsEB (S.patch (N + h)) := by
