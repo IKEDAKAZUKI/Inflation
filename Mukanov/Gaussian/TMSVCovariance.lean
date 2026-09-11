@@ -4,7 +4,7 @@ import Mathlib
 namespace Mukanov
 
 /-- `v=n+1/2` in the finite-energy TMSV covariance. -/
-def tmsvV (n : ℝ) : ℝ := n + 1 / 2
+noncomputable def tmsvV (n : ℝ) : ℝ := n + 1 / 2
 
 /-- `c=sqrt(n(n+1))` in the finite-energy TMSV covariance. -/
 noncomputable def tmsvC (n : ℝ) : ℝ := Real.sqrt (n * (n + 1))
