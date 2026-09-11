@@ -33,6 +33,5 @@ theorem slowRollTheta_sub_deSitter
       (slowRollAlpha ε - 1) * r / 2 * Real.log (x0 / x) := by
   unfold slowRollTheta slowRollAlpha
   norm_num
-  ring
 
 end Mukanov

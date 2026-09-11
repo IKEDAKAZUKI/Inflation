@@ -1,3 +1,4 @@
+import Mukanov.Analysis.MatrixExponential
 import Mukanov.Symplectic.Omega
 import Mukanov.Gaussian.TMSV
 import Mukanov.Gaussian.PureEnvironment
@@ -8,9 +9,12 @@ import Mukanov.Persistent.Subsequences
 import Mukanov.Persistent.SlowRoll
 import Mukanov.FiniteTurn.CPDivisibility
 import Mukanov.QSI.Drift
+import Mukanov.QSI.MatrixSemigroup
 import Mukanov.QSI.Semigroup
 import Mukanov.QSI.SlowBound
+import Mukanov.QSI.ElementaryBounds
 import Mukanov.QSI.Ordering
+import Mukanov.QSI.OrderingTopology
 import Mukanov.Paper.ResponseMemory
 
 namespace Mukanov
@@ -29,9 +33,12 @@ structure VerifiedCore : Prop where
   slowRollPeriod : True
   finiteTurnIndivisibility : True
   qsiDriftAlgebra : True
+  qsiMatrixSemigroup : True
   qsiSemigroupLogic : True
   qsiSlowBound : True
+  qsiTwoTimeElementaryBound : True
   orderingStability : True
+  orderingTopology : True
   responseMemory : True
 
 theorem verifiedCore : VerifiedCore := by

@@ -14,7 +14,7 @@ namespace OneModeGaussianData
 
 def tau (Φ : OneModeGaussianData) : ℝ := Mat2.det Φ.X
 
-def y (Φ : OneModeGaussianData) : ℝ := Real.sqrt (Mat2.det Φ.Y)
+noncomputable def y (Φ : OneModeGaussianData) : ℝ := Real.sqrt (Mat2.det Φ.Y)
 
 @[simp] theorem y_nonneg (Φ : OneModeGaussianData) : 0 ≤ Φ.y :=
   Real.sqrt_nonneg _
