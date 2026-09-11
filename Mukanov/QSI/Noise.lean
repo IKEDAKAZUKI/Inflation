@@ -1,4 +1,5 @@
 import Mukanov.QSI.MatrixSemigroup
+import Mukanov.Gaussian.Channel
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 namespace Mukanov
@@ -20,11 +21,11 @@ noncomputable def qsiNoise (mu N : ℝ) (D : Mat2) : Mat2 := fun i j =>
 /-- QSI Gaussian patch-channel data from the actual response exponential and
 noise integral. The determinant nonnegativity is left explicit until the CP
 integral theorem is discharged. -/
-def qsiPatchGaussianData
+noncomputable def qsiPatchGaussianData
     (mu N : ℝ) (D : Mat2)
-    (hdet : 0 ≤ Matrix.det (qsiNoise mu N D)) : OneModeGaussianData where
-  X := qsiXMatrix mu N
-  Y := qsiNoise mu N D
-  noiseDetNonneg := hdet
+    (hdet : 0 ≤ Matrix.det (qsiNoise mu N D)) : OneModeGaussianData :=
+  { X := qsiXMatrix mu N
+    Y := qsiNoise mu N D
+    noiseDetNonneg := hdet }
 
 end Mukanov
