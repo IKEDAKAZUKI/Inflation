@@ -1,11 +1,12 @@
 import Mukanov.Persistent.BeamSplitter
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.CStarAlgebra.Matrix
 
 namespace Mukanov
 
 open Filter MeasureTheory Topology
-open scoped Topology
+open scoped Topology Matrix.Norms.L2Operator
 
 structure UVKernelData where
   r : ℝ → ℝ
@@ -57,8 +58,8 @@ theorem uvError_tends_zero
     {d : UVKernelData} {xMin cK : ℝ}
     (h : UVHypotheses d xMin cK) :
     Tendsto d.epsUV atTop (𝓝 0) := by
-  simpa [UVKernelData.epsUV] using
-    (h.epsOsc_tends.add h.epsRem_tends).add h.epsTurn_tends
+  change Tendsto (fun x => d.epsOsc x + d.epsRem x + d.epsTurn x) atTop (𝓝 0)
+  simpa using (h.epsOsc_tends.add h.epsRem_tends).add h.epsTurn_tends
 
 structure PersistentStateChannelData where
   covariance : ℝ → ℝ → Mat4
@@ -70,15 +71,13 @@ structure UVStateChannelConclusion
     (d : UVKernelData) (sc : PersistentStateChannelData) (x : ℝ) : Prop where
   covarianceConverges : Tendsto (fun x0 => sc.covariance x x0) atTop
     (𝓝 (sc.limitCovariance x))
-  responsePeriod : ℝ
-  responsePeriod_eq : responsePeriod = logPreparationPeriod d.rInf
   responseAsymptoticallyPeriodic :
     Tendsto (fun x0 =>
-      sc.responseDet x (x0 * Real.exp responsePeriod) - sc.responseDet x x0)
+      sc.responseDet x (x0 * Real.exp (logPreparationPeriod d.rInf)) - sc.responseDet x x0)
       atTop (𝓝 0)
   noiseAsymptoticallyPeriodic :
     Tendsto (fun x0 =>
-      sc.noiseDet x (x0 * Real.exp responsePeriod) - sc.noiseDet x x0)
+      sc.noiseDet x (x0 * Real.exp (logPreparationPeriod d.rInf)) - sc.noiseDet x x0)
       atTop (𝓝 0)
 
 end Mukanov

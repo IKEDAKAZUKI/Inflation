@@ -1,7 +1,9 @@
 import Mukanov.Gaussian.Invariants
-import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Order
 
 namespace Mukanov
+
+open scoped ComplexOrder
 
 abbrev CMat2 := Matrix Quad Quad ℂ
 

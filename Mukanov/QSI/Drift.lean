@@ -8,13 +8,11 @@ def qsiDrift (μ : ℝ) : Mat2 := Mat2.ofEntries 0 1 (-(μ ^ 2)) (-3)
   simp [Mat2.trace, qsiDrift, Mat2.ofEntries]
 
 theorem qsi_drift_omega_identity (μ : ℝ) :
-    Mat2.add (Mat2.mul (qsiDrift μ) Mat2.omega)
-      (Mat2.mul Mat2.omega (Mat2.transpose (qsiDrift μ))) =
-      Mat2.smul (-3) Mat2.omega := by
+    qsiDrift μ * Mat2.omega + Mat2.omega * Matrix.transpose (qsiDrift μ) =
+      (-3 : ℝ) • Mat2.omega := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Mat2.add, Mat2.mul, Mat2.omega, Mat2.transpose,
-      Mat2.smul, qsiDrift, Mat2.ofEntries, Matrix.mul_apply] <;> ring
+    simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Matrix.mul_apply] <;> ring
 
 noncomputable def qsiLambdaSlow (μ : ℝ) : ℝ := (-3 + Real.sqrt (9 - 4 * μ ^ 2)) / 2
 noncomputable def qsiLambdaFast (μ : ℝ) : ℝ := (-3 - Real.sqrt (9 - 4 * μ ^ 2)) / 2

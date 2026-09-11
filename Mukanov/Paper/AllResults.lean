@@ -1,12 +1,16 @@
 import Mukanov.Analysis.MatrixExponential
 import Mukanov.Analysis.VolterraInfinity
 import Mukanov.Symplectic.Omega
+import Mukanov.Symplectic.Blocks
 import Mukanov.Gaussian.Covariance
 import Mukanov.Gaussian.TMSV
 import Mukanov.Gaussian.TMSVCovariance
 import Mukanov.Gaussian.PureEnvironment
 import Mukanov.Gaussian.CompletePositivity
 import Mukanov.Gaussian.MeasurePrepare
+import Mukanov.MS.QuadraticHamiltonian
+import Mukanov.MS.Generator
+import Mukanov.MS.GeneratorDecomposition
 import Mukanov.MS.ChannelDictionary
 import Mukanov.Persistent.UVStateChannel
 import Mukanov.Persistent.BeamSplitter
@@ -15,6 +19,7 @@ import Mukanov.Persistent.Subsequences
 import Mukanov.Persistent.PreparationSubsequences
 import Mukanov.Persistent.SlowRoll
 import Mukanov.FiniteTurn.Model
+import Mukanov.FiniteTurn.GlobalCompletion
 import Mukanov.FiniteTurn.CPDivisibility
 import Mukanov.QSI.Drift
 import Mukanov.QSI.MatrixSemigroup
@@ -27,10 +32,8 @@ import Mukanov.QSI.OrderingTopology
 import Mukanov.Paper.ResponseMemory
 
 namespace Mukanov
-
 structure AllModulesCompile : Prop where
   marker : True
 
 theorem allModulesCompile : AllModulesCompile := ⟨trivial⟩
-
 end Mukanov
