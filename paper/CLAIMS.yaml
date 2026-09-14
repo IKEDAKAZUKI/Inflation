@@ -45,8 +45,9 @@
     {
       "id": "prose:volterra_normalized_existence_uniqueness",
       "category": "PROSE_MATHEMATICAL",
-      "status": "PENDING",
-      "target": null
+      "status": "DERIVED",
+      "target": "Mukanov.volterra_normalized_exists_unique",
+      "scope": "Integrable transformed matrix coefficient; bounded continuous solution class. Physical half-line uniqueness is proved separately. Not full MS Theorem 2."
     },
     {
       "id": "prose:normalized_F_symplectic",
@@ -365,6 +366,118 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.ms_product_replacement_system_covariance"
+    },
+    {
+      "id": "prose:measure_prepare_preparation_psd",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.MeasurePrepareMatrices.preparation_uncertainty_psd",
+      "scope": "Matrix PSD only; bosonic state and POVM realization remain open."
+    },
+    {
+      "id": "prose:measure_prepare_measurement_psd",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.MeasurePrepareMatrices.measurement_uncertainty_psd",
+      "scope": "Includes singular response matrices."
+    },
+    {
+      "id": "prose:symplectic_inverse_exact_error",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paperSymplectic_inverse_error_norm",
+      "scope": "Symplectic matrices only, in Euclidean operator norm."
+    },
+    {
+      "id": "prose:covariance_initialization_error",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.symplectic_covariance_linear_error_bound",
+      "scope": "Matrix bound; not construction of the physical limiting state."
+    },
+    {
+      "id": "prose:pure_environment_quadratic_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.pure_environment_quadratic_tail_bound",
+      "scope": "Exact joint purity and environmental uncertainty required; not BD identification."
+    },
+    {
+      "id": "prose:volterra_variable_exponential_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterraSeries_sharp_tail",
+      "scope": "Actual ordered series, variable L1 norm tail, no small total mass."
+    },
+    {
+      "id": "prose:volterra_halfline_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterra_halfLine_unique",
+      "scope": "Competing bounded continuous functions need satisfy the equation only on the physical half-line."
+    },
+    {
+      "id": "prose:near_identity_generator_integrability",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.nearIdentity_generator_integrableOn",
+      "scope": "Derived by domination of the actual ordered generator."
+    },
+    {
+      "id": "prose:dressed_fundamental_construction",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_symplectic",
+      "scope": "Constructed F on the continuous Hamiltonian-kernel half-line."
+    },
+    {
+      "id": "prose:dressed_fundamental_tail_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_tail_bound",
+      "scope": "Quantitative estimate for the constructed F."
+    },
+    {
+      "id": "prose:uv_constructed_fundamental_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_constructed_normalized_fundamental",
+      "scope": "Actual improper primitive; explicit kernel regularity and Hamiltonian hypotheses. No earlier-time continuation or compact-parameter uniformity yet."
+    },
+    {
+      "id": "prose:qsi_actual_response_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiXMatrix_det",
+      "scope": "Determinant of the actual response exponential, not postulated scalar data."
+    },
+    {
+      "id": "prose:constructed_initial_value_identification",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.initialValueIdentification_checked",
+      "scope": "Classical Hamiltonian ODE on the constructed open half-line. No concrete MS hypothesis discharge or extension to earlier times."
+    },
+    {
+      "id": "prose:constructed_covariance_uncertainty",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.constructedCovariancePhysical_checked",
+      "scope": "Explicit covariance (1/2) W W^T from a symplectic matrix. No claim of state-level Gaussian existence or BD identification."
+    },
+    {
+      "id": "prose:constructed_covariance_surface_consistency",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.surfaceConsistency_checked",
+      "scope": "Exact covariance transport by F(x) F(y)^(-1); BD identification remains pending."
+    },
+    {
+      "id": "prose:uv_constructed_flow_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_constructed_evolution_and_covariance",
+      "scope": "Constructed UV solution, unique classical evolution, physical pure covariance and exact transport on the common continuous-kernel half-line. No earlier-time continuation or concrete MS/BD identification."
     }
   ]
 }

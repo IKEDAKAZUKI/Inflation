@@ -88,7 +88,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_mass_coarse_graining` | PENDING |  |
 | `eq:qsi_eb_time` | PENDING |  |
 | `eq:qsi_semigroup_matrices` | PENDING |  |
-| `eq:qsi_response_determinant` | DEFINED | QSI/Semigroup |
+| `eq:qsi_response_determinant` | DERIVED | QSI/ResponseDeterminant |
 | `eq:qsi_gaussian_energy_set` | PENDING |  |
 | `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowBound |
 | `eq:qsi_slow_endpoint_max` | DERIVED | QSI/SlowBound |
@@ -121,10 +121,10 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:dressed_primitive` | DEFINED | Persistent/UVStateChannel |
 | `eq:uv_multiplier_tail` | PENDING |  |
 | `eq:near_identity_factorization` | PENDING |  |
-| `eq:near_identity_generator` | PENDING |  |
-| `eq:near_identity_integrability` | PENDING |  |
-| `eq:normalized_integrable_solution` | PENDING |  |
-| `eq:integrable_tail_estimate` | PENDING |  |
+| `eq:near_identity_generator` | DERIVED | Analysis/NearIdentityDressing |
+| `eq:near_identity_integrability` | DERIVED | Analysis/NearIdentityDressing |
+| `eq:normalized_integrable_solution` | DERIVED | Analysis/VolterraConstruction |
+| `eq:integrable_tail_estimate` | DERIVED | Analysis/VolterraSeries |
 | `eq:normalized_fundamental_factorization` | PENDING |  |
 | `eq:normalized_fundamental_tail` | PENDING |  |
 | `eq:dressed_convergence` | PENDING |  |
@@ -185,3 +185,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_mtime_proof` | PENDING |  |
 | `eq:qsi_mtime_bound` | PENDING |  |
 | `eq:qsi_instantaneous_variance` | PENDING |  |
+
+## Review-v7 scope
+
+The integrable transformed equation and its variable exponential tail are now constructed and proved. This does not close the conditional oscillatory F equation, earlier-time continuation, compact-parameter uniformity, full MS Theorem 2, or state-level EB. Noise-split PSD, symplectic inverse/covariance bounds and exact-purity environmental estimates are independent audited helpers. See FORMALIZATION_STATUS.md for the remaining semantic and model obligations.

@@ -1,112 +1,124 @@
 # Formalization status
 
-## Fixed source and interpretation
+## Canonical source and completion boundary
 
-The canonical manuscript is the original formalization-aligned `main.tex`, SHA-256
-`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
-Its 115,278 bytes contain 179 equation labels and three theorem labels.
-The actual aligned-179 and submission-164 snapshots are retained separately in
-`paper/versions/`; the older snapshot is not substituted for the aligned source.
-
-This is an **in-progress formalization**, not a proof of every manuscript claim.
-The distinction between a derived matrix/scalar statement and a quantum-state
-semantic theorem is maintained in `COVERAGE.md` and `paper/CLAIMS.yaml`.
-`AllModulesCompile` is a smoke marker, not a mathematical completeness certificate.
-The release evidence records the results for the exact tested source-input hashes.
+The original aligned manuscript remains unchanged at `paper/manuscript/main.tex`,
+SHA-256 `1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
+The aligned-179 and submission-164 snapshots are retained separately.
+This repository is an **in-progress formalization**, not a proof of every paper
+claim. A green build and the smoke marker do not establish mathematical completeness.
 
 ## Gaussian matrix results
 
-The implemented matrix chain includes:
+The CP matrix reduction, full TMSV output/PPT/determinant chain, correlated versus
+product-replacement covariance formulas, and mixed-environment polynomial
+certificates from the previous release are preserved.
 
-- Real 2x2/4x4 matrices in the paper's `(q_S,p_S,q_E,p_E)` order.
-- `X Ω Xᵀ = det(X) Ω`, including singular X.
-- Actual complex CP-matrix positivity, equivalent to `Y ⪰ 0` plus
-  `4 det(Y) ≥ (1-det(X))²`.
-- Rejection of the determinant-only false positive `X=0, Y=-I`.
-- Full symplectic block extraction, CP factorization through the environment's
-  uncertainty matrix, and the one-environment determinant/noise identities.
-- Distinct full correlated-trajectory and product-replacement covariance formulas.
-- The root-free invariant `W=(1+det X)²-4 det Y`, equivalent on the actual CP
-  cone to the Gaussian EB scalar threshold, not defined to be semantic EB.
-- The actual TMSV output and partial-transpose uncertainty matrix, the positive
-  reference block for n>0, its inverse, Schur reduction, full determinant identity
-  `det H_PT = -n(n+1) W/4`, NPT detection, and full matrix PPT/threshold equivalence.
-- Conditional rational mixed-environment bounds. These do not certify an ODE run.
+Review v7 adds the two actual positive-semidefinite matrix inequalities for the
+measure-and-prepare noise split. `MeasurePrepareMatrices` proves them from the
+actual CP matrix and Gaussian EB scalar threshold, including singular X. No
+inverse of X is used. Independent specifications and fixed axiom targets cover
+both final inequalities.
 
-`PolynomialWitness` and `TMSVOutput` are in the root import closure and in the
-strict axiom and independent specification audits. The misleading scalar alias
-`FiniteEnergyTMSVZeroLogNeg` has been renamed `FiniteEnergyTMSVPPTThreshold`.
+The exact-purity environmental bound is now proved in the Euclidean operator
+norm: the excess symplectic eigenvalue above 1/2 is bounded by the square of the
+joint covariance's deviation from vacuum. The proof includes the determinant
+identity, one-mode uncertainty lower bound, determinant norm bound and block
+compression estimate. Its inverse-square corollary explicitly requires exact
+purity and a supplied inverse-linear covariance bound; it does not construct BD.
 
-**Remaining quantum-state semantics:** actual bosonic Gaussian channels and POVMs,
-measure-and-prepare for arbitrary reference systems (including rank-zero/rank-one
-X), quantum separability, and the partial-transpose trace-norm/log-negativity
-bridge. Theorem 1 and the full state-level finite-energy theorem are not complete.
+**Still open:** actual bosonic states, Gaussian POVMs, normal channels, arbitrary
+reference systems, trace-norm-closed separability and the state-level
+partial-transpose/log-negativity bridge. Rank-one zero measurement noise must
+be realized by a sharp quadrature measurement, not a zero-covariance bosonic
+state. Theorem 1 is not marked complete by its matrix criterion.
 
-## Persistent coupling and ultraviolet analysis
+## Constructed Volterra solution and fundamental matrix
 
-`P` is constructed from the conditional tail integral of the rotated oscillatory
-kernel, not supplied as a free function. The model-facing hypotheses now also
-require finite-interval integrability on the positive half-line, a base point
-`xStar ≥ xMin > 0`, local integrability of `r(u)/u`, absolute integrability of the
-turn tail, and domain-restricted `AntitoneOn` error bounds.
+`VolterraScalar` derives the exact variable-tail power integral by absolute
+continuity and almost-everywhere differentiation of an L1 primitive.
+`VolterraSeries` uses it to bound ordered, noncommutative iterates by
+`Lambda(x)^n/n!` and constructs their convergent sum in the complete space of
+bounded continuous matrix functions. No small-total-mass assumption is used.
 
-The half-line analysis layer proves the exact difference of two tail primitives
-and their local derivative `P'=-K` in the interior. The UV bridge proves the safe
-half-line contract and the derivative of the actual dressing phase
-`theta'=r(x)/(2x)` with explicit continuity assumptions on the physical domain.
-No global regularity below xMin, nor absolute integrability of the oscillatory
-kernel on the infinite interval, is assumed for these results.
+`VolterraConstruction` proves existence, uniqueness in that function space,
+normalization at infinity and the sharp `exp(Lambda(x))-1` bound. Zero extension
+constructs the solution on any requested integrable half-line. The ODE is derived
+on its interior when the coefficient is continuous there.
+`VolterraHalfLineUnique` compares solutions that satisfy the equation only on
+the physical half-line; their values below its endpoint are irrelevant.
 
-**Remaining Theorem 2:** the generic Volterra-at-infinity existence, uniqueness,
-inverse and exponential tail estimates; the noncommutative near-identity
-transformation; actual generator/ODE/flow construction and symplecticity;
-construction of the limiting covariance; and the quantitative channel estimates.
-The `UVStateChannelConclusion` and its shape check remain a target and an interface
-check, not the proof of Theorem 2. `PersistentPropagatorData.S` is still input data.
+`NearIdentityDressing` derives the ordered transformed generator, its inverse
+bound, norm domination and integrated manuscript estimate. `DressedFundamental`
+constructs F=(I-P)Z, proves its ODE and normalization, then derives symplecticity
+from the Hamiltonian identity. `DressedEstimates` derives F's quantitative tail
+from the constructed series. The identity `||F^-1-I||_2=||F-I||_2` and both
+nonlinear and manuscript-linear covariance error estimates are proved separately.
 
-**Remaining model application:** explicit MS oscillatory bounds, independent
-Bunch-Davies identification, exact preparation consistency, and actual distinct
-response-subsequence limits for Theorem 3. These are separate obligations.
+`UVConstruction` connects these results to the existing UVKernelData.P, the actual
+conditional oscillatory primitive. It derives integrability of the rotated
+remainder and transformed generator and constructs a normalized symplectic F on
+a sufficiently far physical half-line. Its inputs include measurable/continuous
+kernel conditions and the Hamiltonian identity, but no free F, propagator,
+limiting covariance or desired conclusion. The small-primitive condition is
+shown to hold eventually from UVHypotheses.
 
-## Finite turn
+`FundamentalEvolution` identifies any classical solution of the same Hamiltonian
+initial-value problem with F(x)F(y)^(-1), on the domain where F is constructed.
+Initial-value normalization and uniqueness are conclusions, not flow fields.
+`ConstructedCovariance` defines the candidate (1/2) W W^T and derives its real
+positivity, complex uncertainty condition and exact purity from symplecticity.
+It also proves exact covariance transport by the constructed flow. This is a
+covariance theorem, not an independently characterized BD or bosonic-state theorem.
 
-Implemented: explicit model formulas, the algebraic covariant-mass combination,
-constant-turn/de Sitter generator agreement, correlated/replacement separation,
-and conditional mixed-environment polynomial certificates.
+`UVPhysicalConstruction` combines the kernel-to-F construction, initial-value
+uniqueness, covariance uncertainty and purity, and exact surface transport in one
+existence theorem. Its hypotheses contain no supplied F or covariance.
 
-Remaining: metric/connection/Hessian/quadratic-action derivations and preservation
-of the required jets under global completion; actual finite-turn interval ODE
-certificates, entanglement revival and purity statements, and numerical values.
-In particular, positive tau alone is not a mixed-environment non-EB certificate.
-The input determinant enclosures in the rational certificate have not been proved
-for the manuscript ODE.
+**Still open for Theorem 2:** continuation to earlier fixed final times;
+verification that the manuscript's concrete coefficients and rotations match
+all construction hypotheses; uniformity in compact parameter sets; assembly of
+the final state/channel-invariant estimates for the physical family. The classical derivative
+and symplectic proofs currently require continuous kernels; the general
+locally-integrable, absolutely-continuous version is not claimed. The improper
+Volterra equation for the undressed oscillatory coefficient is not confused
+with the integrable transformed equation proved here.
 
-## QSI
+The full `UVStateChannelConclusion` remains a target, not a completed theorem.
+The general construction does not prove the concrete MS kernel conditions,
+independent positive-frequency BD identification, exact preparation consistency
+or actual distinct response-subsequence limits for Theorem 3.
 
-Implemented: drift and infinitesimal symplectic-defect algebra, actual response
-matrix exponential and its semigroup identity, the actual entrywise noise
-integral with symmetry, the stationary Lyapunov algebraic solution, and scalar
-slow-bound/ordering helpers.
+## QSI and finite turn
 
-Remaining: determinant of the actual exponential, full noise-semigroup and CP
-integral proofs, positivity and attraction of the stationary covariance,
-Hankel/Wronskian-derived diffusion, genuine joint Gaussian laws and Wasserstein
-couplings, and certified witnesses for both orderings. Failure of an upper bound
-is not treated as a lower bound on the true Wasserstein discrepancy.
+`qsiXMatrix_det` now derives det(qsiXMatrix mu N)=exp(-3N) from the actual matrix
+exponential, for all real mu and N, including repeated-eigenvalue cases. It does
+not appeal to the separately defined scalar qsiResponseDet.
 
-## Release checks and CI budget
+**Still open in QSI:** the actual noise-semigroup law and CP integral; positivity
+and attraction of the stationary covariance; Hankel/Wronskian-derived diffusion;
+genuine joint Gaussian laws and Wasserstein couplings; admissible lower-bound
+witnesses for opposite orderings. Failure of a discrepancy upper bound is not a
+lower bound on the true discrepancy.
 
-- Every project module must be reachable from `Mukanov.lean`; orphan modules fail.
-- Theorem, proposition, corollary, lemma and figure labels are checked against the
-  actual hashed source. Unknown categories/statuses and missing targets fail.
-- Independent `PaperSpec` statements are in the default library build.
-- All fixed axiom targets must appear exactly once between completion markers;
-  missing, duplicate, truncated, erroneous and unapproved records fail.
-- Only `propext`, `Classical.choice`, and `Quot.sound` are allowed.
-- A single combined Lean load checks smoke names, claim targets and all axioms.
-- The expensive Actions job is limited to `ready_for_review` or manual dispatch,
-  with explicit Bash/pipefail, exact-head checkout, cache reuse, cancellation of
-  superseded runs, and a 20-minute timeout. It is not a push/synchronize loop.
+**Still open in finite turn:** geometric/action derivations, preservation of
+jets under global completion, validated ODE interval certificates, and the
+paper's numerical values and revival statements. Mixed environment determinant
+enclosures remain required; a retained marginal is not replaced by pure vacuum.
 
-Full completion requires the remaining semantic, analytic, model and numerical
-obligations above; a green build or complete label registry alone is insufficient.
+## Release verification and Actions budget
+
+All project modules must be reachable from the root. The independent v7 specs
+cover both PSD inequalities, the exact inverse-error identity, constructed
+Volterra theorem, pure-environment bound, covariance estimate and actual QSI
+determinant. The fixed axiom audit includes every public theorem and lemma in
+the new modules, with the existing targets preserved. ConstructionSpec independently
+fixes initial-value identification, covariance uncertainty and surface consistency. Allowed axioms remain
+only propext, Classical.choice and Quot.sound.
+
+The fail-closed source, import, manuscript, claim and axiom guards are retained.
+The canonical manuscript bytes are unchanged. Verification records fingerprint
+the exact tested source inputs and distinguish build success from completion.
+Expensive Actions remain manual/ready-for-review only, with exact-head checkout,
+cache reuse, cancellation of superseded jobs and a 20-minute timeout. No push or
+synchronize build loop is introduced. Local proof repair precedes remote CI.

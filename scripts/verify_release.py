@@ -5,7 +5,7 @@ import argparse, datetime, hashlib, json, subprocess, time
 
 def source_inventory() -> dict[str,str]:
     paths=set(Path("Mukanov").rglob("*.lean")) | set(Path("scripts").glob("*.py")) | set(Path(".github/workflows").glob("*.yml"))
-    paths |= {Path(s) for s in ["Mukanov.lean","Main.lean","AxiomAudit.lean","lakefile.toml","lake-manifest.json","lean-toolchain","paper/MANUSCRIPT_SHA256","paper/REFERENCES_SHA256","paper/AXIOM_TARGETS.json","paper/CLAIMS.yaml","paper/manuscript/main.tex","paper/manuscript/references.bib","COVERAGE.md"]}
+    paths |= {Path(s) for s in ["Mukanov.lean","Main.lean","AxiomAudit.lean","lakefile.toml","lake-manifest.json","lean-toolchain","paper/MANUSCRIPT_SHA256","paper/REFERENCES_SHA256","paper/AXIOM_TARGETS.json","paper/CLAIMS.yaml","paper/manuscript/main.tex","paper/manuscript/references.bib","COVERAGE.md","FORMALIZATION_STATUS.md","CHANGELOG.md","README.md"]}
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 def main() -> None:
