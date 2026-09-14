@@ -1,0 +1,6 @@
+.lake/
+GeneratedClaimAudit.lean
+__pycache__/
+*.pyc
+GeneratedReleaseAudit.lean
+.verification/

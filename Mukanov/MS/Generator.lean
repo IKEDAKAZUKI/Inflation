@@ -19,4 +19,16 @@ noncomputable def msGenerator (x r m2 : ℝ) : Mat4 :=
   ext i j
   fin_cases i <;> fin_cases j <;> simp [msGenerator, Mat2.ofEntries]
 
+/-- The concrete coupled Mukhanov--Sasaki generator is infinitesimally
+symplectic in the paper phase-space ordering. -/
+theorem msGenerator_omega_identity (x r m2 : ℝ) :
+    msGenerator x r m2 * omega4 +
+      omega4 * (msGenerator x r m2).transpose = 0 := by
+  ext i j
+  rcases i with ⟨im, iq⟩
+  rcases j with ⟨jm, jq⟩
+  fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
+    simp [msGenerator, fromBlocks, omega4, Mat2.ofEntries, Mat2.omega,
+      Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+
 end Mukanov

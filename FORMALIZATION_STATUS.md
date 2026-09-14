@@ -1,38 +1,112 @@
 # Formalization status
 
-This branch is the unified, auditable Lean formalization of the aligned manuscript input (`SHA256 1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`). A result is called closed only when Lean derives the manuscript statement without `sorry`, `admit`, project-local `axiom`, or a definition that merely restates the desired conclusion.
+## Fixed source and interpretation
 
-## Repository invariants
+The canonical manuscript is the original formalization-aligned `main.tex`, SHA-256
+`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
+Its 115,278 bytes contain 179 equation labels and three theorem labels.
+The actual aligned-179 and submission-164 snapshots are retained separately in
+`paper/versions/`; the older snapshot is not substituted for the aligned source.
 
-- Stable Lean pin inherited from the previously green `formalize/full-manuscript` branch.
-- Mathlib-native `Matrix (Fin 2)` / `Matrix (Mode × Quad)` phase-space representation.
-- Paper ordering is exactly `(q_S,p_S,q_E,p_E)`.
-- 179 equation labels are tracked in a registry generated directly from the supplied manuscript, with the manuscript SHA-256 recorded separately.
-- CI has no push trigger; PR/manual runs only, with concurrency cancellation and dependency caching.
-- `AxiomAudit.lean` prints axioms of genuinely proved core results.
+This is an **in-progress formalization**, not a proof of every manuscript claim.
+The distinction between a derived matrix/scalar statement and a quantum-state
+semantic theorem is maintained in `COVERAGE.md` and `paper/CLAIMS.yaml`.
+`AllModulesCompile` is a smoke marker, not a mathematical completeness certificate.
+The release evidence records the results for the exact tested source-input hashes.
 
-## Section II — Gaussian channels
+## Gaussian matrix results
 
-Closed/derived now: exact `X Ω Xᵀ = (det X) Ω`; determinant reduction of the CP and EB antisymmetric defects; scalar phase-conjugating implication; pure-environment scalar consequence; scalar/PPT threshold algebra. The actual complex CP matrix is represented by `IsGaussianCP` instead of identifying CP with its scalar inequality by definition.
+The implemented matrix chain includes:
 
-Remaining semantic closure: prove matrix PSD iff the scalar CP threshold; construct Gaussian measure-and-prepare in the Weyl/characteristic-function formalism; connect it to all-reference-state entanglement breaking; derive finite-energy TMSV PPT by block Schur complement and connect PPT to separability. Until then Theorem 1 and Proposition 3 are not marked semantically closed.
+- Real 2x2/4x4 matrices in the paper's `(q_S,p_S,q_E,p_E)` order.
+- `X Ω Xᵀ = det(X) Ω`, including singular X.
+- Actual complex CP-matrix positivity, equivalent to `Y ⪰ 0` plus
+  `4 det(Y) ≥ (1-det(X))²`.
+- Rejection of the determinant-only false positive `X=0, Y=-I`.
+- Full symplectic block extraction, CP factorization through the environment's
+  uncertainty matrix, and the one-environment determinant/noise identities.
+- Distinct full correlated-trajectory and product-replacement covariance formulas.
+- The root-free invariant `W=(1+det X)²-4 det Y`, equivalent on the actual CP
+  cone to the Gaussian EB scalar threshold, not defined to be semantic EB.
+- The actual TMSV output and partial-transpose uncertainty matrix, the positive
+  reference block for n>0, its inverse, Schur reduction, full determinant identity
+  `det H_PT = -n(n+1) W/4`, NPT detection, and full matrix PPT/threshold equivalence.
+- Conditional rational mixed-environment bounds. These do not certify an ODE run.
 
-## Section III — persistent coupling / Theorems 2 and 3
+`PolynomialWitness` and `TMSVOutput` are in the root import closure and in the
+strict axiom and independent specification audits. The misleading scalar alias
+`FiniteEnergyTMSVZeroLogNeg` has been renamed `FiniteEnergyTMSVPPTThreshold`.
 
-The previous circular `UVHypotheses`/`uv_state_channel` scaffold has been removed. `UVHypotheses` now contains the actual resonant decomposition and independent tail/integrability hypotheses; the conclusion is a separate target with matrix-valued covariance. `uvError_tends_zero` is genuinely derived from the three UV tails. Beam-splitter algebra, regular-stratum control, and the generic two-subsequence theorem remain proved.
+**Remaining quantum-state semantics:** actual bosonic Gaussian channels and POVMs,
+measure-and-prepare for arbitrary reference systems (including rank-zero/rank-one
+X), quantum separability, and the partial-transpose trace-norm/log-negativity
+bridge. Theorem 1 and the full state-level finite-energy theorem are not complete.
 
-Remaining closure: interaction-picture derivation; dressed oscillatory primitive and uniform `O(1/x)` tail; near-identity transform; generic Volterra-at-infinity existence/uniqueness and quantitative tail theorem; normalized fundamental-matrix factorization; covariance convergence; independent limit covariance; Bunch–Davies identification; one-period response/noise estimates; explicit physical subsequence limits; marginal-environment periodicity. Theorem 2 is deliberately not exported as proved before this chain is closed.
+## Persistent coupling and ultraviolet analysis
 
-## Section IV — finite turn
+`P` is constructed from the conditional tail integral of the rotated oscillatory
+kernel, not supplied as a free function. The model-facing hypotheses now also
+require finite-interval integrability on the positive half-line, a base point
+`xStar ≥ xMin > 0`, local integrability of `r(u)/u`, absolute integrability of the
+turn tail, and domain-restricted `AntitoneOn` error bounds.
 
-Closed: abstract theorem that EB revival excludes CP divisibility. Remaining: tubular metric/background/potential/Hamiltonian construction, smooth global completion/jet preservation, propagator/channel construction, and interval-certified ODE statements for roots, negativity, purity and figure classifications.
+The half-line analysis layer proves the exact difference of two tail primitives
+and their local derivative `P'=-K` in the interior. The UV bridge proves the safe
+half-line contract and the derivative of the actual dressing phase
+`theta'=r(x)/(2x)` with explicit continuity assumptions on the physical domain.
+No global regularity below xMin, nor absolute integrability of the oscillatory
+kernel on the infinite interval, is assumed for these results.
 
-## Section V — QSI
+**Remaining Theorem 2:** the generic Volterra-at-infinity existence, uniqueness,
+inverse and exponential tail estimates; the noncommutative near-identity
+transformation; actual generator/ODE/flow construction and symplecticity;
+construction of the limiting covariance; and the quantitative channel estimates.
+The `UVStateChannelConclusion` and its shape check remain a target and an interface
+check, not the proof of Theorem 2. `PersistentPropagatorData.S` is still input data.
 
-Closed/derived: drift algebra including `A Ω + Ω Aᵀ = -3 Ω`; response matrix as an actual matrix exponential and its semigroup law; analytic slow-protocol endpoint/crossing algebra; ordering continuity/open-set helper; response-memory identity.
+**Remaining model application:** explicit MS oscillatory bounds, independent
+Bunch-Davies identification, exact preparation consistency, and actual distinct
+response-subsequence limits for Theorem 3. These are separate obligations.
 
-Remaining: derive `det X(N)=exp(-3N)` from the actual matrix exponential rather than a separately defined scalar law; diffusion covariance integral and semigroup law; CP integral; Hankel/Wronskian diffusion certificate; Gaussian probability/Wasserstein layer; synchronous-coupling bound; concrete certified witnesses; certified numerical figure data.
+## Finite turn
 
-## Completion criterion
+Implemented: explicit model formulas, the algebraic covariant-mass combination,
+constant-turn/de Sitter generator agreement, correlated/replacement separation,
+and conditional mixed-environment polynomial certificates.
 
-Final completion requires every paper-facing theorem/corollary to be kernel-traceable from manuscript hypotheses, every one of the 179 equation labels to reach its appropriate closure status, every numerical statement to be promoted only with an interval/certificate proof, and the axiom audit to contain no project-local assumptions.
+Remaining: metric/connection/Hessian/quadratic-action derivations and preservation
+of the required jets under global completion; actual finite-turn interval ODE
+certificates, entanglement revival and purity statements, and numerical values.
+In particular, positive tau alone is not a mixed-environment non-EB certificate.
+The input determinant enclosures in the rational certificate have not been proved
+for the manuscript ODE.
+
+## QSI
+
+Implemented: drift and infinitesimal symplectic-defect algebra, actual response
+matrix exponential and its semigroup identity, the actual entrywise noise
+integral with symmetry, the stationary Lyapunov algebraic solution, and scalar
+slow-bound/ordering helpers.
+
+Remaining: determinant of the actual exponential, full noise-semigroup and CP
+integral proofs, positivity and attraction of the stationary covariance,
+Hankel/Wronskian-derived diffusion, genuine joint Gaussian laws and Wasserstein
+couplings, and certified witnesses for both orderings. Failure of an upper bound
+is not treated as a lower bound on the true Wasserstein discrepancy.
+
+## Release checks and CI budget
+
+- Every project module must be reachable from `Mukanov.lean`; orphan modules fail.
+- Theorem, proposition, corollary, lemma and figure labels are checked against the
+  actual hashed source. Unknown categories/statuses and missing targets fail.
+- Independent `PaperSpec` statements are in the default library build.
+- All fixed axiom targets must appear exactly once between completion markers;
+  missing, duplicate, truncated, erroneous and unapproved records fail.
+- Only `propext`, `Classical.choice`, and `Quot.sound` are allowed.
+- A single combined Lean load checks smoke names, claim targets and all axioms.
+- The expensive Actions job is limited to `ready_for_review` or manual dispatch,
+  with explicit Bash/pipefail, exact-head checkout, cache reuse, cancellation of
+  superseded runs, and a 20-minute timeout. It is not a push/synchronize loop.
+
+Full completion requires the remaining semantic, analytic, model and numerical
+obligations above; a green build or complete label registry alone is insufficient.

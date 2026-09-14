@@ -46,6 +46,12 @@ def IsPaperSymplectic (S : Mat4) : Prop :=
 def systemBlock (M : Mat4) : Mat2 := fun i j => M (0, i) (0, j)
 def environmentBlock (M : Mat4) : Mat2 := fun i j => M (0, i) (1, j)
 
+@[simp] theorem systemBlock_transpose_apply (M : Mat4) (i j : Quad) :
+    (systemBlock M).transpose i j = M (0, j) (0, i) := rfl
+
+@[simp] theorem environmentBlock_transpose_apply (M : Mat4) (i j : Quad) :
+    (environmentBlock M).transpose i j = M (0, j) (1, i) := rfl
+
 export Mat2 (two_by_two_symplectic_identity)
 
 end Mukanov

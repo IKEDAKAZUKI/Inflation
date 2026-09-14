@@ -70,3 +70,53 @@ theorem curvatureDet_rotation (theta : ℝ) :
 
 end BS4
 end Mukanov
+
+namespace Mukanov.BS4
+
+/-- The mode-space embedding is multiplicative on the full paper-order 4×4
+phase space. -/
+theorem toMat4_mul (M N : BS4) :
+    toMat4 (mul M N) = toMat4 M * toMat4 N := by
+  ext i j
+  rcases i with ⟨im, iq⟩
+  rcases j with ⟨jm, jq⟩
+  fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
+    simp [toMat4, mul, modeMatrix, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+
+/-- The embedding commutes with transpose. -/
+theorem toMat4_transpose (M : BS4) :
+    toMat4 (transpose M) = (toMat4 M).transpose := by
+  ext i j
+  rcases i with ⟨im, iq⟩
+  rcases j with ⟨jm, jq⟩
+  fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
+    simp [toMat4, transpose, modeMatrix, Matrix.transpose_apply]
+
+end Mukanov.BS4
+
+namespace Mukanov.BS4
+
+@[simp] theorem rotation_zero : rotation 0 = one := by
+  ext <;> simp [rotation, one]
+
+@[simp] theorem rotation_transpose (theta : ℝ) :
+    transpose (rotation theta) = rotation (-theta) := by
+  ext <;> simp [transpose, rotation]
+
+@[simp] theorem toMat4_one : toMat4 one = (1 : Mat4) := by
+  ext i j
+  rcases i with ⟨im, iq⟩
+  rcases j with ⟨jm, jq⟩
+  fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
+    simp [toMat4, one, modeMatrix]
+
+/-- The embedded beam-splitter rotation is orthogonal, as used in the UV norm
+estimates. -/
+theorem rotation4_orthogonal (theta : ℝ) :
+    (toMat4 (rotation theta)).transpose * toMat4 (rotation theta) = 1 := by
+  rw [← toMat4_transpose, ← toMat4_mul, rotation_transpose,
+    ← rotation_add]
+  simp
+
+end Mukanov.BS4

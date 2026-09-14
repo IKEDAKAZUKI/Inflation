@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "manuscript_sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+  "categories": [
+    "THEOREM",
+    "PROSE_MATHEMATICAL",
+    "NUMERICAL",
+    "FIGURE",
+    "PROPOSITION",
+    "COROLLARY",
+    "LEMMA"
+  ],
+  "statuses": [
+    "DERIVED",
+    "ALGEBRAIC_CORE",
+    "DEFINED",
+    "NUMERICAL_PENDING",
+    "PENDING"
+  ],
+  "claims": [
+    {
+      "id": "thm:phase_conjugating_eb",
+      "category": "THEOREM",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.phase_conjugating_physical_implies_gaussianEB"
+    },
+    {
+      "id": "thm:uv_state_channel",
+      "category": "THEOREM",
+      "status": "PENDING",
+      "target": "Mukanov.UVStateChannelConclusion"
+    },
+    {
+      "id": "prose:measure_prepare_implies_eb",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:finite_energy_ppt_separable",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:volterra_normalized_existence_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:normalized_F_symplectic",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:normalized_F_invertible",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:bd_equals_uv_limit",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:state_converges_response_nonconverges",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:global_completion_preserves_linearized_dynamics",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:qsi_channel_semigroup",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiXMatrix_semigroup"
+    },
+    {
+      "id": "prose:qsi_complete_positivity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:qsi_wasserstein_synchronous_coupling",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "numerical:persistent_uv_rate",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "numerical:finite_turn_eb_roots",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "numerical:qsi_onset_ordering",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:state_process",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:finite_turn",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:qsi",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:qsi_normalization",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:qsi_reduction_first_region_open",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.reductionFirst_region_open"
+    },
+    {
+      "id": "prose:qsi_eb_first_region_open",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ebFirst_region_open"
+    },
+    {
+      "id": "prose:qsi_ordering_regions_nonempty",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:constant_turn_recovers_persistent_model",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:finite_turn_covariant_mass_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.finiteTurn_covariant_entropy_mass_dimensionless"
+    },
+    {
+      "id": "audit:negative_noise_rejected",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.negativeNoise_not_physical"
+    },
+    {
+      "id": "audit:one_over_u_not_improper",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.one_div_not_improperIntegrableAtTop"
+    },
+    {
+      "id": "prose:uv_turn_tail_integrable",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.UVHypotheses.turnTail_integrable"
+    },
+    {
+      "id": "prose:uv_error_antitone",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.UVHypotheses.epsUV_antitone"
+    },
+    {
+      "id": "prose:one_environment_noise_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.msChannelNoise_y_identity"
+    },
+    {
+      "id": "prose:ms_generator_infinitesimal_symplectic",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.msGenerator_omega_identity"
+    },
+    {
+      "id": "prop:ms_gaussian_cptp",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:one_mode_cp_eb",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:finite_energy_eb",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:ms_uv_hypotheses",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:bd_identification",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "thm:state_channel_nonconvergence",
+      "category": "THEOREM",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:marginal_environment_periodicity",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:eb_revival_cp_indivisible",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:qsi_semigroup",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:qsi_eb_persistence",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:qsi_slow_bound",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:qsi_accuracy_time",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:qsi_opposite_orderings",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:qsi_open_orderings",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:main_nonimplications",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "lem:two_by_two_symplectic_identity",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "lem:beam_splitter_algebra",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:normalized_fundamental",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "lem:oscillatory_tail",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:slow_roll_period",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:global_completion",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:completion_preserves_linearized_dynamics",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:full_tmsv_output_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.tmsvOutputPTUncertainty_det"
+    },
+    {
+      "id": "prose:full_tmsv_output_ppt_matrix",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.tmsvOutputPTUncertainty_psd_iff_gaussianEB"
+    },
+    {
+      "id": "prose:mixed_environment_conditional_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paperDilation_coarse_not_gaussianEB"
+    },
+    {
+      "id": "prose:correlated_trajectory_block",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_correlated_system_covariance"
+    },
+    {
+      "id": "prose:product_replacement_block",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_product_replacement_system_covariance"
+    }
+  ]
+}

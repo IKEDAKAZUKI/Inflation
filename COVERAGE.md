@@ -1,6 +1,6 @@
 # Manuscript equation coverage
 
-The canonical aligned manuscript snapshot contains **179 distinct `eq:` labels**. CI reconstructs the source snapshot and extracts these labels directly; no independent hand-maintained label manifest is trusted.
+The canonical manuscript snapshot is `paper/manuscript/main.tex`, SHA-256 **`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`**, and contains **179 distinct `eq:` labels**. CI hashes and parses these exact source bytes directly; there is no independently maintained label manifest.
 
 Status meanings: `DEFINED` = object/formula encoded but manuscript derivation not yet proved; `ALGEBRAIC_CORE` = final scalar/algebraic layer proved but semantic derivation incomplete; `DERIVED` = displayed equation/result is derived from prior Lean definitions/hypotheses; `SEMANTICALLY_CLOSED` = paper-level meaning and derivation are closed; `NUMERICAL_PENDING` = requires interval/certificate verification; `PENDING` = mapped target not yet closed.
 
@@ -19,15 +19,15 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:single_ms_action` | PENDING |  |
 | `eq:standard_ms_equation` | PENDING |  |
 | `eq:bd_condition` | PENDING |  |
-| `eq:coupled_ms_action` | PENDING |  |
+| `eq:coupled_ms_action` | DEFINED | MS/QuadraticHamiltonian |
 | `eq:ms_canonical_momenta` | PENDING |  |
-| `eq:coupled_ms_hamiltonian` | PENDING |  |
+| `eq:coupled_ms_hamiltonian` | DERIVED | MS/QuadraticHamiltonian |
 | `eq:ms_quadrature_vector` | PENDING |  |
 | `eq:ms_first_order_system` | PENDING |  |
 | `eq:ms_fundamental_solution` | PENDING |  |
-| `eq:ms_covariance_decomposition` | PENDING |  |
-| `eq:initial_cross_covariance` | PENDING |  |
-| `eq:ms_channel_dictionary` | PENDING |  |
+| `eq:ms_covariance_decomposition` | DERIVED | MS/ChannelDictionary |
+| `eq:initial_cross_covariance` | DEFINED | MS/ChannelDictionary |
+| `eq:ms_channel_dictionary` | DEFINED | MS/ChannelDictionary |
 | `eq:ms_single_field_check` | PENDING |  |
 | `eq:entropy_marginal_definition` | PENDING |  |
 | `eq:marginal_environment_channel` | PENDING |  |
@@ -36,8 +36,8 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:ms_channel_characteristic` | PENDING |  |
 | `eq:gaussian_channel` | PENDING |  |
 | `eq:channel_xy_from_blocks` | PENDING |  |
-| `eq:ms_channel_cp_factorization` | PENDING |  |
-| `eq:invariants` | PENDING |  |
+| `eq:ms_channel_cp_factorization` | DERIVED | MS/ChannelDictionary |
+| `eq:invariants` | DEFINED | Gaussian/Channel |
 | `eq:cp_eb_scalar` | ALGEBRAIC_CORE | Gaussian/EntanglementBreaking |
 | `eq:measure_prepare` | PENDING |  |
 | `eq:classical_intermediate_statistics` | PENDING |  |
@@ -47,13 +47,13 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:logarithmic_negativity` | PENDING |  |
 | `eq:finite_energy_eb_equivalence` | ALGEBRAIC_CORE | Gaussian/TMSV |
 | `eq:uv_quadrature_rescaling` | PENDING |  |
-| `eq:ms_generator` | PENDING |  |
+| `eq:ms_generator` | DERIVED | MS/Generator |
 | `eq:coupled_ms_second_order` | PENDING |  |
-| `eq:beam_splitter_generator` | PENDING |  |
+| `eq:beam_splitter_generator` | DEFINED | Persistent/BeamSplitter |
 | `eq:tau_cycle` | PENDING |  |
 | `eq:free_uv_propagator` | PENDING |  |
 | `eq:interaction_picture_definition` | PENDING |  |
-| `eq:interaction_generator` | PENDING |  |
+| `eq:interaction_generator` | DEFINED | Persistent/UVStateChannel |
 | `eq:uv_tail_assumptions` | PENDING |  |
 | `eq:uv_one_period_main` | PENDING |  |
 | `eq:initialization_tail` | PENDING |  |
@@ -79,7 +79,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:finite_turn_profile` | PENDING |  |
 | `eq:local_potential` | PENDING |  |
 | `eq:potential_coefficients` | PENDING |  |
-| `eq:mass_identity` | PENDING |  |
+| `eq:mass_identity` | DERIVED | FiniteTurn/Model |
 | `eq:finite_turn_hamiltonian` | PENDING |  |
 | `eq:x_of_n_finite` | PENDING |  |
 | `eq:finite_roots` | NUMERICAL_PENDING |  |
@@ -99,26 +99,26 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:response_memory_path` | DERIVED | Paper/ResponseMemory |
 | `eq:two_by_two_symplectic_identity` | DERIVED | Symplectic/Omega |
 | `eq:gaussian_cp_matrix_condition` | DEFINED | Gaussian/CompletePositivity |
-| `eq:gaussian_measure_prepare_split` | PENDING |  |
+| `eq:gaussian_measure_prepare_split` | DERIVED | Gaussian/MeasurePrepare |
 | `eq:gaussian_measurement_characteristic` | PENDING |  |
-| `eq:tmsv_covariance` | PENDING |  |
+| `eq:tmsv_covariance` | DEFINED | Gaussian/TMSVCovariance |
 | `eq:tmsv_ppt_block` | PENDING |  |
-| `eq:tmsv_reference_inverse` | PENDING |  |
-| `eq:tmsv_schur_complement` | PENDING |  |
-| `eq:tmsv_ppt_eb_threshold` | PENDING |  |
+| `eq:tmsv_reference_inverse` | DERIVED | Gaussian/TMSVCovariance |
+| `eq:tmsv_schur_complement` | DERIVED | Gaussian/TMSVCovariance |
+| `eq:tmsv_ppt_eb_threshold` | ALGEBRAIC_CORE | Gaussian/TMSV |
 | `eq:resonant_average` | PENDING |  |
 | `eq:beam_splitter_algebra` | DERIVED | Persistent/BeamSplitter |
 | `eq:one_period_difference` | PENDING |  |
-| `eq:uv_dressing` | PENDING |  |
+| `eq:uv_dressing` | DEFINED | Persistent/UVStateChannel |
 | `eq:tail_functions` | PENDING |  |
 | `eq:raw_to_interaction` | PENDING |  |
 | `eq:dressed_propagator` | PENDING |  |
 | `eq:covariance_pictures` | PENDING |  |
 | `eq:dressing_cancellation` | PENDING |  |
 | `eq:dressed_kernel` | PENDING |  |
-| `eq:rotated_remainder` | PENDING |  |
+| `eq:rotated_remainder` | DEFINED | Persistent/UVStateChannel |
 | `eq:volterra_finite` | PENDING |  |
-| `eq:dressed_primitive` | PENDING |  |
+| `eq:dressed_primitive` | DEFINED | Persistent/UVStateChannel |
 | `eq:uv_multiplier_tail` | PENDING |  |
 | `eq:near_identity_factorization` | PENDING |  |
 | `eq:near_identity_generator` | PENDING |  |
@@ -146,13 +146,13 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:asymptotic_phase_family` | PENDING |  |
 | `eq:phase_family_comparison` | PENDING |  |
 | `eq:phase_determinant_bounds` | PENDING |  |
-| `eq:phase_subsequences` | PENDING |  |
+| `eq:phase_subsequences` | DERIVED | Persistent/PreparationSubsequences |
 | `eq:slow_roll_resonant_phase` | PENDING |  |
 | `eq:slow_roll_phase_difference` | PENDING |  |
 | `eq:covariant_reduced_action` | PENDING |  |
 | `eq:global_metric_completion` | PENDING |  |
 | `eq:qsi_lyapunov` | DERIVED | QSI/Drift |
-| `eq:qsi_channel` | PENDING |  |
+| `eq:qsi_channel` | DEFINED | QSI/Noise |
 | `eq:qsi_slow_projector` | PENDING |  |
 | `eq:qsi_hamiltonian_quadratures` | PENDING |  |
 | `eq:qsi_patch_hamiltonian` | PENDING |  |

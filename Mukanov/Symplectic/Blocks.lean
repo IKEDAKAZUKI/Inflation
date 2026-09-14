@@ -35,3 +35,33 @@ def block22 (M : Mat4) : Mat2 := fun i j => M (1, i) (1, j)
   simp [block22, fromBlocks]
 
 end Mukanov
+
+namespace Mukanov
+
+/-- Top-left block of a product. -/
+theorem block11_mul (M N : Mat4) :
+    block11 (M * N) = block11 M * block11 N + block12 M * block21 N := by
+  ext i j
+  simp [block11, block12, block21, Matrix.mul_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+/-- Top-right block of a product. -/
+theorem block12_mul (M N : Mat4) :
+    block12 (M * N) = block11 M * block12 N + block12 M * block22 N := by
+  ext i j
+  simp [block11, block12, block22, Matrix.mul_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+@[simp] theorem block11_transpose (M : Mat4) :
+    block11 M.transpose = (block11 M).transpose := by rfl
+
+@[simp] theorem block12_transpose (M : Mat4) :
+    block12 M.transpose = (block21 M).transpose := by rfl
+
+@[simp] theorem block21_transpose (M : Mat4) :
+    block21 M.transpose = (block12 M).transpose := by rfl
+
+@[simp] theorem block22_transpose (M : Mat4) :
+    block22 M.transpose = (block22 M).transpose := by rfl
+
+end Mukanov
