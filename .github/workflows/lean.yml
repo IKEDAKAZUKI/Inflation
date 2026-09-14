@@ -2,6 +2,7 @@ name: Lean verification
 
 on:
   pull_request:
+    types: [ready_for_review]
     paths:
       - '**/*.lean'
       - 'lakefile.toml'
@@ -25,18 +26,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Reject proof escapes
-        run: |
-          if grep -R -n -E '(^|[^A-Za-z])(sorry|admit|axiom)([^A-Za-z]|$)' Mukanov Main.lean AxiomAudit.lean; then
-            echo 'Forbidden proof escape found.'
-            exit 1
-          fi
+        run: python3 scripts/check_proof_escapes.py
 
       - name: Verify manuscript provenance and coverage
-        run: python3 scripts/check_coverage.py
+        run: |
+          set -euo pipefail
+          python3 scripts/check_imports.py
+          python3 scripts/test_audit_guards.py
+          python3 scripts/test_claim_guards.py
+          python3 scripts/check_coverage.py
+          python3 scripts/check_claims.py
 
       - uses: leanprover/lean-action@v1
         with:
@@ -46,10 +54,10 @@ jobs:
           test: false
           lint: false
 
-      - name: Smoke-check paper theorem names
-        if: success()
-        run: lake env lean Main.lean
-
-      - name: Print axiom dependencies of proved core
-        if: success()
-        run: lake env lean AxiomAudit.lean
+      - name: Verify exact revision and all theorem audit targets
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 scripts/prepare_release_audit.py
+          lake env lean GeneratedReleaseAudit.lean 2>&1 | tee axiom-audit.log
+          python3 scripts/check_axioms.py axiom-audit.log
