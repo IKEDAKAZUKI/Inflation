@@ -478,6 +478,76 @@
       "status": "DERIVED",
       "target": "Mukanov.uv_constructed_evolution_and_covariance",
       "scope": "Constructed UV solution, unique classical evolution, physical pure covariance and exact transport on the common continuous-kernel half-line. No earlier-time continuation or concrete MS/BD identification."
+    },
+    {
+      "id": "prose:canonical_quantitative_fundamental",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_quantitative_construction",
+      "scope": "The identical explicit dressedFundamental carries normalization, ODE, symplecticity and eventual linear forward/inverse bounds; explicit UV coefficient conditions."
+    },
+    {
+      "id": "prose:canonical_cutoff_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_cutoff_independent",
+      "scope": "The two constructed normalized matrices agree on the overlap of their admissible half-lines."
+    },
+    {
+      "id": "prose:raw_frame_gauge_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_rawFrame_hasDerivAt",
+      "scope": "Derived from actual free and beam-splitter rotations and the UV decomposition. Concrete MS interaction-picture data still need discharge."
+    },
+    {
+      "id": "prose:raw_initialization_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.restoredFlow_covariance_identity",
+      "scope": "Exact physical-frame covariance expression from the same U,F and input covariance, not a supplied output estimate."
+    },
+    {
+      "id": "prose:raw_state_tail_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_raw_state",
+      "scope": "Quantitative state estimate in the restored frame, on the continuous-kernel tail."
+    },
+    {
+      "id": "prose:finite_interval_constructed_evolution",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.finite_interval_fundamental",
+      "scope": "Continuous Hamiltonian coefficients on a compact interval. Propagation is constructed using the existing Volterra series."
+    },
+    {
+      "id": "prose:finite_extension_from_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.hamiltonian_fundamental_extend",
+      "scope": "Classical continuation with actual overlap and derivative-at-glue proof; no global smallness of I-P."
+    },
+    {
+      "id": "prose:positive_final_scale_raw_state",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_raw_state_positive_scale",
+      "scope": "Every positive fixed final scale, under explicit continuous/Hamiltonian raw coefficient and UV conditions. State side only; full channel theorem, concrete MS/BD and parameter uniformity remain open."
+    },
+    {
+      "id": "prose:raw_extension_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.raw_extensions_agree",
+      "scope": "Classical raw extensions with the same tail agree throughout the common physical domain."
+    },
+    {
+      "id": "prose:one_environment_noise_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paper_dilation_noise_difference_bounds",
+      "scope": "Actual two-mode symplectic dilation matrices and fixed PSD one-mode environment. This is not the proof of the phase-period response estimate."
     }
   ]
 }

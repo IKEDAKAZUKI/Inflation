@@ -1,5 +1,19 @@
 # Change log
 
+## Review-v8 quantitative physical-frame assembly
+
+Binds all quantitative bounds to the canonical Volterra-derived F. Proves
+cutoff independence, actual free/beam-splitter frame differentiation, raw
+covariance transport and state convergence. Constructs finite-interval
+Hamiltonian evolution and glues it to the tail, including the join derivative.
+Assembles the state bound at every positive final scale under explicit raw
+coefficient regularity. Adds fixed-environment actual noise continuity.
+
+The manuscript remains unchanged. Channel phase-periodicity, concrete MS/BD,
+parameter uniformity, state-level bosonic EB, QSI stochastic/CP and validated
+numerical obligations remain open. The GitHub whole-.lake cache is disabled
+while mathlib precompiled cache retrieval and all verification gates remain.
+
 ## 2026-09-14 feedback integration
 
 Adds derivation of the symplectic inverse derivative and uniqueness of actual

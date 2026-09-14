@@ -13,3 +13,16 @@ See `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for the ex
 ## CI cost policy
 
 The expensive GitHub Actions job runs only when a draft PR is explicitly marked **ready for review** (or by manual dispatch). Ordinary branch pushes, draft synchronization, and PR reopening do not trigger the build. Superseded runs are cancelled, mathlib dependencies are cached, and the workflow performs one build plus coverage/proof-escape/allowlisted-axiom checks.
+
+## Review-v8 construction
+
+`Mukanov/Persistent/UVCompletion.lean` and `UVPositiveScale.lean` connect the
+canonical normalized solution to quantitative bounds, the original frame and
+constructed continuation to every positive final scale. This closes the
+continuous-coefficient state-side assembly, NOT full manuscript Theorem 2:
+channel phase-periodicity, concrete MS/BD and the remaining semantics still
+need their own proofs. See `FORMALIZATION_STATUS.md` for exact hypotheses.
+
+Mathlib's precompiled cache remains enabled. Whole-.lake GitHub cache saving
+is disabled because it exhausted runner disk space in run 22. Ordinary pushes
+still do not trigger expensive CI.

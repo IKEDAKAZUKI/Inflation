@@ -189,3 +189,12 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 ## Review-v7 scope
 
 The integrable transformed equation and its variable exponential tail are now constructed and proved. This does not close the conditional oscillatory F equation, earlier-time continuation, compact-parameter uniformity, full MS Theorem 2, or state-level EB. Noise-split PSD, symplectic inverse/covariance bounds and exact-purity environmental estimates are independent audited helpers. See FORMALIZATION_STATUS.md for the remaining semantic and model obligations.
+
+## Review-v8 scope note
+
+The canonical source and the 179-equation registry are unchanged. The new
+raw-frame and positive-final-scale state bounds are tracked as derived
+coefficient-conditional claims in `paper/CLAIMS.yaml`. They do not promote the
+complete Theorem 2, concrete MS/BD equations, or channel-periodicity equations
+to fully proved status. The new noise continuity theorem retains the fixed
+one-mode environment and does not substitute a pure-vacuum preparation.

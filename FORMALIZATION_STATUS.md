@@ -75,19 +75,57 @@ covariance theorem, not an independently characterized BD or bosonic-state theor
 uniqueness, covariance uncertainty and purity, and exact surface transport in one
 existence theorem. Its hypotheses contain no supplied F or covariance.
 
-**Still open for Theorem 2:** continuation to earlier fixed final times;
-verification that the manuscript's concrete coefficients and rotations match
-all construction hypotheses; uniformity in compact parameter sets; assembly of
-the final state/channel-invariant estimates for the physical family. The classical derivative
-and symplectic proofs currently require continuous kernels; the general
-locally-integrable, absolutely-continuous version is not claimed. The improper
-Volterra equation for the undressed oscillatory coefficient is not confused
-with the integrable transformed equation proved here.
+## Review-v8 physical-frame and positive-scale state assembly
 
-The full `UVStateChannelConclusion` remains a target, not a completed theorem.
-The general construction does not prove the concrete MS kernel conditions,
-independent positive-frequency BD identification, exact preparation consistency
-or actual distinct response-subsequence limits for Theorem 3.
+`UVCompletion` binds normalization, ODE, symplecticity and the linear forward
+and inverse error bounds to the same explicit `dressedFundamental`. The constant
+is `1 + (3/2) exp(1) (2 cK + 3)`, independent of preparation scale. The two
+admissible-cutoff constructions agree on their common half-line.
+
+`RawGauge` constructs the moving-frame propagator and the rotated initialization
+error, proves the exact covariance identity, and substitutes into the existing
+linear covariance estimate. Orthogonality is used for norms and the vacuum;
+symplecticity is separately required for the uncertainty condition.
+
+The actual free rotation with generator `-omega4` and the actual beam-splitter
+rotation are differentiated in `UVCompletion`. The phase derivative and UV
+coefficient decomposition then give `U' = Graw U - U Krot`. The physical-frame
+fundamental matrix is `W = U F`, and its covariance is `(1/2) W W^T`, not the
+fully dressed `(1/2) F F^T`. The reconstructed raw coefficient equals an original
+coefficient once the manuscript interaction-picture identity is supplied.
+This last identity is not yet discharged for the concrete MS coefficients.
+
+Finite propagation is constructed by extending a continuous coefficient from
+a compact interval using a clamp and a continuous compact-support plateau,
+then applying the existing Volterra construction. The proof glues this evolution
+to the tail using uniqueness on an open overlap. Differentiability at the join
+is proved by local equality; it is not assumed. No global invertibility or
+smallness of `I-P` is imposed outside the admissible tail.
+
+`UVPositiveScale` combines this continuation with the canonical tail and the
+physical-frame state estimate. For EVERY positive fixed final scale, it
+constructs a symplectic raw solution, a covariance satisfying the uncertainty
+condition, and the quantitative state convergence bound for the actual
+propagator built from that solution. Raw extensions with the same tail agree
+throughout their common physical domain.
+
+**Scope of this result:** continuous/Hamiltonian raw coefficients on the positive
+half-line and the stated UV kernel hypotheses remain explicit inputs. They are
+coefficient conditions, not supplied solutions, propagators, limit covariances
+or desired error conclusions. This is the state side of the general theorem,
+not the complete paper theorem. The locally-integrable/absolutely-continuous
+version, concrete MS hypothesis discharge, uniformity in parameter sets,
+independent positive-frequency BD identification, and actual distinct response
+subsequence limits in Theorem 3 remain open.
+
+`OneEnvironmentContinuity` derives error bounds for the actual noise determinants
+and amplitudes of two symplectic dilation matrices with the SAME fixed PSD
+one-mode environment. The amplitude estimate includes rank-change strata.
+It is not an actual phase-periodicity proof and is not extended to arbitrary
+multi-mode environments. The phase-integral estimate, removal of the local
+free preparation rotation, determinant continuity and final channel-periodic
+bound must still be assembled. Accordingly, `UVStateChannelConclusion` remains
+a target and Theorem 2 is NOT promoted to complete.
 
 ## QSI and finite turn
 
@@ -120,5 +158,10 @@ The fail-closed source, import, manuscript, claim and axiom guards are retained.
 The canonical manuscript bytes are unchanged. Verification records fingerprint
 the exact tested source inputs and distinguish build success from completion.
 Expensive Actions remain manual/ready-for-review only, with exact-head checkout,
-cache reuse, cancellation of superseded jobs and a 20-minute timeout. No push or
+mathlib cache retrieval, cancellation of superseded jobs and a 20-minute timeout.
+The oversized whole-.lake GitHub cache is disabled after the observed disk-full
+save failure. No cache-only rerun is requested. No push or
 synchronize build loop is introduced. Local proof repair precedes remote CI.
+`ReviewV8Spec` independently fixes cutoff independence, the actual frame
+identity, finite continuation, positive-scale vacuum convergence and actual
+one-environment noise continuity. Every new public proof is in the fixed audit.
