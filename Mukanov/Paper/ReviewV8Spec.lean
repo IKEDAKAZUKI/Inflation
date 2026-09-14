@@ -89,6 +89,6 @@ theorem positiveScaleVacuum_checked : PositiveScaleVacuum := by
     uv_canonical_raw_state_positive_scale h ha hsmall hr hm hco hcL hK hTheta hcRaw hRaw
       (fun _ => (1/2:ℝ) • (1:Mat4)) (fun _ => 0) hIn tendsto_const_nhds x hx
   refine ⟨c,W,hc0,hcx,hd,hs,hQ,?_⟩
-  simpa only [add_zero] using hb
+  simpa only [add_zero, symplecticVacuumCovariance] using hb
 
 end Mukanov.PaperSpecV8
