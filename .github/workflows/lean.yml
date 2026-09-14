@@ -49,7 +49,9 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-          use-github-cache: true
+          # Whole-.lake archives exhausted the runner disk in run 22.
+          # Mathlib's independent precompiled cache remains enabled.
+          use-github-cache: false
           build: true
           test: false
           lint: false
