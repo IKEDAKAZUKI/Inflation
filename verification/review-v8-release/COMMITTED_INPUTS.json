@@ -1,0 +1,10 @@
+{
+  "source_commit": "2c40d030c8cfac27db6847817f38e12addb913c2",
+  "all_committed_input_blobs_match": true,
+  "input_count": 100,
+  "verification_record": "RESULT.json",
+  "module_count": 74,
+  "axiom_target_count": 278,
+  "claim_count": 84,
+  "feedback_sha256": "793bf35700aa8a5cddfd70efc543f412c2da0586dd59e1ad2622e5428ba2bbca"
+}
