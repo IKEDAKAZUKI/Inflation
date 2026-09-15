@@ -1,3 +1,4 @@
+import Mukanov.Persistent.PhysicalUV
 import Mukanov.Paper.ReviewV9Spec
 import Mukanov.Paper.ReviewV8Spec
 import Mukanov.Persistent.UVPhysicalConstruction

@@ -332,4 +332,6 @@ import Mukanov
 #print axioms Mukanov.PaperSpecV9.arbitraryUncertainty_checked
 #print axioms Mukanov.PaperSpecV9.actualQSINoiseComposition_checked
 #print axioms Mukanov.PaperSpecV9.actualQSICP_checked
+#print axioms Mukanov.quantum_covariance_real_psd
+#print axioms Mukanov.uv_physical_state_channel
 #eval IO.println "AXIOM_AUDIT_END"

@@ -328,5 +328,7 @@
   "Mukanov.PaperSpecV9.localFreeDeterminant_checked",
   "Mukanov.PaperSpecV9.arbitraryUncertainty_checked",
   "Mukanov.PaperSpecV9.actualQSINoiseComposition_checked",
-  "Mukanov.PaperSpecV9.actualQSICP_checked"
+  "Mukanov.PaperSpecV9.actualQSICP_checked",
+  "Mukanov.quantum_covariance_real_psd",
+  "Mukanov.uv_physical_state_channel"
 ]

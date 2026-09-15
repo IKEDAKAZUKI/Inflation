@@ -1,0 +1,112 @@
+import Mukanov.MS.PositiveFrequency
+
+namespace Mukanov
+open Filter Topology Set
+open scoped Matrix.Norms.L2Operator ComplexOrder
+
+lemma positiveFrequency_scale_sq :
+    (Real.sqrt (1/2:ℝ) : ℂ)*(Real.sqrt (1/2:ℝ) : ℂ)=1/2 := by
+  have h := Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 1/2)
+  exact_mod_cast h
+
+/-- The normalization is proved for the actual 4 by 2 positive-frequency frame. -/
+theorem positiveFrequency_sesquilinear :
+    positiveFrequencyFrame.conjTranspose*complexify4 omega4*positiveFrequencyFrame=
+      (-Complex.I) • (1 : CMat2) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [positiveFrequencyFrame,positiveFrequencyColumns,complexify4,omega4,Mat2.omega,
+      Matrix.mul_apply,Matrix.conjTranspose_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;>
+    ring_nf <;> simp [pow_two,positiveFrequency_scale_sq,Complex.I_sq]
+
+theorem positiveFrequency_bilinear :
+    positiveFrequencyFrame.transpose*complexify4 omega4*positiveFrequencyFrame=0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [positiveFrequencyFrame,positiveFrequencyColumns,complexify4,omega4,Mat2.omega,
+      Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+
+theorem positiveFrequency_outer :
+    positiveFrequencyFrame*positiveFrequencyFrame.conjTranspose=
+      (1/2:ℂ) • (1:CMat4)+(Complex.I/2) • complexify4 omega4 := by
+  ext i j
+  rcases i with ⟨im,iq⟩; rcases j with ⟨jm,jq⟩
+  fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
+    simp [positiveFrequencyFrame,positiveFrequencyColumns,complexify4,omega4,Mat2.omega,
+      Matrix.mul_apply,Matrix.conjTranspose_apply,Fin.sum_univ_two] <;>
+    ring_nf <;> simp [pow_two,positiveFrequency_scale_sq,Complex.I_sq]
+
+/-- The physical covariance is derived from modes, not used to define them. -/
+theorem positiveFrequency_covariance (W : Mat4) :
+    modeCovariance (complexify4 W*positiveFrequencyFrame)=symplecticVacuumCovariance W := by
+  have ho : (complexify4 W*positiveFrequencyFrame)*
+      (complexify4 W*positiveFrequencyFrame).conjTranspose=
+      (1/2:ℂ) • complexify4 (W*W.transpose)+
+        (Complex.I/2) • complexify4 (W*omega4*W.transpose) := by
+    rw [Matrix.conjTranspose_mul,complexify4_conjTranspose]
+    calc
+      _ = complexify4 W*(positiveFrequencyFrame*positiveFrequencyFrame.conjTranspose)*
+          complexify4 W.transpose := by simp only [Matrix.mul_assoc]
+      _ = _ := by
+        rw [positiveFrequency_outer]
+        simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,Matrix.smul_mul,
+          Matrix.mul_one,complexify4_mul]
+  ext i j
+  change ((complexify4 W*positiveFrequencyFrame)*
+    (complexify4 W*positiveFrequencyFrame).conjTranspose) i j |>.re = _
+  rw [ho]
+  simp [complexify4,symplecticVacuumCovariance]
+
+theorem positiveFrequency_transport_normalization {W : Mat4} (hW : IsPaperSymplectic W) :
+    (complexify4 W*positiveFrequencyFrame).conjTranspose*complexify4 omega4*
+      (complexify4 W*positiveFrequencyFrame)=(-Complex.I) • (1:CMat2) ∧
+    (complexify4 W*positiveFrequencyFrame).transpose*complexify4 omega4*
+      (complexify4 W*positiveFrequencyFrame)=0 := by
+  have hform : complexify4 W.transpose*complexify4 omega4*complexify4 W=complexify4 omega4 := by
+    rw [← complexify4_mul,← complexify4_mul,paperSymplectic_transpose_form hW]
+  constructor
+  · rw [Matrix.conjTranspose_mul,complexify4_conjTranspose]
+    calc
+      _ = positiveFrequencyFrame.conjTranspose*
+          (complexify4 W.transpose*complexify4 omega4*complexify4 W)*positiveFrequencyFrame := by
+            simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hform,positiveFrequency_sesquilinear]
+  · rw [Matrix.transpose_mul]
+    change positiveFrequencyFrame.transpose*complexify4 W.transpose*complexify4 omega4*
+      (complexify4 W*positiveFrequencyFrame)=0
+    calc
+      _ = positiveFrequencyFrame.transpose*
+          (complexify4 W.transpose*complexify4 omega4*complexify4 W)*positiveFrequencyFrame := by
+            simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hform,positiveFrequency_bilinear]
+
+/-- Existence accompanies the independent boundary uniqueness theorem. -/
+theorem positiveFrequency_boundary_exists {F K : ℝ → Mat4} {a : ℝ}
+    (hd : ∀ x>a,HasDerivAt F (K x*F x) x) (ht : Tendsto F atTop (𝓝 (1:Mat4))) :
+    PositiveFrequencyBoundary K a (fun x => complexify4 (F x)*positiveFrequencyFrame) := by
+  constructor
+  · intro x hx i j
+    have h := real_modes_product_derivative (hd x hx)
+      (fun u v => hasDerivAt_const x (positiveFrequencyFrame u v)) i j
+    simpa only [Matrix.mul_zero,add_zero,complexify4_mul,Matrix.mul_assoc] using h
+  · have hc : Continuous (fun A : Mat4 => complexify4 A*positiveFrequencyFrame) := by
+      unfold complexify4
+      fun_prop
+    simpa only [complexify4_one,Matrix.one_mul] using (hc.tendsto (1:Mat4)).comp ht
+
+/-- Unique normalized modes, canonical normalization and the covariance formula
+are all consequences of the same real fundamental solution. -/
+theorem positiveFrequency_identification {F K : ℝ → Mat4} {a : ℝ}
+    (hd : ∀ x>a,HasDerivAt F (K x*F x) x)
+    (hK : ∀ x>a,(K x).transpose*omega4+omega4*K x=0)
+    (ht : Tendsto F atTop (𝓝 (1:Mat4))) :
+    PositiveFrequencyBoundary K a (fun x => complexify4 (F x)*positiveFrequencyFrame) ∧
+    (∀ M,PositiveFrequencyBoundary K a M → ∀ x>a,
+      M x=complexify4 (F x)*positiveFrequencyFrame ∧
+      modeCovariance (M x)=symplecticVacuumCovariance (F x)) := by
+  refine ⟨positiveFrequency_boundary_exists hd ht,?_⟩
+  intro M hM x hx
+  have he := positiveFrequency_boundary_unique hd hK ht hM x hx
+  exact ⟨he,by rw [he,positiveFrequency_covariance]⟩
+
+end Mukanov

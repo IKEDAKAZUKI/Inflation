@@ -608,6 +608,13 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV9.actualQSICP_checked",
       "scope": "Nonnegative-time matrix CP from microscopic diffusion positivity; concrete Hankel diffusion and normal channels remain separate."
+    },
+    {
+      "id": "prose:physical_uv_same_flow_cp",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_physical_state_channel",
+      "scope": "Continuous-coefficient UV construction with the SAME raw W and the existing quantitative conclusions, now with real symmetric quantum environment covariance and finite-time Gaussian CP matrix condition. Not a normal bosonic-channel or full concrete MS/BD theorem."
     }
   ]
 }

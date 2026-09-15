@@ -1,0 +1,50 @@
+[
+  {
+    "original_worktree_path": "Mukanov/Persistent/PhaseSeparation.lean",
+    "snapshot": "PhaseSeparation.lean.txt",
+    "sha256": "c46df61d4d52443119a6b8033cb015f83707f154da26a5ad7a14392791faa3b5",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/Persistent/ActualSubsequences.lean",
+    "snapshot": "ActualSubsequences.lean.txt",
+    "sha256": "a29632957b5405a5fe9f5fed5518eeb94e80111bbc00867bb7b5db3005599fce",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/MS/InteractionKernel.lean",
+    "snapshot": "InteractionKernel.lean.txt",
+    "sha256": "7688454792f968c0d4d54f022839148ba999fbc91e8fb5e821e321a38a0e5dc9",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/MS/PositiveFrequency.lean",
+    "snapshot": "PositiveFrequency.lean.txt",
+    "sha256": "a424f1de4111e2bc5b2291c614153b5cc8b8be2c92e083011da5167451d4e161",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/MS/PositiveFrequencyCovariance.lean",
+    "snapshot": "PositiveFrequencyCovariance.lean.txt",
+    "sha256": "11a43c83f59d7d813d8877229fada9115ed7a2778903a65c5586257919297e25",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/MS/OscillatoryPrimitive.lean",
+    "snapshot": "OscillatoryPrimitive.lean.txt",
+    "sha256": "1e1af6d2219f2635877253518235f169d9b32acdd8eb932073d01e21ecb27d57",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/Analysis/ConditionalPrimitive.lean",
+    "snapshot": "ConditionalPrimitive.lean.txt",
+    "sha256": "2e8baed0109c6717e7cbbbce6062599648227cb6793d91abdcef35030d22d380",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  },
+  {
+    "original_worktree_path": "Mukanov/QSI/StationaryDynamics.lean",
+    "snapshot": "StationaryDynamics.lean.txt",
+    "sha256": "5ee496f0abfbea5d330405aace29d61c92026fd692f1b2fac07799f78b36e059",
+    "status": "UNVERIFIED_DRAFT_NOT_IMPORTED"
+  }
+]
