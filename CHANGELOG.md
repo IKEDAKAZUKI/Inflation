@@ -1,5 +1,18 @@
 # Change log
 
+## Review v9: actual channel periodicity and integrated continuous theorem
+
+Derives phase error from theta's integral, removes the local free preparation
+rotation, and proves the sharp two-dimensional determinant estimate. Combines
+response, fixed-environment noise and state covariance bounds using the SAME
+canonical F and raw continuation W. Adds general-input uncertainty transport
+and independent common-threshold specifications. The original manuscript is
+unchanged; full-paper completion is not inferred from these matrix results.
+Also derives the QSI noise composition law from its actual entrywise integral,
+without assuming that law as semigroup data. Derives the actual finite-time
+QSI CP integral and positivity for nonnegative times from the microscopic
+diffusion-defect condition.
+
 ## Review-v8 quantitative physical-frame assembly
 
 Binds all quantitative bounds to the canonical Volterra-derived F. Proves

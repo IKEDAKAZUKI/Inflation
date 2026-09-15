@@ -28,7 +28,8 @@
       "id": "thm:uv_state_channel",
       "category": "THEOREM",
       "status": "PENDING",
-      "target": "Mukanov.UVStateChannelConclusion"
+      "target": "Mukanov.uv_continuous_state_channel",
+      "scope": "Continuous-coefficient variant constructed for the same canonical F and raw W. Original locally-integrable generality and parameter-uniform applications remain pending."
     },
     {
       "id": "prose:measure_prepare_implies_eb",
@@ -83,13 +84,15 @@
       "id": "prose:qsi_channel_semigroup",
       "category": "PROSE_MATHEMATICAL",
       "status": "ALGEBRAIC_CORE",
-      "target": "Mukanov.qsiXMatrix_semigroup"
+      "target": "Mukanov.qsiNoise_semigroup",
+      "scope": "Actual response and noise composition identities are derived. Operator-level semigroup semantics remains separate."
     },
     {
       "id": "prose:qsi_complete_positivity",
       "category": "PROSE_MATHEMATICAL",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiPatchGaussianData_cp",
+      "scope": "Actual X/Y composition and nonnegative-time matrix CP from the microscopic diffusion condition are proved. Hankel/Wronskian diffusion and normal bosonic channel semantics remain open."
     },
     {
       "id": "prose:qsi_wasserstein_synchronous_coupling",
@@ -256,8 +259,9 @@
     {
       "id": "prop:qsi_semigroup",
       "category": "PROPOSITION",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiPatchGaussianData_cp",
+      "scope": "Actual X/Y composition and nonnegative-time matrix CP from the microscopic diffusion condition are proved. Hankel/Wronskian diffusion and normal bosonic channel semantics remain open."
     },
     {
       "id": "cor:qsi_eb_persistence",
@@ -548,6 +552,62 @@
       "status": "DERIVED",
       "target": "Mukanov.paper_dilation_noise_difference_bounds",
       "scope": "Actual two-mode symplectic dilation matrices and fixed PSD one-mode environment. This is not the proof of the phase-period response estimate."
+    },
+    {
+      "id": "prose:actual_phase_one_period",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.phasePeriodicity_checked",
+      "scope": "Actual phase integral and turn tail; either sign of nonzero limiting turn."
+    },
+    {
+      "id": "prose:sharp_two_dimensional_determinant_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.determinantContinuity_checked",
+      "scope": "Sharp Euclidean operator norm bound including singular matrices."
+    },
+    {
+      "id": "prose:local_free_rotation_invariant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.localFreeDeterminant_checked",
+      "scope": "Actual local free rotation preserves system determinant, not the full anisotropic noise matrix."
+    },
+    {
+      "id": "prose:continuous_coefficient_state_channel",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.continuousStateChannel_checked",
+      "scope": "Canonical F, same raw W, general initialization, fixed one-mode environment, common threshold, and uncertainty transport. Continuous/Hamiltonian coefficient assumptions remain explicit."
+    },
+    {
+      "id": "prose:general_covariance_uncertainty_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.arbitraryUncertainty_checked",
+      "scope": "General covariance uncertainty congruence, not operator-state existence."
+    },
+    {
+      "id": "prose:actual_qsi_noise_composition",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.actualQSINoiseComposition_checked",
+      "scope": "Actual entrywise noise integral composition. Negative-time integral identity does not assert complete positivity."
+    },
+    {
+      "id": "prose:actual_qsi_cp_integral",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_gaussianCP_integral",
+      "scope": "Actual finite-time CP defect equals the transported microscopic-defect integral."
+    },
+    {
+      "id": "prose:actual_qsi_microscopic_cp",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.actualQSICP_checked",
+      "scope": "Nonnegative-time matrix CP from microscopic diffusion positivity; concrete Hankel diffusion and normal channels remain separate."
     }
   ]
 }

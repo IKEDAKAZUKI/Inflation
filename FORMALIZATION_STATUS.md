@@ -121,11 +121,34 @@ subsequence limits in Theorem 3 remain open.
 `OneEnvironmentContinuity` derives error bounds for the actual noise determinants
 and amplitudes of two symplectic dilation matrices with the SAME fixed PSD
 one-mode environment. The amplitude estimate includes rank-change strata.
-It is not an actual phase-periodicity proof and is not extended to arbitrary
-multi-mode environments. The phase-integral estimate, removal of the local
-free preparation rotation, determinant continuity and final channel-periodic
-bound must still be assembled. Accordingly, `UVStateChannelConclusion` remains
-a target and Theorem 2 is NOT promoted to complete.
+The preceding v8 noise-continuity lemma is now used by the actual phase-periodic
+construction described below, without changing the fixed environment.
+
+## Review-v9 continuous state/channel theorem
+
+`ChannelPeriodicity` derives the one-period phase difference from the actual
+`theta` integral and the turn-tail bound. Its inverse beam-splitter rotation
+estimate has constant 1/2. The sharp 2-by-2 determinant estimate follows from
+the symplectic determinant identity and includes singular matrices.
+The local free preparation rotation preserves the system determinant; no
+antiperiodicity of the raw propagator or invariance of anisotropic noise
+matrices is assumed.
+
+`UVStateChannelCompletion` compares Q = S U0, preserving every product order.
+The response bound has Ctau = 8 C0 ||W(x)||^2, and the combined response/noise
+bound has Cchannel = Ctau [1 + 2 det(VE) (1 + 4 ||W(x)||^2)].
+`uv_continuous_state_channel` constructs the SAME canonical F and raw extension
+W for the state and channel estimates, then returns the original
+`UVStateChannelConclusion` for explicitly constructed propagator data.
+General initialization errors, a common sufficiently large threshold,
+covariance convergence, arbitrary-input uncertainty transport and the
+rank-uniform one-environment noise-amplitude bound are included.
+
+This completes the stated continuous/Hamiltonian-coefficient covariance and
+invariant variant, NOT the original locally-integrable generality or the
+entire manuscript. Concrete MS kernel hypotheses, parameter-uniform bounds,
+independent BD identification, actual distinct response subsequence limits,
+and operator-level quantum-state/channel semantics remain separate.
 
 ## QSI and finite turn
 
@@ -133,8 +156,22 @@ a target and Theorem 2 is NOT promoted to complete.
 exponential, for all real mu and N, including repeated-eigenvalue cases. It does
 not appeal to the separately defined scalar qsiResponseDet.
 
-**Still open in QSI:** the actual noise-semigroup law and CP integral; positivity
-and attraction of the stationary covariance; Hankel/Wronskian-derived diffusion;
+`NoiseComposition` proves the exact composition law for the existing entrywise
+noise integral by finite-interval splitting and a change of variables. It also
+identifies that entrywise expression with the matrix-valued Bochner integral.
+The oriented-integral composition law is valid at all real times; this does not
+assert CP for negative time.
+
+`NoiseCP` proves that the actual finite-time Gaussian CP matrix equals the
+Bochner integral of X(s) [D + (3i/2) Omega] X(s)^*. Complexification is a
+continuous real-linear map, and positivity is transported through the integral.
+For N >= 0, microscopic diffusion-defect PSD therefore gives actual matrix CP.
+This is not a finite-time CP assumption packaged as a theorem. No Hamiltonian
+finite-propagation lemma is used for the dissipative drift. The microscopic
+Hankel/Wronskian diffusion construction is still not supplied by this result.
+
+**Still open in QSI:** the microscopic-diffusion application and operator-level
+channel semantics; positivity and attraction of the stationary covariance; Hankel/Wronskian-derived diffusion;
 genuine joint Gaussian laws and Wasserstein couplings; admissible lower-bound
 witnesses for opposite orderings. Failure of a discrepancy upper bound is not a
 lower bound on the true discrepancy.
@@ -165,3 +202,8 @@ synchronize build loop is introduced. Local proof repair precedes remote CI.
 `ReviewV8Spec` independently fixes cutoff independence, the actual frame
 identity, finite continuation, positive-scale vacuum convergence and actual
 one-environment noise continuity. Every new public proof is in the fixed audit.
+
+The v9 independent specifications cover the sharp determinant estimate, actual
+phase integral, local free-rotation invariant, same-solution/common-threshold
+state-channel theorem with general initialization, uncertainty transport,
+actual QSI noise composition and nonnegative-time microscopic-to-finite CP.

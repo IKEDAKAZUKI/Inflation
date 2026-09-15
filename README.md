@@ -14,15 +14,21 @@ See `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for the ex
 
 The expensive GitHub Actions job runs only when a draft PR is explicitly marked **ready for review** (or by manual dispatch). Ordinary branch pushes, draft synchronization, and PR reopening do not trigger the build. Superseded runs are cancelled, mathlib dependencies are cached, and the workflow performs one build plus coverage/proof-escape/allowlisted-axiom checks.
 
-## Review-v8 construction
+## Review-v9 state/channel integration
 
-`Mukanov/Persistent/UVCompletion.lean` and `UVPositiveScale.lean` connect the
-canonical normalized solution to quantitative bounds, the original frame and
-constructed continuation to every positive final scale. This closes the
-continuous-coefficient state-side assembly, NOT full manuscript Theorem 2:
-channel phase-periodicity, concrete MS/BD and the remaining semantics still
-need their own proofs. See `FORMALIZATION_STATUS.md` for exact hypotheses.
+`ChannelPeriodicity.lean` and `UVStateChannelCompletion.lean` connect the
+actual phase integral, local free-rotation removal, sharp determinant bound
+and fixed-environment noise estimate to the canonical Volterra construction.
+The continuous-coefficient variant now returns `UVStateChannelConclusion`
+for the same constructed raw flow and general initialization family.
+Independent specifications require a common threshold and uncertainty transport.
+Concrete MS/BD identification, locally-integrable generality, uniformity and
+operator-level quantum-channel semantics are still separate obligations.
 
 Mathlib's precompiled cache remains enabled. Whole-.lake GitHub cache saving
-is disabled because it exhausted runner disk space in run 22. Ordinary pushes
-still do not trigger expensive CI.
+is disabled. Ordinary pushes still do not trigger expensive CI.
+
+The actual QSI noise integral also satisfies the derived composition law.
+`NoiseCP.lean` derives its finite-time CP integral and nonnegative-time matrix
+positivity from the microscopic diffusion defect. This is separate from the
+Hankel diffusion and normal bosonic-channel constructions.

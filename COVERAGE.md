@@ -55,9 +55,9 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:interaction_picture_definition` | PENDING |  |
 | `eq:interaction_generator` | DEFINED | Persistent/UVStateChannel |
 | `eq:uv_tail_assumptions` | PENDING |  |
-| `eq:uv_one_period_main` | PENDING |  |
+| `eq:uv_one_period_main` | PENDING | Persistent/UVStateChannelCompletion |
 | `eq:initialization_tail` | PENDING |  |
-| `eq:state_uv_bound` | PENDING |  |
+| `eq:state_uv_bound` | PENDING | Persistent/UVStateChannelCompletion |
 | `eq:ms_uv_rate_main` | PENDING |  |
 | `eq:bd_identification_main` | PENDING |  |
 | `eq:exact_bd_surface_consistency` | PENDING |  |
@@ -87,7 +87,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:curvature_purity` | PENDING |  |
 | `eq:qsi_mass_coarse_graining` | PENDING |  |
 | `eq:qsi_eb_time` | PENDING |  |
-| `eq:qsi_semigroup_matrices` | PENDING |  |
+| `eq:qsi_semigroup_matrices` | DERIVED | QSI/NoiseComposition |
 | `eq:qsi_response_determinant` | DERIVED | QSI/ResponseDeterminant |
 | `eq:qsi_gaussian_energy_set` | PENDING |  |
 | `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowBound |
@@ -157,7 +157,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_hamiltonian_quadratures` | PENDING |  |
 | `eq:qsi_patch_hamiltonian` | PENDING |  |
 | `eq:qsi_conditioned_diffusion` | PENDING |  |
-| `eq:qsi_channel_cp_integral` | PENDING |  |
+| `eq:qsi_channel_cp_integral` | ALGEBRAIC_CORE | QSI/NoiseCP |
 | `eq:qsi_stationary_variance` | PENDING |  |
 | `eq:qsi_exact_response` | PENDING |  |
 | `eq:qsi_scalar_reduction` | PENDING |  |
@@ -198,3 +198,17 @@ coefficient-conditional claims in `paper/CLAIMS.yaml`. They do not promote the
 complete Theorem 2, concrete MS/BD equations, or channel-periodicity equations
 to fully proved status. The new noise continuity theorem retains the fixed
 one-mode environment and does not substitute a pure-vacuum preparation.
+
+## Review-v9 scope
+
+The continuous-coefficient variant of `eq:uv_one_period_main` and
+`eq:state_uv_bound` is constructed by `uv_continuous_state_channel` and checked
+by `PaperSpecV9.continuousStateChannel_checked`. It returns the original
+`UVStateChannelConclusion` with no supplied propagator or limit covariance.
+Rows for the original general theorem remain pending where locally-integrable
+generality, concrete-model hypotheses or operator semantics remain unproved.
+The actual phase integral and sharp determinant estimate are independently checked.
+
+The QSI CP-integral row records the proved finite-time matrix identity and
+positivity under the microscopic diffusion-defect condition; it does not close
+the independent mode-function/Wronskian derivation of the physical diffusion.
