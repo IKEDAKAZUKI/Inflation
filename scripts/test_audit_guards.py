@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import unittest
+from test_source_version_guards import SourceVersionGateTests
 from check_axioms import validate, BEGIN, END
 class AuditGuards(unittest.TestCase):
     def setUp(self):

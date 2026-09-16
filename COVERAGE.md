@@ -86,7 +86,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:finite_energy_reference` | PENDING |  |
 | `eq:curvature_purity` | PENDING |  |
 | `eq:qsi_mass_coarse_graining` | PENDING |  |
-| `eq:qsi_eb_time` | PENDING |  |
+| `eq:qsi_eb_time` | ALGEBRAIC_CORE | Paper/ConcreteCompletion (exact Gaussian-matrix time set; operator EB separate) |
 | `eq:qsi_semigroup_matrices` | DERIVED | QSI/NoiseComposition |
 | `eq:qsi_response_determinant` | DERIVED | QSI/ResponseDeterminant |
 | `eq:qsi_gaussian_energy_set` | PENDING |  |
@@ -132,7 +132,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:sqrt_det_regular_bound` | DERIVED | Persistent/RegularStratum |
 | `eq:state_uv_limit` | PENDING |  |
 | `eq:state_factorization_proof` | PENDING |  |
-| `eq:oscillatory_boundary_sign` | DERIVED | Analysis/ConditionalPrimitive; MS/OscillatoryTail |
+| `eq:oscillatory_boundary_sign` | PENDING | Analysis/ConditionalPrimitive proves the tail sign; the displayed uniform complex leading term and inverse-square remainder are not yet proved |
 | `eq:ms_oscillatory_tail` | PENDING |  |
 | `eq:bd_symplectic_normalization` | DERIVED | MS/PositiveFrequencyCovariance |
 | `eq:bd_dressed_mode_matrix` | DERIVED | MS/PositiveFrequency; MS/ModelConstruction (tail domain) |
@@ -156,7 +156,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_slow_projector` | PENDING |  |
 | `eq:qsi_hamiltonian_quadratures` | PENDING |  |
 | `eq:qsi_patch_hamiltonian` | PENDING |  |
-| `eq:qsi_conditioned_diffusion` | PENDING |  |
+| `eq:qsi_conditioned_diffusion` | ALGEBRAIC_CORE | QSI/ShellDiffusion (amplitude/Wronskian bridge; Hankel identity pending) |
 | `eq:qsi_channel_cp_integral` | ALGEBRAIC_CORE | QSI/NoiseCP |
 | `eq:qsi_stationary_variance` | PENDING |  |
 | `eq:qsi_exact_response` | PENDING |  |
@@ -186,11 +186,11 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_mtime_bound` | PENDING |  |
 | `eq:qsi_instantaneous_variance` | PENDING |  |
 
-## Review-v7 scope
+## Historical review-v7 scope
 
 The integrable transformed equation and its variable exponential tail are now constructed and proved. This does not close the conditional oscillatory F equation, earlier-time continuation, compact-parameter uniformity, full MS Theorem 2, or state-level EB. Noise-split PSD, symplectic inverse/covariance bounds and exact-purity environmental estimates are independent audited helpers. See FORMALIZATION_STATUS.md for the remaining semantic and model obligations.
 
-## Review-v8 scope note
+## Historical review-v8 scope note
 
 The canonical source and the 179-equation registry are unchanged. The new
 raw-frame and positive-final-scale state bounds are tracked as derived
@@ -199,7 +199,7 @@ complete Theorem 2, concrete MS/BD equations, or channel-periodicity equations
 to fully proved status. The new noise continuity theorem retains the fixed
 one-mode environment and does not substitute a pure-vacuum preparation.
 
-## Review-v9 scope
+## Historical review-v9 scope
 
 The continuous-coefficient variant of `eq:uv_one_period_main` and
 `eq:state_uv_bound` is constructed by `uv_continuous_state_channel` and checked
@@ -213,7 +213,7 @@ The QSI CP-integral row records the proved finite-time matrix identity and
 positivity under the microscopic diffusion-defect condition; it does not close
 the independent mode-function/Wronskian derivation of the physical diffusion.
 
-## Review-v14 concrete-model scope
+## Historical review-v14 concrete-model scope
 
 `Paper/ConcreteCompletion` derives the concrete constant-turn version of the
 positive-final-scale state/channel theorem, including the same physical mixed
@@ -227,3 +227,17 @@ The actual QSI noise and strict stationary determinant margin now imply a
 positive finite Gaussian-threshold crossing and eventual Gaussian EB matrix
 criterion. Uniqueness, the Hankel/Wronskian diffusion instance, actual normal
 bosonic channels and all-reference separability remain distinct obligations.
+
+## Current review-v15 scope
+
+A single global positive-domain MS solution now gives independent raw BD
+existence/uniqueness, exact all-surface covariance transport, quantitative state
+convergence and same-flow Gaussian CP for a physical mixed environment.
+`PaperSpecV15.globalMSBoundary_checked` records this concrete model scope without
+promoting the original general-coefficient or parameter-uniform theorem.
+
+QSI unique Gaussian onset and the exact closed half-line of Gaussian EB times
+are explicitly audited. `PaperSpecV15.shellQSI_checked` derives diffusion CP from
+complex amplitudes and their normalized Wronskian, then connects it to actual
+dynamics. Hankel normalization and operator/probability semantics remain separate.
+Historical notes above describe earlier releases, not the current completion boundary.

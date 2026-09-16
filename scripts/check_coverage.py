@@ -36,3 +36,7 @@ if len(covered) != len(labels):
 print(f"manuscript SHA256 OK: {actual_sha}")
 print(f"references SHA256 OK: {actual_bib_sha}")
 print(f"coverage registry OK: {len(labels)} / {len(labels)} equation labels")
+
+# Keep the source-version identity check in the existing manuscript audit.
+from check_source_versions import main as check_source_versions
+check_source_versions()

@@ -1,3 +1,23 @@
+## Review v15 — 2026-09-16
+
+- Glue compatible finite Hamiltonian continuations into one positive-half-line
+  fundamental matrix and prove uniqueness. Apply it to the actual MS raw boundary
+  problem, all-surface covariance transport, same-flow physical-environment CP
+  and quantitative preparation convergence. Derive physicality of the actual
+  retained entropy marginal and its same-flow CP condition.
+- Construct shell diffusion from complex amplitudes; derive its Gram/Wronskian
+  determinant, infinitesimal and finite-time CP, and stationary uncertainty.
+  Connect normalized shells to the unique actual Gaussian threshold/time set.
+- Add independent global-MS and normalized-shell specifications. Explicitly audit
+  the eight existing QSI uniqueness/time-set results previously absent from the
+  fixed manifest. Correct stale scope notes without closing operator semantics.
+- Correct the oscillatory-boundary equation row: the general primitive sign
+  does not prove the displayed uniform complex inverse-square remainder.
+- Keep both manuscript versions unchanged. Include source-version identity in
+  the existing manuscript-audit program, with three new integration guard tests.
+  Preserve the hosted workflow byte-for-byte, including opt-in exact-head CI
+  and the existing 20-minute/caching policy.
+
 # Change log
 
 ## Review v14 — September 15, 2026

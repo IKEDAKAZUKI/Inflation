@@ -66,8 +66,8 @@
       "id": "prose:bd_equals_uv_limit",
       "category": "PROSE_MATHEMATICAL",
       "status": "PENDING",
-      "target": "Mukanov.ms_positive_scale_independent_bd",
-      "scope": "Concrete constant-turn covariance limit is identified against independent raw boundary modes at every positive final scale. Operator-state semantics remains open."
+      "target": "Mukanov.ms_global_state_bound",
+      "scope": "Independent raw BD boundary data identify the quantitative covariance limit along a single global positive-domain MS flow. Operator-state semantics remains open."
     },
     {
       "id": "prose:state_converges_response_nonconverges",
@@ -93,7 +93,7 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "ALGEBRAIC_CORE",
       "target": "Mukanov.qsiPatchGaussianData_cp",
-      "scope": "Actual X/Y composition and nonnegative-time matrix CP from the microscopic diffusion condition are proved. Hankel/Wronskian diffusion and normal bosonic channel semantics remain open."
+      "scope": "Actual X/Y composition and nonnegative-time matrix CP are proved. ShellDiffusion derives the infinitesimal CP input from complex mode amplitudes and a normalized Wronskian. Deriving that normalization for actual Hankel functions and normal bosonic channel semantics remain open."
     },
     {
       "id": "prose:qsi_wasserstein_synchronous_coupling",
@@ -238,8 +238,8 @@
       "id": "prop:bd_identification",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": "Mukanov.PaperSpecV13.concreteMSBoundaryCovariance_checked",
-      "scope": "Tail-domain independent mode existence and uniqueness, normalization, raw ODE, covariance identification, exact surface transport and covariance rate are derived. All-positive-scale continuation and full semantic closure remain separate."
+      "target": "Mukanov.PaperSpecV15.globalMSBoundary_checked",
+      "scope": "Concrete constant-turn raw BD modes exist uniquely on the entire positive half-line. One global W gives exact preparation-surface covariance transport and quantitative state convergence. Compact-parameter uniformity, the original coefficient generality and bosonic-state semantics remain separate."
     },
     {
       "id": "thm:state_channel_nonconvergence",
@@ -265,13 +265,14 @@
       "category": "PROPOSITION",
       "status": "ALGEBRAIC_CORE",
       "target": "Mukanov.qsiPatchGaussianData_cp",
-      "scope": "Actual X/Y composition and nonnegative-time matrix CP from the microscopic diffusion condition are proved. Hankel/Wronskian diffusion and normal bosonic channel semantics remain open."
+      "scope": "Actual X/Y composition and nonnegative-time matrix CP are proved. ShellDiffusion derives the infinitesimal CP input from complex mode amplitudes and a normalized Wronskian. Deriving that normalization for actual Hankel functions and normal bosonic channel semantics remain open."
     },
     {
       "id": "cor:qsi_eb_persistence",
       "category": "COROLLARY",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_gaussianEB_times",
+      "scope": "Exact persistence interval and infimum for the actual Gaussian matrix criterion. The all-reference normal-channel interpretation remains open."
     },
     {
       "id": "prop:qsi_slow_bound",
@@ -655,14 +656,14 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV13.qsiStationaryLimit_checked",
-      "scope": "Actual response decay, integrated-noise limit and stationary uncertainty follow in the open light-mass regime from diffusion-defect PSD. Hankel diffusion and EB crossing are separate."
+      "scope": "Actual response decay, integrated-noise limit and stationary uncertainty in the light-mass regime. ShellDiffusion supplies CP from normalized mode amplitudes; concrete Hankel normalization and operator semantics remain separate."
     },
     {
       "id": "prose:qsi_stationary_determinant_margin",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV12.stationaryDeterminantMargin_checked",
-      "scope": "Strict stationary determinant margin under microscopic diffusion-defect PSD; no EB-time uniqueness is inferred."
+      "scope": "Strict stationary determinant margin under diffusion-defect PSD. Separate audited theorems prove unique Gaussian threshold and the exact time set."
     },
     {
       "id": "prose:ms_raw_boundary_positive_existence",
@@ -696,8 +697,22 @@
       "id": "prose:qsi_actual_threshold_onset",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.PaperSpecV14.actualQSIOnset_checked",
-      "scope": "Under microscopic diffusion-defect PSD and 0 < mu < 3/2, the actual QSI witness has a positive finite zero and the Gaussian EB matrix threshold holds eventually. Unique crossing, Hankel diffusion and all-reference bosonic EB are not inferred."
+      "target": "Mukanov.PaperSpecV14.actualQSIUniqueOnset_checked",
+      "scope": "The actual QSI witness is strictly decreasing and has exactly one positive zero under diffusion-defect PSD and 0 < mu < 3/2. Gaussian EB holds exactly on the closed half-line from that zero. Operator-level EB remains separate."
+    },
+    {
+      "id": "prose:global_positive_ms_boundary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV15.globalMSBoundary_checked",
+      "scope": "Single positive-half-line fundamental matrix, independent raw BD existence and uniqueness, all-surface exact covariance transport, physical-environment matrix CP and quantitative state convergence. No extension across x=0."
+    },
+    {
+      "id": "prose:qsi_shell_wronskian_bridge",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.PaperSpecV15.shellQSI_checked",
+      "scope": "Explicit complex mode amplitudes and their normalized Wronskian derive diffusion determinant, finite-time matrix CP, stationary uncertainty, unique Gaussian onset and exact persistence interval. Actual Hankel-function Wronskian is still an input obligation."
     }
   ]
 }

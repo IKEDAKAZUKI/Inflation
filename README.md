@@ -3,31 +3,28 @@
 Lean 4 formalization of the Mukhanov–Sasaki / Gaussian-channel manuscript.
 This repository is still an in-progress formalization of the full paper.
 
-## Review v14: concrete MS at every positive scale and raw BD boundary uniqueness
+## Review v15: global MS/BD flow and normalized shell diffusion
 
-The concrete constant-turn MS coefficients now construct all UV hypotheses,
-the canonical real fundamental matrix and its raw MS evolution. Positive-frequency
-modes are independently specified and identified by realification and uniqueness.
-The same construction gives exact covariance transport and a fixed-parameter
-inverse-scale BD covariance tail. Two explicit preparation subsequences have
-different response determinants while their covariance limits agree with the
-independently characterized boundary solution.
+One fundamental matrix now exists on the entire positive half-line, rather
+than being chosen separately for each final scale. The independently specified
+raw positive-frequency mode is unique on that domain. Exact preparation-surface
+covariance transport, quantitative vacuum-like preparation convergence, and
+Gaussian CP with a fixed physical mixed environment use that same flow.
+No regular continuation through the singular endpoint x = 0 is asserted.
 
-The new `Paper/ConcreteCompletion` module extends the same physical state/channel
-construction to every positive final scale, proves raw positive-frequency
-existence and uniqueness, and connects the actual QSI dynamics to finite
-Gaussian-threshold crossing and eventual matrix EB.
+`QSI/ShellDiffusion` constructs the diffusion matrix from complex mode amplitudes.
+Their normalized Wronskian derives its determinant and infinitesimal CP, hence
+actual finite-time matrix CP and stationary uncertainty. The actual Gaussian
+threshold is unique, and its exact time set is a closed half-line. These last
+uniqueness/time-set proofs existed at the base revision but were omitted from
+the fixed axiom manifest; review v15 adds their explicit audit coverage.
 
-QSI results connect the actual noise integral to the Lyapunov covariance,
-prove response decay and noise convergence in the light-mass regime, and derive
-stationary uncertainty from finite-time CP. Microscopic Hankel diffusion,
-operator-level bosonic semantics and EB-time uniqueness are not inferred.
-
-Read `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for the
-exact proof scopes and remaining obligations. Theorem 3's concrete covariance
-formulation is distinguished from the still-partial full Theorem 2 and BD proposition.
-The eight files in `research/review-v10-drafts/` remain historical drafts; their
-presence is not counted as a proof. Their repaired descendants are under `Mukanov/`.
+This does not prove the Hankel special-function Wronskian, normal bosonic-channel
+semantics, arbitrary-reference separability, joint Gaussian laws, genuine
+Wasserstein couplings or the numerical/figure claims. Original coefficient
+generality and compact-parameter uniformity remain distinct obligations.
+Read `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for scope.
+The review-v10 text drafts remain historical and are not counted as proofs.
 
 ## Source identity
 
