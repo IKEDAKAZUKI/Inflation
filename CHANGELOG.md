@@ -1,5 +1,38 @@
 # Change log
 
+## Review v14 — September 15, 2026
+
+- Preserve the recovered review-v13 concrete MS/BD/subsequence/QSI development
+  and both exact manuscript versions.
+- Derive the same-flow concrete MS state/channel theorem at every positive final
+  scale, retaining physical mixed-environment Gaussian CP.
+- Specify raw positive-frequency modes independently of any supplied fundamental
+  matrix; construct them and prove uniqueness using realification.
+- Connect the actual QSI noise to finite threshold crossing and eventual
+  Gaussian EB; retain uniqueness and operator-level semantics as open obligations.
+- Add independent compiled specifications and fixed axiom targets, and keep
+  ordinary pushes free of automatic expensive CI runs.
+
+
+## Review v13: concrete MS boundary construction and independent BD identification
+
+Promotes the repaired descendants of the eight review-v10 drafts into the library.
+Adds concrete MS UV data, all hypothesis fields, regularity and Hamiltonian proofs,
+canonical F/W construction, realified independent positive-frequency modes,
+normalization, raw covariance identification and transport, inverse-scale BD tail,
+and actual distinct preparation-subsequence response limits with common state limits.
+The finite final scale is constructed; the desired gap and flow are not assumptions.
+
+Adds actual QSI relaxation and the stationary uncertainty limit to the existing
+Lyapunov/noise identity and determinant margin. Microscopic diffusion and EB-time
+uniqueness are not claimed. Full-paper bosonic, stochastic, geometric and numerical
+obligations remain explicitly pending.
+
+Preserves the newly requested Drive source separately from the unchanged canonical
+manuscript. Adds byte hashes and exhaustive renamed-label correspondence checks.
+Adds independent specifications and fixed axiom targets, while retaining ordinary
+push suppression, mathlib cache use, exact-head CI and the 20-minute workflow cap.
+
 ## Review v9: actual channel periodicity and integrated continuous theorem
 
 Derives phase error from theta's integral, removes the local free preparation

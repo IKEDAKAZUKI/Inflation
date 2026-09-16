@@ -1,209 +1,104 @@
 # Formalization status
 
-## Canonical source and completion boundary
+## Source identity and completion boundary
 
-The original aligned manuscript remains unchanged at `paper/manuscript/main.tex`,
-SHA-256 `1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
-The aligned-179 and submission-164 snapshots are retained separately.
-This repository is an **in-progress formalization**, not a proof of every paper
-claim. A green build and the smoke marker do not establish mathematical completeness.
+This is an in-progress formalization, not a proof of every manuscript claim.
+A successful build, a registered label, and a theorem count are not completion percentages.
 
-## Gaussian matrix results
+The canonical aligned manuscript remains byte-for-byte unchanged at
+`paper/manuscript/main.tex`, SHA-256
+`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
+The source requested on September 15 is preserved independently at
+`paper/versions/drive-20260910-manuscript.tex`, SHA-256
+`9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd`.
+`paper/SOURCE_VERSIONS.json` tracks all 182 requested-source labels against the
+219 canonical labels, including six renamed or reorganized labels.
+This correspondence is an editorial audit, not a claim of proof equivalence.
+The canonical source still has 179 equation labels.
 
-The CP matrix reduction, full TMSV output/PPT/determinant chain, correlated versus
-product-replacement covariance formulas, and mixed-environment polynomial
-certificates from the previous release are preserved.
+## Concrete Mukhanov-Sasaki construction
 
-Review v7 adds the two actual positive-semidefinite matrix inequalities for the
-measure-and-prepare noise split. `MeasurePrepareMatrices` proves them from the
-actual CP matrix and Gaussian EB scalar threshold, including singular X. No
-inverse of X is used. Independent specifications and fixed axiom targets cover
-both final inequalities.
+`MS/InteractionKernel`, `OscillatoryPrimitive`, `OscillatoryTail`, `UVInstance`,
+`UVHypotheses`, and `KernelRegularity` derive the actual constant-turn kernel,
+its conditional improper primitive, and every UV hypothesis from model parameters.
+The oscillatory coefficient is not assumed absolutely integrable at infinity.
+The primitive has the sign `P(X) = -Q(X) - integral_X^infinity E`.
+The explicit majorants are `Cp/x`, `Cr/x`, and `Cp*Ck/x^2`; they are not redefinitions
+of the manuscript's supremum tails. The physical mass uses `m2 = massRatio^2 + r^2`.
 
-The exact-purity environmental bound is now proved in the Euclidean operator
-norm: the excess symplectic eigenvalue above 1/2 is bounded by the square of the
-joint covariance's deviation from vacuum. The proof includes the determinant
-identity, one-mode uncertainty lower bound, determinant norm bound and block
-compression estimate. Its inverse-square corollary explicitly requires exact
-purity and a supplied inverse-linear covariance bound; it does not construct BD.
+`MS/ModelConstruction` constructs the same canonical F and restored W from these
+parameters. It derives normalization, the dressed and raw differential equations,
+symplecticity, inverse bounds, and exact covariance transport on the constructed tail.
 
-**Still open:** actual bosonic states, Gaussian POVMs, normal channels, arbitrary
-reference systems, trace-norm-closed separability and the state-level
-partial-transpose/log-negativity bridge. Rank-one zero measurement noise must
-be realized by a sharp quadrature measurement, not a zero-covariance bosonic
-state. Theorem 1 is not marked complete by its matrix criterion.
+## Independent boundary modes and the nonconvergence theorem
 
-## Constructed Volterra solution and fundamental matrix
+`MS/PositiveFrequency` defines a boundary problem without F or a covariance in its
+specification. Realification uses mode-first columns `sqrt(2) Re(M)` and
+`-sqrt(2) Im(M)`. Reconstruction and real fundamental-matrix uniqueness identify
+any boundary solution, while a separate existence theorem prevents vacuity.
+`PositiveFrequencyCovariance` derives normalization and the covariance identity.
+`ModelBoundary` proves the raw complex mode equation for the same concrete MS flow.
+`BDTail` derives the fixed-parameter inverse-scale raw covariance error.
 
-`VolterraScalar` derives the exact variable-tail power integral by absolute
-continuity and almost-everywhere differentiation of an L1 primitive.
-`VolterraSeries` uses it to bound ordered, noncommutative iterates by
-`Lambda(x)^n/n!` and constructs their convergent sum in the complete space of
-bounded continuous matrix functions. No small-total-mass assumption is used.
+`ms_two_subsequences_independent_bd` constructs a finite final scale for every
+nonzero constant turn and finite real mass coefficient. Two explicit preparation
+sequences have different response determinants and the same covariance limit,
+identified against any independent boundary solution. Only determinant limits
+are asserted: the raw response matrix need not converge because of alternating signs.
 
-`VolterraConstruction` proves existence, uniqueness in that function space,
-normalization at infinity and the sharp `exp(Lambda(x))-1` bound. Zero extension
-constructs the solution on any requested integrable half-line. The ODE is derived
-on its interior when the coefficient is continuous there.
-`VolterraHalfLineUnique` compares solutions that satisfy the equation only on
-the physical half-line; their values below its endpoint are irrelevant.
+This closes the concrete covariance/determinant formulation of Theorem 3 on the
+constructed tail. It does not construct normal bosonic channels or separability
+with arbitrary reference systems. The full BD proposition and Theorem 2 remain
+partially open: the original locally
+integrable/absolutely continuous generality and compact-parameter uniformity
+are not relabeled as complete by the tail-domain result.
 
-`NearIdentityDressing` derives the ordered transformed generator, its inverse
-bound, norm domination and integrated manuscript estimate. `DressedFundamental`
-constructs F=(I-P)Z, proves its ODE and normalization, then derives symplecticity
-from the Hamiltonian identity. `DressedEstimates` derives F's quantitative tail
-from the constructed series. The identity `||F^-1-I||_2=||F-I||_2` and both
-nonlinear and manuscript-linear covariance error estimates are proved separately.
+## Concrete positive-scale completion and raw boundary specification
 
-`UVConstruction` connects these results to the existing UVKernelData.P, the actual
-conditional oscillatory primitive. It derives integrability of the rotated
-remainder and transformed generator and constructs a normalized symplectic F on
-a sufficiently far physical half-line. Its inputs include measurable/continuous
-kernel conditions and the Hamiltonian identity, but no free F, propagator,
-limiting covariance or desired conclusion. The small-primitive condition is
-shown to hold eventually from UVHypotheses.
+`Paper/ConcreteCompletion` connects the concrete MS parameters to the existing
+finite continuation theorem at every positive final scale. It constructs one W
+for state convergence, quantitative channel invariants, and the Gaussian CP
+matrix condition with the same fixed physical mixed environment.
 
-`FundamentalEvolution` identifies any classical solution of the same Hamiltonian
-initial-value problem with F(x)F(y)^(-1), on the domain where F is constructed.
-Initial-value normalization and uniqueness are conclusions, not flow fields.
-`ConstructedCovariance` defines the candidate (1/2) W W^T and derives its real
-positivity, complex uncertainty condition and exact purity from symplecticity.
-It also proves exact covariance transport by the constructed flow. This is a
-covariance theorem, not an independently characterized BD or bosonic-state theorem.
+`RawPositiveFrequencyBoundary` contains only the raw MS mode equation and its
+positive-frequency limit in the actual free/beam-splitter frame. It contains no
+canonical F, W, or prescribed covariance. Existence is constructed separately.
+Realification proves uniqueness on the common positive domain, without assuming
+equality to the canonical tail. Continuation choices agree on overlaps.
 
-`UVPhysicalConstruction` combines the kernel-to-F construction, initial-value
-uniqueness, covariance uncertainty and purity, and exact surface transport in one
-existence theorem. Its hypotheses contain no supplied F or covariance.
+The same module derives a positive finite zero of the actual QSI Gaussian
+threshold witness and eventual satisfaction of the Gaussian EB criterion from
+the stationary determinant margin. Uniqueness of the zero and all-reference
+bosonic-channel EB are not consequences claimed by these theorems.
 
-## Review-v8 physical-frame and positive-scale state assembly
+## QSI dynamics
 
-`UVCompletion` binds normalization, ODE, symplecticity and the linear forward
-and inverse error bounds to the same explicit `dressedFundamental`. The constant
-is `1 + (3/2) exp(1) (2 cK + 3)`, independent of preparation scale. The two
-admissible-cutoff constructions agree on their common half-line.
+`StationaryDynamics` identifies the actual integrated noise with
+`Sigma - X(N) Sigma X(N)^T` and proves the stationary determinant formula.
+`Relaxation` proves decay of the actual matrix exponential and convergence of
+that noise for `0 < mu < 3/2`. `StationaryPhysical` derives stationary quantum
+uncertainty by taking the finite-time CP limit, rather than assuming positivity
+of the algebraic Lyapunov solution. The diffusion-defect PSD assumption remains
+microscopic input; no Hankel/Wronskian diffusion instance is supplied.
+The paper's stationary field normalization `V_infinity = mu * Sigma_QQ` is unchanged.
 
-`RawGauge` constructs the moving-frame propagator and the rotated initialization
-error, proves the exact covariance identity, and substitutes into the existing
-linear covariance estimate. Orthogonality is used for norms and the vacuum;
-symplecticity is separately required for the uncertainty condition.
+Still pending are EB crossing uniqueness, microscopic diffusion,
+normal-channel semantics, actual joint Gaussian laws, genuine Wasserstein
+couplings and admissible reverse-ordering witnesses. Failure of an upper bound
+never implies failure of the true stochastic approximation.
 
-The actual free rotation with generator `-omega4` and the actual beam-splitter
-rotation are differentiated in `UVCompletion`. The phase derivative and UV
-coefficient decomposition then give `U' = Graw U - U Krot`. The physical-frame
-fundamental matrix is `W = U F`, and its covariance is `(1/2) W W^T`, not the
-fully dressed `(1/2) F F^T`. The reconstructed raw coefficient equals an original
-coefficient once the manuscript interaction-picture identity is supplied.
-This last identity is not yet discharged for the concrete MS coefficients.
+## Preserved constructions and remaining paper-wide obligations
 
-Finite propagation is constructed by extending a continuous coefficient from
-a compact interval using a clamp and a continuous compact-support plateau,
-then applying the existing Volterra construction. The proof glues this evolution
-to the tail using uniqueness on an open overlap. Differentiability at the join
-is proved by local equality; it is not assumed. No global invertibility or
-smallness of `I-P` is imposed outside the admissible tail.
+The earlier Volterra-series construction, half-line uniqueness, finite-scale
+continuation, common-flow state/channel estimates, fixed mixed-environment CP,
+Gaussian matrix/PPT reductions, measure-and-prepare matrix inequalities, and
+actual QSI noise composition/CP integral are retained without weakening.
 
-`UVPositiveScale` combines this continuation with the canonical tail and the
-physical-frame state estimate. For EVERY positive fixed final scale, it
-constructs a symplectic raw solution, a covariance satisfying the uncertainty
-condition, and the quantitative state convergence bound for the actual
-propagator built from that solution. Raw extensions with the same tail agree
-throughout their common physical domain.
-
-**Scope of this result:** continuous/Hamiltonian raw coefficients on the positive
-half-line and the stated UV kernel hypotheses remain explicit inputs. They are
-coefficient conditions, not supplied solutions, propagators, limit covariances
-or desired error conclusions. This is the state side of the general theorem,
-not the complete paper theorem. The locally-integrable/absolutely-continuous
-version, concrete MS hypothesis discharge, uniformity in parameter sets,
-independent positive-frequency BD identification, and actual distinct response
-subsequence limits in Theorem 3 remain open.
-
-`OneEnvironmentContinuity` derives error bounds for the actual noise determinants
-and amplitudes of two symplectic dilation matrices with the SAME fixed PSD
-one-mode environment. The amplitude estimate includes rank-change strata.
-The preceding v8 noise-continuity lemma is now used by the actual phase-periodic
-construction described below, without changing the fixed environment.
-
-## Review-v9 continuous state/channel theorem
-
-`ChannelPeriodicity` derives the one-period phase difference from the actual
-`theta` integral and the turn-tail bound. Its inverse beam-splitter rotation
-estimate has constant 1/2. The sharp 2-by-2 determinant estimate follows from
-the symplectic determinant identity and includes singular matrices.
-The local free preparation rotation preserves the system determinant; no
-antiperiodicity of the raw propagator or invariance of anisotropic noise
-matrices is assumed.
-
-`UVStateChannelCompletion` compares Q = S U0, preserving every product order.
-The response bound has Ctau = 8 C0 ||W(x)||^2, and the combined response/noise
-bound has Cchannel = Ctau [1 + 2 det(VE) (1 + 4 ||W(x)||^2)].
-`uv_continuous_state_channel` constructs the SAME canonical F and raw extension
-W for the state and channel estimates, then returns the original
-`UVStateChannelConclusion` for explicitly constructed propagator data.
-General initialization errors, a common sufficiently large threshold,
-covariance convergence, arbitrary-input uncertainty transport and the
-rank-uniform one-environment noise-amplitude bound are included.
-
-This completes the stated continuous/Hamiltonian-coefficient covariance and
-invariant variant, NOT the original locally-integrable generality or the
-entire manuscript. Concrete MS kernel hypotheses, parameter-uniform bounds,
-independent BD identification, actual distinct response subsequence limits,
-and operator-level quantum-state/channel semantics remain separate.
-
-## QSI and finite turn
-
-`qsiXMatrix_det` now derives det(qsiXMatrix mu N)=exp(-3N) from the actual matrix
-exponential, for all real mu and N, including repeated-eigenvalue cases. It does
-not appeal to the separately defined scalar qsiResponseDet.
-
-`NoiseComposition` proves the exact composition law for the existing entrywise
-noise integral by finite-interval splitting and a change of variables. It also
-identifies that entrywise expression with the matrix-valued Bochner integral.
-The oriented-integral composition law is valid at all real times; this does not
-assert CP for negative time.
-
-`NoiseCP` proves that the actual finite-time Gaussian CP matrix equals the
-Bochner integral of X(s) [D + (3i/2) Omega] X(s)^*. Complexification is a
-continuous real-linear map, and positivity is transported through the integral.
-For N >= 0, microscopic diffusion-defect PSD therefore gives actual matrix CP.
-This is not a finite-time CP assumption packaged as a theorem. No Hamiltonian
-finite-propagation lemma is used for the dissipative drift. The microscopic
-Hankel/Wronskian diffusion construction is still not supplied by this result.
-
-**Still open in QSI:** the microscopic-diffusion application and operator-level
-channel semantics; positivity and attraction of the stationary covariance; Hankel/Wronskian-derived diffusion;
-genuine joint Gaussian laws and Wasserstein couplings; admissible lower-bound
-witnesses for opposite orderings. Failure of a discrepancy upper bound is not a
-lower bound on the true discrepancy.
-
-**Still open in finite turn:** geometric/action derivations, preservation of
-jets under global completion, validated ODE interval certificates, and the
-paper's numerical values and revival statements. Mixed environment determinant
-enclosures remain required; a retained marginal is not replaced by pure vacuum.
-
-## Release verification and Actions budget
-
-All project modules must be reachable from the root. The independent v7 specs
-cover both PSD inequalities, the exact inverse-error identity, constructed
-Volterra theorem, pure-environment bound, covariance estimate and actual QSI
-determinant. The fixed axiom audit includes every public theorem and lemma in
-the new modules, with the existing targets preserved. ConstructionSpec independently
-fixes initial-value identification, covariance uncertainty and surface consistency. Allowed axioms remain
-only propext, Classical.choice and Quot.sound.
-
-The fail-closed source, import, manuscript, claim and axiom guards are retained.
-The canonical manuscript bytes are unchanged. Verification records fingerprint
-the exact tested source inputs and distinguish build success from completion.
-Expensive Actions remain manual/ready-for-review only, with exact-head checkout,
-mathlib cache retrieval, cancellation of superseded jobs and a 20-minute timeout.
-The oversized whole-.lake GitHub cache is disabled after the observed disk-full
-save failure. No cache-only rerun is requested. No push or
-synchronize build loop is introduced. Local proof repair precedes remote CI.
-`ReviewV8Spec` independently fixes cutoff independence, the actual frame
-identity, finite continuation, positive-scale vacuum convergence and actual
-one-environment noise continuity. Every new public proof is in the fixed audit.
-
-The v9 independent specifications cover the sharp determinant estimate, actual
-phase integral, local free-rotation invariant, same-solution/common-threshold
-state-channel theorem with general initialization, uncertainty transport,
-actual QSI noise composition and nonnegative-time microscopic-to-finite CP.
+The remaining layers are tracked in `paper/CLAIMS.yaml` and `COVERAGE.md`:
+actual bosonic states, POVMs, normal channels and all-reference EB semantics;
+trace-norm and log-negativity bridges; finite-turn action/metric derivations and
+preservation of jets under global completion; validated ODE interval certificates
+and the numerical/figure assertions; the separate leading oscillatory term with
+an inverse-square remainder; and the generality/uniformity obligations above.
+No numerical integration, figure certification or bosonic-state construction is
+claimed by this release.

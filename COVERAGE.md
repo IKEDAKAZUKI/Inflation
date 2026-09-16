@@ -53,7 +53,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:tau_cycle` | PENDING |  |
 | `eq:free_uv_propagator` | PENDING |  |
 | `eq:interaction_picture_definition` | PENDING |  |
-| `eq:interaction_generator` | DEFINED | Persistent/UVStateChannel |
+| `eq:interaction_generator` | DERIVED | MS/InteractionKernel (actual constant-turn instance) |
 | `eq:uv_tail_assumptions` | PENDING |  |
 | `eq:uv_one_period_main` | PENDING | Persistent/UVStateChannelCompletion |
 | `eq:initialization_tail` | PENDING |  |
@@ -62,9 +62,9 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:bd_identification_main` | PENDING |  |
 | `eq:exact_bd_surface_consistency` | PENDING |  |
 | `eq:bd_tail_main` | PENDING |  |
-| `eq:nontrivial_orbit_main` | PENDING |  |
-| `eq:two_subsequence_state_limits` | PENDING |  |
-| `eq:two_subsequence_response_limits` | PENDING |  |
+| `eq:nontrivial_orbit_main` | DERIVED | Persistent/PhaseSeparation (stronger squared-distance gap) |
+| `eq:two_subsequence_state_limits` | DERIVED | MS/ModelBoundary (independent boundary covariance) |
+| `eq:two_subsequence_response_limits` | DERIVED | MS/ModelBoundary (actual determinant limits) |
 | `eq:marginal_environment_invariant` | PENDING |  |
 | `eq:physical_environment_tail_main` | PENDING |  |
 | `eq:marginal_environment_rate` | PENDING |  |
@@ -132,18 +132,18 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:sqrt_det_regular_bound` | DERIVED | Persistent/RegularStratum |
 | `eq:state_uv_limit` | PENDING |  |
 | `eq:state_factorization_proof` | PENDING |  |
-| `eq:oscillatory_boundary_sign` | PENDING |  |
+| `eq:oscillatory_boundary_sign` | DERIVED | Analysis/ConditionalPrimitive; MS/OscillatoryTail |
 | `eq:ms_oscillatory_tail` | PENDING |  |
-| `eq:bd_symplectic_normalization` | PENDING |  |
-| `eq:bd_dressed_mode_matrix` | PENDING |  |
+| `eq:bd_symplectic_normalization` | DERIVED | MS/PositiveFrequencyCovariance |
+| `eq:bd_dressed_mode_matrix` | DERIVED | MS/PositiveFrequency; MS/ModelConstruction (tail domain) |
 | `eq:free_positive_frequency_matrix` | PENDING |  |
 | `eq:bd_mode_volterra` | PENDING |  |
 | `eq:bd_mode_rate` | PENDING |  |
-| `eq:bd_tail_rate_proof` | PENDING |  |
+| `eq:bd_tail_rate_proof` | DERIVED | MS/BDTail (fixed-parameter raw covariance) |
 | `eq:exact_bd_covariance` | PENDING |  |
 | `eq:preparation_entropy_tail` | PENDING |  |
 | `eq:physical_tail_proof` | PENDING |  |
-| `eq:asymptotic_phase_family` | PENDING |  |
+| `eq:asymptotic_phase_family` | DERIVED | Persistent/ActualSubsequences |
 | `eq:phase_family_comparison` | PENDING |  |
 | `eq:phase_determinant_bounds` | PENDING |  |
 | `eq:phase_subsequences` | DERIVED | Persistent/PreparationSubsequences |
@@ -212,3 +212,18 @@ The actual phase integral and sharp determinant estimate are independently check
 The QSI CP-integral row records the proved finite-time matrix identity and
 positivity under the microscopic diffusion-defect condition; it does not close
 the independent mode-function/Wronskian derivation of the physical diffusion.
+
+## Review-v14 concrete-model scope
+
+`Paper/ConcreteCompletion` derives the concrete constant-turn version of the
+positive-final-scale state/channel theorem, including the same physical mixed
+one-mode environment. The independent raw MS boundary problem has separate
+existence and uniqueness proofs. This closes the earlier positive-scale
+model-continuation gap without replacing general coefficient or parameter-uniform
+claims by fixed-parameter results. The full-paper pending rows retain their
+original operator, probability, regularity and uniformity obligations.
+
+The actual QSI noise and strict stationary determinant margin now imply a
+positive finite Gaussian-threshold crossing and eventual Gaussian EB matrix
+criterion. Uniqueness, the Hankel/Wronskian diffusion instance, actual normal
+bosonic channels and all-reference separability remain distinct obligations.

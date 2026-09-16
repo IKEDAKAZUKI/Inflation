@@ -66,7 +66,8 @@
       "id": "prose:bd_equals_uv_limit",
       "category": "PROSE_MATHEMATICAL",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.ms_positive_scale_independent_bd",
+      "scope": "Concrete constant-turn covariance limit is identified against independent raw boundary modes at every positive final scale. Operator-state semantics remains open."
     },
     {
       "id": "prose:state_converges_response_nonconverges",
@@ -229,20 +230,23 @@
     {
       "id": "prop:ms_uv_hypotheses",
       "category": "PROPOSITION",
-      "status": "PENDING",
-      "target": null
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSKernel_checked",
+      "scope": "Concrete constant-turn MS coefficients including m2=massRatio^2+r^2. UV hypotheses follow from parameters and explicit majorants. Compact-parameter uniformity and the separate oscillatory leading-term lemma are not inferred."
     },
     {
       "id": "prop:bd_identification",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.PaperSpecV13.concreteMSBoundaryCovariance_checked",
+      "scope": "Tail-domain independent mode existence and uniqueness, normalization, raw ODE, covariance identification, exact surface transport and covariance rate are derived. All-positive-scale continuation and full semantic closure remain separate."
     },
     {
       "id": "thm:state_channel_nonconvergence",
       "category": "THEOREM",
-      "status": "PENDING",
-      "target": null
+      "status": "DERIVED",
+      "target": "Mukanov.ms_two_subsequences_independent_bd",
+      "scope": "Concrete nonzero constant-turn MS model: finite final scale, explicit preparation sequences, distinct response determinants and common independently identified covariance. Boundary existence is checked separately. No raw matrix limit or operator EB claim."
     },
     {
       "id": "prop:marginal_environment_periodicity",
@@ -315,13 +319,15 @@
       "id": "prop:normalized_fundamental",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.msCanonicalF_spec",
+      "scope": "Concrete MS normalization, ODE, symplecticity and quantitative tail are derived. Original locally-integrable coefficient generality remains separately tracked."
     },
     {
       "id": "lem:oscillatory_tail",
       "category": "LEMMA",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.ms_oscillatory_tail",
+      "scope": "The actual conditional primitive and inverse-scale bound are derived. The separate leading term with inverse-square remainder remains pending."
     },
     {
       "id": "prop:slow_roll_period",
@@ -615,6 +621,83 @@
       "status": "DERIVED",
       "target": "Mukanov.uv_physical_state_channel",
       "scope": "Continuous-coefficient UV construction with the SAME raw W and the existing quantitative conclusions, now with real symmetric quantum environment covariance and finite-time Gaussian CP matrix condition. Not a normal bosonic-channel or full concrete MS/BD theorem."
+    },
+    {
+      "id": "prose:ms_independent_boundary_exists",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSBoundaryExists_checked",
+      "scope": "The independently specified positive-frequency problem is inhabited for every admissible concrete parameter set."
+    },
+    {
+      "id": "prose:ms_raw_mode_equation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_positive_modes_raw_ode",
+      "scope": "Modes reconstructed from the same raw fundamental matrix satisfy the concrete unrotated MS equation."
+    },
+    {
+      "id": "prose:ms_exact_surface_transport_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_exact_surface_transport",
+      "scope": "Exact covariance transport on the constructed tail without replacing the preparation state."
+    },
+    {
+      "id": "prose:ms_raw_bd_covariance_rate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSBDTail_checked",
+      "scope": "Fixed-parameter raw covariance error is inverse scale. This is not a compact-parameter uniformity statement."
+    },
+    {
+      "id": "prose:qsi_actual_stationary_relaxation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.qsiStationaryLimit_checked",
+      "scope": "Actual response decay, integrated-noise limit and stationary uncertainty follow in the open light-mass regime from diffusion-defect PSD. Hankel diffusion and EB crossing are separate."
+    },
+    {
+      "id": "prose:qsi_stationary_determinant_margin",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV12.stationaryDeterminantMargin_checked",
+      "scope": "Strict stationary determinant margin under microscopic diffusion-defect PSD; no EB-time uniqueness is inferred."
+    },
+    {
+      "id": "prose:ms_raw_boundary_positive_existence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.rawMSBoundaryExistence_checked",
+      "scope": "Concrete physical-mass MS equation and independently normalized raw mode exist at every positive final scale. Covariance uncertainty is derived; no density-operator semantics is asserted."
+    },
+    {
+      "id": "prose:ms_raw_boundary_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.rawMSBoundaryUniqueness_checked",
+      "scope": "Two raw mode solutions satisfying the actual MS equation and independently stated positive-frequency limit agree on their common positive domain. Equality to a supplied canonical tail is not assumed."
+    },
+    {
+      "id": "prose:ms_positive_scale_same_flow_state_channel",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.concreteMSPositiveStateChannel_checked",
+      "scope": "All concrete coefficient hypotheses are discharged. Every positive final scale has common-flow state convergence to independent raw BD modes, quantitative channel invariants and physical mixed-environment Gaussian CP. Compact-parameter uniformity and operator-level semantics remain separate."
+    },
+    {
+      "id": "prose:ms_positive_scale_extension_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_positive_scale_extensions_agree",
+      "scope": "Continuation choices with the same concrete canonical tail agree on overlaps."
+    },
+    {
+      "id": "prose:qsi_actual_threshold_onset",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.actualQSIOnset_checked",
+      "scope": "Under microscopic diffusion-defect PSD and 0 < mu < 3/2, the actual QSI witness has a positive finite zero and the Gaussian EB matrix threshold holds eventually. Unique crossing, Hankel diffusion and all-reference bosonic EB are not inferred."
     }
   ]
 }
