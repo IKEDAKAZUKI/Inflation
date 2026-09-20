@@ -1,0 +1,2600 @@
+{
+  "diagnostics": {
+    "file:///private/tmp/Inflation-qsi-v18-20260920-XW00op/Mukanov/QSI/StochasticAccuracy.lean": {
+      "diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 34
+            },
+            "start": {
+              "character": 5,
+              "line": 34
+            }
+          },
+          "message": "Variable name `hV` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hV\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 34
+            },
+            "start": {
+              "character": 5,
+              "line": 34
+            }
+          },
+          "severity": 2,
+          "source": "Lean 4",
+          "tags": [
+            1
+          ]
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 42
+            },
+            "start": {
+              "character": 5,
+              "line": 42
+            }
+          },
+          "message": "Variable name `hV` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hV\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 42
+            },
+            "start": {
+              "character": 5,
+              "line": 42
+            }
+          },
+          "severity": 2,
+          "source": "Lean 4",
+          "tags": [
+            1
+          ]
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 43,
+              "line": 486
+            },
+            "start": {
+              "character": 28,
+              "line": 486
+            }
+          },
+          "message": "This simp argument is unused:\n  Matrix.smul_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+          "range": {
+            "end": {
+              "character": 43,
+              "line": 486
+            },
+            "start": {
+              "character": 28,
+              "line": 486
+            }
+          },
+          "severity": 2,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 31,
+              "line": 504
+            },
+            "start": {
+              "character": 17,
+              "line": 504
+            }
+          },
+          "message": "This simp argument is unused:\n  Mat2.transpose\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Matrix.transpose_mul, mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+          "range": {
+            "end": {
+              "character": 31,
+              "line": 504
+            },
+            "start": {
+              "character": 17,
+              "line": 504
+            }
+          },
+          "severity": 2,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 5,
+              "line": 735
+            },
+            "start": {
+              "character": 0,
+              "line": 735
+            }
+          },
+          "message": "AXIOM_AUDIT_BEGIN\n",
+          "range": {
+            "end": {
+              "character": 5,
+              "line": 735
+            },
+            "start": {
+              "character": 0,
+              "line": 735
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 736
+            },
+            "start": {
+              "character": 0,
+              "line": 736
+            }
+          },
+          "message": "'Mukanov.finiteNoiseGram_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 736
+            },
+            "start": {
+              "character": 0,
+              "line": 736
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 737
+            },
+            "start": {
+              "character": 0,
+              "line": 737
+            }
+          },
+          "message": "'Mukanov.finiteJointCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 737
+            },
+            "start": {
+              "character": 0,
+              "line": 737
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 738
+            },
+            "start": {
+              "character": 0,
+              "line": 738
+            }
+          },
+          "message": "'Mukanov.gaussian_coordinate_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 738
+            },
+            "start": {
+              "character": 0,
+              "line": 738
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 739
+            },
+            "start": {
+              "character": 0,
+              "line": 739
+            }
+          },
+          "message": "'Mukanov.gaussian_coordinate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 739
+            },
+            "start": {
+              "character": 0,
+              "line": 739
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 740
+            },
+            "start": {
+              "character": 0,
+              "line": 740
+            }
+          },
+          "message": "'Mukanov.finiteJointLaw_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 740
+            },
+            "start": {
+              "character": 0,
+              "line": 740
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 741
+            },
+            "start": {
+              "character": 0,
+              "line": 741
+            }
+          },
+          "message": "'Mukanov.gaussian_coordinate_difference_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 741
+            },
+            "start": {
+              "character": 0,
+              "line": 741
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 742
+            },
+            "start": {
+              "character": 0,
+              "line": 742
+            }
+          },
+          "message": "'Mukanov.gaussian_marginals_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 742
+            },
+            "start": {
+              "character": 0,
+              "line": 742
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 743
+            },
+            "start": {
+              "character": 0,
+              "line": 743
+            }
+          },
+          "message": "'Mukanov.quantumCovariance_real_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 743
+            },
+            "start": {
+              "character": 0,
+              "line": 743
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 744
+            },
+            "start": {
+              "character": 0,
+              "line": 744
+            }
+          },
+          "message": "'Mukanov.real_covariance_trace_complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 744
+            },
+            "start": {
+              "character": 0,
+              "line": 744
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 745
+            },
+            "start": {
+              "character": 0,
+              "line": 745
+            }
+          },
+          "message": "'Mukanov.rowCovariance_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 745
+            },
+            "start": {
+              "character": 0,
+              "line": 745
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 746
+            },
+            "start": {
+              "character": 0,
+              "line": 746
+            }
+          },
+          "message": "'Mukanov.row_input_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 746
+            },
+            "start": {
+              "character": 0,
+              "line": 746
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 747
+            },
+            "start": {
+              "character": 0,
+              "line": 747
+            }
+          },
+          "message": "'Mukanov.gaussianSelect_mean' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 747
+            },
+            "start": {
+              "character": 0,
+              "line": 747
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 748
+            },
+            "start": {
+              "character": 0,
+              "line": 748
+            }
+          },
+          "message": "'Mukanov.gaussianSelect_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 748
+            },
+            "start": {
+              "character": 0,
+              "line": 748
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 749
+            },
+            "start": {
+              "character": 0,
+              "line": 749
+            }
+          },
+          "message": "'Mukanov.multivariateGaussian_map_select' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 749
+            },
+            "start": {
+              "character": 0,
+              "line": 749
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 750
+            },
+            "start": {
+              "character": 0,
+              "line": 750
+            }
+          },
+          "message": "'Mukanov.gaussianSelect_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 750
+            },
+            "start": {
+              "character": 0,
+              "line": 750
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 751
+            },
+            "start": {
+              "character": 0,
+              "line": 751
+            }
+          },
+          "message": "'Mukanov.gaussianSelect_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 751
+            },
+            "start": {
+              "character": 0,
+              "line": 751
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 752
+            },
+            "start": {
+              "character": 0,
+              "line": 752
+            }
+          },
+          "message": "'Mukanov.finiteMatrix_integral_entry' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 752
+            },
+            "start": {
+              "character": 0,
+              "line": 752
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 753
+            },
+            "start": {
+              "character": 0,
+              "line": 753
+            }
+          },
+          "message": "'Mukanov.finiteMatrixSubmatrixCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 753
+            },
+            "start": {
+              "character": 0,
+              "line": 753
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 754
+            },
+            "start": {
+              "character": 0,
+              "line": 754
+            }
+          },
+          "message": "'Mukanov.covariance_congruence_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 754
+            },
+            "start": {
+              "character": 0,
+              "line": 754
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 755
+            },
+            "start": {
+              "character": 0,
+              "line": 755
+            }
+          },
+          "message": "'Mukanov.finiteNoiseGram_kernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 755
+            },
+            "start": {
+              "character": 0,
+              "line": 755
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 756
+            },
+            "start": {
+              "character": 0,
+              "line": 756
+            }
+          },
+          "message": "'Mukanov.finiteNoiseGram_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 756
+            },
+            "start": {
+              "character": 0,
+              "line": 756
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 757
+            },
+            "start": {
+              "character": 0,
+              "line": 757
+            }
+          },
+          "message": "'Mukanov.finiteNoiseGram_zero_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 757
+            },
+            "start": {
+              "character": 0,
+              "line": 757
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 758
+            },
+            "start": {
+              "character": 0,
+              "line": 758
+            }
+          },
+          "message": "'Mukanov.finiteNoiseGram_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 758
+            },
+            "start": {
+              "character": 0,
+              "line": 758
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 759
+            },
+            "start": {
+              "character": 0,
+              "line": 759
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 759
+            },
+            "start": {
+              "character": 0,
+              "line": 759
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 760
+            },
+            "start": {
+              "character": 0,
+              "line": 760
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeNoiseKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 760
+            },
+            "start": {
+              "character": 0,
+              "line": 760
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 761
+            },
+            "start": {
+              "character": 0,
+              "line": 761
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 761
+            },
+            "start": {
+              "character": 0,
+              "line": 761
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 762
+            },
+            "start": {
+              "character": 0,
+              "line": 762
+            }
+          },
+          "message": "'Mukanov.covarianceDifference_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 762
+            },
+            "start": {
+              "character": 0,
+              "line": 762
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 763
+            },
+            "start": {
+              "character": 0,
+              "line": 763
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeKernel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 763
+            },
+            "start": {
+              "character": 0,
+              "line": 763
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 764
+            },
+            "start": {
+              "character": 0,
+              "line": 764
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeNoise_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 764
+            },
+            "start": {
+              "character": 0,
+              "line": 764
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 765
+            },
+            "start": {
+              "character": 0,
+              "line": 765
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeNoise_exact_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 765
+            },
+            "start": {
+              "character": 0,
+              "line": 765
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 766
+            },
+            "start": {
+              "character": 0,
+              "line": 766
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeJointLaw_exact_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 766
+            },
+            "start": {
+              "character": 0,
+              "line": 766
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 767
+            },
+            "start": {
+              "character": 0,
+              "line": 767
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeJointLaw_slow_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 767
+            },
+            "start": {
+              "character": 0,
+              "line": 767
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 768
+            },
+            "start": {
+              "character": 0,
+              "line": 768
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeCovariance_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 768
+            },
+            "start": {
+              "character": 0,
+              "line": 768
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 769
+            },
+            "start": {
+              "character": 0,
+              "line": 769
+            }
+          },
+          "message": "'Mukanov.qsi_response_mean_difference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 769
+            },
+            "start": {
+              "character": 0,
+              "line": 769
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 770
+            },
+            "start": {
+              "character": 0,
+              "line": 770
+            }
+          },
+          "message": "'Mukanov.qsi_one_time_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 770
+            },
+            "start": {
+              "character": 0,
+              "line": 770
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 771
+            },
+            "start": {
+              "character": 0,
+              "line": 771
+            }
+          },
+          "message": "'Mukanov.qsi_one_time_normalized_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 771
+            },
+            "start": {
+              "character": 0,
+              "line": 771
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 772
+            },
+            "start": {
+              "character": 0,
+              "line": 772
+            }
+          },
+          "message": "'Mukanov.qsi_one_time_coherent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 772
+            },
+            "start": {
+              "character": 0,
+              "line": 772
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 773
+            },
+            "start": {
+              "character": 0,
+              "line": 773
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeEarlyKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 773
+            },
+            "start": {
+              "character": 0,
+              "line": 773
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 774
+            },
+            "start": {
+              "character": 0,
+              "line": 774
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeLateKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 774
+            },
+            "start": {
+              "character": 0,
+              "line": 774
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 775
+            },
+            "start": {
+              "character": 0,
+              "line": 775
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 775
+            },
+            "start": {
+              "character": 0,
+              "line": 775
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 776
+            },
+            "start": {
+              "character": 0,
+              "line": 776
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeResponse_select' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 776
+            },
+            "start": {
+              "character": 0,
+              "line": 776
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 777
+            },
+            "start": {
+              "character": 0,
+              "line": 777
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeEarlyKernel_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 777
+            },
+            "start": {
+              "character": 0,
+              "line": 777
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 778
+            },
+            "start": {
+              "character": 0,
+              "line": 778
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeEarlyKernel_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 778
+            },
+            "start": {
+              "character": 0,
+              "line": 778
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 779
+            },
+            "start": {
+              "character": 0,
+              "line": 779
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeLateKernel_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 779
+            },
+            "start": {
+              "character": 0,
+              "line": 779
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 780
+            },
+            "start": {
+              "character": 0,
+              "line": 780
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeLateKernel_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 780
+            },
+            "start": {
+              "character": 0,
+              "line": 780
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 781
+            },
+            "start": {
+              "character": 0,
+              "line": 781
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeCovariance_first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 781
+            },
+            "start": {
+              "character": 0,
+              "line": 781
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 782
+            },
+            "start": {
+              "character": 0,
+              "line": 782
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeCovariance_second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 782
+            },
+            "start": {
+              "character": 0,
+              "line": 782
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 783
+            },
+            "start": {
+              "character": 0,
+              "line": 783
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeCovariance_same_time' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 783
+            },
+            "start": {
+              "character": 0,
+              "line": 783
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 784
+            },
+            "start": {
+              "character": 0,
+              "line": 784
+            }
+          },
+          "message": "'Mukanov.qsi_one_time_common_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 784
+            },
+            "start": {
+              "character": 0,
+              "line": 784
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 785
+            },
+            "start": {
+              "character": 0,
+              "line": 785
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeJointLaw_protocol_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 785
+            },
+            "start": {
+              "character": 0,
+              "line": 785
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 786
+            },
+            "start": {
+              "character": 0,
+              "line": 786
+            }
+          },
+          "message": "'Mukanov.qsiObservationTime_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 786
+            },
+            "start": {
+              "character": 0,
+              "line": 786
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 787
+            },
+            "start": {
+              "character": 0,
+              "line": 787
+            }
+          },
+          "message": "'Mukanov.qsi_two_time_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 787
+            },
+            "start": {
+              "character": 0,
+              "line": 787
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 788
+            },
+            "start": {
+              "character": 0,
+              "line": 788
+            }
+          },
+          "message": "'Mukanov.qsi_two_time_normalized_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 788
+            },
+            "start": {
+              "character": 0,
+              "line": 788
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 789
+            },
+            "start": {
+              "character": 0,
+              "line": 789
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeCovariance_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 789
+            },
+            "start": {
+              "character": 0,
+              "line": 789
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 790
+            },
+            "start": {
+              "character": 0,
+              "line": 790
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoiseCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 790
+            },
+            "start": {
+              "character": 0,
+              "line": 790
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 791
+            },
+            "start": {
+              "character": 0,
+              "line": 791
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_same_time' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 791
+            },
+            "start": {
+              "character": 0,
+              "line": 791
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 792
+            },
+            "start": {
+              "character": 0,
+              "line": 792
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_cross_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 792
+            },
+            "start": {
+              "character": 0,
+              "line": 792
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 793
+            },
+            "start": {
+              "character": 0,
+              "line": 793
+            }
+          },
+          "message": "'Mukanov.matrix2RightEntryCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 793
+            },
+            "start": {
+              "character": 0,
+              "line": 793
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 794
+            },
+            "start": {
+              "character": 0,
+              "line": 794
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeKernel_exact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 794
+            },
+            "start": {
+              "character": 0,
+              "line": 794
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 795
+            },
+            "start": {
+              "character": 0,
+              "line": 795
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_exact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 795
+            },
+            "start": {
+              "character": 0,
+              "line": 795
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 796
+            },
+            "start": {
+              "character": 0,
+              "line": 796
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeKernel_slow_cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 796
+            },
+            "start": {
+              "character": 0,
+              "line": 796
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 797
+            },
+            "start": {
+              "character": 0,
+              "line": 797
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_slow_cross' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 797
+            },
+            "start": {
+              "character": 0,
+              "line": 797
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 798
+            },
+            "start": {
+              "character": 0,
+              "line": 798
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeKernel_slow_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 798
+            },
+            "start": {
+              "character": 0,
+              "line": 798
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 799
+            },
+            "start": {
+              "character": 0,
+              "line": 799
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeNoise_slow_variance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 799
+            },
+            "start": {
+              "character": 0,
+              "line": 799
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 800
+            },
+            "start": {
+              "character": 0,
+              "line": 800
+            }
+          },
+          "message": "'Mukanov.qsiSlowFieldNoise_source_formula' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 800
+            },
+            "start": {
+              "character": 0,
+              "line": 800
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 801
+            },
+            "start": {
+              "character": 0,
+              "line": 801
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 801
+            },
+            "start": {
+              "character": 0,
+              "line": 801
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 802
+            },
+            "start": {
+              "character": 0,
+              "line": 802
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeNoise_source_slow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 802
+            },
+            "start": {
+              "character": 0,
+              "line": 802
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 803
+            },
+            "start": {
+              "character": 0,
+              "line": 803
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeFieldLaw_source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 803
+            },
+            "start": {
+              "character": 0,
+              "line": 803
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 804
+            },
+            "start": {
+              "character": 0,
+              "line": 804
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeFieldLaw_source_slow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 804
+            },
+            "start": {
+              "character": 0,
+              "line": 804
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 805
+            },
+            "start": {
+              "character": 0,
+              "line": 805
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeDistance_source_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 805
+            },
+            "start": {
+              "character": 0,
+              "line": 805
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 806
+            },
+            "start": {
+              "character": 0,
+              "line": 806
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeDistance_source_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 806
+            },
+            "start": {
+              "character": 0,
+              "line": 806
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 807
+            },
+            "start": {
+              "character": 0,
+              "line": 807
+            }
+          },
+          "message": "'Mukanov.qsiOneTime_transport_finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 807
+            },
+            "start": {
+              "character": 0,
+              "line": 807
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 808
+            },
+            "start": {
+              "character": 0,
+              "line": 808
+            }
+          },
+          "message": "'Mukanov.qsiTwoTime_transport_finite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 808
+            },
+            "start": {
+              "character": 0,
+              "line": 808
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 809
+            },
+            "start": {
+              "character": 0,
+              "line": 809
+            }
+          },
+          "message": "'Mukanov.qsiOneTimeDistance_le_slowUpper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 809
+            },
+            "start": {
+              "character": 0,
+              "line": 809
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 810
+            },
+            "start": {
+              "character": 0,
+              "line": 810
+            }
+          },
+          "message": "'Mukanov.qsiTwoTimeDistance_le_average' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 810
+            },
+            "start": {
+              "character": 0,
+              "line": 810
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 811
+            },
+            "start": {
+              "character": 0,
+              "line": 811
+            }
+          },
+          "message": "'Mukanov.qsi_distances_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 811
+            },
+            "start": {
+              "character": 0,
+              "line": 811
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 812
+            },
+            "start": {
+              "character": 0,
+              "line": 812
+            }
+          },
+          "message": "'Mukanov.qsiDiscrepancyValues_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 812
+            },
+            "start": {
+              "character": 0,
+              "line": 812
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 813
+            },
+            "start": {
+              "character": 0,
+              "line": 813
+            }
+          },
+          "message": "'Mukanov.qsiDiscrepancyValues_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 813
+            },
+            "start": {
+              "character": 0,
+              "line": 813
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 814
+            },
+            "start": {
+              "character": 0,
+              "line": 814
+            }
+          },
+          "message": "'Mukanov.qsi_true_discrepancy_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 814
+            },
+            "start": {
+              "character": 0,
+              "line": 814
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 815
+            },
+            "start": {
+              "character": 0,
+              "line": 815
+            }
+          },
+          "message": "'Mukanov.qsi_source_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 815
+            },
+            "start": {
+              "character": 0,
+              "line": 815
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 816
+            },
+            "start": {
+              "character": 0,
+              "line": 816
+            }
+          },
+          "message": "'Mukanov.qsiCoherentLower_le_distance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 816
+            },
+            "start": {
+              "character": 0,
+              "line": 816
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 817
+            },
+            "start": {
+              "character": 0,
+              "line": 817
+            }
+          },
+          "message": "'Mukanov.qsi_source_accuracy_lower_from_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 817
+            },
+            "start": {
+              "character": 0,
+              "line": 817
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 818
+            },
+            "start": {
+              "character": 0,
+              "line": 818
+            }
+          },
+          "message": "'Mukanov.qsi_true_discrepancy_coherent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 818
+            },
+            "start": {
+              "character": 0,
+              "line": 818
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 819
+            },
+            "start": {
+              "character": 0,
+              "line": 819
+            }
+          },
+          "message": "'Mukanov.qsi_diffusion_real_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 819
+            },
+            "start": {
+              "character": 0,
+              "line": 819
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 820
+            },
+            "start": {
+              "character": 0,
+              "line": 820
+            }
+          },
+          "message": "'Mukanov.qsiStationaryFieldVariance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 820
+            },
+            "start": {
+              "character": 0,
+              "line": 820
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 821
+            },
+            "start": {
+              "character": 0,
+              "line": 821
+            }
+          },
+          "message": "'Mukanov.qsi_stationary_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 821
+            },
+            "start": {
+              "character": 0,
+              "line": 821
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 822
+            },
+            "start": {
+              "character": 0,
+              "line": 822
+            }
+          },
+          "message": "'Mukanov.qsi_shell_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 822
+            },
+            "start": {
+              "character": 0,
+              "line": 822
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 823
+            },
+            "start": {
+              "character": 0,
+              "line": 823
+            }
+          },
+          "message": "'Mukanov.qsiEBWitness_pos_iff_before' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 823
+            },
+            "start": {
+              "character": 0,
+              "line": 823
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 824
+            },
+            "start": {
+              "character": 0,
+              "line": 824
+            }
+          },
+          "message": "'Mukanov.qsiEBWitness_neg_iff_after' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 824
+            },
+            "start": {
+              "character": 0,
+              "line": 824
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 825
+            },
+            "start": {
+              "character": 0,
+              "line": 825
+            }
+          },
+          "message": "'Mukanov.qsi_fixed_reverse_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 825
+            },
+            "start": {
+              "character": 0,
+              "line": 825
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 826
+            },
+            "start": {
+              "character": 0,
+              "line": 826
+            }
+          },
+          "message": "'Mukanov.qsi_review_fixed_time_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 826
+            },
+            "start": {
+              "character": 0,
+              "line": 826
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 827
+            },
+            "start": {
+              "character": 0,
+              "line": 827
+            }
+          },
+          "message": "'Mukanov.qsiSlowUpper_sup_eq_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 827
+            },
+            "start": {
+              "character": 0,
+              "line": 827
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 828
+            },
+            "start": {
+              "character": 0,
+              "line": 828
+            }
+          },
+          "message": "'Mukanov.qsi_true_discrepancy_le_source_sup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 828
+            },
+            "start": {
+              "character": 0,
+              "line": 828
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 829
+            },
+            "start": {
+              "character": 0,
+              "line": 829
+            }
+          },
+          "message": "'Mukanov.PaperSpecV18.actualBivariateTransport_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 829
+            },
+            "start": {
+              "character": 0,
+              "line": 829
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 830
+            },
+            "start": {
+              "character": 0,
+              "line": 830
+            }
+          },
+          "message": "'Mukanov.PaperSpecV18.actualSourceAccuracy_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 830
+            },
+            "start": {
+              "character": 0,
+              "line": 830
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 831
+            },
+            "start": {
+              "character": 0,
+              "line": 831
+            }
+          },
+          "message": "'Mukanov.PaperSpecV18.actualCoherentReverseCertificate_checked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 831
+            },
+            "start": {
+              "character": 0,
+              "line": 831
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 832
+            },
+            "start": {
+              "character": 0,
+              "line": 832
+            }
+          },
+          "message": "'Mukanov.PaperSpecV18.conditionalReviewOrdering_checked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 832
+            },
+            "start": {
+              "character": 0,
+              "line": 832
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 5,
+              "line": 833
+            },
+            "start": {
+              "character": 0,
+              "line": 833
+            }
+          },
+          "message": "AXIOM_AUDIT_END\n",
+          "range": {
+            "end": {
+              "character": 5,
+              "line": 833
+            },
+            "start": {
+              "character": 0,
+              "line": 833
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ],
+      "uri": "file:///private/tmp/Inflation-qsi-v18-20260920-XW00op/Mukanov/QSI/StochasticAccuracy.lean",
+      "version": 4
+    }
+  },
+  "progress": {
+    "file:///private/tmp/Inflation-qsi-v18-20260920-XW00op/Mukanov/QSI/StochasticAccuracy.lean": {
+      "processing": [],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-qsi-v18-20260920-XW00op/Mukanov/QSI/StochasticAccuracy.lean",
+        "version": 4
+      }
+    }
+  }
+}

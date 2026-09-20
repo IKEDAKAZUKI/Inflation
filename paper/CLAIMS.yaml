@@ -98,8 +98,9 @@
     {
       "id": "prose:qsi_wasserstein_synchronous_coupling",
       "category": "PROSE_MATHEMATICAL",
-      "status": "PENDING",
-      "target": null
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.actualBivariateTransport_checked",
+      "scope": "Actual shared-noise Gaussian laws have proved PSD covariances and source cross terms. Genuine all-coupling W2 is bounded for every admissible Gaussian input and u<=v, including equality; the slow protocol is the implemented reduction."
     },
     {
       "id": "numerical:persistent_uv_rate",
@@ -279,16 +280,16 @@
     {
       "id": "prop:qsi_slow_bound",
       "category": "PROPOSITION",
-      "status": "PENDING",
-      "target": "Mukanov.qsiActualSlowUpperSq_eq",
-      "scope": "The actual deterministic response/noise numerator is identified and endpoint bounds hold. The source genuine joint-law synchronous-coupling transport theorem is still pending."
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_true_discrepancy_le_source_sup",
+      "scope": "Actual exact/slow one- and two-time laws, source cross covariance, microscopic CP, physical stationary normalization, full Gaussian input supremum and the continuous-window endpoint supremum are connected. This does not assert a Bures closed form or numerically certified Hankel inputs."
     },
     {
       "id": "cor:qsi_accuracy_time",
       "category": "COROLLARY",
-      "status": "ALGEBRAIC_CORE",
-      "target": "Mukanov.qsiSlowClock_interior",
-      "scope": "The source infimum clock, infinity, zero and interior log-crossing results are proved for the continuous upper function. Its full QSI joint-law accuracy interpretation and all benchmark enclosures remain open."
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.actualSourceAccuracy_checked",
+      "scope": "The infimum-defined upper-certified ENNReal clock now has its actual probability-law interpretation. Existing empty/zero/interior logarithmic cases are retained. Benchmark enclosures and operator EB are separate."
     },
     {
       "id": "prop:qsi_opposite_orderings",
@@ -743,15 +744,15 @@
       "id": "prose:qsi_coherent_input_and_mean",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.qsi_coherent_gaussian_mean_lower",
-      "scope": "A source-admissible coherent vector has the exact budget and common stacked maximizing direction. Its actual response means give a Gaussian lower bound for any nonnegative marginal variances; the full joint QSI covariance construction remains separate."
+      "target": "Mukanov.qsi_one_time_coherent_lower",
+      "scope": "The admissible coherent probe supplies a genuine mean lower bound for the constructed exact/slow source marginals, not unspecified variance data. A fixed-time true failure excludes earlier upper-certified suffixes."
     },
     {
       "id": "prose:qsi_actual_slow_noise_coefficients",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.qsiActualSlowUpperSq_eq",
-      "scope": "Exact deterministic response and shared-noise kernels yield the source scalar upper numerator and coefficients. Its interpretation as the cost of a constructed probability coupling remains open."
+      "scope": "The deterministic coefficients are retained and now connected through OneTimeGaussian, TwoTimeGaussian and StochasticAccuracy to actual Gaussian coupling costs and source accuracy."
     },
     {
       "id": "prose:qsi_extended_clock_interior",
@@ -772,7 +773,49 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.wasserstein2Sq_synchronous_upper",
-      "scope": "Two measurable maps of one probability space construct a coupling with proved marginals and cost equal to the expected squared difference. The physical joint QSI Gaussian law and identification of its cost with the source upper bound remain separate."
+      "scope": "General measurable common-sample coupling; the new QSI law construction instantiates it with PSD shared-noise Gram covariances and retains cross-time correlations."
+    },
+    {
+      "id": "prose:qsi_joint_gaussian_cross_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiTwoTimeFieldLaw_source_exact",
+      "scope": "The exact source bivariate law is identified with response*C*response^T plus the exact source noise matrix, including mu*(Y(u)*X(v-u)^T)[0,0]. Exact and slow protocol marginals share a proved PSD four-coordinate Gaussian law."
+    },
+    {
+      "id": "prose:qsi_slow_gaussian_source_law",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiTwoTimeFieldLaw_source_slow",
+      "scope": "The slow source bivariate covariance, including its off-diagonal noise term, is derived from the actual projected noise integral. Leading/matched protocols are not asserted by this target."
+    },
+    {
+      "id": "prose:qsi_joint_projection_singular",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.multivariateGaussian_map_select",
+      "scope": "Coordinate projections of a PSD Gaussian law have their actual source covariance, also for repeated selections and singular covariance matrices."
+    },
+    {
+      "id": "prose:qsi_actual_continuous_window_supremum",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_true_discrepancy_le_source_sup",
+      "scope": "The supremum over all source energy inputs and all N<=u<=v<=M is at most the original continuous upper supremum. The latter equals the exact endpoint expression."
+    },
+    {
+      "id": "prose:qsi_actual_coherent_reverse_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.actualCoherentReverseCertificate_checked",
+      "scope": "An actual coherent mean lower witness and the actual Gaussian threshold sign locate the infimum-defined accuracy clock. This is a general implication; no fixed benchmark witness is supplied."
+    },
+    {
+      "id": "prose:qsi_fixed_rational_certificate_composition",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.conditionalReviewOrdering_checked",
+      "scope": "Conditional proof: the four explicit rational enclosure obligations, decreasing coefficient condition and microscopic CP imply Nacc(1)<=0.1<T_G<0.3<=Nacc(10). QSIReviewFixedTimeBounds has no constructed instance, and no numerical claim is closed."
     }
   ]
 }

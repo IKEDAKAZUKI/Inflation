@@ -6,6 +6,7 @@ import argparse, datetime, hashlib, json, subprocess, time
 def source_inventory() -> dict[str,str]:
     paths=set(Path("Mukanov").rglob("*.lean")) | set(Path("scripts").glob("*.py")) | set(Path(".github/workflows").glob("*.yml"))
     paths |= {Path(s) for s in ["Mukanov.lean","Main.lean","AxiomAudit.lean","lakefile.toml","lake-manifest.json","lean-toolchain","paper/MANUSCRIPT_SHA256","paper/REFERENCES_SHA256","paper/AXIOM_TARGETS.json","paper/CLAIMS.yaml","paper/REVIEW_V16_ACCEPTANCE.json","paper/manuscript/main.tex","paper/manuscript/references.bib","paper/SOURCE_VERSIONS.json","paper/versions/drive-20260910-manuscript.tex","COVERAGE.md","FORMALIZATION_STATUS.md","CHANGELOG.md","README.md"]}
+    paths |= set(Path("paper").glob("REVIEW_V*_ACCEPTANCE.json")) | set(Path("paper").glob("REVIEW_V*_RESPONSE.md"))
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 def main() -> None:
@@ -18,6 +19,7 @@ def main() -> None:
            ("claim-guard-tests",["python3","scripts/test_claim_guards.py"]),
            ("coverage",["python3","scripts/check_coverage.py"]),
            ("source-versions",["python3","scripts/check_source_versions.py"]),
+           ("source-version-guard-tests",["python3","scripts/test_source_version_guards.py"]),
            ("claims",["python3","scripts/check_claims.py"]),
            ("build",["lake","build"]),
            ("prepare-audit",["python3","scripts/prepare_release_audit.py"]),

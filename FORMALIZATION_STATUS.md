@@ -15,6 +15,43 @@ It was fetched again for review v15 and its bytes match the preserved version.
 of mathematical equivalence between versions. The canonical equation registry
 retains all 179 equation labels.
 
+## Review v18: actual joint probabilities and source accuracy
+
+The current probability layer is stronger than the historical review-v16 scope
+below. Eight modules (`JointGaussian`, `InputEnergy`, `GaussianProjections`,
+`FiniteNoiseGram`, `OneTimeGaussian`, `TwoTimeGaussian`, `JointLawCovariances`,
+`StochasticAccuracy`) connect the actual QSI exponential and noise integral to
+actual Gaussian probability measures. Exact and slow bivariate marginals have
+the source cross covariance. PSD is proved before applying mathlib's covariance
+realization theorem; positive definiteness and distinct observation times are
+not required. The Gaussian real laws are genuine one-time marginals.
+
+`qsi_true_discrepancy_le_source_sup` proves the source worst-input/continuous-time
+inequality, optimizing over the whole Gaussian energy set, not a finite probe
+list. `qsiSlowUpper_sup_eq_endpoint` identifies the continuous upper supremum
+exactly. `qsi_stationary_accuracy_from_endpoints` proves genuine source accuracy
+and bounds the original ENNReal certified clock using microscopic CP and actual
+stationary normalization; `qsi_shell_accuracy_from_endpoints` supplies microscopic
+CP from the normalized complex-mode Wronskian bridge. No abstract upper-bound
+assumption replaces the probability theorem.
+
+`qsi_source_accuracy_lower_from_coherent` uses an actual admissible source probe
+and a genuine Wasserstein mean lower bound. `qsi_review_fixed_time_orderings`
+then composes the four explicit rational enclosure obligations at 1/10 and 3/10.
+It is conditional on `QSIReviewFixedTimeBounds`. That structure is NOT asserted
+to be inhabited for the manuscript Hankel benchmark. No threshold root is
+numerically evaluated, and no four diagnostic decimals are labeled certified.
+The Gaussian threshold is still T_G, not an all-reference bosonic EB time.
+
+The slow protocol's probability/upper-bound bridge is now derived. The general
+leading/matched SDE path-space construction, Bures closed-form equality, concrete
+Hankel normalization and four numerical intervals, nonempty source-parameter
+open regions, all-reference normal-channel/TMSV semantics, original L1/AC UV
+and remaining finite-turn obligations are not closed by this release.
+The fifteen current review scopes are in `paper/REVIEW_V18_ACCEPTANCE.json`.
+Kernel-build and axiom-audit evidence is fingerprinted by the release verifier;
+no build count or equation count is interpreted as a completion percentage.
+
 ## Concrete constant-turn MS and independent BD data
 
 The interaction kernel, conditional oscillatory primitive, remainder bounds and
@@ -80,9 +117,9 @@ without taking diffusion positivity or finite-time CP as premises.
 These are Gaussian matrix criteria. Actual normal channels on bosonic Hilbert
 space and separability for arbitrary reference systems are not supplied by them.
 
-## Review v16: QSI response, genuine coupling lower bounds and certified clocks
+## Retained review v16 foundation (historical scope at that release)
 
-This release addresses the attached review-v12 package without changing either
+Review v16 addressed the review-v12 package without changing either
 manuscript. It adds seven production modules; the model and probability statements
 below have deliberately different scopes.
 
@@ -171,3 +208,8 @@ preserved. The source-version check is part of the existing manuscript-audit pro
 Three regression tests reject missing or changed source provenance and confirm
 the successful path. The hosted workflow itself is preserved byte-for-byte;
 the connection does not grant workflow-file write permission.
+
+The review-v16 remaining-work lists above are historical wherever they discuss
+the physical slow-protocol joint law and its genuine upper-bound bridge; those
+two items are superseded by the current review-v18 section and acceptance file.
+Other remaining obligations are unchanged.

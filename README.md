@@ -3,24 +3,33 @@
 Lean 4 formalization of the Mukhanov–Sasaki / Gaussian-channel manuscript.
 This repository is still an in-progress formalization of the full paper.
 
-## Review v16: QSI deterministic/probability bridges
+## Review v18: actual QSI joint laws and source accuracy
 
-Seven new modules derive the actual slow response error, the fast-only shared-noise
-integral, and the finite-time two-scalar noise determinant. Genuine probability
-couplings define an ENNReal squared Wasserstein cost, with a proved mean lower
-bound and finiteness before conversion to Real. A synchronous coupling is also
-constructed from two measurable maps of the same probability space, proving
-the genuine transport upper bound by their expected squared difference. The coherent probe satisfies the
-source uncertainty and exact energy constraint and maximizes every finite stacked
-response in one common direction. The certified accuracy clock retains the source
-infimum, infinity convention, endpoint cases and logarithmic interior crossing.
+Eight probability/accuracy modules and independent source-facing specifications
+extend the review-v16 base. The exact and slow one- and two-time Gaussian laws
+are constructed from a positive shared-noise Gram covariance. Their source
+cross-time covariances are proved, rather than discarded or assumed. Singular
+covariances and coincident observation times remain in scope.
 
-Full-paper formalization is **not complete**. In particular, the physical joint
-QSI Gaussian law and its synchronous transport upper bound, actual Hankel
-normalization/enclosures, the four benchmark interval certificates, and operator
-EB semantics are not supplied by these results. Consult the explicit scopes in
-`FORMALIZATION_STATUS.md` and all fifteen review items in
-`paper/REVIEW_V16_ACCEPTANCE.json`.
+The genuine infimum-over-all-couplings Wasserstein distance now controls the
+whole Gaussian energy input class and every real observation pair in a suffix
+window. Its upper supremum equals the source endpoint expression. Microscopic
+quantum positivity derives diffusion PSD and strictly positive stationary
+normalization. Actual coherent mean witnesses exclude earlier certified clocks.
+
+The four rational fixed-time enclosure obligations have a proved **conditional**
+composition theorem. They are **not certified numerical data**: no instance of
+`QSIReviewFixedTimeBounds` for the actual Hankel benchmark is supplied.
+Full-paper formalization is **not complete**. Actual Hankel normalization and
+intervals, Bures equality, all-reference operator EB/TMSV semantics, original
+locally-L1/AC UV generality and the remaining finite-turn claims stay open.
+See `FORMALIZATION_STATUS.md`, `paper/REVIEW_V18_ACCEPTANCE.json`, and the
+fingerprinted local preflight evidence under `verification/review-v18-release/`.
+The full library and complete manifest are independently checked by the hosted
+exact-head CI; a local preflight record is not a substitute for that result.
+
+The existing hosted workflow is unchanged. Ordinary batched pushes do not start
+Actions; a single exact-head verification can be requested after local checks.
 
 ## Preserved review v15: global MS/BD flow and normalized shell diffusion
 

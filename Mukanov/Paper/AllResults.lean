@@ -55,6 +55,7 @@ import Mukanov.QSI.Ordering
 import Mukanov.QSI.OrderingTopology
 import Mukanov.Paper.ResponseMemory
 import Mukanov.Paper.Spec
+import Mukanov.Paper.ReviewV18Spec
 
 namespace Mukanov
 structure AllModulesCompile : Prop where

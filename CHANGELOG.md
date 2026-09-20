@@ -1,3 +1,17 @@
+## Review v18 — 2026-09-20
+
+- Integrate the prior local joint-law candidates after kernel checking, including
+  the exact and slow source cross covariances and repeated-coordinate projections.
+- Connect genuine one/two-time transport costs to the full-input continuous-window
+  discrepancy, exact upper supremum and original ENNReal certified clock.
+- Derive real diffusion PSD and positive stationary normalization from microscopic
+  CP; connect the probability certificate to normalized complex shell amplitudes.
+- Prove true coherent failure excludes earlier suffixes; compose the four rational
+  fixed-time obligations without treating them as inhabited numerical certificates.
+- Add independent source specifications and all new public results to the axiom
+  manifest. Preserve both manuscript versions, established MS/BD results and CI.
+- Keep numerical, Hankel, operator-semantic and full-paper completion flags false.
+
 ## Review v16 — 2026-09-20
 
 - Derive actual slow response and noise errors from the pinned QSI exponential

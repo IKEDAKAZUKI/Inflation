@@ -90,9 +90,9 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_semigroup_matrices` | DERIVED | QSI/NoiseComposition |
 | `eq:qsi_response_determinant` | DERIVED | QSI/ResponseDeterminant |
 | `eq:qsi_gaussian_energy_set` | DEFINED | QSI/CoherentProbe (QSIInputAdmissible; constructive coherent instance proved) |
-| `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowNoise (actual deterministic coefficients; genuine transport interpretation separate) |
-| `eq:qsi_slow_endpoint_max` | DERIVED | QSI/SlowBound |
-| `eq:qsi_true_vs_upper_main` | PENDING |  |
+| `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowNoise; QSI/StochasticAccuracy (actual dynamics and genuine source transport) |
+| `eq:qsi_slow_endpoint_max` | DERIVED | QSI/StochasticAccuracy.qsiSlowUpper_sup_eq_endpoint (exact continuous supremum) |
+| `eq:qsi_true_vs_upper_main` | DERIVED | QSI/StochasticAccuracy.qsi_true_discrepancy_le_source_sup |
 | `eq:qsi_slow_accuracy_time_main` | DERIVED | QSI/AccuracyClock (exact infimum-defined interior clock) |
 | `eq:qsi_light_hierarchy` | PENDING |  |
 | `eq:qsi_reverse_ordering` | PENDING |  |
@@ -163,22 +163,22 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_scalar_reduction` | PENDING |  |
 | `eq:qsi_protocols` | PENDING |  |
 | `eq:qsi_response_difference` | DERIVED | QSI/SlowResponse (actual fast-only response) |
-| `eq:qsi_two_time_response_matrices` | PENDING |  |
-| `eq:qsi_exact_two_time` | PENDING |  |
-| `eq:qsi_reduced_two_time` | PENDING |  |
-| `eq:qsi_bivariate_laws` | PENDING |  |
-| `eq:qsi_normalized_distances` | PENDING |  |
-| `eq:qsi_true_discrepancy` | PENDING |  |
+| `eq:qsi_two_time_response_matrices` | ALGEBRAIC_CORE | QSI/TwoTimeGaussian (exact and slow source responses; other protocols separate) |
+| `eq:qsi_exact_two_time` | DERIVED | QSI/JointLawCovariances.qsiTwoTimeNoise_source_exact |
+| `eq:qsi_reduced_two_time` | ALGEBRAIC_CORE | QSI/JointLawCovariances.qsiTwoTimeNoise_source_slow (slow protocol; leading/matched separate) |
+| `eq:qsi_bivariate_laws` | ALGEBRAIC_CORE | QSI/JointLawCovariances (actual PSD exact/slow laws, source cross terms; other protocols separate) |
+| `eq:qsi_normalized_distances` | DEFINED | QSI/StochasticAccuracy (actual finite W2; both source normalization identities proved for slow comparison) |
+| `eq:qsi_true_discrepancy` | DEFINED | QSI/StochasticAccuracy.qsiTrueDiscrepancy (all source inputs and times; slow protocol) |
 | `eq:qsi_bivariate_wasserstein` | PENDING |  |
 | `eq:qsi_coupling_error` | PENDING |  |
-| `eq:qsi_w2_certificate` | PENDING |  |
-| `eq:qsi_one_time_upper` | PENDING |  |
-| `eq:qsi_u2_reduction` | PENDING |  |
-| `eq:qsi_generic_upper_discrepancy` | PENDING |  |
+| `eq:qsi_w2_certificate` | ALGEBRAIC_CORE | QSI/TwoTimeGaussian (genuine slow-law row-sum bound; general protocol spectral-norm statement separate) |
+| `eq:qsi_one_time_upper` | ALGEBRAIC_CORE | QSI/OneTimeGaussian (actual slow source coupling and normalization) |
+| `eq:qsi_u2_reduction` | ALGEBRAIC_CORE | QSI/StochasticAccuracy.qsiTwoTimeDistance_le_average (slow protocol, singular times included) |
+| `eq:qsi_generic_upper_discrepancy` | DEFINED | QSI/AccuracyClock; QSI/StochasticAccuracy (source continuous supremum, exact slow endpoint value) |
 | `eq:qsi_accuracy_time_definition` | DERIVED | QSI/AccuracyClock (ENNReal infimum; suffix-supremum equivalence) |
 | `eq:qsi_fast_left` | PENDING |  |
-| `eq:qsi_fast_error` | DERIVED | QSI/SlowResponse; QSI/SlowNoise (actual response and shared-noise integral; probability coupling separate) |
-| `eq:qsi_slow_coefficients` | ALGEBRAIC_CORE | QSI/SlowNoise (actual deterministic coefficients; probability interpretation separate) |
+| `eq:qsi_fast_error` | DERIVED | QSI/SlowResponse; QSI/SlowNoise; QSI/OneTimeGaussian (actual dynamics and joint-law coupling) |
+| `eq:qsi_slow_coefficients` | DERIVED | QSI/SlowNoise; QSI/StochasticAccuracy (physical stationary normalization and actual source accuracy) |
 | `eq:qsi_coherent_probe` | DERIVED | QSI/CoherentProbe (source admissibility, energy and common stacked maximizer) |
 | `eq:qsi_squeezed_probes` | PENDING |  |
 | `eq:qsi_probe_rotation` | PENDING |  |
