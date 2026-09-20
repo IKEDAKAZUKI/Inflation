@@ -147,13 +147,15 @@
       "id": "prose:qsi_reduction_first_region_open",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.reductionFirst_region_open"
+      "target": "Mukanov.reductionFirst_region_open",
+      "scope": "Generic function-level topology under the displayed continuity assumptions; no physical benchmark, coefficient continuity or nonempty physical region is certified by this target."
     },
     {
       "id": "prose:qsi_eb_first_region_open",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.ebFirst_region_open"
+      "target": "Mukanov.ebFirst_region_open",
+      "scope": "Generic function-level topology under the displayed continuity assumptions; no physical benchmark, coefficient continuity or nonempty physical region is certified by this target."
     },
     {
       "id": "prose:qsi_ordering_regions_nonempty",
@@ -278,13 +280,15 @@
       "id": "prop:qsi_slow_bound",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.qsiActualSlowUpperSq_eq",
+      "scope": "The actual deterministic response/noise numerator is identified and endpoint bounds hold. The source genuine joint-law synchronous-coupling transport theorem is still pending."
     },
     {
       "id": "cor:qsi_accuracy_time",
       "category": "COROLLARY",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiSlowClock_interior",
+      "scope": "The source infimum clock, infinity, zero and interior log-crossing results are proved for the continuous upper function. Its full QSI joint-law accuracy interpretation and all benchmark enclosures remain open."
     },
     {
       "id": "prop:qsi_opposite_orderings",
@@ -713,6 +717,62 @@
       "status": "ALGEBRAIC_CORE",
       "target": "Mukanov.PaperSpecV15.shellQSI_checked",
       "scope": "Explicit complex mode amplitudes and their normalized Wronskian derive diffusion determinant, finite-time matrix CP, stationary uncertainty, unique Gaussian onset and exact persistence interval. Actual Hankel-function Wronskian is still an input obligation."
+    },
+    {
+      "id": "prose:qsi_actual_slow_response",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_slow_response_error_exact",
+      "scope": "Actual matrix exponential, Hamiltonian scale and slow projection yield the fast-only response. The common stacked maximizing direction is separately audited."
+    },
+    {
+      "id": "prose:qsi_actual_finite_noise_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiNoise_det_two_scalar",
+      "scope": "The finite-time two-scalar determinant is derived from the actual Bochner noise integral for arbitrary symmetric diffusion in the light-mass regime."
+    },
+    {
+      "id": "prose:qsi_genuine_wasserstein_mean_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_toReal_mean_lower",
+      "scope": "All genuine couplings define the extended squared transport cost; second moments and a product coupling establish finiteness before conversion to Real. This is not the full Bures formula."
+    },
+    {
+      "id": "prose:qsi_coherent_input_and_mean",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_coherent_gaussian_mean_lower",
+      "scope": "A source-admissible coherent vector has the exact budget and common stacked maximizing direction. Its actual response means give a Gaussian lower bound for any nonnegative marginal variances; the full joint QSI covariance construction remains separate."
+    },
+    {
+      "id": "prose:qsi_actual_slow_noise_coefficients",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiActualSlowUpperSq_eq",
+      "scope": "Exact deterministic response and shared-noise kernels yield the source scalar upper numerator and coefficients. Its interpretation as the cost of a constructed probability coupling remains open."
+    },
+    {
+      "id": "prose:qsi_extended_clock_interior",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiSlowClock_interior",
+      "scope": "The interior logarithmic formula equals the infimum-defined extended upper-certified clock. Empty and zero-clock cases are independently audited. This is not the optimal true-error clock."
+    },
+    {
+      "id": "prose:qsi_stationary_field_normalization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiStationaryFieldVariance_limit",
+      "scope": "The normalization is the actual limit of mu*Y_QQ, retaining the source factor mu."
+    },
+    {
+      "id": "prose:genuine_synchronous_probability_coupling",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_synchronous_upper",
+      "scope": "Two measurable maps of one probability space construct a coupling with proved marginals and cost equal to the expected squared difference. The physical joint QSI Gaussian law and identification of its cost with the source upper bound remain separate."
     }
   ]
 }

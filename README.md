@@ -3,7 +3,26 @@
 Lean 4 formalization of the Mukhanov–Sasaki / Gaussian-channel manuscript.
 This repository is still an in-progress formalization of the full paper.
 
-## Review v15: global MS/BD flow and normalized shell diffusion
+## Review v16: QSI deterministic/probability bridges
+
+Seven new modules derive the actual slow response error, the fast-only shared-noise
+integral, and the finite-time two-scalar noise determinant. Genuine probability
+couplings define an ENNReal squared Wasserstein cost, with a proved mean lower
+bound and finiteness before conversion to Real. A synchronous coupling is also
+constructed from two measurable maps of the same probability space, proving
+the genuine transport upper bound by their expected squared difference. The coherent probe satisfies the
+source uncertainty and exact energy constraint and maximizes every finite stacked
+response in one common direction. The certified accuracy clock retains the source
+infimum, infinity convention, endpoint cases and logarithmic interior crossing.
+
+Full-paper formalization is **not complete**. In particular, the physical joint
+QSI Gaussian law and its synchronous transport upper bound, actual Hankel
+normalization/enclosures, the four benchmark interval certificates, and operator
+EB semantics are not supplied by these results. Consult the explicit scopes in
+`FORMALIZATION_STATUS.md` and all fifteen review items in
+`paper/REVIEW_V16_ACCEPTANCE.json`.
+
+## Preserved review v15: global MS/BD flow and normalized shell diffusion
 
 One fundamental matrix now exists on the entire positive half-line, rather
 than being chosen separately for each final scale. The independently specified
@@ -20,8 +39,9 @@ uniqueness/time-set proofs existed at the base revision but were omitted from
 the fixed axiom manifest; review v15 adds their explicit audit coverage.
 
 This does not prove the Hankel special-function Wronskian, normal bosonic-channel
-semantics, arbitrary-reference separability, joint Gaussian laws, genuine
-Wasserstein couplings or the numerical/figure claims. Original coefficient
+semantics, arbitrary-reference separability, joint QSI Gaussian laws or the
+numerical/figure claims. Review v16 adds genuine coupling lower bounds, not the
+complete QSI synchronous-coupling construction. Original coefficient
 generality and compact-parameter uniformity remain distinct obligations.
 Read `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for scope.
 The review-v10 text drafts remain historical and are not counted as proofs.

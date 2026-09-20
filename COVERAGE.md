@@ -89,11 +89,11 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_eb_time` | ALGEBRAIC_CORE | Paper/ConcreteCompletion (exact Gaussian-matrix time set; operator EB separate) |
 | `eq:qsi_semigroup_matrices` | DERIVED | QSI/NoiseComposition |
 | `eq:qsi_response_determinant` | DERIVED | QSI/ResponseDeterminant |
-| `eq:qsi_gaussian_energy_set` | PENDING |  |
-| `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowBound |
+| `eq:qsi_gaussian_energy_set` | DEFINED | QSI/CoherentProbe (QSIInputAdmissible; constructive coherent instance proved) |
+| `eq:qsi_slow_single_exponential` | DERIVED | QSI/SlowNoise (actual deterministic coefficients; genuine transport interpretation separate) |
 | `eq:qsi_slow_endpoint_max` | DERIVED | QSI/SlowBound |
 | `eq:qsi_true_vs_upper_main` | PENDING |  |
-| `eq:qsi_slow_accuracy_time_main` | DERIVED | QSI/SlowBound |
+| `eq:qsi_slow_accuracy_time_main` | DERIVED | QSI/AccuracyClock (exact infimum-defined interior clock) |
 | `eq:qsi_light_hierarchy` | PENDING |  |
 | `eq:qsi_reverse_ordering` | PENDING |  |
 | `eq:response_memory_path` | DERIVED | Paper/ResponseMemory |
@@ -158,11 +158,11 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_patch_hamiltonian` | PENDING |  |
 | `eq:qsi_conditioned_diffusion` | ALGEBRAIC_CORE | QSI/ShellDiffusion (amplitude/Wronskian bridge; Hankel identity pending) |
 | `eq:qsi_channel_cp_integral` | ALGEBRAIC_CORE | QSI/NoiseCP |
-| `eq:qsi_stationary_variance` | PENDING |  |
-| `eq:qsi_exact_response` | PENDING |  |
+| `eq:qsi_stationary_variance` | DERIVED | QSI/SlowNoise (actual mu*Y_QQ limit) |
+| `eq:qsi_exact_response` | DERIVED | QSI/SlowResponse (actual exp(A t) and Hamiltonian scale) |
 | `eq:qsi_scalar_reduction` | PENDING |  |
 | `eq:qsi_protocols` | PENDING |  |
-| `eq:qsi_response_difference` | PENDING |  |
+| `eq:qsi_response_difference` | DERIVED | QSI/SlowResponse (actual fast-only response) |
 | `eq:qsi_two_time_response_matrices` | PENDING |  |
 | `eq:qsi_exact_two_time` | PENDING |  |
 | `eq:qsi_reduced_two_time` | PENDING |  |
@@ -175,11 +175,11 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_one_time_upper` | PENDING |  |
 | `eq:qsi_u2_reduction` | PENDING |  |
 | `eq:qsi_generic_upper_discrepancy` | PENDING |  |
-| `eq:qsi_accuracy_time_definition` | PENDING |  |
+| `eq:qsi_accuracy_time_definition` | DERIVED | QSI/AccuracyClock (ENNReal infimum; suffix-supremum equivalence) |
 | `eq:qsi_fast_left` | PENDING |  |
-| `eq:qsi_fast_error` | PENDING |  |
-| `eq:qsi_slow_coefficients` | PENDING |  |
-| `eq:qsi_coherent_probe` | PENDING |  |
+| `eq:qsi_fast_error` | DERIVED | QSI/SlowResponse; QSI/SlowNoise (actual response and shared-noise integral; probability coupling separate) |
+| `eq:qsi_slow_coefficients` | ALGEBRAIC_CORE | QSI/SlowNoise (actual deterministic coefficients; probability interpretation separate) |
+| `eq:qsi_coherent_probe` | DERIVED | QSI/CoherentProbe (source admissibility, energy and common stacked maximizer) |
 | `eq:qsi_squeezed_probes` | PENDING |  |
 | `eq:qsi_probe_rotation` | PENDING |  |
 | `eq:qsi_mtime_proof` | PENDING |  |
@@ -241,3 +241,13 @@ are explicitly audited. `PaperSpecV15.shellQSI_checked` derives diffusion CP fro
 complex amplitudes and their normalized Wronskian, then connects it to actual
 dynamics. Hankel normalization and operator/probability semantics remain separate.
 Historical notes above describe earlier releases, not the current completion boundary.
+
+## Review-v16 QSI scope
+
+Actual deterministic response/noise formulas, the finite-time noise determinant,
+coherent admissibility and genuine coupling mean lower bounds are derived.
+The ENNReal upper-certified clock agrees with its suffix-supremum definition
+and satisfies the proved zero/interior cases. Physical joint QSI Gaussian
+laws, their synchronous upper transport bound, Hankel enclosures, the four
+numerical witnesses and operator-level EB are not closed. See
+`paper/REVIEW_V16_ACCEPTANCE.json`; none of the source numerical claims is removed.

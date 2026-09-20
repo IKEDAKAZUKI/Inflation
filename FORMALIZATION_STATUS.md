@@ -80,13 +80,76 @@ without taking diffusion positivity or finite-time CP as premises.
 These are Gaussian matrix criteria. Actual normal channels on bosonic Hilbert
 space and separability for arbitrary reference systems are not supplied by them.
 
+## Review v16: QSI response, genuine coupling lower bounds and certified clocks
+
+This release addresses the attached review-v12 package without changing either
+manuscript. It adds seven production modules; the model and probability statements
+below have deliberately different scopes.
+
+`QSI/SlowResponse` derives the Hamiltonian-normalized response from the existing
+matrix exponential and its proved diagonalization. The exact-minus-slow row is
+`exp(lambda_f*t) * (lambda_s,-mu)/g`. The normalized fast row is a left eigenvector
+of `[[0,mu],[-mu,-3]]`, not of the unscaled physical drift. No second definition
+of the existing spectral gap or eigenbasis is introduced.
+
+`QSI/NoiseDeterminant` changes basis in the actual Bochner noise integral, evaluates
+each exponential integral, and derives the full finite-time two-scalar formula
+for `det(qsiNoise)`. The transformed covariance or its integral identity is not a
+hypothesis. The formula holds for every symmetric diffusion parametrized by
+`a,b,c` and every real time in the open light-mass regime. Positivity and the
+Hankel normalization remain separate from this analytic identity.
+
+`QSI/WassersteinCoupling` defines the extended squared transport cost as the
+infimum over all actual probability couplings with the required marginal maps.
+It proves finite marginal second moments imply finite cost in every coupling;
+the independent product gives nonempty finite-cost coupling data. The mean lower
+bound is proved before passing from ENNReal to Real, and specializes to actual
+mathlib multivariate Gaussian measures. No Gaussian/Bures expression defines
+this transport cost, and singular covariance matrices are not excluded.
+
+`QSI/SynchronousCoupling` constructs an actual joint pushforward measure of two
+random variables on the same probability space, proves both marginal maps and
+its L2 cost, and derives a genuine transport upper bound. This general coupling
+construction does not by itself construct the physical QSI joint Gaussian law.
+The Gaussian mean-only results do not assert a prescribed covariance for a
+non-PSD matrix; the covariance-realization condition remains indispensable.
+
+`QSI/CoherentProbe` uses EuclideanSpace, proves the vacuum uncertainty relation
+and the exact energy budget, and constructs a member of the source input set.
+The stacked actual errors are rank one. Cauchy--Schwarz proves one common
+maximizing direction for every finite set of observation times, including
+repeated times. Actual QSI coherent means give the Gaussian transport mean lower
+bound for arbitrary nonnegative marginal variances. Identifying those variances
+and constructing the physical joint stochastic law are still separate steps.
+
+`QSI/SlowNoise` starts with the actual exact/reduced response kernels for the same
+noise increment. It derives the fast-only noise-difference integral and identifies
+the deterministic upper-certificate numerator with `slowUpperSq`, using the source
+coefficients. This is not yet the proof that a constructed QSI joint coupling has
+that numerator as its cost. V is an explicit normalization; its source value
+remains `mu * Sigma_infinity[0,0]`.
+
+`QSI/AccuracyClock` defines the certified clock with values in ENNReal and proves
+its equivalence with the source suffix-supremum condition. The empty-set value is
+infinity. The zero-clock and interior logarithmic-clock statements concern this
+infimum, not merely substitution into an exponential. Endpoint inclusion is
+retained. A true-error lower witness excludes earlier candidates only together
+with a true-error-to-upper-bound inequality. Generic strict finite-time regions
+are open without an assumption of continuity of a hitting time.
+
+The review's four rational-time numerical inequalities are not certified by this
+release. Neither opposite physical ordering nor nonempty physical open regions
+are promoted to closed claims. The full Bures formula, quoted numerical values,
+actual Hankel enclosures, all-reference operator EB and finite-turn obligations
+are retained. See `paper/REVIEW_V16_ACCEPTANCE.json` for all fifteen review items.
+
 ## Remaining paper-wide obligations
 
 The outstanding layers remain explicit in `paper/CLAIMS.yaml` and `COVERAGE.md`:
 actual bosonic states, POVMs, normal channels and all-reference EB semantics;
-trace-norm/log-negativity bridges; microscopic Hankel normalization; joint Gaussian
-probability laws, genuine Wasserstein couplings and admissible reverse-ordering
-witnesses; finite-turn action/metric derivations and preservation of jets under
+trace-norm/log-negativity bridges; microscopic Hankel normalization; actual joint
+QSI Gaussian probability laws with cross covariance, their synchronous-coupling
+upper bound, and interval-certified reverse-ordering witnesses; finite-turn action/metric derivations and preservation of jets under
 global completion; validated actual-ODE interval certificates, numerical values
 and figure assertions; and the generality/uniformity and sharper-tail obligations
 above. Upper-bound failure is not treated as failure of the true stochastic

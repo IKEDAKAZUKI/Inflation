@@ -1,3 +1,16 @@
+## Review v16 — 2026-09-20
+
+- Derive actual slow response and noise errors from the pinned QSI exponential
+  and integral; prove the finite-time two-scalar noise determinant.
+- Add genuine probability couplings, extended transport cost, finiteness and the
+  mean lower bound; prove coherent uncertainty/energy and stacked optimality.
+- Connect the deterministic slow coefficients to the source upper function;
+  formalize the infimum-defined extended clock and its endpoint/interior cases.
+- Add every new named result to the fixed axiom manifest and root import closure.
+  Keep all source manuscripts, existing MS/BD results and the hosted CI unchanged.
+- Do not label diagnostic decimals as certified intervals or Gaussian matrix EB
+  as all-reference operator EB. Record all fifteen review-v12 acceptance scopes.
+
 ## Review v15 — 2026-09-16
 
 - Glue compatible finite Hamiltonian continuations into one positive-half-line
