@@ -1,5 +1,5 @@
 import Mukanov.QSI.TwoTimeGaussian
-import Mukanov.Paper.ConcreteCompletion
+import Mukanov.QSI.Threshold
 import Mukanov.QSI.ShellDiffusion
 import Mukanov.QSI.AccuracyClock
 

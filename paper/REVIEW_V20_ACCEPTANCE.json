@@ -1,0 +1,128 @@
+{
+  "review_package": "Inflation_formalization_review_v14",
+  "release": "review-v20",
+  "base_commit": "e8d64332467739b475b7103f95511ed8bc53f640",
+  "full_paper_complete": false,
+  "actual_hankel_normalization_proved": true,
+  "actual_hankel_box_membership_proved": true,
+  "benchmark_intervals_certified": true,
+  "benchmark_scope": "Canonical first-kind Hankel input at mu=1/5,sigma_c=1/10; Gaussian matrix-clock ordering. Not all quoted numeric values or operator N_EB.",
+  "actual_physical_open_region_proved": true,
+  "cross_protocol_resolvent_proved": true,
+  "global_integer_order_hankel_extension_proved": false,
+  "operator_all_reference_eb_proved": false,
+  "completed_preserved": [
+    "Source 2x2 PSD Bures identity including singular covariances",
+    "Arbitrary finite-dimensional Gaussian coupling replacement",
+    "All three protocols and arbitrary finite observation law bounds",
+    "Normalized chart six-field downstream certificate",
+    "Concrete continuous-coefficient global MS/BD results"
+  ],
+  "items": [
+    {
+      "id": "H01",
+      "title": "Actual Hankel mode",
+      "status": "PROVED_LOCAL_CANONICAL_CHART",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelNormalization_checked",
+        "Mukanov.qsiHankelPhi_normSq",
+        "Mukanov.qsiHankel_product_re"
+      ],
+      "scope": "Canonical Gamma/regularized-hypergeometric functions define the source noninteger first-kind Hankel amplitudes. Signed Wronskian -1/2 is derived analytically. The local chart includes the actual benchmark; an integer-order global extension is not asserted."
+    },
+    {
+      "id": "H02",
+      "title": "Actual Hankel interval input",
+      "status": "NUMERICAL_CERTIFIED",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelInputIntervals_checked",
+        "Mukanov.gamma_benchmark_truncation",
+        "Mukanov.real0F1_truncation"
+      ],
+      "scope": "Both actual canonical moments are proved to lie in the existing box with no numerical premises. Gamma bounds come from the actual Gamma integral and proved tails, not unformalized Stirling. Exact rational finite certificate sources are deterministically regenerated and checked by Lean."
+    },
+    {
+      "id": "H03",
+      "title": "Concrete source ordering",
+      "status": "PROVED_GAUSSIAN_CLOCK_SCOPE",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelFixedTime_checked",
+        "Mukanov.PaperSpecV20.actualBenchmarkOrders_checked"
+      ],
+      "scope": "The existing fixed-time structure and original ENNReal clocks are instantiated by the same canonical Hankel diffusion. Nacc(1)<=0.1<T_G<0.3<=Nacc(10) is derived. T_G is not relabeled as operator N_EB."
+    },
+    {
+      "id": "H04",
+      "title": "Physical parameter neighborhoods",
+      "status": "PROVED_LOCAL_PHYSICAL_REGION",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked",
+        "Mukanov.qsiHankelSQ_physical_continuousAt",
+        "Mukanov.qsiHankelChart_original_entries"
+      ],
+      "scope": "A nonempty open region of the original mu,sigma_c plane contains the actual benchmark and preserves both strict Gaussian-clock orders. A common local series majorant proves joint continuity; the chart entries equal the original moments. No Nacc continuity or independent diffusion CP-interior ball is assumed."
+    },
+    {
+      "id": "C01",
+      "title": "General cross-term resolvent",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualCrossResolvent_checked",
+        "Mukanov.PaperSpecV20.physicalResolventInvertible_checked",
+        "Mukanov.matrixExp_integral_resolvent"
+      ],
+      "scope": "The original three-protocol kernel integral is connected to the actual A+lambda I resolvent with physical invertibility, sqrt(mu), and product order. D need not commute with the drift. Oriented identities hold for every real N; probability/CP applications keep N>=0."
+    },
+    {
+      "id": "O01",
+      "title": "Normal Gaussian channel existence",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Actual bosonic states, Gaussian POVMs and normal CPTP channels, with rank-zero/rank-one measurement cases, remain beyond the matrix-level CP results."
+    },
+    {
+      "id": "O02",
+      "title": "All-reference EB and TMSV semantics",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Trace-norm-closed separability for arbitrary references and actual partial transpose/logarithmic negativity remain to be constructed. Derive T_G=N_EB only after this operator bridge."
+    },
+    {
+      "id": "U01",
+      "title": "Original Theorem 2 generality",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "The original locally-L1 coefficients, locally absolutely continuous solutions and a.e. identities are not replaced by the preserved continuous-coefficient MS result."
+    },
+    {
+      "id": "U02",
+      "title": "Uniform/sharp UV and retained environment",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Common compact-parameter envelopes/cutoffs, independent sharper oscillatory tail and preparation-dependent retained-BD-environment noise periodicity for the same global W remain unproved."
+    },
+    {
+      "id": "F01",
+      "title": "Finite-turn geometric derivation",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Action, canonical transformations, connection/Hessian/turn/entropy mass and smooth completion with preserved jets remain separate from the established global ODE gluing."
+    },
+    {
+      "id": "F02",
+      "title": "Actual ODE and reported values",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Validated ODE enclosures, roots/count/uniqueness, all-time purity, quoted onset/probe/negativity values and figures remain separate. Preserve correlated reference dynamics versus product replacement channel."
+    },
+    {
+      "id": "V01",
+      "title": "CI headroom without weakened scope",
+      "status": "DEPENDENCIES_REFACTORED_EXACT_HEAD_TIMING_REQUIRED",
+      "targets": [
+        "Mukanov.qsiBoundaryBenchmark_enclosures"
+      ],
+      "scope": "QSI threshold and boundary certificate bridges are moved out of Paper/MS/BD and Bures dependency paths without changing old theorem names/statements. Scalar interval lemmas are separated; Gamma finite sums use 32-term proof chunks; unnecessary global arithmetic contexts are restricted. All old841 audit targets and source hashes remain. Actual timing is to be read from the new exact-head CI, not inferred from file counts. The original20-minute workflow is retained unchanged: the proposed ceiling edit was rejected for missing OAuth workflow scope and reverted before publication; the rejected push triggered no CI."
+    }
+  ]
+}

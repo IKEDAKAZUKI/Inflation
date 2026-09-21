@@ -1,3 +1,4 @@
+import Mukanov.Paper.ReviewV20Spec
 import Mukanov.Paper.ReviewV19Spec
 import Mukanov.QSI.SynchronousCoupling
 import Mukanov.QSI.SlowResponse

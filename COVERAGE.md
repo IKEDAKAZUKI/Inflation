@@ -170,7 +170,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_normalized_distances` | DEFINED | QSI/StochasticAccuracy (actual finite W2; both source normalization identities proved for slow comparison) |
 | `eq:qsi_true_discrepancy` | DEFINED | QSI/StochasticAccuracy.qsiTrueDiscrepancy (all source inputs and times; slow protocol) |
 | `eq:qsi_bivariate_wasserstein` | DERIVED | QSI/GaussianBures.gaussian_bures_two (genuine all-coupling infimum; all 2x2 PSD covariances) |
-| `eq:qsi_coupling_error` | ALGEBRAIC_CORE | QSI/FiniteProtocols.qsiFiniteNoise_cost (actual shared-noise integral; the displayed general resolvent cross-term closed form remains open) |
+| `eq:qsi_coupling_error` | DERIVED | QSI/CrossProtocolResolvent.qsiProtocolNoiseError_resolvent (same actual integral; all three protocols; physical invertibility and source order) |
 | `eq:qsi_w2_certificate` | DERIVED | QSI/FiniteProtocols.qsi_finite_protocol_transport (literal Euclidean operator norm; all three protocols) |
 | `eq:qsi_one_time_upper` | DERIVED | QSI/FiniteAccuracy.qsiProtocolUpperSq (actual source response/noise integrals and finite-family sum upper bound) |
 | `eq:qsi_u2_reduction` | ALGEBRAIC_CORE | QSI/FiniteAccuracy; QSI/StochasticAccuracy (general sum-of-U bound and original slow two-time normalized estimate) |

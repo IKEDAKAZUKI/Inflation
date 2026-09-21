@@ -22,7 +22,7 @@ theorem qsiBoundaryBenchmark_enclosures (s q : ℝ)
     (7/5)*(1/1000000) ≤ 20*‖qsiFastVector (1/5)‖^2*Real.exp (2*qsiLambdaFast (1/5)*(3/10))/V := by
   have hmu : (0:ℝ) < 1/5 := by norm_num
   have hlight : (1/5:ℝ) < 3/2 := by norm_num
-  have hspos : 0 < s := by linarith [hs.1]
+  have hspos : 0 < s := by linarith only [hs.1]
   let z0 : ℝ := s
   have hz0 : RationalBound (23289811/50000) (46579623/100000) z0 := by
     dsimp only [z0]
@@ -936,7 +936,7 @@ theorem qsiBoundaryBenchmark_enclosures (s q : ℝ)
   have hz179 : RationalBound (-43277820252537/100000000000000) (-43277719417077/100000000000000) z179 := by
     dsimp only [z179]
     exact rationalBound_add hz176 hz178 (by norm_num) (by norm_num)
-  have hVpos : 0 < z38 := by linarith [hz38.1]
+  have hVpos : 0 < z38 := by linarith only [hz38.1]
   have hU : qsiActualSlowUpperSq (1/5) 1 (3*s) (3*q) (3*(q^2+1/4)/s)
       (qsiStationaryFieldVariance (1/5) (3*s) (3*q) (3*(q^2+1/4)/s)) (1/10) = z81 := by
     rw [qsiActualSlowUpperSq_eq hmu hlight hVpos.ne']
@@ -966,15 +966,15 @@ theorem qsiBoundaryBenchmark_enclosures (s q : ℝ)
     dsimp only [slowUpperSq,z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15,z16,z17,z18,z19,z20,z21,z22,z23,z24,z25,z26,z27,z28,z29,z30,z31,z32,z33,z34,z35,z36,z37,z38,z39,z40,z41,z42,z43,z44,z45,z46,z47,z48,z49,z50,z51,z52,z53,z54,z55,z56,z57,z58,z59,z60,z61,z62,z63,z64,z65,z66,z67,z68,z69,z70,z71,z72,z73,z74,z75,z76,z77,z78,z79,z80,z81,z82,z83,z84,z85,z86,z87,z88,z89,z90,z91,z92,z93,z94,z95,z96,z97,z98,z99,z100,z101,z102,z103,z104,z105,z106,z107,z108,z109,z110,z111,z112,z113,z114,z115,z116,z117,z118,z119,z120,z121,z122,z123,z124,z125,z126,z127,z128,z129,z130,z131,z132,z133,z134,z135,z136,z137,z138,z139,z140,z141,z142,z143,z144,z145,z146,z147,z148,z149,z150,z151,z152,z153,z154,z155,z156,z157,z158,z159,z160,z161,z162,z163,z164,z165,z166,z167,z168,z169,z170,z171,z172,z173,z174,z175,z176,z177,z178,z179]
     ring_nf
   refine ⟨hVpos, ?_, ?_, ?_, ?_, ?_⟩
-  · have hbound : z65 ≤ z59 := by linarith [hz65.2,hz59.1]
+  · have hbound : z65 ≤ z59 := by linarith only [hz65.2,hz59.1]
     convert hbound using 1 <;> dsimp only [z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15,z16,z17,z18,z19,z20,z21,z22,z23,z24,z25,z26,z27,z28,z29,z30,z31,z32,z33,z34,z35,z36,z37,z38,z39,z40,z41,z42,z43,z44,z45,z46,z47,z48,z49,z50,z51,z52,z53,z54,z55,z56,z57,z58,z59,z60,z61,z62,z63,z64,z65,z66,z67,z68,z69,z70,z71,z72,z73,z74,z75,z76,z77,z78,z79,z80,z81,z82,z83,z84,z85,z86,z87,z88,z89,z90,z91,z92,z93,z94,z95,z96,z97,z98,z99,z100,z101,z102,z103,z104,z105,z106,z107,z108,z109,z110,z111,z112,z113,z114,z115,z116,z117,z118,z119,z120,z121,z122,z123,z124,z125,z126,z127,z128,z129,z130,z131,z132,z133,z134,z135,z136,z137,z138,z139,z140,z141,z142,z143,z144,z145,z146,z147,z148,z149,z150,z151,z152,z153,z154,z155,z156,z157,z158,z159,z160,z161,z162,z163,z164,z165,z166,z167,z168,z169,z170,z171,z172,z173,z174,z175,z176,z177,z178,z179] <;> ring_nf
   · rw [hU]
-    linarith [hz81.2]
+    linarith only [hz81.2]
   · rw [hW1]
-    linarith [hz137.1]
+    linarith only [hz137.1]
   · rw [hW3]
-    linarith [hz179.2]
-  · have hbound : (7/5)*(1/1000000) ≤ z86 := by linarith [hz86.1]
+    linarith only [hz179.2]
+  · have hbound : (7/5)*(1/1000000) ≤ z86 := by linarith only [hz86.1]
     convert hbound using 1 <;> dsimp only [z0,z1,z2,z3,z4,z5,z6,z7,z8,z9,z10,z11,z12,z13,z14,z15,z16,z17,z18,z19,z20,z21,z22,z23,z24,z25,z26,z27,z28,z29,z30,z31,z32,z33,z34,z35,z36,z37,z38,z39,z40,z41,z42,z43,z44,z45,z46,z47,z48,z49,z50,z51,z52,z53,z54,z55,z56,z57,z58,z59,z60,z61,z62,z63,z64,z65,z66,z67,z68,z69,z70,z71,z72,z73,z74,z75,z76,z77,z78,z79,z80,z81,z82,z83,z84,z85,z86,z87,z88,z89,z90,z91,z92,z93,z94,z95,z96,z97,z98,z99,z100,z101,z102,z103,z104,z105,z106,z107,z108,z109,z110,z111,z112,z113,z114,z115,z116,z117,z118,z119,z120,z121,z122,z123,z124,z125,z126,z127,z128,z129,z130,z131,z132,z133,z134,z135,z136,z137,z138,z139,z140,z141,z142,z143,z144,z145,z146,z147,z148,z149,z150,z151,z152,z153,z154,z155,z156,z157,z158,z159,z160,z161,z162,z163,z164,z165,z166,z167,z168,z169,z170,z171,z172,z173,z174,z175,z176,z177,z178,z179] <;> ring_nf
 
 end Mukanov

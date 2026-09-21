@@ -115,9 +115,9 @@ theorem qsiBoundaryBenchmark_enclosures (s q : ℝ)
     (7/5)*(1/1000000) ≤ 20*‖qsiFastVector (1/5)‖^2*Real.exp (2*qsiLambdaFast (1/5)*(3/10))/V := by
   have hmu : (0:ℝ) < 1/5 := by norm_num
   have hlight : (1/5:ℝ) < 3/2 := by norm_num
-  have hspos : 0 < s := by linarith [hs.1]
+  have hspos : 0 < s := by linarith only [hs.1]
 '''
-    tail=f'''  have hVpos : 0 < {V.name} := by linarith [h{V.name}.1]
+    tail=f'''  have hVpos : 0 < {V.name} := by linarith only [h{V.name}.1]
   have hU : qsiActualSlowUpperSq (1/5) 1 (3*s) (3*q) (3*(q^2+1/4)/s)
       (qsiStationaryFieldVariance (1/5) (3*s) (3*q) (3*(q^2+1/4)/s)) (1/10) = {U.name} := by
     rw [qsiActualSlowUpperSq_eq hmu hlight hVpos.ne']
@@ -145,22 +145,22 @@ theorem qsiBoundaryBenchmark_enclosures (s q : ℝ)
     rfl
   refine ⟨hVpos, ?_, ?_, ?_, ?_, ?_⟩
   · change {B.name} ≤ {A.name}
-    linarith [h{B.name}.2,h{A.name}.1]
+    linarith only [h{B.name}.2,h{A.name}.1]
   · rw [hU]
-    linarith [h{U.name}.2]
+    linarith only [h{U.name}.2]
   · rw [hW1]
-    linarith [h{W1.name}.1]
+    linarith only [h{W1.name}.1]
   · rw [hW3]
-    linarith [h{W3.name}.2]
+    linarith only [h{W3.name}.2]
   · change (7/5)*(1/1000000) ≤ {L.name}
-    linarith [h{L.name}.1]
+    linarith only [h{L.name}.1]
 
 end Mukanov
 '''
     names=','.join(x.name for x in g.nodes)
     tail=tail.replace('    rfl',f'    dsimp only [slowUpperSq,{names}]\n    ring_nf')
-    tail=tail.replace(f'  · change {B.name} ≤ {A.name}\n    linarith [h{B.name}.2,h{A.name}.1]',f'  · have hbound : {B.name} ≤ {A.name} := by linarith [h{B.name}.2,h{A.name}.1]\n    convert hbound using 1 <;> dsimp only [{names}] <;> ring_nf')
-    tail=tail.replace(f'  · change (7/5)*(1/1000000) ≤ {L.name}\n    linarith [h{L.name}.1]',f'  · have hbound : (7/5)*(1/1000000) ≤ {L.name} := by linarith [h{L.name}.1]\n    convert hbound using 1 <;> dsimp only [{names}] <;> ring_nf')
+    tail=tail.replace(f'  · change {B.name} ≤ {A.name}\n    linarith only [h{B.name}.2,h{A.name}.1]',f'  · have hbound : {B.name} ≤ {A.name} := by linarith only [h{B.name}.2,h{A.name}.1]\n    convert hbound using 1 <;> dsimp only [{names}] <;> ring_nf')
+    tail=tail.replace(f'  · change (7/5)*(1/1000000) ≤ {L.name}\n    linarith only [h{L.name}.1]',f'  · have hbound : (7/5)*(1/1000000) ≤ {L.name} := by linarith only [h{L.name}.1]\n    convert hbound using 1 <;> dsimp only [{names}] <;> ring_nf')
     Path(out).write_text(statement+'\n'.join(g.lines)+'\n'+tail)
     return outs
 

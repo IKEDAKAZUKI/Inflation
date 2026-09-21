@@ -3,6 +3,7 @@ from pathlib import Path
 import copy, json, unittest
 from check_claims import validate
 from test_boundary_certificate_guards import BoundaryCertificateGuards
+from test_hankel_certificate_guards import HankelCertificateGuards
 class ClaimGuards(unittest.TestCase):
     def setUp(self):
         self.m=json.loads(Path("paper/CLAIMS.yaml").read_text())

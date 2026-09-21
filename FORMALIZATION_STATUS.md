@@ -1,155 +1,162 @@
-# Formalization status — Review v19
+# Formalization status — Review v20
 
-This is an in-progress formalization of the whole manuscript, not a claim that
-all its theorems, operator interpretations and numerical results are proved.
-This file is the **current** scope record. Superseded remaining-work lists are
-preserved only in `paper/history/FORMALIZATION_STATUS_through_v18.md`.
-The 16 current review conditions are tracked in `paper/REVIEW_V19_ACCEPTANCE.json`.
+**Full-paper formalization remains in progress.** This file is the current
+scope record; superseded scope lists are archived under `paper/history/`.
+`paper/REVIEW_V20_ACCEPTANCE.json` tracks the twelve current review conditions.
+The fixed audit now contains 979 targets: all previous 841 plus 138 new public
+results. Counts of modules, equations and targets are not completion percentages.
 
-## Exact source identity
+## Source preservation
 
-Both manuscript snapshots and the bibliography remain unchanged. The canonical
-source is `paper/manuscript/main.tex`, SHA256 1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521.
-The requested Drive source is `paper/versions/drive-20260910-manuscript.tex`,
-SHA256 9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd. `paper/SOURCE_VERSIONS.json` records editorial label
-correspondence, not a theorem asserting mathematical equivalence of versions.
-The equation registry retains all 179 canonical equation labels. Registry and
-axiom-target counts are not completion percentages.
+The canonical manuscript, the requested Drive manuscript snapshot and the
+bibliography are unchanged. `paper/SOURCE_VERSIONS.json` and the stored SHA256
+files identify both snapshots; label correspondence is not asserted to be a
+mathematical equivalence theorem. All 179 canonical equation labels remain.
+Lean `v4.33.1` and the pinned mathlib revision are unchanged.
 
-## Established MS/BD and Gaussian matrix foundation
+## Preserved completed layers
 
-Existing results are preserved: the concrete constant-turn MS interaction
-kernel and conditional oscillatory primitive; independently specified
-positive-frequency boundary modes; existence/uniqueness and gluing of the same
-Hamiltonian fundamental matrix on the positive half-line; actual covariance
-transport and the retained mixed-environment physicality; and different
-preparation-subsequence response determinants with the same BD covariance limit.
-The source mass convention remains massRatio^2+r^2. The singular endpoint x=0
-is not silently assigned an analytic continuation.
+The concrete continuous-coefficient MS/BD construction, positive-frequency
+identification, global fundamental matrix and covariance/response results remain
+proved. The original broader locally-L1/AC statement is still distinguished below.
 
-The QSI response is the actual matrix exponential. Its integrated noise,
-Lyapunov identity, stationary limit and finite-time matrix CP are derived. The
-Gaussian witness has a unique positive zero T_G and is nonpositive exactly at
-and after T_G. These matrix criteria are not yet operator-level all-reference
-EB statements.
+The actual QSI matrix exponential, finite noise, matrix CP, stationary limit,
+unique positive Gaussian witness zero T_G and its persistence remain proved.
+The v18 actual slow one/two-time probability laws, genuine all-coupling
+Wasserstein bounds, physical stationary normalization and original ENNReal
+upper-certified clock are unchanged, including infinity for an empty set.
 
-## Previously completed slow-protocol probability bridge
+The v19 scalar Gaussian transport equality, arbitrary finite Gaussian coupling
+replacement, source 2x2 Bures identity for all PSD covariance ranks, coincident
+normalization D2(u,u)=D1(u), all-three-protocol finite-J shared Gaussian laws,
+spectral-norm bounds, separate Frobenius relaxation, coordinate consistency and
+source sqrt(J V_infinity) supremum bound remain proved. No general-dimension
+Bures trace optimization or path-space convergence is required or asserted here.
+The normalized chart-box six-field certificate is preserved and reused.
 
-Review v18 already constructed the exact and slow one/two-time Gaussian laws
-with their source cross covariance, a genuine shared-noise coupling, energy-set
-bounds and the continuous-window supremum. It proved the source upper-certified
-ENNReal infimum clock, retaining infinity for an empty admissible set. It did
-not replace that clock by the optimal true-error onset. Those results remain
-proved and are not listed again as missing.
+## Newly completed actual canonical Hankel input
 
-## New exact transport identities
+`RegularizedBessel` constructs the actual canonical 0F1 from mathlib's
+regularized hypergeometric function, with its convergent Gamma coefficient
+series, derivative and contiguous identities. `BesselWronskian` derives the
+cross-order invariant and the real Bessel Wronskian from those identities and
+the canonical Gamma reflection identity. No Bessel Wronskian is added as an axiom.
 
-`GaussianMoments`, `GaussianReplacement` and `CrossCovariance` prove that every
-coupling of PSD Gaussian marginals in arbitrary nonempty finite dimension can
-be replaced by an actual Gaussian coupling with the same full covariance and
-quadratic transport cost. Both directions of the feasible block-covariance
-construction are proved, yielding an equality of genuine all-coupling infima.
-Gaussian optimality is not assumed.
+`HankelInput` defines exactly the manuscript phase, field amplitude and canonical
+momentum. The phase-free s,q identities and signed Im(conj(phi)*p)=-1/2 are
+proved analytically. The first-kind Hankel function is explicitly on the
+noninteger-order chart; this is not a global extension through integer order.
+The benchmark and the physical open region below lie in that chart.
 
-`GaussianRealWasserstein` proves the exact scalar formula, including zero
-variances. `BuresMatrix2` proves the source 2x2 trace optimization, its attained
-supremum, and the PSD square-root trace identity. A finite Gram-factor and polar
-rotation proof handles rank zero and rank one directly, without invertibility
-or fictitious equality of regularized marginals. `GaussianBures` proves the
-source Bures identity for the genuine infimum over all probability couplings.
-The square root is applied to sqrt(D)*C*sqrt(D), never to a generally
-nonsymmetric product C*D. General-dimension trace optimization is not claimed;
-the Gaussian replacement and covariance reduction are general finite-dimensional.
-`SourceBridgesV19` applies the exact 2x2 Bures formula to the original QSI laws.
+`GammaTruncation` proves bounds for the actual Real.Gamma integral using a finite
+exp(-t) polynomial on [0,32] and an explicit tail on [32,infinity). At the two
+required positive arguments, 128 terms have certified total error at most 1e-11.
+This avoids importing an unformalized Stirling remainder. `BesselTruncation`
+controls the actual 0F1 tail by a common geometric ratio after the signed initial
+terms. Pi and elementary functions use existing or explicitly derived analytic
+bounds. No floating-point special-function output is an interval endpoint oracle.
 
-`DiagonalTransport` proves W2Sq(diag#mu,diag#nu)=2*W2Sq(mu,nu) for all scalar
-measures, including infinite costs. `CoincidentSource` identifies the actual
-source measures at u=v and proves the normalized D2(u,u)=D1(u) equality.
-
-## New all-finite-time and three-protocol results
-
-`ObservationEnergy` proves the literal Euclidean operator-norm input bound.
-The Frobenius/row-sum bound is a subsequent inequality, not its definition.
-`CausalKernel` handles observation cutoffs through measurable indicators and
-finite-interval Bochner integrability. It does not assume the truncated kernels
-are continuous across their cutoff. Every cross covariance integrates the same
-noise history up to the earlier observation time.
-
-`FiniteObservation` and `FiniteProtocols` construct the shared 2J-dimensional
-Gaussian and exact/reduced marginal laws for the source leading, matched and
-slow parameters for every finite J>=1. Coordinate selection may delete, reorder
-or repeat observations. Extending the noise horizon past all observations does
-not change their joint law. The genuine spectral-norm transport certificate is
-proved before its separate row-norm relaxation. Norm equality is derived only
-for the actual slow rank-one response.
-
-`FiniteSourceCompatibility` proves that the slow two-time member is exactly the
-previously verified original source law, including zero separation.
-`FiniteAccuracy` derives the continuous-window sqrt(J*V_infinity) supremum bound
-with the physical stationary normalization. No path-space convergence is claimed
-or added as a manuscript completion requirement.
-
-## New boundary-preserving finite certificates — exact remaining boundary
-
-`BoundaryDiffusion` proves the normalized two-parameter chart, determinant 9/4,
-rank-one microscopic CP factorization, and exact identification with the given
-shell amplitudes **under their signed Wronskian**. It also proves why lowering
-one independently boxed diffusion entry crosses outside the CP boundary.
-
-`RationalCertificates` and generated `BoundaryBenchmark` prove analytic
-exponential/rational enclosures by finite rational calculations and an explicit
-Taylor remainder. On
+The eight generated proof modules evaluate exact rational enclosures of nu,
+Gamma(nu), Gamma(2-nu), four Bessel values, and the original s,q. Lean proves
+that the ACTUAL input at (mu,sigma_c)=(1/5,1/10) belongs to
 
     46579622/100000 <= s <= 46579623/100000,
-    -10956191/1000000 <= q <= -10956190/1000000,
+    -10956191/1000000 <= q <= -10956190/1000000.
 
-all six fields of the existing `QSIReviewFixedTimeBounds` are constructed:
-microscopic CP, decreasing coefficients and the four fixed-time inequalities.
-The old ordering theorem then gives Nacc(1)<=0.1<T_G<0.3<=Nacc(10) for this
-normalized chart box. A named **auxiliary rational chart point** proves that
-the box certificate is non-vacuous. It is not named or used as the actual
-Hankel point of the manuscript.
+`qsi_actual_hankel_fixed_time` inhabits the existing six-field certificate for
+the SAME canonical Hankel diffusion. Neither signed normalization nor box
+membership is a hypothesis. `qsi_actual_hankel_clock_orderings` proves
 
-**The signed Wronskian and membership of the actual Hankel amplitudes at
-(mu,sigma_c)=(1/5,1/10) in this box are still unproved.** Therefore the actual
-source benchmark remains uncertified. The downstream four inequalities are
-proved for the box; this does not certify the missing special-function inputs.
-No decimal diagnostic is used as a Lean proof or an imported numerical axiom.
+    N_acc(n=1) <= 1/10 < T_G < 3/10 <= N_acc(n=10)
 
-## Current remaining manuscript obligations — single authoritative list
+for the original physical normalization, M=15 and eta=1/1000. The auxiliary
+rational chart point from v19 is not substituted for the manuscript point.
+The actual input interval flag is now true within this precise scope. This does
+not certify every approximate onset, probe value or figure in the paper.
 
-1. Construct/identify the actual Hankel amplitudes, prove the signed Wronskian,
-   and rigorously enclose their s,q values. Connect that point and continuity on
-   the original physical (mu,sigma_c) parameter domain to nonempty open regions.
-2. Complete the actual bosonic-state, POVM, normal-channel, all-reference
-   separability and TMSV partial-transpose/trace-norm/negativity interpretations.
-   Only then identify T_G with the operator-level N_EB.
-3. Recover the original locally-L1/absolutely-continuous UV scope, uniform
-   compact-parameter estimates, the sharper independent oscillatory tail and
-   the actual retained-environment variable-noise periodicity.
-4. Complete the finite-turn action/metric/smooth-jet derivations and validated
-   actual ODE, purity, root, negativity and figure certificates.
-5. Certify the original quoted numerical values and figure assertions. The
-   source resolvent closed form for the general coupling cross term remains
-   distinct from the now-proved shared-noise integral and finite-law bounds.
+## Newly completed physical open neighborhood
 
-The existing matrix results do not substitute for missing operator existence
-or separability theorems. The exact Bures identity does not by itself certify
-its numerical input covariances. None of the obligations above is deleted.
+`HankelContinuity` proves joint order/argument continuity using an explicit
+locally uniform summable majorant for the canonical series. It does not infer
+uniformity from pointwise convergence and compactness.
+`HankelPhysicalParameters` maps the ORIGINAL physical (mu,sigma_c) variables to
+the canonical moments, and proves that all three boundary-chart entries equal
+the original field/cross/momentum quantities. The chart 0<mu<1/2, 0<sigma_c<1
+avoids integer order; the benchmark is strictly inside it.
 
-## Verification and cost policy
+`SourceParameterContinuity` derives actual finite-noise continuity from the
+proved Lyapunov identity and derives continuity of the fixed-time source witness,
+upper bound and coherent lower bound. `HankelOpenRegions` constructs a nonempty
+open neighborhood of the actual benchmark where both clock orders persist.
+Only strict fixed-time margins are used; continuity of N_acc itself is not assumed.
+The independent specification is in the original physical variables and uses
+canonical field and momentum amplitudes, not free diffusion coordinates.
 
-Every production module must be reachable from `Mukanov`. New public results
-and the two new Gaussian-instance proofs join the fixed axiom manifest, together
-with independent source-facing specifications in `Paper/ReviewV19Spec.lean`.
-Only propext, Classical.choice and Quot.sound are allowed. Proof-escape rejection,
-source provenance, deterministic certificate regeneration and negative guard
-tests remain separate gates.
+## Newly completed general cross resolvent
 
-Local new-target kernel checks and immutable fingerprints are recorded in
-`verification/review-v19-release/LOCAL_PREFLIGHT.json`. That record is not a
-substitute for a full-library build or the full-manifest audit. The exact-head
-hosted run on PR #3 provides the independent integration result. The hosted
-workflow is unchanged: no ordinary push/synchronize jobs, a single Ubuntu job,
-pinned mathlib distribution cache, concurrency cancellation and a 20-minute cap.
-Account billing has not been accessed.
+`CrossResolvent` proves det(A+lambda I)>0 from mu>0,lambda<=0, the explicit
+inverse, the oriented matrix-exponential integral and its commuting scalar shift.
+`CrossProtocolResolvent` specializes to all three existing protocols and proves
+
+    I_p(N) = mu*Y_QQ(N) + Y_p(N) - 2 J_p(N),
+    J_p(N) = sqrt(mu)*e_q^T*(A+lambda_p I)^(-1)
+             *(exp(N*(A+lambda_p I))-I)*D*c_p.
+
+The left side is the EXISTING actual shared-noise error integral. D is not
+assumed to commute with the drift. The scalar variance uses the same D and c_p;
+the inverse sign, factor sqrt(mu) and multiplication order match the manuscript.
+The deterministic oriented integral identities hold for real N; physical CP
+and probabilistic applications retain N>=0.
+
+## Current remaining manuscript obligations
+
+1. Actual infinite-dimensional bosonic states, Gaussian POVMs and normal CPTP
+   channels, including rank-zero/rank-one cases; arbitrary-reference separability
+   with the correct trace-norm closure; TMSV partial transpose, trace norm and
+   logarithmic negativity. Only after this bridge may T_G be identified with
+   operator-level N_EB. The full proposition as written is not semantically closed.
+2. The original locally-L1/locally absolutely continuous Theorem2 generality,
+   almost-everywhere identities, compact-parameter uniform estimates and sharper
+   independent oscillatory tails. The new local Hankel majorant does not prove
+   these unrelated global UV claims.
+3. Preparation-dependent retained-BD-environment noise periodicity for the same
+   global propagator, without replacing varying entropy marginals by a fixed state.
+4. Finite-turn action, canonical/geometric derivation, smooth completion and jets;
+   validated actual ODE solutions, roots/counts, purity and numerical figure data.
+5. The original quoted approximate onset values and the particular probe error
+   at T_G, TMSV/negativity values and all figure assertions. The fixed-time Hankel
+   ordering witness is certified, but is not a substitute for these values.
+6. A canonical integer-order Hankel extension for the full physical mass range,
+   and the source general all-points persistence statement beyond the proved
+   nonempty neighborhood. The noninteger local chart is explicitly not global.
+
+The completed actual Hankel input, its physical open neighborhood, general
+cross resolvent, Bures and finite-J probability layers are NOT on this pending list.
+The operator-qualified source proposition/corollary remain scoped as algebraic
+cores rather than promoted to full semantic closure.
+
+## Verification and Actions cost
+
+`Paper/ReviewV20Spec` independently checks the literal original amplitude,
+actual input intervals, same-diffusion fixed-time certificate, source clocks,
+physical open neighborhood and original three-protocol resolvent. Every new
+public result is in the fixed axiom manifest and all modules reach the root.
+Only propext, Classical.choice and Quot.sound are allowed. The generator checker
+reproduces all eight Hankel proof sources; six negative integrity guards join
+the existing claim guards. Integrity tests do not replace the Lean proof.
+
+The QSI threshold definitions/proofs have moved out of `Paper.ConcreteCompletion`;
+the boundary-source bridge has moved out of the Bures-dependent source wrapper.
+Both moves preserve old names and proof statements. Rational scalar bounds are
+separated and finite Gamma sums are split into 32-term lemmas. Large arithmetic
+searches use only their needed premises. No verification gate or old target is removed.
+
+The pre-push source fingerprints and local new-target evidence are under
+`verification/review-v20-release/`. The exact-head hosted CI on PR#3 independently
+checks the whole library and all 979 targets. An old successful run is not evidence
+for a new commit; actual runtime must be read from the new run rather than inferred
+from the refactor. The hosted workflow retains one Ubuntu job, its distribution
+cache, concurrency cancellation and the original20-minute timeout. A proposed
+30-minute ceiling was rejected by the GitHub OAuth workflow-scope restriction;
+that change was reverted before publication. The published workflow is unchanged.
+The rejected push launched no Actions run. Billing is not accessed.

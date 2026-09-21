@@ -118,7 +118,8 @@
       "id": "numerical:qsi_onset_ordering",
       "category": "NUMERICAL",
       "status": "NUMERICAL_PENDING",
-      "target": null
+      "target": "Mukanov.qsi_actual_hankel_clock_orderings",
+      "scope": "The original fixed-time Gaussian ordering witness is kernel-certified. The published approximate onset values, probe value at the unknown threshold, and operator N_EB interpretation remain unverified as numerical/operator claims."
     },
     {
       "id": "fig:state_process",
@@ -161,8 +162,9 @@
     {
       "id": "prose:qsi_ordering_regions_nonempty",
       "category": "PROSE_MATHEMATICAL",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_open_ordering_region",
+      "scope": "Nonempty open regions in the original physical parameter plane are now proved for the actual Gaussian threshold and source clocks. The operator-level T_G=N_EB theorem is not yet proved."
     },
     {
       "id": "prose:constant_turn_recovers_persistent_model",
@@ -294,15 +296,16 @@
     {
       "id": "prop:qsi_opposite_orderings",
       "category": "PROPOSITION",
-      "status": "PENDING",
-      "target": "Mukanov.qsiBoundaryBox_orderings",
-      "scope": "The two orderings are now derived on the normalized chart box, including an explicitly auxiliary rational instance. The actual source Hankel point and physical parameter continuity remain unproved; the original proposition is not closed."
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_clock_orderings",
+      "scope": "The actual canonical Hankel Gaussian-clock benchmark is now proved, not merely a normalized chart witness. The proposition as written still includes operator N_EB semantics and the quoted 1.3e-3 probe value, neither closed here."
     },
     {
       "id": "cor:qsi_open_orderings",
       "category": "COROLLARY",
-      "status": "PENDING",
-      "target": null
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_open_ordering_region",
+      "scope": "An actual nonempty physical neighborhood of the certified benchmark is proved. The source all-points statement and operator-level EB interpretation remain separate; do not promote this narrower verified scope to full semantic closure."
     },
     {
       "id": "cor:main_nonimplications",
@@ -716,9 +719,9 @@
     {
       "id": "prose:qsi_shell_wronskian_bridge",
       "category": "PROSE_MATHEMATICAL",
-      "status": "ALGEBRAIC_CORE",
-      "target": "Mukanov.PaperSpecV15.shellQSI_checked",
-      "scope": "Explicit complex mode amplitudes and their normalized Wronskian derive diffusion determinant, finite-time matrix CP, stationary uncertainty, unique Gaussian onset and exact persistence interval. Actual Hankel-function Wronskian is still an input obligation."
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualHankelNormalization_checked",
+      "scope": "The original canonical first-kind Hankel amplitudes on the explicit noninteger benchmark chart have the signed Wronskian -1/2. The phase cancellation and actual diffusion identity are proved. A global integer-order extension is not claimed."
     },
     {
       "id": "prose:qsi_actual_slow_response",
@@ -871,8 +874,8 @@
       "id": "prose:qsi_boundary_preserving_shell_chart",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.qsiShellDiffusion_eq_boundary",
-      "scope": "Given the signed normalization of the original complex amplitudes, derive exact equality with D(s,q). The rank-one CP factor and determinant 9/4 are independently audited. The signed normalization for the actual Hankel amplitudes is still unproved."
+      "target": "Mukanov.qsi_actual_hankel_diffusion_chart",
+      "scope": "The original canonical Hankel amplitudes now satisfy the signed normalization and exactly identify with D(s,q) at the benchmark. The earlier general conditional shell theorem is preserved."
     },
     {
       "id": "prose:qsi_boundary_interval_certificate",
@@ -885,15 +888,15 @@
       "id": "prose:qsi_normalized_box_fixed_time_structure",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.PaperSpecV19.normalizedBoxCertificate_checked",
-      "scope": "All six fields of the existing QSIReviewFixedTimeBounds structure are constructed from normalized box membership. This closes downstream analytic arithmetic, not actual Hankel normalization or interval membership."
+      "target": "Mukanov.qsi_actual_hankel_fixed_time",
+      "scope": "The normalized-box certificate is retained and now applied to the actual canonical Hankel input using proved signed normalization and interval membership."
     },
     {
       "id": "prose:qsi_signed_shell_fixed_time_structure",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.PaperSpecV19.signedShellCertificate_checked",
-      "scope": "The exact original amplitudes yield the fixed-time structure under their signed Wronskian and the two moment enclosures; these are the explicit remaining special-function obligations."
+      "target": "Mukanov.qsi_actual_hankel_fixed_time",
+      "scope": "The previous conditional shell bridge now has an actual source instance with no free Hankel hypotheses. Original definitions and all six certificate fields are unchanged."
     },
     {
       "id": "prose:qsi_auxiliary_chart_nonvacuity",
@@ -936,6 +939,69 @@
       "status": "DERIVED",
       "target": "Mukanov.qsi_finite_stationary_window_bound",
       "scope": "The original finite-J sqrt(J V_infinity) continuous-window supremum bound holds for all three protocols, with stationary normalization derived from microscopic CP. Path-space convergence is neither claimed nor added as a completion requirement."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_intervals",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "NUMERICAL_CERTIFIED",
+      "target": "Mukanov.PaperSpecV20.actualHankelInputIntervals_checked",
+      "scope": "No free amplitude or interval premise. Canonical Gamma and regularized hypergeometric series, finite rational evaluations and proved analytic tails imply the original s,q belong to the existing box at mu=1/5,sigma_c=1/10. This does not certify every quoted numerical value in the paper."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_fixed_time",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualHankelFixedTime_checked",
+      "scope": "All six previously defined fixed-time certificate fields are inhabited for the original canonical Hankel diffusion, without supplying the Wronskian or box membership as hypotheses."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_clock_orderings",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualBenchmarkOrders_checked",
+      "scope": "The actual source benchmark satisfies Nacc(1)<=0.1<T_G<0.3<=Nacc(10) for the original ENNReal clocks and physical normalization. Operator all-reference EB identification remains separate."
+    },
+    {
+      "id": "prose:qsi_actual_physical_open_regions",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked",
+      "scope": "A nonempty open neighborhood of the actual benchmark in the original mu,sigma_c plane preserves both Gaussian-clock orders. Local joint parameter continuity is proved from a uniform series majorant; Nacc continuity is not assumed. This is not a claim about every parameter point or operator-level EB."
+    },
+    {
+      "id": "prose:qsi_general_cross_resolvent",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualCrossResolvent_checked",
+      "scope": "The existing three-protocol actual shared-noise error integral equals the manuscript variance/resolvent expression. Invertibility follows from physical rates; sqrt(mu) and B^-1*(exp(NB)-I)*D*c order are retained. D need only be symmetric, not commute with the drift."
+    },
+    {
+      "id": "prose:qsi_resolvent_invertibility",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.physicalResolventInvertible_checked",
+      "scope": "For every physical rate of the three original protocols, A+lambda I is invertible. The lambda_s determinant is -6lambda_s, not the singular A-lambda_s I."
+    },
+    {
+      "id": "prose:qsi_actual_gamma_remainder",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.gamma_benchmark_truncation",
+      "scope": "Actual Real.Gamma is enclosed by a finite integral polynomial and proved exponential tail at cutoff32,128 terms,error1e-11. No unproved Stirling remainder or external special-function values are assumed."
+    },
+    {
+      "id": "prose:qsi_actual_bessel_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.real0F1_truncation",
+      "scope": "A proved geometric bound controls the tail of the actual canonical regularized0F1 series, with the possibly negative initial Gamma factor retained in the finite recurrence."
+    },
+    {
+      "id": "prose:qsi_hankel_joint_parameter_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiHankelSQ_physical_continuousAt",
+      "scope": "Joint order/argument continuity of canonical Hankel moments on the explicit local physical chart is derived by a common summable majorant. Pointwise convergence and compactness are not used as a substitute."
     }
   ]
 }

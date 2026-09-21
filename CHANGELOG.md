@@ -1,3 +1,26 @@
+## Review v20 — 2026-09-21
+
+- Construct the canonical local noninteger Hankel input from actual Gamma and
+  regularized hypergeometric functions; prove its signed Wronskian and phase-free
+  moment identities rather than assuming normalization of arbitrary amplitudes.
+- Prove actual benchmark box membership with Gamma integral/polynomial/tail
+  bounds, signed Bessel recurrences, geometric tails and finite rational arithmetic.
+- Instantiate the existing six-field certificate and both original source-clock
+  orders for the SAME Hankel diffusion, with no numerical or Wronskian premise.
+- Derive joint physical-parameter continuity by a common local series majorant
+  and construct a nonempty open neighborhood with both Gaussian-clock orders.
+- Close the original three-protocol cross-noise resolvent formula from the existing
+  actual error integral, retaining physical invertibility, sqrt(mu) and matrix order.
+- Add 138 public results and independent source contracts; keep all old841 targets
+  and extend the fixed audit to979. Preserve both manuscript sources and bibliography.
+- Move threshold and boundary-source proof blocks without changing their statements;
+  separate scalar bounds, chunk Gamma sums, and restrict large arithmetic contexts.
+- Add deterministic generation of eight Hankel proof modules and six negative
+  integrity guards through existing checks; do not trust external numerical oracles.
+- Mark the actual Hankel input/fixed-time Gaussian witness and physical neighborhood
+  as proved, while retaining operator EB/TMSV, original L1/AC UV and other full-paper
+  obligations. Do not rename T_G as operator N_EB or claim all numerical values.
+
 ## Review v19 — 2026-09-20/21
 
 - Derive exact scalar Gaussian W2 including zero variances; replace every finite-

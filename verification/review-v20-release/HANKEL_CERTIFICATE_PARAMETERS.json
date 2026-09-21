@@ -1,0 +1,34 @@
+{
+  "precision_decimal_digits": 35,
+  "gamma_cutoff": 32,
+  "gamma_polynomial_terms": 128,
+  "gamma_error_bound": "1/100000000000",
+  "bessel_polynomial_terms": 8,
+  "bessel_tail_ratio": "1/2",
+  "hankel_mu": "1/5",
+  "hankel_sigma_c": "1/10",
+  "bounds": {
+    "s": [
+      "23289811014922035466885191998597307603/50000000000000000000000000000000000",
+      "23289811015461485000532751721863553107/50000000000000000000000000000000000"
+    ],
+    "q": [
+      "-1095619091948955048203937579386255507/100000000000000000000000000000000000",
+      "-547809545961725864721615388284097243/50000000000000000000000000000000000"
+    ],
+    "sin": [
+      "-19982298929391944855447704263882939/20000000000000000000000000000000000",
+      "-49955747323479813412266685815778321/50000000000000000000000000000000000"
+    ]
+  },
+  "modules": [
+    "HankelBenchmarkConstants",
+    "HankelGammaNu",
+    "HankelGammaTwoMinusNu",
+    "HankelBesselNu",
+    "HankelBesselNuMinusOne",
+    "HankelBesselNegNu",
+    "HankelBesselOneMinusNu",
+    "HankelBenchmark"
+  ]
+}
