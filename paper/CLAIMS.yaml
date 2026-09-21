@@ -99,8 +99,8 @@
       "id": "prose:qsi_wasserstein_synchronous_coupling",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.PaperSpecV18.actualBivariateTransport_checked",
-      "scope": "Actual shared-noise Gaussian laws have proved PSD covariances and source cross terms. Genuine all-coupling W2 is bounded for every admissible Gaussian input and u<=v, including equality; the slow protocol is the implemented reduction."
+      "target": "Mukanov.qsi_finite_protocol_transport",
+      "scope": "Actual finite shared Gaussian laws and their source causal kernels give the literal spectral-norm Wasserstein certificate for all three protocols and every finite observation family. This extends the already proved v18 slow one/two-time theorem."
     },
     {
       "id": "numerical:persistent_uv_rate",
@@ -295,7 +295,8 @@
       "id": "prop:qsi_opposite_orderings",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": null
+      "target": "Mukanov.qsiBoundaryBox_orderings",
+      "scope": "The two orderings are now derived on the normalized chart box, including an explicitly auxiliary rational instance. The actual source Hankel point and physical parameter continuity remain unproved; the original proposition is not closed."
     },
     {
       "id": "cor:qsi_open_orderings",
@@ -814,8 +815,127 @@
       "id": "prose:qsi_fixed_rational_certificate_composition",
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
-      "target": "Mukanov.PaperSpecV18.conditionalReviewOrdering_checked",
-      "scope": "Conditional proof: the four explicit rational enclosure obligations, decreasing coefficient condition and microscopic CP imply Nacc(1)<=0.1<T_G<0.3<=Nacc(10). QSIReviewFixedTimeBounds has no constructed instance, and no numerical claim is closed."
+      "target": "Mukanov.qsiBoundaryFixedTimeBounds",
+      "scope": "The v18 conditional composition theorem is now supplied by a rigorous normalized-box certificate for all six fields. Actual Hankel membership remains a separate unproved input, not a substituted nearby diffusion."
+    },
+    {
+      "id": "prose:qsi_exact_scalar_gaussian_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.gaussianReal_wasserstein_exact",
+      "scope": "Exact equality for the genuine all-coupling transport cost, including zero variance. It is not installed as a distance definition."
+    },
+    {
+      "id": "prose:qsi_gaussian_coupling_replacement",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.gaussianReplacement_checked",
+      "scope": "In every nonempty finite dimension, an arbitrary coupling is replaced by an actual Gaussian with identical full covariance and quadratic cost. The PSD assumptions on the original marginals are retained."
+    },
+    {
+      "id": "prose:qsi_cross_covariance_optimization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_block_covariance_reduction",
+      "scope": "Both directions of feasible block-covariance realization reduce the genuine all-coupling infimum to finite cross-covariance optimization. Gaussian optimality is derived, not assumed."
+    },
+    {
+      "id": "prose:qsi_bivariate_bures_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.bivariateBuresIdentity_checked",
+      "scope": "The source 2x2 Bures formula is proved for all PSD covariance matrices, including rank zero and rank one; a PSD sandwich is used. General-dimension trace optimization is not claimed."
+    },
+    {
+      "id": "prose:qsi_actual_bivariate_bures_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_bivariate_bures_formula",
+      "scope": "The exact Bures formula applies to the previously constructed actual source one/two-time slow laws with their full cross covariance, including coincident times."
+    },
+    {
+      "id": "prose:qsi_diagonal_transport_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_diagonal",
+      "scope": "Duplication doubles the genuine ENNReal squared transport cost for all scalar measures, not only Gaussians. Infinite cost is retained."
+    },
+    {
+      "id": "prose:qsi_coincident_normalized_distances",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.sourceCoincidentNormalization_checked",
+      "scope": "The original QSI laws at coincident times are diagonal pushforwards; the original normalization gives D2(u,u)=D1(u). No invertibility or positive-definiteness premise is added."
+    },
+    {
+      "id": "prose:qsi_boundary_preserving_shell_chart",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiShellDiffusion_eq_boundary",
+      "scope": "Given the signed normalization of the original complex amplitudes, derive exact equality with D(s,q). The rank-one CP factor and determinant 9/4 are independently audited. The signed normalization for the actual Hankel amplitudes is still unproved."
+    },
+    {
+      "id": "prose:qsi_boundary_interval_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiBoundaryBenchmark_enclosures",
+      "scope": "Analytic Taylor-remainder and exact rational interval proofs certify the downstream four inequalities and decreasing coefficient condition throughout the stated normalized s,q box. Actual Hankel membership in the box is not proved."
+    },
+    {
+      "id": "prose:qsi_normalized_box_fixed_time_structure",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.normalizedBoxCertificate_checked",
+      "scope": "All six fields of the existing QSIReviewFixedTimeBounds structure are constructed from normalized box membership. This closes downstream analytic arithmetic, not actual Hankel normalization or interval membership."
+    },
+    {
+      "id": "prose:qsi_signed_shell_fixed_time_structure",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.signedShellCertificate_checked",
+      "scope": "The exact original amplitudes yield the fixed-time structure under their signed Wronskian and the two moment enclosures; these are the explicit remaining special-function obligations."
+    },
+    {
+      "id": "prose:qsi_auxiliary_chart_nonvacuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiBoundary_auxiliary_rational_instance",
+      "scope": "An explicitly auxiliary rational chart point inhabits the certificate. It is not substituted for, or described as, the original Hankel benchmark."
+    },
+    {
+      "id": "prose:qsi_finite_protocol_laws",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiFiniteJointLaw_marginal",
+      "scope": "All leading, matched and slow finite-family laws are actual marginals of one 2J-dimensional Gaussian with causal shared noise; J may be any nonempty finite type."
+    },
+    {
+      "id": "prose:qsi_finite_protocol_operator_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.finiteProtocolCertificate_checked",
+      "scope": "The literal Euclidean operator-norm energy and transport certificate is proved before a separate Frobenius bound. Equality is derived only for the actual slow rank-one response."
+    },
+    {
+      "id": "prose:qsi_finite_coordinate_consistency",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiFiniteFieldLaw_select",
+      "scope": "Coordinate deletion, permutation and repetitions preserve the actual joint-law marginals. The selector need not be injective."
+    },
+    {
+      "id": "prose:qsi_finite_source_compatibility",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.sourceTwoTimeCompatibility_checked",
+      "scope": "The general finite-family slow law is exactly the previously verified original two-time law, including zero time separation."
+    },
+    {
+      "id": "prose:qsi_finite_stationary_window_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_finite_stationary_window_bound",
+      "scope": "The original finite-J sqrt(J V_infinity) continuous-window supremum bound holds for all three protocols, with stationary normalization derived from microscopic CP. Path-space convergence is neither claimed nor added as a completion requirement."
     }
   ]
 }

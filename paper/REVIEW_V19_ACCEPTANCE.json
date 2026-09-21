@@ -1,0 +1,190 @@
+{
+  "review_package": "Inflation_formalization_review_v13",
+  "release": "review-v19",
+  "base_commit": "3ff0d9256653e38bd59fb39e7f81cf26ee513b09",
+  "full_paper_complete": false,
+  "actual_hankel_normalization_proved": false,
+  "actual_hankel_box_membership_proved": false,
+  "benchmark_intervals_certified": false,
+  "normalized_box_interval_certificate_proved": true,
+  "bures_source_bivariate_psd_proved": true,
+  "general_dimension_bures_optimization_proved": false,
+  "arbitrary_finite_gaussian_replacement_proved": true,
+  "finite_three_protocol_laws_proved": true,
+  "path_space_convergence_in_scope": false,
+  "normalized_box": {
+    "s": [
+      "46579622/100000",
+      "46579623/100000"
+    ],
+    "q": [
+      "-10956191/1000000",
+      "-10956190/1000000"
+    ],
+    "mu": "1/5",
+    "observation_horizon": "15",
+    "tolerance": "1/1000",
+    "actual_hankel_membership": "NOT_PROVED"
+  },
+  "items": [
+    {
+      "id": "H1",
+      "title": "Actual Hankel normalization",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "The actual manuscript Hankel functions, signed Wronskian and amplitude normalization are not constructed or proved by this release."
+    },
+    {
+      "id": "H2",
+      "title": "Constraint-preserving shell data",
+      "status": "DERIVED_FROM_SIGNED_WRONSKIAN",
+      "targets": [
+        "Mukanov.qsiShellDiffusion_eq_boundary",
+        "Mukanov.qsiBoundaryDiffusion_cp_factor",
+        "Mukanov.qsiBoundaryDiffusion_det",
+        "Mukanov.qsiBoundaryDiffusion_lower_pp_not_cp"
+      ],
+      "scope": "For the original supplied amplitudes with the signed Wronskian, derive exact equality with D(s,q), positive s, determinant 9/4 and the rank-one CP factor. No nearby normalized matrix is substituted for those amplitudes. H1 remains independent."
+    },
+    {
+      "id": "N1",
+      "title": "Actual benchmark enclosures",
+      "status": "PENDING_ACTUAL_HANKEL_MEMBERSHIP",
+      "targets": [
+        "Mukanov.rationalBound_exp",
+        "Mukanov.qsiBoundaryBenchmark_enclosures"
+      ],
+      "scope": "All downstream exponentials and rational functions have kernel-checked finite enclosures on the displayed two-dimensional box. The actual Hankel s,q at mu=1/5 and sigma_c=1/10 have NOT been proved to belong to that box."
+    },
+    {
+      "id": "N2",
+      "title": "Existing fixed-time structure",
+      "status": "CERTIFIED_ON_NORMALIZED_BOX_ACTUAL_POINT_PENDING",
+      "targets": [
+        "Mukanov.qsiBoundaryFixedTimeBounds",
+        "Mukanov.qsiBoundaryBox_orderings",
+        "Mukanov.qsiSignedShell_fixedTimeBounds",
+        "Mukanov.qsiBoundary_auxiliary_rational_instance"
+      ],
+      "scope": "Construct all six fields from the displayed normalized box and prove non-vacuity at an explicitly auxiliary rational chart point. The actual source Hankel instance is still conditional on H1 and N1. Do not label the auxiliary point as the manuscript benchmark."
+    },
+    {
+      "id": "N3",
+      "title": "Nonempty physical open regions",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "The source physical parameter map (mu,sigma_c), its continuity and a certified actual benchmark remain to be connected. A normalized diffusion chart box is not that physical parameter theorem."
+    },
+    {
+      "id": "W1",
+      "title": "One-dimensional Gaussian W2",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.gaussianReal_wasserstein_stddev",
+        "Mukanov.gaussianReal_wasserstein_exact",
+        "Mukanov.gaussianReal_wasserstein_exact_ennreal"
+      ],
+      "scope": "Equality for genuine infimum-over-all-couplings transport, including zero variances; arbitrary-coupling Cauchy--Schwarz lower bound and rank-one shared-Gaussian upper bound."
+    },
+    {
+      "id": "W2",
+      "title": "Gaussian coupling replacement",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.gaussianCouplingReplacement_covariance",
+        "Mukanov.gaussianCouplingReplacement_cost",
+        "Mukanov.gaussian_couplings_suffice",
+        "Mukanov.wasserstein2Sq_block_covariance_reduction"
+      ],
+      "scope": "In arbitrary nonempty finite dimension, any coupling is replaced by a Gaussian with the same covariance and quadratic cost. Full covariance feasibility and its Gaussian converse realize the exact finite-matrix optimization."
+    },
+    {
+      "id": "W3",
+      "title": "Bures identity for PSD covariance",
+      "status": "PROVED_SOURCE_BIVARIATE_DIMENSION",
+      "targets": [
+        "Mukanov.bures_cross_trace_le",
+        "Mukanov.bures_cross_trace_attained",
+        "Mukanov.bures_cross_trace_supremum",
+        "Mukanov.gaussian_bures_two",
+        "Mukanov.gaussian_bures_two_optimal_coupling",
+        "Mukanov.qsi_bivariate_bures_formula"
+      ],
+      "scope": "The source 2x2 optimization and exact Bures identity are proved for all PSD covariances, including rank zero and rank one. The square root is taken only on the PSD sandwich. General-dimension trace optimization is not claimed; the replacement/reduction is general finite-dimensional."
+    },
+    {
+      "id": "J1",
+      "title": "All finite observation families",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.causalObservation_gram_integrable",
+        "Mukanov.qsiFiniteJointLaw_marginal",
+        "Mukanov.qsiFiniteFieldLaw_select",
+        "Mukanov.qsiFiniteFieldLaw_horizon"
+      ],
+      "scope": "Actual 2J-dimensional shared Gaussian and marginal laws for every finite J>=1. Causal indicators are measurable and interval-integrable without a false continuity assumption at their cutoffs. Selection may delete, reorder or repeat coordinates."
+    },
+    {
+      "id": "J2",
+      "title": "Leading and matched protocols",
+      "status": "PROVED_FINITE_LAW_SCOPE",
+      "targets": [
+        "Mukanov.qsi_finite_protocol_transport",
+        "Mukanov.qsiFiniteFieldLaw_slow_twoTime"
+      ],
+      "scope": "The source leading, matched and slow rates, initial response and noise projection define the finite-family kernels and actual Gaussian laws. The slow two-time specialization is equal to the previously proved source law. No new path-space convergence requirement is imposed."
+    },
+    {
+      "id": "J3",
+      "title": "Stacked operator norm certificate",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.observationMatrix_admissible_energy",
+        "Mukanov.qsi_finite_protocol_transport",
+        "Mukanov.qsi_finite_protocol_row_bound",
+        "Mukanov.qsi_finite_stationary_window_bound",
+        "Mukanov.qsiSlowErrorStack_opNorm_sq"
+      ],
+      "scope": "First prove the literal Euclidean operator-norm certificate, then its separate Frobenius/row-sum consequence and the source sqrt(J V_infinity) supremum bound. Norm equality is derived only for the actual slow rank-one response; no universal equality is asserted for other protocols."
+    },
+    {
+      "id": "J4",
+      "title": "Coincident-time normalization",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.wasserstein2Sq_diagonal",
+        "Mukanov.qsiTwoTimeFieldLaw_coincident",
+        "Mukanov.qsi_normalized_distances_coincident"
+      ],
+      "scope": "All scalar laws, including infinite transport costs, obey the diagonal factor two. The original actual QSI laws at u=v and the source normalized D2(u,u)=D1(u) identity are proved."
+    },
+    {
+      "id": "O1",
+      "title": "Normal bosonic EB semantics",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Actual bosonic states, POVMs, normal channels and arbitrary-reference separability with the correct trace-norm closure remain separate. T_G is not identified with operator N_EB by matrix criteria alone."
+    },
+    {
+      "id": "O2",
+      "title": "Operator TMSV and quoted values",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Covariance PPT to actual partial transpose, trace norm and logarithmic negativity, and the original numerical values remain to be certified. Bures equality is now available, but it does not certify the source numerical inputs."
+    },
+    {
+      "id": "U1",
+      "title": "Remaining manuscript UV scope",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Original locally-L1/absolute-continuity scope, compact-parameter uniformity, sharper oscillatory expansion and actual retained-environment variable-noise periodicity remain open. Existing global MS/BD results are preserved."
+    },
+    {
+      "id": "F1",
+      "title": "Finite turn and figures",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Covariant action/metric/smooth-jet derivations, validated actual ODE enclosures, roots, purity, negativity and figure claims remain distinct obligations."
+    }
+  ]
+}

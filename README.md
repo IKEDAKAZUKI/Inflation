@@ -1,87 +1,93 @@
 # Inflation — Lean 4 formalization
 
-Lean 4 formalization of the Mukhanov–Sasaki / Gaussian-channel manuscript.
-This repository is still an in-progress formalization of the full paper.
+Formalization of the Mukhanov–Sasaki / Gaussian-channel manuscript.
+**Full-paper formalization is still in progress.** The current completion
+boundary is recorded once, in `FORMALIZATION_STATUS.md`; the 16 current review
+conditions are in `paper/REVIEW_V19_ACCEPTANCE.json`.
 
-## Review v18: actual QSI joint laws and source accuracy
+## Review v19
 
-Eight probability/accuracy modules and independent source-facing specifications
-extend the review-v16 base. The exact and slow one- and two-time Gaussian laws
-are constructed from a positive shared-noise Gram covariance. Their source
-cross-time covariances are proved, rather than discarded or assumed. Singular
-covariances and coincident observation times remain in scope.
+This update preserves the v18 slow-protocol probability bridge and adds:
 
-The genuine infimum-over-all-couplings Wasserstein distance now controls the
-whole Gaussian energy input class and every real observation pair in a suffix
-window. Its upper supremum equals the source endpoint expression. Microscopic
-quantum positivity derives diffusion PSD and strictly positive stationary
-normalization. Actual coherent mean witnesses exclude earlier certified clocks.
+- Exact genuine Wasserstein formulas for scalar Gaussians and for the source
+  bivariate Gaussians with any PSD covariance, including zero and rank one.
+- In arbitrary nonempty finite dimension, replacement of any coupling by an
+  actual Gaussian coupling with identical full covariance and quadratic cost.
+  Gaussian optimality is not assumed; the all-coupling infimum is unchanged.
+- The attained source 2x2 Bures trace optimization, using a PSD sandwich and
+  a finite Gram/polar proof without marginal invertibility assumptions.
+- General diagonal transport scaling and the original QSI D2(u,u)=D1(u) identity.
+- A constraint-preserving two-parameter shell chart and a rigorous finite
+  rational/Taylor certificate for the four inequalities and coefficient
+  monotonicity throughout a specified normalized (s,q) box.
+- All finite-J shared Gaussian laws for leading, matched and slow protocols,
+  causal-cutoff integrability, the literal operator-norm energy and transport
+  bounds, separate Frobenius relaxation, selection consistency, original
+  two-time compatibility, and the source sqrt(J V_infinity) window bound.
 
-The four rational fixed-time enclosure obligations have a proved **conditional**
-composition theorem. They are **not certified numerical data**: no instance of
-`QSIReviewFixedTimeBounds` for the actual Hankel benchmark is supplied.
-Full-paper formalization is **not complete**. Actual Hankel normalization and
-intervals, Bures equality, all-reference operator EB/TMSV semantics, original
-locally-L1/AC UV generality and the remaining finite-turn claims stay open.
-See `FORMALIZATION_STATUS.md`, `paper/REVIEW_V18_ACCEPTANCE.json`, and the
-fingerprinted local preflight evidence under `verification/review-v18-release/`.
-The full library and complete manifest are independently checked by the hosted
-exact-head CI; a local preflight record is not a substitute for that result.
+There are 18 new QSI modules plus independent source-facing specifications,
+with 153 theorems/lemmas and 2 named Gaussian-instance proofs added to the fixed
+axiom audit (686 -> 841 targets). Counts are not completion percentages.
 
-The existing hosted workflow is unchanged. Ordinary batched pushes do not start
-Actions; a single exact-head verification can be requested after local checks.
+## What the box certificate does not prove
 
-## Preserved review v15: global MS/BD flow and normalized shell diffusion
+The chart certificate constructs `QSIReviewFixedTimeBounds` and feeds the
+previously proved ordering theorem, but the actual manuscript Hankel amplitudes
+have **not** yet been proved to satisfy the signed Wronskian and lie in that box.
+The auxiliary rational chart instance is explicitly not the original Hankel point.
+Thus the original physical benchmark and its open physical parameter regions
+remain uncertified. General-dimension Bures trace optimization is not claimed;
+the source bivariate formula is proved and the replacement/reduction is general.
 
-One fundamental matrix now exists on the entire positive half-line, rather
-than being chosen separately for each final scale. The independently specified
-raw positive-frequency mode is unique on that domain. Exact preparation-surface
-covariance transport, quantitative vacuum-like preparation convergence, and
-Gaussian CP with a fixed physical mixed environment use that same flow.
-No regular continuation through the singular endpoint x = 0 is asserted.
-
-`QSI/ShellDiffusion` constructs the diffusion matrix from complex mode amplitudes.
-Their normalized Wronskian derives its determinant and infinitesimal CP, hence
-actual finite-time matrix CP and stationary uncertainty. The actual Gaussian
-threshold is unique, and its exact time set is a closed half-line. These last
-uniqueness/time-set proofs existed at the base revision but were omitted from
-the fixed axiom manifest; review v15 adds their explicit audit coverage.
-
-This does not prove the Hankel special-function Wronskian, normal bosonic-channel
-semantics, arbitrary-reference separability, joint QSI Gaussian laws or the
-numerical/figure claims. Review v16 adds genuine coupling lower bounds, not the
-complete QSI synchronous-coupling construction. Original coefficient
-generality and compact-parameter uniformity remain distinct obligations.
-Read `FORMALIZATION_STATUS.md`, `COVERAGE.md`, and `paper/CLAIMS.yaml` for scope.
-The review-v10 text drafts remain historical and are not counted as proofs.
-
-## Source identity
-
-`paper/manuscript/main.tex` is the unchanged formalization-aligned source with
-179 equation labels. The exact Drive source requested on September 15 is also
-preserved at `paper/versions/drive-20260910-manuscript.tex`.
-`paper/SOURCE_VERSIONS.json` hashes both versions and records six renamed or
-reorganized labels. Label correspondence is not a mathematical-equivalence claim.
+Actual bosonic channels/POVMs, all-reference EB and TMSV operator semantics,
+original L1/AC UV generality and sharper/uniform tails, finite-turn geometry and
+validated source numerical/figure results remain separate obligations.
+No path-space convergence requirement is added to the paper's finite-J results.
 
 ## Verification
 
+Lean: `leanprover/lean4:v4.33.1`.
+Mathlib: pinned by `lake-manifest.json` at
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+
 ```sh
-lake build
-python3 scripts/check_source_versions.py
+lake exe cache get
+python3 scripts/check_imports.py
+python3 scripts/check_proof_escapes.py
+python3 scripts/test_audit_guards.py
+python3 scripts/test_claim_guards.py
+python3 scripts/test_source_version_guards.py
+python3 scripts/check_coverage.py
 python3 scripts/check_claims.py
+lake build
 python3 scripts/prepare_release_audit.py
-lake env lean GeneratedReleaseAudit.lean > axiom-audit.log
+lake env lean GeneratedReleaseAudit.lean > axiom-audit.log 2>&1
 python3 scripts/check_axioms.py axiom-audit.log
 ```
 
-`python3 scripts/verify_release.py --output verification/local-release` runs the
-full release gate with immutable input hashes. All project modules must be
-reachable from the root. Independent specifications and a fixed axiom manifest
-are checked in addition to proof-escape and negative guard tests.
+`check_claims.py` also verifies deterministic regeneration of the boundary
+certificate source. `test_claim_guards.py` includes its five negative guards.
+The generation script uses exact rational arithmetic; Lean checks the analytic
+remainder and arithmetic proof terms. Source reproduction is an integrity gate,
+not a substitute for the mathematical proof.
 
-## CI cost policy
+The local new-target kernel check and immutable preflight records are under
+`verification/review-v19-release/`. The exact-head CI result on PR #3 is the
+independent full-library and full-manifest check; older successful runs do not
+verify a new commit. Only `propext`, `Classical.choice`, and `Quot.sound` are allowed.
 
-Ordinary pushes do not trigger the expensive workflow. It runs only on an explicit
-ready-for-review transition or manual dispatch. The workflow uses the exact head,
-cancels superseded runs, keeps mathlib's precompiled cache, disables whole-.lake
-GitHub cache archives, and retains the 20-minute job limit and all verification gates.
+## Source preservation and cost controls
+
+Both registered manuscript snapshots and the bibliography remain unchanged.
+The canonical registry still contains 179 equation labels; source-version
+correspondence does not assert a theorem of mathematical equivalence.
+
+Ordinary pushes do not run Actions. The hosted workflow is unchanged: a single
+Ubuntu job, exact-head checkout, mathlib distribution cache, cancellation of
+superseded runs and a 20-minute cap. Proof debugging is performed locally before
+a batched push and one integration run. No account billing records are accessed.
+
+Current scopes: `FORMALIZATION_STATUS.md`.
+Detailed response: `paper/REVIEW_V19_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V19_ACCEPTANCE.json`.
+Historical status: `paper/history/FORMALIZATION_STATUS_through_v18.md`.

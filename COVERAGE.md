@@ -161,19 +161,19 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_stationary_variance` | DERIVED | QSI/SlowNoise (actual mu*Y_QQ limit) |
 | `eq:qsi_exact_response` | DERIVED | QSI/SlowResponse (actual exp(A t) and Hamiltonian scale) |
 | `eq:qsi_scalar_reduction` | PENDING |  |
-| `eq:qsi_protocols` | PENDING |  |
+| `eq:qsi_protocols` | DEFINED | QSI/FiniteProtocols (all three source rates, initial rows and noise rows; finite laws and bounds derived) |
 | `eq:qsi_response_difference` | DERIVED | QSI/SlowResponse (actual fast-only response) |
-| `eq:qsi_two_time_response_matrices` | ALGEBRAIC_CORE | QSI/TwoTimeGaussian (exact and slow source responses; other protocols separate) |
+| `eq:qsi_two_time_response_matrices` | DEFINED | QSI/FiniteProtocols.qsiFiniteResponse (all three protocols; original slow two-time compatibility proved) |
 | `eq:qsi_exact_two_time` | DERIVED | QSI/JointLawCovariances.qsiTwoTimeNoise_source_exact |
-| `eq:qsi_reduced_two_time` | ALGEBRAIC_CORE | QSI/JointLawCovariances.qsiTwoTimeNoise_source_slow (slow protocol; leading/matched separate) |
-| `eq:qsi_bivariate_laws` | ALGEBRAIC_CORE | QSI/JointLawCovariances (actual PSD exact/slow laws, source cross terms; other protocols separate) |
+| `eq:qsi_reduced_two_time` | ALGEBRAIC_CORE | QSI/JointLawCovariances; QSI/FiniteProtocols (slow source closed form and all three finite shared-noise laws; general scalar closed form separate) |
+| `eq:qsi_bivariate_laws` | DERIVED | QSI/FiniteProtocols; QSI/FiniteSourceCompatibility (actual shared finite Gaussian laws and source two-time specialization) |
 | `eq:qsi_normalized_distances` | DEFINED | QSI/StochasticAccuracy (actual finite W2; both source normalization identities proved for slow comparison) |
 | `eq:qsi_true_discrepancy` | DEFINED | QSI/StochasticAccuracy.qsiTrueDiscrepancy (all source inputs and times; slow protocol) |
-| `eq:qsi_bivariate_wasserstein` | PENDING |  |
-| `eq:qsi_coupling_error` | PENDING |  |
-| `eq:qsi_w2_certificate` | ALGEBRAIC_CORE | QSI/TwoTimeGaussian (genuine slow-law row-sum bound; general protocol spectral-norm statement separate) |
-| `eq:qsi_one_time_upper` | ALGEBRAIC_CORE | QSI/OneTimeGaussian (actual slow source coupling and normalization) |
-| `eq:qsi_u2_reduction` | ALGEBRAIC_CORE | QSI/StochasticAccuracy.qsiTwoTimeDistance_le_average (slow protocol, singular times included) |
+| `eq:qsi_bivariate_wasserstein` | DERIVED | QSI/GaussianBures.gaussian_bures_two (genuine all-coupling infimum; all 2x2 PSD covariances) |
+| `eq:qsi_coupling_error` | ALGEBRAIC_CORE | QSI/FiniteProtocols.qsiFiniteNoise_cost (actual shared-noise integral; the displayed general resolvent cross-term closed form remains open) |
+| `eq:qsi_w2_certificate` | DERIVED | QSI/FiniteProtocols.qsi_finite_protocol_transport (literal Euclidean operator norm; all three protocols) |
+| `eq:qsi_one_time_upper` | DERIVED | QSI/FiniteAccuracy.qsiProtocolUpperSq (actual source response/noise integrals and finite-family sum upper bound) |
+| `eq:qsi_u2_reduction` | ALGEBRAIC_CORE | QSI/FiniteAccuracy; QSI/StochasticAccuracy (general sum-of-U bound and original slow two-time normalized estimate) |
 | `eq:qsi_generic_upper_discrepancy` | DEFINED | QSI/AccuracyClock; QSI/StochasticAccuracy (source continuous supremum, exact slow endpoint value) |
 | `eq:qsi_accuracy_time_definition` | DERIVED | QSI/AccuracyClock (ENNReal infimum; suffix-supremum equivalence) |
 | `eq:qsi_fast_left` | PENDING |  |
@@ -182,8 +182,8 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_coherent_probe` | DERIVED | QSI/CoherentProbe (source admissibility, energy and common stacked maximizer) |
 | `eq:qsi_squeezed_probes` | PENDING |  |
 | `eq:qsi_probe_rotation` | PENDING |  |
-| `eq:qsi_mtime_proof` | PENDING |  |
-| `eq:qsi_mtime_bound` | PENDING |  |
+| `eq:qsi_mtime_proof` | ALGEBRAIC_CORE | QSI/FiniteProtocols; QSI/FiniteAccuracy (spectral norm, separate row bound and sum of source numerators; final source sqrt-J bound also proved) |
+| `eq:qsi_mtime_bound` | DERIVED | QSI/FiniteAccuracy.qsi_finite_stationary_window_bound (all finite J>=1 and all three protocols; no path-space claim) |
 | `eq:qsi_instantaneous_variance` | PENDING |  |
 
 ## Historical review-v7 scope

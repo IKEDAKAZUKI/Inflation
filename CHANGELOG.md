@@ -1,3 +1,26 @@
+## Review v19 — 2026-09-20/21
+
+- Derive exact scalar Gaussian W2 including zero variances; replace every finite-
+  dimensional Gaussian-marginal coupling by an actual Gaussian with the same
+  covariance and quadratic cost, reducing the genuine infimum to block matrices.
+- Prove the source 2x2 Bures optimization and identity for all PSD covariances,
+  including rank zero and rank one, with an attained Gaussian optimizer. Apply
+  the formula to the original QSI bivariate laws without defining W2 by it.
+- Prove general diagonal transport scaling and source D2(u,u)=D1(u).
+- Preserve the CP boundary through D(s,q); prove a finite rational/Taylor
+  certificate for all six fixed-time structure fields throughout the stated
+  normalized chart box. Do NOT claim actual Hankel membership or normalization.
+- Construct all finite-J shared Gaussian laws for leading, matched and slow,
+  prove causal-kernel integrability, literal spectral-norm energy/transport bounds,
+  coordinate consistency, old two-time compatibility and the source sqrt-J bound.
+- Add 18 QSI modules and independent source specifications: 153 theorems/lemmas
+  plus 2 named Gaussian-instance proofs; extend the fixed audit from 686 to 841.
+- Add deterministic certificate-source regeneration and 5 negative integrity
+  tests to the existing checks without modifying the hosted workflow.
+- Consolidate the current remaining-work list and archive the v18 status text.
+  Preserve both manuscripts, the bibliography, pins and all prior MS/BD proofs.
+- Keep full-paper completion and actual Hankel benchmark certification false.
+
 ## Review v18 — 2026-09-20
 
 - Integrate the prior local joint-law candidates after kernel checking, including
