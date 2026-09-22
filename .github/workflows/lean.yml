@@ -25,7 +25,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # One complete cold build is cheaper than repeated 20-minute cancellations.
+    # Warm builds reuse only project artifacts; all proof and source audits remain.
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -43,14 +45,22 @@ jobs:
           python3 scripts/check_imports.py
           python3 scripts/test_audit_guards.py
           python3 scripts/test_claim_guards.py
+          python3 scripts/test_source_version_guards.py
           python3 scripts/check_coverage.py
           python3 scripts/check_claims.py
+
+      - name: Restore project-only Lean build cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.event.pull_request.head.sha || github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
 
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-          # Whole-.lake archives exhausted the runner disk in run 22.
-          # Mathlib's independent precompiled cache remains enabled.
+          # Never archive dependency packages: whole-.lake caches exhausted disk.
           use-github-cache: false
           build: true
           test: false
@@ -63,3 +73,12 @@ jobs:
           python3 scripts/prepare_release_audit.py
           lake env lean GeneratedReleaseAudit.lean 2>&1 | tee axiom-audit.log
           python3 scripts/check_axioms.py axiom-audit.log
+
+      - name: Preserve verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-axiom-audit-${{ github.event.pull_request.head.sha || github.sha }}
+          path: axiom-audit.log
+          if-no-files-found: ignore
+          retention-days: 7
