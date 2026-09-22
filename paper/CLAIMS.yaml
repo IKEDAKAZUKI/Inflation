@@ -27,9 +27,9 @@
     {
       "id": "thm:uv_state_channel",
       "category": "THEOREM",
-      "status": "PENDING",
-      "target": "Mukanov.uv_continuous_state_channel",
-      "scope": "Continuous-coefficient variant constructed for the same canonical F and raw W. Original locally-integrable generality and parameter-uniform applications remain pending."
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.originalTheoremTwoL1_checked",
+      "scope": "Original locally-L1 raw coefficients and locally-AC/a.e. global dynamics now yield the normalized state limit and fixed-environment tau/detY preparation-period bound for the same W. General one-environment noise-amplitude continuity remains a proved algebraic consequence. This is the theorem at fixed final time/parameters; the additional uniform compact-family appendix assertion stays a separate pending claim."
     },
     {
       "id": "prose:measure_prepare_implies_eb",
@@ -256,8 +256,9 @@
     {
       "id": "prop:marginal_environment_periodicity",
       "category": "PROPOSITION",
-      "status": "PENDING",
-      "target": null
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.actualRetainedEnvironment_checked",
+      "scope": "Independent global BD modes define the actual preparation-dependent entropy marginal. Its scalar variation epsilon_E is O(1/x0); the SAME global W and two distinct marginals give the source tau+y bound and periodic limit. The physical coefficient is massRatio^2+r^2, not a changed mass convention."
     },
     {
       "id": "prop:eb_revival_cp_indivisible",
@@ -1002,6 +1003,76 @@
       "status": "DERIVED",
       "target": "Mukanov.qsiHankelSQ_physical_continuousAt",
       "scope": "Joint order/argument continuity of canonical Hankel moments on the explicit local physical chart is derived by a common summable majorant. Pointwise convergence and compactness are not used as a substitute."
+    },
+    {
+      "id": "prose:conditional_primitive_L1_AC",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.conditionalPrimitiveRegularity_checked",
+      "scope": "Actual conditional improper primitive is locally absolutely continuous and has derivative minus the original locally-L1 kernel almost everywhere. Absolute integrability of the oscillatory kernel at infinity is not assumed."
+    },
+    {
+      "id": "prose:normalized_L1_volterra",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterraSeries_ac_and_ae",
+      "scope": "The previously constructed Volterra series itself is AC on every finite interval and solves its actual L1 ODE almost everywhere; no ODE fact is added as a structure field."
+    },
+    {
+      "id": "prose:AC_hamiltonian_symplecticity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ac_normalized_symplectic",
+      "scope": "Actual AC products and the a.e. Hamiltonian identity conserve the pairing, giving symplecticity at EVERY point after infinity normalization; coefficient continuity is absent."
+    },
+    {
+      "id": "prose:global_L1_hamiltonian_extension",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.hamiltonian_L1_global_fundamental",
+      "scope": "A countable increasing finite-interval cover and cut-off L1 Volterra coefficients construct one locally-AC global solution preserving the SAME UV tail. Its ODE is a.e. and its symplecticity is pointwise on x>0; no singular endpoint extension is asserted."
+    },
+    {
+      "id": "prose:global_L1_normalized_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.originalNormalizedUniqueness_checked",
+      "scope": "Uniqueness among all positive-domain locally-AC solutions with the actual interaction-frame normalization. Not restricted to classical solutions or to the chosen patch construction."
+    },
+    {
+      "id": "prose:L1_raw_frame_restoration",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_L1_raw_tail",
+      "scope": "The original integrated turn is locally AC, its raw free-and-turn frame has the derived a.e. derivative, and the SAME dressed Volterra solution restores the original raw equation."
+    },
+    {
+      "id": "prose:L1_auxiliary_hypotheses_derived",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_L1_tail_exists",
+      "scope": "Tail smallness, actual transformed-generator measurability and its Hamiltonian identity are derived from the original source hypotheses rather than inserted as separate conclusion-level oracles."
+    },
+    {
+      "id": "prose:retained_BD_environment_rate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_retained_environment_period_isBigO",
+      "scope": "The actual canonical BD covariance tail controls the retained entropy symplectic eigenvalue and its one-period difference by O(1/x0), with both preparation-dependent marginals included."
+    },
+    {
+      "id": "prose:retained_BD_global_noise",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_actual_retained_BD_periodicity",
+      "scope": "Existence and uniqueness of independent BD modes, the SAME global propagator, actual retained-entropy physicality and matrix CP, varying-noise bound and periodic limit are composed in one theorem."
+    },
+    {
+      "id": "prose:UV_compact_parameter_uniformity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": "Mukanov.uv_L1_global_state_channel",
+      "scope": "The fixed-parameter L1 global theorem does not yet supply common compact-parameter envelopes, common cutoff and uniform finite-interval propagator bounds. Pointwise convergence plus compactness is not declared to imply uniform convergence."
     }
   ]
 }

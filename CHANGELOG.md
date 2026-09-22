@@ -1,3 +1,33 @@
+## Review v21 integration recovery — 2026-09-21
+
+- Recover the unpublished local-L1/AC and varying-BD-environment extension;
+  add the missing direct `Symplectic/FundamentalEvolution` import instead of
+  relying on declarations visible only in a broad combined workshop.
+- Re-run the exact v20 baseline full build and all 979 axiom targets locally;
+  require standalone production builds, the root build and all 1054 targets
+  for this revision. Preserve all mathematical declarations and source hashes.
+- Keep one hosted job and all gates; add project-only `.lake/build` caching,
+  all three source-version guard tests and a 30-minute cold-build cap after
+  the prior 20-minute cancellation. No ordinary push-triggered runs are added.
+
+## Review v21 — 2026-09-21
+
+- Verify the actual da754d7 baseline: local full build and979/979axiom audit;
+  distinguish its cancelled hosted run from the stale PR description.
+- Derive the original local-L1/locally-AC canonical/global Hamiltonian theory:
+  conditional primitive, Volterra a.e. equation, pointwise symplecticity, countable
+  global extension, actual raw frame, original state/channel bounds and uniqueness.
+  Required coefficient measurability and transformed Hamiltonian data are derived.
+- Close actual retained-BD-environment periodicity for the same global W and the
+  independently specified mode family, including its O(1/x0) variation term.
+- Preserve actual Hankel normalization/intervals/physical open region, the source
+  resolvent, PSD Bures, all-finite-protocol laws and every earlier theorem target.
+- Add75named results in three production bundles plus an independent source
+  specification, retaining979old targets and extending the fixed audit to1054.
+- Add seven source/audit regression guards without editing the hosted workflow.
+- Keep the operator, compact-uniform/sharp-oscillation, integer-Hankel and
+  finite-turn/numerical figure obligations explicit. Full-paper completion is false.
+
 ## Review v20 — 2026-09-21
 
 - Construct the canonical local noninteger Hankel input from actual Gamma and

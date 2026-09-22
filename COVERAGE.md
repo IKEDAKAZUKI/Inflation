@@ -30,7 +30,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:ms_channel_dictionary` | DEFINED | MS/ChannelDictionary |
 | `eq:ms_single_field_check` | PENDING |  |
 | `eq:entropy_marginal_definition` | PENDING |  |
-| `eq:marginal_environment_channel` | PENDING |  |
+| `eq:marginal_environment_channel` | DERIVED | Persistent/RetainedEnvironment.modeEnvironment and ms_actual_retained_BD_periodicity (actual independently specified BD entropy marginal) |
 | `eq:pure_channel` | PENDING |  |
 | `eq:channel_characteristic_definition` | PENDING |  |
 | `eq:ms_channel_characteristic` | PENDING |  |
@@ -55,9 +55,9 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:interaction_picture_definition` | PENDING |  |
 | `eq:interaction_generator` | DERIVED | MS/InteractionKernel (actual constant-turn instance) |
 | `eq:uv_tail_assumptions` | PENDING |  |
-| `eq:uv_one_period_main` | PENDING | Persistent/UVStateChannelCompletion |
+| `eq:uv_one_period_main` | DERIVED | Persistent/L1UVCompletion.uv_L1_global_state_channel (original locally-L1/AC scope; fixed final time and parameters) |
 | `eq:initialization_tail` | PENDING |  |
-| `eq:state_uv_bound` | PENDING | Persistent/UVStateChannelCompletion |
+| `eq:state_uv_bound` | DERIVED | Persistent/L1UVCompletion.raw_state_bound_from_global_tail (same global W; locally-L1/AC construction) |
 | `eq:ms_uv_rate_main` | PENDING |  |
 | `eq:bd_identification_main` | PENDING |  |
 | `eq:exact_bd_surface_consistency` | PENDING |  |
@@ -65,10 +65,10 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:nontrivial_orbit_main` | DERIVED | Persistent/PhaseSeparation (stronger squared-distance gap) |
 | `eq:two_subsequence_state_limits` | DERIVED | MS/ModelBoundary (independent boundary covariance) |
 | `eq:two_subsequence_response_limits` | DERIVED | MS/ModelBoundary (actual determinant limits) |
-| `eq:marginal_environment_invariant` | PENDING |  |
+| `eq:marginal_environment_invariant` | DERIVED | Persistent/RetainedEnvironment.retainedFlowY_period_bound (exact same-W dilation with two distinct preparation marginals) |
 | `eq:physical_environment_tail_main` | PENDING |  |
-| `eq:marginal_environment_rate` | PENDING |  |
-| `eq:uv_marginal_environment_main` | PENDING |  |
+| `eq:marginal_environment_rate` | DERIVED | Persistent/RetainedEnvironment.ms_retained_environment_period_isBigO (actual epsilon_E=O(1/x0)) |
+| `eq:uv_marginal_environment_main` | DERIVED | Persistent/RetainedEnvironment.ms_actual_retained_BD_periodicity (actual modes and same global propagator) |
 | `eq:beam_splitter_rotation_main` | PENDING |  |
 | `eq:vacuum_invariance` | PENDING |  |
 | `eq:persistent_benchmark` | NUMERICAL_PENDING |  |
@@ -127,7 +127,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:integrable_tail_estimate` | DERIVED | Analysis/VolterraSeries |
 | `eq:normalized_fundamental_factorization` | PENDING |  |
 | `eq:normalized_fundamental_tail` | PENDING |  |
-| `eq:dressed_convergence` | PENDING |  |
+| `eq:dressed_convergence` | ALGEBRAIC_CORE | Persistent/L1UVCompletion.uv_L1_canonical_tail (quantitative pointwise-parameter bounds; common compact-family estimate remains pending) |
 | `eq:volterra_infinite` | PENDING |  |
 | `eq:sqrt_det_regular_bound` | DERIVED | Persistent/RegularStratum |
 | `eq:state_uv_limit` | PENDING |  |
@@ -201,53 +201,11 @@ one-mode environment and does not substitute a pure-vacuum preparation.
 
 ## Historical review-v9 scope
 
-The continuous-coefficient variant of `eq:uv_one_period_main` and
-`eq:state_uv_bound` is constructed by `uv_continuous_state_channel` and checked
-by `PaperSpecV9.continuousStateChannel_checked`. It returns the original
-`UVStateChannelConclusion` with no supplied propagator or limit covariance.
-Rows for the original general theorem remain pending where locally-integrable
-generality, concrete-model hypotheses or operator semantics remain unproved.
-The actual phase integral and sharp determinant estimate are independently checked.
-
-The QSI CP-integral row records the proved finite-time matrix identity and
-positivity under the microscopic diffusion-defect condition; it does not close
-the independent mode-function/Wronskian derivation of the physical diffusion.
-
-## Historical review-v14 concrete-model scope
-
-`Paper/ConcreteCompletion` derives the concrete constant-turn version of the
-positive-final-scale state/channel theorem, including the same physical mixed
-one-mode environment. The independent raw MS boundary problem has separate
-existence and uniqueness proofs. This closes the earlier positive-scale
-model-continuation gap without replacing general coefficient or parameter-uniform
-claims by fixed-parameter results. The full-paper pending rows retain their
-original operator, probability, regularity and uniformity obligations.
-
-The actual QSI noise and strict stationary determinant margin now imply a
-positive finite Gaussian-threshold crossing and eventual Gaussian EB matrix
-criterion. Uniqueness, the Hankel/Wronskian diffusion instance, actual normal
-bosonic channels and all-reference separability remain distinct obligations.
-
-## Current review-v15 scope
-
-A single global positive-domain MS solution now gives independent raw BD
-existence/uniqueness, exact all-surface covariance transport, quantitative state
-convergence and same-flow Gaussian CP for a physical mixed environment.
-`PaperSpecV15.globalMSBoundary_checked` records this concrete model scope without
-promoting the original general-coefficient or parameter-uniform theorem.
-
-QSI unique Gaussian onset and the exact closed half-line of Gaussian EB times
-are explicitly audited. `PaperSpecV15.shellQSI_checked` derives diffusion CP from
-complex amplitudes and their normalized Wronskian, then connects it to actual
-dynamics. Hankel normalization and operator/probability semantics remain separate.
-Historical notes above describe earlier releases, not the current completion boundary.
-
-## Review-v16 QSI scope
-
-Actual deterministic response/noise formulas, the finite-time noise determinant,
-coherent admissibility and genuine coupling mean lower bounds are derived.
-The ENNReal upper-certified clock agrees with its suffix-supremum definition
-and satisfies the proved zero/interior cases. Physical joint QSI Gaussian
-laws, their synchronous upper transport bound, Hankel enclosures, the four
-numerical witnesses and operator-level EB are not closed. See
-`paper/REVIEW_V16_ACCEPTANCE.json`; none of the source numerical claims is removed.
+The original locally-L1/locally-absolutely-continuous fixed-parameter forms of
+`eq:uv_one_period_main` and `eq:state_uv_bound` are derived by
+`uv_L1_global_state_channel` and checked independently by
+`PaperSpecV21.originalTheoremTwoL1_checked`. The continuous-coefficient results
+remain preserved. The appendix's common compact-parameter estimates and the
+independent sharp complex oscillatory remainder are still separate open claims.
+The retained-BD-environment variation is derived from the actual global modes
+and is no longer an outstanding substitute-fixed-environment hypothesis.

@@ -8,6 +8,7 @@ import re
 from audit_common import tex_code
 from check_boundary_certificate import verify as verify_boundary_certificate
 from check_hankel_certificate import verify as verify_hankel_certificate
+from check_v21_contracts import verify as verify_v21_contracts
 
 STATUSES = {"DERIVED", "ALGEBRAIC_CORE", "DEFINED", "SEMANTICALLY_CLOSED", "NUMERICAL_PENDING", "NUMERICAL_CERTIFIED", "PENDING"}
 CATEGORIES = {"THEOREM", "PROPOSITION", "COROLLARY", "LEMMA", "PROSE_MATHEMATICAL", "NUMERICAL", "FIGURE"}
@@ -40,6 +41,7 @@ def validate(manifest: dict, raw: bytes, expected_sha: str) -> list[str]:
 def main() -> None:
     verify_boundary_certificate()
     verify_hankel_certificate()
+    verify_v21_contracts()
     manifest = json.loads(Path("paper/CLAIMS.yaml").read_text())
     raw = Path("paper/manuscript/main.tex").read_bytes()
     sha = Path("paper/MANUSCRIPT_SHA256").read_text().strip()

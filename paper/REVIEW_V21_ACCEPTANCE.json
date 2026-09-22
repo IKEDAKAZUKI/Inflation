@@ -1,0 +1,149 @@
+{
+  "review_package": "Inflation_formalization_review_v14",
+  "release": "review-v21",
+  "base_commit": "da754d78bcb213ac87c48fd1f8073112fbd4d0d3",
+  "full_paper_complete": false,
+  "actual_hankel_normalization_proved": true,
+  "actual_hankel_box_membership_proved": true,
+  "benchmark_intervals_certified": true,
+  "benchmark_scope": "Canonical first-kind Hankel input at mu=1/5,sigma_c=1/10; Gaussian matrix-clock ordering. Not all quoted numeric values or operator N_EB.",
+  "actual_physical_open_region_proved": true,
+  "cross_protocol_resolvent_proved": true,
+  "global_integer_order_hankel_extension_proved": false,
+  "operator_all_reference_eb_proved": false,
+  "completed_preserved": [
+    "Source 2x2 PSD Bures identity including singular covariances",
+    "Arbitrary finite-dimensional Gaussian coupling replacement",
+    "All three protocols and arbitrary finite observation law bounds",
+    "Normalized chart six-field downstream certificate",
+    "Concrete continuous-coefficient global MS/BD results",
+    "Original local-L1/locally-AC normalized global Hamiltonian state/channel theorem",
+    "Same-global-W preparation-dependent retained BD entropy noise periodicity"
+  ],
+  "items": [
+    {
+      "id": "H01",
+      "title": "Actual Hankel mode",
+      "status": "PROVED_LOCAL_CANONICAL_CHART",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelNormalization_checked",
+        "Mukanov.qsiHankelPhi_normSq",
+        "Mukanov.qsiHankel_product_re"
+      ],
+      "scope": "Canonical Gamma/regularized-hypergeometric functions define the source noninteger first-kind Hankel amplitudes. Signed Wronskian -1/2 is derived analytically. The local chart includes the actual benchmark; an integer-order global extension is not asserted."
+    },
+    {
+      "id": "H02",
+      "title": "Actual Hankel interval input",
+      "status": "NUMERICAL_CERTIFIED",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelInputIntervals_checked",
+        "Mukanov.gamma_benchmark_truncation",
+        "Mukanov.real0F1_truncation"
+      ],
+      "scope": "Both actual canonical moments are proved to lie in the existing box with no numerical premises. Gamma bounds come from the actual Gamma integral and proved tails, not unformalized Stirling. Exact rational finite certificate sources are deterministically regenerated and checked by Lean."
+    },
+    {
+      "id": "H03",
+      "title": "Concrete source ordering",
+      "status": "PROVED_GAUSSIAN_CLOCK_SCOPE",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualHankelFixedTime_checked",
+        "Mukanov.PaperSpecV20.actualBenchmarkOrders_checked"
+      ],
+      "scope": "The existing fixed-time structure and original ENNReal clocks are instantiated by the same canonical Hankel diffusion. Nacc(1)<=0.1<T_G<0.3<=Nacc(10) is derived. T_G is not relabeled as operator N_EB."
+    },
+    {
+      "id": "H04",
+      "title": "Physical parameter neighborhoods",
+      "status": "PROVED_LOCAL_PHYSICAL_REGION",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked",
+        "Mukanov.qsiHankelSQ_physical_continuousAt",
+        "Mukanov.qsiHankelChart_original_entries"
+      ],
+      "scope": "A nonempty open region of the original mu,sigma_c plane contains the actual benchmark and preserves both strict Gaussian-clock orders. A common local series majorant proves joint continuity; the chart entries equal the original moments. No Nacc continuity or independent diffusion CP-interior ball is assumed."
+    },
+    {
+      "id": "C01",
+      "title": "General cross-term resolvent",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.PaperSpecV20.actualCrossResolvent_checked",
+        "Mukanov.PaperSpecV20.physicalResolventInvertible_checked",
+        "Mukanov.matrixExp_integral_resolvent"
+      ],
+      "scope": "The original three-protocol kernel integral is connected to the actual A+lambda I resolvent with physical invertibility, sqrt(mu), and product order. D need not commute with the drift. Oriented identities hold for every real N; probability/CP applications keep N>=0."
+    },
+    {
+      "id": "O01",
+      "title": "Normal Gaussian channel existence",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Actual bosonic states, Gaussian POVMs and normal CPTP channels, with rank-zero/rank-one measurement cases, remain beyond the matrix-level CP results."
+    },
+    {
+      "id": "O02",
+      "title": "All-reference EB and TMSV semantics",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Trace-norm-closed separability for arbitrary references and actual partial transpose/logarithmic negativity remain to be constructed. Derive T_G=N_EB only after this operator bridge."
+    },
+    {
+      "id": "U01",
+      "title": "Original Theorem 2 generality",
+      "status": "PROVED_LOCAL_L1_GLOBAL_STATE_CHANNEL",
+      "targets": [
+        "Mukanov.PaperSpecV21.originalTheoremTwoL1_checked",
+        "Mukanov.PaperSpecV21.originalNormalizedUniqueness_checked",
+        "Mukanov.PaperSpecV21.conditionalPrimitiveRegularity_checked"
+      ],
+      "scope": "The canonical conditional primitive and Volterra series are locally absolutely continuous and satisfy their ODEs almost everywhere. Symplecticity holds at every positive time. A countable finite-L1 cutoff construction glues the same UV tail to one global positive-domain solution; original frame normalization gives uniqueness among all AC solutions. Raw-frame measurability, tail smallness and transformed Hamiltonian identity are derived. Original state and fixed-environment channel bounds are connected without coefficient continuity. Compact-parameter uniformity remains U02, not implied by this pointwise-parameter result."
+    },
+    {
+      "id": "U02",
+      "title": "Uniform/sharp UV and retained environment",
+      "status": "RETAINED_ENVIRONMENT_PROVED_UNIFORM_AND_SHARP_PENDING",
+      "targets": [
+        "Mukanov.PaperSpecV21.actualRetainedEnvironment_checked",
+        "Mukanov.ms_retained_environment_period_isBigO",
+        "Mukanov.ms_retained_environment_periodicity"
+      ],
+      "scope": "The actual independently specified global BD modes and SAME W supply the preparation-varying entropy marginal. Its nu_E-1/2 and epsilon_E are O(1/x0), and the source varying-environment bound and periodic limit are derived. The entropy marginal is not replaced by a constant or pure environment. A common compact-parameter/final-time propagation theorem and the independent sharper oscillatory boundary-sign remainder are still pending."
+    },
+    {
+      "id": "F01",
+      "title": "Finite-turn geometric derivation",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Action, canonical transformations, connection/Hessian/turn/entropy mass and smooth completion with preserved jets remain separate from the established global ODE gluing."
+    },
+    {
+      "id": "F02",
+      "title": "Actual ODE and reported values",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Validated ODE enclosures, roots/count/uniqueness, all-time purity, quoted onset/probe/negativity values and figures remain separate. Preserve correlated reference dynamics versus product replacement channel."
+    },
+    {
+      "id": "V01",
+      "title": "CI headroom without weakened scope",
+      "status": "FULL_SCOPE_PROJECT_CACHE_AND_BOUNDED_COLD_RUN",
+      "targets": [
+        "Mukanov.qsiBoundaryBenchmark_enclosures",
+        "Mukanov.PaperSpecV21.originalTheoremTwoL1_checked"
+      ],
+      "scope": "All 979 verified baseline targets, both source snapshots and Lean/mathlib pins are retained. Recover and repair the missing direct symplectic import in the three-module unpublished L1/BD extension; require standalone and root builds plus all 1054 axiom targets. Add seven scope guards and execute all 42 guards both locally and in CI. Cache only .lake/build, never .lake/packages or the entire .lake tree, and allow one 30-minute cold job instead of repeated 20-minute cancellations. Ordinary pushes still do not run CI. Exact-head evidence, not prior cancelled status or counts, determines integration success."
+    }
+  ],
+  "new_lean_theorems_and_lemmas": 75,
+  "preserved_audit_targets": 979,
+  "all_audit_targets": 1054,
+  "original_local_L1_global_scope_proved": true,
+  "retained_actual_BD_noise_periodicity_proved": true,
+  "compact_parameter_uniformity_proved": false,
+  "independent_sharp_oscillatory_tail_proved": false,
+  "workflow_base_commit": "99b54aac3ec415e5bdc8525680723e1ef3f67607",
+  "local_guard_tests": 42,
+  "hosted_guard_tests_expected": 42
+}

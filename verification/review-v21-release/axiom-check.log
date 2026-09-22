@@ -1,0 +1,1 @@
+axiom dependency audit OK: 1054/1054 targets; allowlist=['Classical.choice', 'Quot.sound', 'propext']
