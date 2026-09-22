@@ -1,3 +1,4 @@
+import Mukanov.Paper.ReviewV25Spec
 import Mukanov.Paper.ReviewV24Spec
 import Mukanov.Paper.ReviewV23Spec
 import Mukanov.Paper.ReviewV22Spec

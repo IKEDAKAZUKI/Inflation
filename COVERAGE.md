@@ -189,21 +189,14 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 
 ## Current scope note
 
-Review v24 preserves every previously established physical MS/BD, retained
-environment and actual input/PT result. New derived prose claims register
-the typed trace-class domain and basis independence, actual TMSV quadrature
-forms/cross moments and n-parametric input covariance, actual isotropic
-reference excitation, two independent cutoff limits, normal unitary maps
-and concrete arbitrary-reference phase outputs, signed geometric spectral
-operators, and the actual old-kernel/old-boundary sharp matrix remainder.
-
-The matrix sharp bound is proved by a direct second integration by parts;
-the literal six-frequency expansion label is not silently marked complete.
-The input matrix is derived in positive-Schmidt n coordinates; the original
-signed hyperbolic squeezing-coordinate statement is not claimed from that
-identity alone. The actual channel-output specialization has Y=0, and does
-not close generic noisy Gaussian/MS/QSI output or all-reference EB claims.
-General trace-class Banach/ideal/density, Weyl/POVM/partial-trace realization,
-integer Hankel, finite-turn geometry and actual numerical/figure certificates
-remain subject to separate acceptance conditions.
-See FORMALIZATION_STATUS.md and paper/REVIEW_V24_ACCEPTANCE.json.
+Review v25 completes the general same-CFC trace-class Banach/ideal/pairing core
+and constructs an actual normal CP/TP pure-loss Stinespring/Kraus map on every
+trace-class/reference input. The same TMSV gives genuinely mixed noisy outputs,
+actual trace-class PT, a finite-ket NPT witness, both cutoff limits and a
+pure-loss log-zero iff reset criterion. The mixed covariance predicate is an
+intrinsic extension of the pure one, but actual noisy Gaussian X,Y/Weyl moments
+are not yet derived. General Gaussian output/POVM/all-reference EB/clock claims
+are not marked complete by the particular pure-loss operator example. The
+accepted direct sharp MS matrix estimate remains complete; fixed-source prose
+clarification and finite-frequency coordinate identity are tracked separately.
+See FORMALIZATION_STATUS.md and paper/REVIEW_V25_ACCEPTANCE.json.

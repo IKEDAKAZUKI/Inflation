@@ -1234,6 +1234,83 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV24.originalActualMSSharp_checked",
       "scope": "Second integration by parts on the original ordered dressed MS matrix kernel and existing improper selector proves the unchanged msBoundaryTerm remainder <=(1+R/2)(R+1)(R+4)/(4X^2), uniformly in bounded r without an xStar upper bound. No supplied integral/solution estimate and no absolute integrability of the original 1/u oscillation. The proposed six-frequency identity is not assumed or added."
+    },
+    {
+      "id": "prose:CFC_trace_class_Banach_core",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalTraceClassCore_checked",
+      "scope": "Same actual CFC trace-class subtype is a complex Banach space. Polar contraction and Hilbert-Schmidt factorization give the norm triangle, star, ideal bounds, bounded trace pairing and cyclicity; actual finite-rank nuclear sums are trace-norm dense. No disconnected norm/completion and no false Loewner absolute-value triangle are assumed."
+    },
+    {
+      "id": "prose:mixed_covariance_HS_extension",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalMixedCovarianceExtension_checked",
+      "scope": "New mixed-state covariance uses actual (R-d)sqrt(rho) Hilbert-Schmidt images, with summability and operator domains. The previous pure predicate is unchanged and implies the mixed predicate; fixed density/mean gives unique covariance. Actual noisy pure-loss covariance X,Y is NOT concluded here; its finite-energy/Weyl moment bridge remains."
+    },
+    {
+      "id": "prose:actual_partial_trace_Banach",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.partial_trace_terms_norm",
+      "scope": "Actual environment extraction on the l2 product Hilbert space gives an absolutely trace-norm summable Kraus series for EVERY trace-class input, bounded by its same CFC trace norm. HS factorization and double Parseval are used. The resulting partial trace preserves trace and positivity, including arbitrary reference basis index types."
+    },
+    {
+      "id": "prose:actual_partial_trace_duality",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.partial_trace_duality",
+      "scope": "Actual A tensor I is a bounded-observable unital star homomorphism; Tr[A Tr_E(T)] = Tr[(A tensor I)T] for all actual trace-class T. Pairing follows from nuclear rank-one sums, not from an assumed predual identification."
+    },
+    {
+      "id": "prose:pure_loss_actual_dilation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
+      "scope": "Literal binomial vacuum isometry for all eta in [0,1] and arbitrary reference index type, with actual Kraus extraction and trace-class reduction. Strong Hilbert-vector normalization is proved; no operator-norm convergence of the completeness series is asserted."
+    },
+    {
+      "id": "prose:pure_loss_actual_normal_CP_TP",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
+      "scope": "Constructed Schr\u00f6dinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
+    },
+    {
+      "id": "prose:pure_loss_domain_PT_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.pure_loss_partial_transpose",
+      "scope": "For any pair of actual trace-class inputs satisfying the reference PT coefficient relation, the two outputs of the same trace-norm bounded local pure-loss channel satisfy that relation. No globally bounded or trace-norm continuous partial transpose is used."
+    },
+    {
+      "id": "prose:pure_loss_actual_TMSV_NPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalNoisyTMSVWitness_checked",
+      "scope": "Same original source TMSV n>0, actual reduced output and self-adjoint trace-one trace-class PT. The finite ket sqrt(eta)|0,1>-lambda|1,0> has exact negative expectation -(1-lambda^2)eta lambda^2(1+eta) for every 0<eta<=1, hence the actual logarithmic trace norm is positive by the preserved Jordan theorem. No Williamson formula or all-reference EB equivalence is assumed."
+    },
+    {
+      "id": "prose:pure_loss_actual_mixed_output",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.tmsv_loss_output_not_rank_one",
+      "scope": "For every 0<eta<1 and source lambda in (0,1), a minor of the actual reduced density excludes EVERY rank-one representation. Thus it is genuinely noisy/mixed, not just an identity/unitary endpoint. HasPureFockCovariance is correctly inapplicable; the explicit mixed-output covariance formula still needs its moment proof."
+    },
+    {
+      "id": "prose:pure_loss_two_cutoff_limits",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalLossTwoCutoffs_checked",
+      "scope": "Original unnormalized cutoffs retain trace 1-lambda^(2K). Their actual reduced outputs and PT outputs are separately trace-norm controlled by 2lambda^K and 2(1+lambda)/(1-lambda)lambda^K; corresponding Banach-space limits are proved. No cutoff renormalization or infinite-PT-continuity shortcut."
+    },
+    {
+      "id": "prose:pure_loss_endpoints_and_log_zero",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalLossEndpoints_checked",
+      "scope": "Eta=1 is identity on every trace-class/reference input; eta=0 has the literal vacuum-reset/reference-marginal coefficient identity. Actual TMSV PT logarithmic norm is zero iff eta=0. This is the pure-loss sign/zero result, NOT a proof of Gaussian matrix threshold equals all-reference EB, nor a construction of the rank-one singular Gaussian observable."
     }
   ]
 }

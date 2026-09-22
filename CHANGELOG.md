@@ -1,3 +1,22 @@
+## Review v25 — 2026-09-22
+
+- Complete the same CFC trace-class Banach core with polar/HS ideal estimates,
+  norm triangle, finite-rank nuclear approximation, trace pairing and cyclicity.
+- Add intrinsic mixed covariance with pure inclusion and same-state uniqueness;
+  preserve the separate, still-open noisy Gaussian moment/characteristic bridge.
+- Construct actual partial trace and binomial pure-loss isometry/Kraus channels
+  for all transmissions and arbitrary reference basis index types.
+- Prove the separate bounded Heisenberg/Schrödinger trace duality, Hermitian
+  finite-block CP, unitality/TP, norm contraction and trace-pairing normality.
+- Pass the same source TMSV through the actual noisy map; prove its trace-class
+  PT, exact finite-ket NPT expectation and positive actual log trace norm.
+- Prove genuine mixedness for 0<eta<1, both unnormalized cutoff limits, identity
+  and reset endpoints, and actual TMSV log-zero iff reset.
+- Add 171 named results and six independent contracts; retain all 1357 previous
+  targets in the 1528-target audit, with 115 guards and 219 rooted modules.
+- Keep general noisy Gaussian X,Y/Weyl and all-reference EB/clock/quantitative
+  negativity claims explicit; preserve source snapshots, pins and CI workflow.
+
 ## Review v24 — 2026-09-22
 
 - Preserve every one of the 1200 v23 audit targets and all earlier mathematical
