@@ -1,60 +1,90 @@
 # Inflation — Lean 4 formalization
 
-**Review v22. Full-paper formalization remains in progress.**
+**Review v23. Full-paper formalization remains in progress.**
 Current scope: `FORMALIZATION_STATUS.md`.
-Acceptance matrix: `paper/REVIEW_V22_ACCEPTANCE.json`.
-Proof design and response: `paper/REVIEW_V22_RESPONSE.md`.
+External review v15 response: `paper/REVIEW_V23_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V23_ACCEPTANCE.json`.
 
-## New in this revision
+## Concrete MS uniformity and the same retained BD family
 
-The literal complex oscillatory integral now has the correct negative boundary
-term and an explicit uniform inverse-square remainder for both signs of the
-frequency. For |omega|=2, |beta|<=B and X>0, the remainder is bounded by
-(B+1)(B+4)/(8 X^2). The original complex-power integrand is connected to the
-actual conditional improper integral, not used as an assumed closed formula.
+The actual bounded physical MS parameters now discharge the generic uniform
+hypotheses. The source mass stays `m2=bare^2+r^2`. Finite matrix norms give a
+common UV majorant `Abar/t`, common `cK` and finite raw coefficient L1 bounds.
+The sharper proposed logarithmic mass is proved separately, including finite
+integrability and set/interval conversion; the family construction uses the
+also-proved coarse bound. Neither bound is an assumed norm of the unknown W.
 
-The original local-L1/locally-AC theory now has a common-envelope uniform
-state/channel theorem on positive compact final-time intervals. One cutoff is
-chosen for all parameters. Finite-time propagator bounds are derived from
-common raw-coefficient L1 bounds, not assumed. The independent source contract
-constructs one global W and gives both state and channel bounds and uniform
-limits using that same W and a common preparation cutoff.
+One normalized global W family is identified with independently specified raw
+positive-frequency BD modes N. The state/fixed-environment estimates, exact
+preparation-surface covariance transport, retained covariance-level CP and
+actual time-varying retained-noise bounds use that same W and N. Common tails
+are `nu_E-1/2 <= K^2/t^2` and `Delta nu_E <= 2K^2/t^2`; both retained noise
+invariants keep their mixed `1/t` and `1/t^2` errors. No freezing of VE(t) or
+uniform positive lower bound on the nonzero turn coupling is assumed.
 
-There are **36 new named theorems/lemmas**, two production modules and an
-independent specification. The fixed axiom manifest retains all **1054**
-previous targets and now contains **1090**; all **176** project modules remain
-in the root import closure. **51** integrity/negative tests are wired into the
-existing local and hosted gates. Counts are not completion percentages.
+## Actual infinite-dimensional TMSV input
 
-## Preserved verified baseline
+The bosonic files construct a norm-one infinite Schmidt series in the actual
+Fock Hilbert space, its positive trace-one rank-one density operator, both local
+spectral number expectations n, and its domain-specific reference partial
+transpose. The trace-class criterion and trace norm use the diagonal of the
+ACTUAL CFC absolute value `sqrt(T* T)`, not a coefficient formula assigned to a
+finite matrix proxy. Weighted-swap absolute values are proved by positive-square
+root uniqueness.
 
-The baseline is v21 `875aaa1f3f9fe060c9d65dc1bd6d56a7de330c40`, with successful
-exact-head hosted run #32. It already includes actual Hankel normalization,
-benchmark enclosures and physical open region; the original three-protocol
-cross-noise resolvent; singular-PSD Bures and finite-observation laws; global
-local-L1 dynamics; and the actual preparation-varying retained BD environment.
-These are preserved, not redone from the older attached external calculations.
+For `lambda=sqrt(n/(n+1))`, the actual input PT is self-adjoint, trace one,
+nonpositive, trace-class and has trace norm `(1+lambda)/(1-lambda)`. The literal
+unnormalized finite-rank cutoffs have trace `1-lambda^(2K)` and exact PT error
 
-## Remaining scope
+```
+[(1+lambda)/(1-lambda)] [2 lambda^K-lambda^(2K)]
+  <= 2 [(1+lambda)/(1-lambda)] lambda^K.
+```
 
-Actual bosonic states/POVMs/normal channels, all-reference EB and TMSV operator
-semantics; concrete compact-family instantiation of the common analytic
-inputs and uniform retained-environment extension; global integer-order
-Hankel continuation; finite-turn action/geometry/jets; and validated physical
-ODE/numerical/figure claims remain distinct. The Gaussian matrix threshold
-T_G is not relabeled operator N_EB.
+Weighted absolute-PT moment summability is proved explicitly. Finite-rank
+maximally entangled states embedded in the infinite Fock space also prove that
+no globally uniform trace-norm bound for partial transpose exists. PT is a
+matrix-coefficient relation with a proved domain, not an everywhere bounded map.
 
-## Verification and bounded CI cost
+This is an **input operator theorem**, not a construction of arbitrary normal
+Gaussian output channels. General trace-class Banach/basis-independent structure,
+Weyl and POVM realization, normal CPTP tensor extensions, output moments and
+all-reference EB remain separate. Matrix `T_G` is not called operator `N_EB`.
 
-Run `python3 scripts/verify_release.py --output verification/review-v22-release`.
-The generated RESULT.json records exact source fingerprints, all guard results,
-the whole-library build and the complete **1090-target** kernel axiom audit.
-Only propext, Classical.choice and Quot.sound are permitted. Original manuscript,
-Drive snapshot, bibliography and Lean/mathlib pins are unchanged.
+## Verification and preserved scope
 
-The workflow is unchanged: no ordinary-push trigger, one bounded Ubuntu job,
-project-only cache, exact-head checkout and all audits. Changes are batched
-for one push after local verification and at most one new hosted run. Hosted
-success is reported only for the exact pushed revision, separately on PR #3;
-billing records have not been accessed. Full mathematical scope and limitations
-are in the status file, not inferred from a green build.
+The fixed manifest contains **1200 targets**, preserving all **1090** v22 targets
+and adding **110** named lemmas/theorems. There are **185 project modules**,
+**187 Lean source files** in the escape audit, **67 integrity/regression tests**,
+**179 canonical equation labels**, and **166 registered claims**. Counts are
+verification scope, not a completion percentage. Four independent source
+contracts in `Mukanov/Paper/ReviewV23Spec.lean` state the concrete same-BD family,
+explicit raw logarithmic mass, actual TMSV input and the global PT obstruction.
+
+Run:
+
+```
+python3 scripts/verify_release.py --output verification/review-v23-release
+```
+
+The release result records exact source fingerprints, the whole library build,
+all guard/source checks and the full **1200-target** axiom audit. Only `propext`,
+`Classical.choice` and `Quot.sound` are allowed. Publication requires successful
+checks with unchanged source inputs. The separate exact-commit hosted result
+is recorded on PR #3, not inferred from successful baseline run #33.
+
+All earlier actual Hankel normalization/benchmark/open-region proofs, original
+cross-noise resolvent, Bures/probability theory, general local-L1 construction and
+sharp scalar integral are preserved. Remaining source applications include the
+sharp entrywise MS-kernel correspondence, integer-order Hankel continuation,
+finite-turn geometry/jets and actual ODE/numerical/figure certificates.
+
+## Actions cost control
+
+The existing workflow is unchanged: no ordinary-push/synchronize trigger, one
+Ubuntu job, exact-head checkout, project-only build cache, concurrency
+cancellation, full verification gates and a 30-minute cap. Work is batched for
+one source/evidence push and at most one new hosted integration request.
+Billing records are not accessed; no currency amount is inferred from runtime.
+Canonical manuscript, requested Drive snapshot, bibliography and Lean/mathlib
+pins are unchanged. This branch update does not merge main.

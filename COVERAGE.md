@@ -55,18 +55,18 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:interaction_picture_definition` | PENDING |  |
 | `eq:interaction_generator` | DERIVED | MS/InteractionKernel (actual constant-turn instance) |
 | `eq:uv_tail_assumptions` | PENDING |  |
-| `eq:uv_one_period_main` | DERIVED | Paper/ReviewV22Spec.originalUniformStateChannel_checked (same W and common cutoff under explicit common tail and finite-L1 coefficient envelopes) |
+| `eq:uv_one_period_main` | DERIVED | Paper/ReviewV23Spec.originalConcreteMSFamily_checked (actual bounded physical parameters, common constants and cutoff, same raw W and BD modes; general v22 theorem preserved) |
 | `eq:initialization_tail` | PENDING |  |
-| `eq:state_uv_bound` | DERIVED | Persistent/UniformUV.uv_uniform_L1_state (common parameter/final-interval state bound from raw local-L1 coefficients) |
+| `eq:state_uv_bound` | DERIVED | Paper/ReviewV23Spec.originalConcreteMSFamily_checked (literal modeCovariance of independent BD modes, common bounded-parameter/final-interval state estimate) |
 | `eq:ms_uv_rate_main` | PENDING |  |
 | `eq:bd_identification_main` | PENDING |  |
-| `eq:exact_bd_surface_consistency` | PENDING |  |
+| `eq:exact_bd_surface_consistency` | DERIVED | Paper/ReviewV23Spec.originalConcreteMSFamily_checked (exact positive-domain transport for independent BD modes and same W) |
 | `eq:bd_tail_main` | PENDING |  |
 | `eq:nontrivial_orbit_main` | DERIVED | Persistent/PhaseSeparation (stronger squared-distance gap) |
 | `eq:two_subsequence_state_limits` | DERIVED | MS/ModelBoundary (independent boundary covariance) |
 | `eq:two_subsequence_response_limits` | DERIVED | MS/ModelBoundary (actual determinant limits) |
 | `eq:marginal_environment_invariant` | DERIVED | Persistent/RetainedEnvironment.retainedFlowY_period_bound (exact same-W dilation with two distinct preparation marginals) |
-| `eq:physical_environment_tail_main` | PENDING |  |
+| `eq:physical_environment_tail_main` | DERIVED | Paper/ReviewV23Spec.originalConcreteMSFamily_checked (actual retained entropy marginal at both times; common 2K^2/t^2 bound) |
 | `eq:marginal_environment_rate` | DERIVED | Persistent/RetainedEnvironment.ms_retained_environment_period_isBigO (actual epsilon_E=O(1/x0)) |
 | `eq:uv_marginal_environment_main` | DERIVED | Persistent/RetainedEnvironment.ms_actual_retained_BD_periodicity (actual modes and same global propagator) |
 | `eq:beam_splitter_rotation_main` | PENDING |  |
@@ -141,7 +141,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:bd_mode_rate` | PENDING |  |
 | `eq:bd_tail_rate_proof` | DERIVED | MS/BDTail (fixed-parameter raw covariance) |
 | `eq:exact_bd_covariance` | PENDING |  |
-| `eq:preparation_entropy_tail` | PENDING |  |
+| `eq:preparation_entropy_tail` | DERIVED | Persistent/UniformRetainedEnvironment.retained_nu_from_pure_covariance_tail (actual pure joint covariance gives stronger quadratic environment tail) |
 | `eq:physical_tail_proof` | PENDING |  |
 | `eq:asymptotic_phase_family` | DERIVED | Persistent/ActualSubsequences |
 | `eq:phase_family_comparison` | PENDING |  |
@@ -189,9 +189,11 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 
 ## Current scope note
 
-The table records equation-level scope, not a completion percentage. Review v22
-adds the literal signed oscillatory boundary remainder and common-envelope
-parameter/final-interval state/channel estimates. The uniform raw propagator
-bound is derived from finite coefficient L1 bounds. See FORMALIZATION_STATUS.md
-for concrete instantiation and operator/numerical obligations. Historical scope
-notes are archived under paper/history; they do not override completed results.
+Review v23 derives common UV/multiplier/finite-mass inputs from actual bounded
+physical constant-turn MS parameters and connects state and actual varying
+retained-noise estimates to the same independent BD modes and raw W. Actual
+infinite Fock TMSV INPUT operators, spectral number moments, trace-class PT and
+unnormalized trace-norm truncations are constructed. Normal Gaussian channels,
+output covariance/EB equivalence and all-reference operator meaning remain
+separate. No output negativity equation is closed by the input construction.
+See FORMALIZATION_STATUS.md and paper/REVIEW_V23_ACCEPTANCE.json.

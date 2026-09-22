@@ -1,0 +1,168 @@
+{
+  "review_package": "Inflation_formalization_review_v15",
+  "release": "review-v23",
+  "base_commit": "dde6e80f5d5d181b6961c46ec7458761062b6762",
+  "full_paper_complete": false,
+  "actual_hankel_normalization_proved": true,
+  "actual_hankel_box_membership_proved": true,
+  "benchmark_intervals_certified": true,
+  "actual_physical_open_region_proved": true,
+  "cross_protocol_resolvent_proved": true,
+  "original_local_L1_global_scope_proved": true,
+  "independent_sharp_oscillatory_tail_proved": true,
+  "abstract_uniform_local_L1_proved": true,
+  "concrete_bounded_MS_common_coefficients_proved": true,
+  "same_BD_family_uniform_state_proved": true,
+  "actual_retained_BD_uniform_noise_proved": true,
+  "literal_MS_sharp_entrywise_bridge_proved": false,
+  "actual_infinite_Fock_TMSV_input_constructed": true,
+  "TMSV_input_PT_trace_class_norm_tail_proved": true,
+  "TMSV_input_local_number_moments_proved": true,
+  "TMSV_input_weighted_PT_moment_proved": true,
+  "global_trace_bounded_PT_ruled_out": true,
+  "general_trace_class_Banach_and_basis_independence_proved": false,
+  "normal_Gaussian_channel_tensor_extension_proved": false,
+  "operator_all_reference_eb_proved": false,
+  "TMSV_Gaussian_channel_output_moment_bridge_proved": false,
+  "operator_TG_equals_NEB_proved": false,
+  "global_integer_order_hankel_extension_proved": false,
+  "finite_turn_geometry_proved": false,
+  "all_source_numerics_certified": false,
+  "new_lean_theorems_and_lemmas": 110,
+  "preserved_audit_targets": 1090,
+  "all_audit_targets": 1200,
+  "project_modules": 185,
+  "proof_escape_source_files": 187,
+  "local_guard_tests": 67,
+  "hosted_guard_tests_expected": 67,
+  "canonical_equation_labels": 179,
+  "registered_claims": 166,
+  "workflow_changed": false,
+  "ordinary_push_triggers_ci": false,
+  "maximum_new_hosted_runs_requested": 1,
+  "verification_evidence": "verification/review-v23-release/RESULT.json",
+  "trace_class_scope": "Actual bounded operators on lp (N x N) 2. Trace-class criterion is summability of canonical-basis diagonals of the actual CFC absolute value sqrt(T* T); exact norms are derived for rank-one, diagonal and summable weighted-permutation operators. General basis independence, Banach trace-class structure and normal-channel machinery are not asserted.",
+  "benchmark_scope": "Canonical first-kind noninteger Hankel input at mu=1/5,sigma_c=1/10 and Gaussian matrix-clock ordering preserved. Not all quoted numerical values or operator N_EB.",
+  "completed_preserved": [
+    "Source 2x2 PSD Bures identity including singular covariances",
+    "Arbitrary finite-dimensional Gaussian coupling replacement",
+    "All three protocols and arbitrary finite observation law bounds",
+    "Normalized chart six-field downstream certificate",
+    "Concrete continuous-coefficient global MS/BD results",
+    "Original local-L1/locally-AC normalized global Hamiltonian state/channel theorem",
+    "Same-global-W preparation-dependent retained BD entropy noise periodicity",
+    "Literal complex-power kernel: both frequency signs, signed boundary and explicit uniform inverse-square remainder",
+    "Common-cutoff local-L1/AC state and fixed-environment channel invariants for the same W, from common analytic inputs"
+  ],
+  "items": [
+    {
+      "id": "A01",
+      "title": "Concrete bounded MS family",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.ms_uniform_uv_hypotheses",
+        "Mukanov.ms_uniform_uv_error",
+        "Mukanov.PaperSpecV23.originalMSLogMass_checked",
+        "Mukanov.ms_physical_uniform_state_channel"
+      ],
+      "scope": "Literal physical parameters with m2=bare^2+r^2 derive common UV A/t and cK, finite raw coefficient L1 mass, and the actual uniform theorem. Family construction uses the proved coarse finite mass. The proposed sharper logarithmic mass is also independently proved, including integrability and set/interval conversion. No unknown-solution norm or covariance convergence is an input."
+    },
+    {
+      "id": "A02",
+      "title": "Same canonical family and BD identification",
+      "status": "PROVED_COVARIANCE_AND_MODE_SCOPE",
+      "targets": [
+        "Mukanov.ms_uniform_solution_identifies_BD",
+        "Mukanov.ms_physical_uniform_same_BD",
+        "Mukanov.PaperSpecV23.originalConcreteMSFamily_checked"
+      ],
+      "scope": "One W and independent raw positive-frequency N agree via normalized/global uniqueness. The source state bound, exact covariance surface transport and retained covariance-level CP use the same W and N. These are mode/covariance identities, not a new unitary realization of the MS dynamics."
+    },
+    {
+      "id": "A03",
+      "title": "Uniform retained BD environment",
+      "status": "PROVED_COVARIANCE_SCOPE",
+      "targets": [
+        "Mukanov.uniform_retained_environment_complete",
+        "Mukanov.PaperSpecV23.originalConcreteMSFamily_checked"
+      ],
+      "scope": "Actual modeEnvironment(N,t) and modeEnvironment(N,t exp(T)) with common quadratic nu tail, mixed 1/t and 1/t^2 response/noise bounds. No freezing of the environment and no uniform lower bound on nonzero |r|."
+    },
+    {
+      "id": "A04",
+      "title": "Sharp scalar-to-MS correspondence",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Scalar sharp literal integral is preserved; the finite entrywise complex-frequency expansion of every actual dressed MS kernel entry and bounded coefficient sums are not added in this release."
+    },
+    {
+      "id": "A05",
+      "title": "Trace-class/normal channel construction",
+      "status": "PARTIAL_ACTUAL_INPUT_OPERATORS",
+      "targets": [
+        "Mukanov.Bosonic.rank_one_trace_class",
+        "Mukanov.Bosonic.weighted_permutation_abs",
+        "Mukanov.Bosonic.source_tmsv_operator_bridge"
+      ],
+      "scope": "Actual infinite Fock Hilbert space, positive trace-one TMSV rank-one state, summable operator PT and its actual CFC absolute value are constructed. General trace-class normed space/basis independence, Weyl/POVM realization, normal Gaussian CP/TP maps and tensor extensions remain. No unproved channel inhabitant is hidden as a field."
+    },
+    {
+      "id": "A06",
+      "title": "All-reference EB meaning",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Actual measure-and-prepare normal maps and arbitrary-reference trace-norm-closed convex separability remain. Matrix CP is not labeled operator CPTP/EB."
+    },
+    {
+      "id": "A07",
+      "title": "Partial-transpose domain regression",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.Bosonic.maximally_entangled_trace_norms",
+        "Mukanov.PaperSpecV23.noGlobalBoundedPT_checked"
+      ],
+      "scope": "Finite-rank maximally entangled states embedded in the infinite two-mode Fock space have trace norm 1 and PT trace norm d, ruling out every dimension-independent bound. PT is a unique matrix-coefficient relation on a proved domain, not a global trace-norm-bounded map."
+    },
+    {
+      "id": "A08",
+      "title": "TMSV trace-class PT and moments",
+      "status": "PROVED_INPUT_REMAINING_CHANNEL_OUTPUT",
+      "targets": [
+        "Mukanov.PaperSpecV23.originalTMSVInput_checked",
+        "Mukanov.Bosonic.source_tmsv_both_number_moments",
+        "Mukanov.Bosonic.tmsv_PT_weighted_absolute_moment"
+      ],
+      "scope": "Actual infinite input, both number expectations n, self-adjoint trace-one PT, NPT eigenvector, exact trace norm and unnormalized geometric cutoff error, plus weighted absolute-PT moment summability. Normal-channel output PT, its moment/characteristic-function/covariance bridge and the actual tensor-extension contraction are not proved."
+    },
+    {
+      "id": "A09",
+      "title": "Operator clock/negativity bridge",
+      "status": "REMAINING_OUTPUT_EB",
+      "targets": [
+        "Mukanov.Bosonic.tmsv_input_log_negativity_positive"
+      ],
+      "scope": "Natural-log negativity of the actual input is positive for n>0. No identification of Gaussian matrix T_G with operator N_EB, no all-channel finite-energy EB equivalence, and no quoted output negativity values."
+    },
+    {
+      "id": "A10",
+      "title": "Integer-order Hankel scope",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Certified noninteger benchmark and actual physical open chart preserved; connection through nu=1 and shifted order 0 with recurrence and normalization remains."
+    },
+    {
+      "id": "A11",
+      "title": "Finite-turn geometry and jets",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Action, connection, Hessian, mass and smooth completion with preserved jets remain separate from the global positive-half-line ODE solution."
+    },
+    {
+      "id": "A12",
+      "title": "Source numerical claims",
+      "status": "REMAINING",
+      "targets": [],
+      "scope": "Actual ODE residual/error enclosure, root count/uniqueness, full-interval purity and every quoted onset/negativity/figure value are not certified in this release."
+    }
+  ]
+}

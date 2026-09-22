@@ -1,0 +1,581 @@
+⚠ [8710/8724] Replayed Mukanov.MS.GeneratorDecomposition
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8714/8724] Replayed Mukanov.Analysis.VolterraScalar
+warning: Mukanov/Analysis/VolterraScalar.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/VolterraScalar.lean:61:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8719/8724] Replayed Mukanov.Persistent.BeamSplitter
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8721/8750] Replayed Mukanov.Analysis.VolterraConstruction
+warning: Mukanov/Analysis/VolterraConstruction.lean:87:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8722/8750] Replayed Mukanov.Analysis.DressedFundamental
+warning: Mukanov/Analysis/DressedFundamental.lean:20:77: This simp argument is unused:
+  dressedFundamental
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/DressedFundamental.lean:20:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/DressedFundamental.lean:32:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8726/8750] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8729/8750] Replayed Mukanov.Analysis.ConditionalPrimitive
+warning: Mukanov/Analysis/ConditionalPrimitive.lean:58:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/ConditionalPrimitive.lean:58:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8732/8755] Replayed Mukanov.MS.ChannelDictionary
+warning: Mukanov/MS/ChannelDictionary.lean:32:52: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.transpose_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:4: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:28: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:53:4: This simp argument is unused:
+  Matrix.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msJointCovariance, msInitialCrossContribution, Matrix.add_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:167:6: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8735/8755] Replayed Mukanov.Analysis.SharpOscillatory
+warning: Mukanov/Analysis/SharpOscillatory.lean:65:19: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:74:49: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.div_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:74:63: This simp argument is unused:
+  Pi.div_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:75:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:86:63: This simp argument is unused:
+  Pi.div_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:88:2: Unused tactic linter: `all_goals try (funext u; simp [uvOscTerm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:88:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:86:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Mukanov/Analysis/SharpOscillatory.lean:110:24: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Mukanov/Analysis/SharpOscillatory.lean:144:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:145:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:145:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:193:22: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:222:31: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscSecondBoundary, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs, hω,
+    uvOscTerm_norm ω β 2 hX]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:222:41: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscSecondBoundary, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, hω,
+    uvOscTerm_norm ω β 2 hX]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:224:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8736/8755] Replayed Mukanov.Analysis.L1Hamiltonian
+warning: Mukanov/Analysis/L1Hamiltonian.lean:146:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:68: This simp argument is unused:
+  ← he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:358:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8740/8766] Replayed Mukanov.Gaussian.PureEnvironmentTail
+warning: Mukanov/Gaussian/PureEnvironmentTail.lean:125:50: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [block12, msJointCovariance, fromBlocks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8744/8772] Replayed Mukanov.Persistent.ChannelPeriodicity
+warning: Mukanov/Persistent/ChannelPeriodicity.lean:83:69: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/ChannelPeriodicity.lean:83:69: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8747/8772] Replayed Mukanov.QSI.Drift
+warning: Mukanov/QSI/Drift.lean:21:48: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:6: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/QSI/Drift.lean:22:28: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8750/8772] Replayed Mukanov.QSI.ResponseDeterminant
+warning: Mukanov/QSI/ResponseDeterminant.lean:35:22: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace, Matrix.vecMul, dotProduct,
+    Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/ResponseDeterminant.lean:35:139: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8751/8772] Replayed Mukanov.QSI.StationaryCovariance
+warning: Mukanov/QSI/StationaryCovariance.lean:47:22: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/StationaryCovariance.lean:47:40: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8753/8783] Replayed Mukanov.MS.OscillatoryPrimitive
+warning: Mukanov/MS/OscillatoryPrimitive.lean:121:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/MS/OscillatoryPrimitive.lean:121:62: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8754/8783] Replayed Mukanov.MS.OscillatoryTail
+warning: Mukanov/MS/OscillatoryTail.lean:78:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8755/8783] Replayed Mukanov.Persistent.L1UVCompletion
+warning: Mukanov/Persistent/L1UVCompletion.lean:28:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Persistent/L1UVCompletion.lean:176:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8757/8783] Replayed Mukanov.QSI.NoiseComposition
+warning: Mukanov/QSI/NoiseComposition.lean:28:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8759/8783] Replayed Mukanov.Gaussian.PolynomialWitness
+warning: Mukanov/Gaussian/PolynomialWitness.lean:107:5: Variable name `helo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _helo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8760/8783] Replayed Mukanov.MS.PositiveFrequency
+warning: Mukanov/MS/PositiveFrequency.lean:30:6: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeRealification, complexify4, Matrix.mul_apply, Finset.mul_sum, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/PositiveFrequency.lean:37:6: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeRealification, positiveFrequencyFrame, positiveFrequencyColumns, sqrt_two_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/PositiveFrequency.lean:37:24: This simp argument is unused:
+  sqrt_two_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeRealification, positiveFrequencyFrame, positiveFrequencyColumns, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8761/8783] Replayed Mukanov.MS.PositiveFrequencyCovariance
+warning: Mukanov/MS/PositiveFrequencyCovariance.lean:42:71: This simp argument is unused:
+  Complex.I_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inv_pow, positiveFrequency_sqrt_sq_complex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/PositiveFrequencyCovariance.lean:58:50: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positiveFrequencyFrame, positiveFrequencyColumns, complexify4, omega4, Mat2.omega, Matrix.mul_apply,
+    Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8762/8783] Replayed Mukanov.Persistent.PhaseSeparation
+warning: Mukanov/Persistent/PhaseSeparation.lean:49:25: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [environmentBlock]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8766/8794] Replayed Mukanov.MS.KernelRegularity
+warning: Mukanov/MS/KernelRegularity.lean:45:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/MS/KernelRegularity.lean:45:81: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/MS/KernelRegularity.lean:80:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8768/8794] Replayed Mukanov.QSI.StationaryDynamics
+warning: Mukanov/QSI/StationaryDynamics.lean:63:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/QSI/StationaryDynamics.lean:70:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8769/8794] Replayed Mukanov.QSI.Relaxation
+warning: Mukanov/QSI/Relaxation.lean:87:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8775/8794] Replayed Mukanov.Persistent.ActualSubsequences
+warning: Mukanov/Persistent/ActualSubsequences.lean:50:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Persistent/ActualSubsequences.lean:87:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/ActualSubsequences.lean:87:67: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8778/8794] Replayed Mukanov.MS.UniformParameterBounds
+warning: Mukanov/MS/UniformParameterBounds.lean:124:60: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/MS/UniformParameterBounds.lean:162:46: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/MS/UniformParameterBounds.lean:162:59: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/MS/UniformParameterBounds.lean:170:46: Variable name `hR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/MS/UniformParameterBounds.lean:170:59: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/MS/UniformParameterBounds.lean:245:45: This simp argument is unused:
+  Real.volume_Icc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integral_const, hlb, msRawEnvelope, smul_eq_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/UniformParameterBounds.lean:245:91: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integral_const, Real.volume_Icc, hlb, msRawEnvelope, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8783/8794] Replayed Mukanov.Bosonic.FockTrace
+warning: Mukanov/Bosonic/FockTrace.lean:141:45: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:146:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Bosonic/FockTrace.lean:176:45: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:188:16: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, ket_inner, ket_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:191:10: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm h, e.injective.ne h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:191:22: This simp argument is unused:
+  e.injective.ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:202:13: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+warning: Mukanov/Bosonic/FockTrace.lean:278:49: This simp argument is unused:
+  lp.coeFn_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:278:63: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, lp.coeFn_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:278:77: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, lp.coeFn_smul, Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:38: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, hj, Prod.mk.injEq, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:60: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/FockTrace.lean:351:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:375:10: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, schmidt_vector_coefficient c hc hn, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:375:72: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_smul_right, inner_ket, schmidt_vector_coefficient c hc hn, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:416:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:470:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:494:41: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Bosonic/FockTrace.lean:505:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:532:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8785/8794] Replayed Mukanov.Bosonic.TMSVMoments
+warning: Mukanov/Bosonic/TMSVMoments.lean:176:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8788/8794] Replayed Mukanov.Paper.GlobalCompletion
+warning: Mukanov/Paper/GlobalCompletion.lean:33:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Paper/GlobalCompletion.lean:34:9: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8791/8794] Replayed Mukanov.Persistent.UniformRetainedEnvironment
+warning: Mukanov/Persistent/UniformRetainedEnvironment.lean:21:68: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [msJointCovariance, fromBlocks, block11, block12, block22]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Persistent/UniformRetainedEnvironment.lean:92:15: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Persistent/UniformRetainedEnvironment.lean:227:40: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Persistent/UniformRetainedEnvironment.lean:227:66: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8792/8794] Built Mukanov.Paper.ConcreteUniformRetainedMS (478s)
+⚠ [8793/8794] Built Mukanov.MS.UniformLogMass (479s)
+warning: Mukanov/MS/UniformLogMass.lean:16:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8794/8794] Built Mukanov.Paper.ReviewV23Spec (462s)
+Build completed successfully (8794 jobs).

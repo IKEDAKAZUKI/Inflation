@@ -1,3 +1,20 @@
+## Review v23 — 2026-09-22
+
+- Instantiate the generic uniform theorem with actual bounded physical MS
+  coefficients; prove common UV/cK and finite raw coefficient mass bounds,
+  including an independent explicit logarithmic integral estimate.
+- Identify the same global W with independent BD modes; export common state
+  and actual preparation-dependent retained-noise estimates with quadratic
+  environment tails and covariance-level CP, without a uniform r lower bound.
+- Construct actual infinite Fock TMSV input operators, domain-specific PT,
+  exact trace norms and unnormalized geometric truncation errors, both number
+  moments, weighted PT moments, and a concrete NPT vector.
+- Prove the finite-rank dimension obstruction to a globally trace-bounded PT.
+- Add 110 named results and four independent source contracts; preserve all
+  1090 old targets for a 1200-target audit, with 67 guard tests and 185 modules.
+- Keep normal-channel/output/all-reference EB and other remaining obligations
+  explicit; do not relabel matrix T_G as operator N_EB. Preserve source/pins/CI.
+
 ## Review v22 — 2026-09-22 (UTC)
 
 - Prove the literal source complex oscillatory tail for both frequency signs,
