@@ -1,90 +1,104 @@
 # Inflation — Lean 4 formalization
 
-**Review v23. Full-paper formalization remains in progress.**
+**Review v24. Full-paper formalization remains in progress.**
 Current scope: `FORMALIZATION_STATUS.md`.
-External review v15 response: `paper/REVIEW_V23_RESPONSE.md`.
-Acceptance matrix: `paper/REVIEW_V23_ACCEPTANCE.json`.
+Response to external review v16: `paper/REVIEW_V24_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V24_ACCEPTANCE.json`.
 
-## Concrete MS uniformity and the same retained BD family
+## Actual trace class, TMSV covariance and channel outputs
 
-The actual bounded physical MS parameters now discharge the generic uniform
-hypotheses. The source mass stays `m2=bare^2+r^2`. Finite matrix norms give a
-common UV majorant `Abar/t`, common `cK` and finite raw coefficient L1 bounds.
-The sharper proposed logarithmic mass is proved separately, including finite
-integrability and set/interval conversion; the family construction uses the
-also-proved coarse bound. Neither bound is an assumed norm of the unknown W.
+The new trace-class subtype carries an actual summability certificate. An
+extended nonnegative trace norm retains infinity outside the domain; the raw
+real-valued selector is NOT a norm on every bounded operator. The infinite
+identity is an explicit regression: it is not trace class, its raw selector is
+zero, and its extended norm is infinity.
 
-One normalized global W family is identified with independently specified raw
-positive-frequency BD modes N. The state/fixed-environment estimates, exact
-preparation-surface covariance transport, retained covariance-level CP and
-actual time-varying retained-noise bounds use that same W and N. Common tails
-are `nu_E-1/2 <= K^2/t^2` and `Delta nu_E <= 2K^2/t^2`; both retained noise
-invariants keep their mixed `1/t` and `1/t^2` errors. No freezing of VE(t) or
-uniform positive lower bound on the nonzero turn coupling is assumed.
+Actual CFC square roots, Hilbert Parseval and nonnegative double sums prove
+basis independence of the domain and finite norm. Faithfulness, scalar
+compatibility, positive-cone additivity/monotonicity, operator-norm domination
+and CFC Jordan decomposition are proved. For a self-adjoint trace-one trace-class
+operator, trace norm one is equivalent to positivity, and positive natural-log
+norm is equivalent to nonpositivity. General triangle/ideal/density/completeness
+and a full Banach trace-class structure remain separate.
 
-## Actual infinite-dimensional TMSV input
+The SAME infinite v23 TMSV density now has explicit l2 images under the canonical
+unbounded ladder/quadrature coordinate graphs. Zero means, the cross moment
+`sqrt(n(n+1))`, and all sixteen quadratic-form covariance entries are connected
+to the existing `tmsvCovariance n`. The isotropic oscillator reference excitation
+is evaluated from those actual forms as `n omega`; a general positive h_S
+implementing Gaussian unitary is not assumed.
 
-The bosonic files construct a norm-one infinite Schmidt series in the actual
-Fock Hilbert space, its positive trace-one rank-one density operator, both local
-spectral number expectations n, and its domain-specific reference partial
-transpose. The trace-class criterion and trace norm use the diagonal of the
-ACTUAL CFC absolute value `sqrt(T* T)`, not a coefficient formula assigned to a
-finite matrix proxy. Weighted-swap absolute values are proved by positive-square
-root uniqueness.
+The unnormalized density cutoffs satisfy `norm_1(rho-rho_K)<=2 lambda^K`, proved
+with an actual CFC rank-two absolute value. This is separate from the preserved
+PT cutoff error `[(1+lambda)/(1-lambda)] [2lambda^K-lambda^(2K)]`. A domain-safe
+closed-graph theorem transports a PT relation through TWO independently proved
+trace-norm limits, never through a globally bounded partial-transpose map.
 
-For `lambda=sqrt(n/(n+1))`, the actual input PT is self-adjoint, trace one,
-nonpositive, trace-class and has trace norm `(1+lambda)/(1-lambda)`. The literal
-unnormalized finite-rank cutoffs have trace `1-lambda^(2K)` and exact PT error
+Actual unitary conjugation is completely positive at every finite matrix
+amplification, preserves suprema/normality, and maps all density inputs to
+trace-one density outputs. Concrete local phase unitaries are constructed for
+EVERY reference index type. For `U_z|k,l>=z^k|k,l>`, `norm(z)=1`, the actual TMSV
+output has its canonical quadrature domains, literal source covariance with
+`X=[[Re z,-Im z],[Im z,Re z]], Y=0`, actual NPT/trace-class PT, exact trace norm and
+both cutoff limits. The output PT is also proved by explicitly applying the
+two-limit closed-graph theorem to those finite cutoffs.
 
-```
-[(1+lambda)/(1-lambda)] [2 lambda^K-lambda^(2K)]
-  <= 2 [(1+lambda)/(1-lambda)] lambda^K.
-```
+**This is a real unitary/phase output theorem, not the arbitrary noisy Gaussian
+channel theorem.** Physical MS symplectic implementability/partial trace,
+Gaussian Weyl and POVM realization, generic noisy output moments and
+all-reference EB remain. Matrix `T_G` is not relabeled operator `N_EB`.
 
-Weighted absolute-PT moment summability is proved explicitly. Finite-rank
-maximally entangled states embedded in the infinite Fock space also prove that
-no globally uniform trace-norm bound for partial transpose exists. PT is a
-matrix-coefficient relation with a proved domain, not an everywhere bounded map.
+## Signed spectral operators and the original sharp MS kernel
 
-This is an **input operator theorem**, not a construction of arbitrary normal
-Gaussian output channels. General trace-class Banach/basis-independent structure,
-Weyl and POVM realization, normal CPTP tensor extensions, output moments and
-all-reference EB remain separate. Matrix `T_G` is not called operator `N_EB`.
+Signed summable diagonal operators have ACTUAL CFC absolute value
+`diag(abs(weights))`. For `nu>0`, the operator with weights
+`2/(2nu+1) [(2nu-1)/(2nu+1)]^k` has trace one, trace norm
+`max(1,1/(2nu))`, and is positive iff `nu>=1/2`. Below half it is not packaged as a
+density operator. Natural-log norm and the two-mode product formulas are proved.
+Their characteristic functions and identification with generic physical output
+PTs by Williamson unitaries are still separate.
 
-## Verification and preserved scope
-
-The fixed manifest contains **1200 targets**, preserving all **1090** v22 targets
-and adding **110** named lemmas/theorems. There are **185 project modules**,
-**187 Lean source files** in the escape audit, **67 integrity/regression tests**,
-**179 canonical equation labels**, and **166 registered claims**. Counts are
-verification scope, not a completion percentage. Four independent source
-contracts in `Mukanov/Paper/ReviewV23Spec.lean` state the concrete same-BD family,
-explicit raw logarithmic mass, actual TMSV input and the global PT obstruction.
-
-Run:
+A second integration by parts on the ACTUAL ordered MS matrix kernel proves
 
 ```
-python3 scripts/verify_release.py --output verification/review-v23-release
+norm(improperIntegralAtTop(msDressedOscillation r xStar, X)
+     + msBoundaryTerm(r,xStar,X))
+  <= (1+R/2)(R+1)(R+4)/(4X^2),
 ```
 
-The release result records exact source fingerprints, the whole library build,
-all guard/source checks and the full **1200-target** axiom audit. Only `propext`,
-`Classical.choice` and `Quot.sound` are allowed. Publication requires successful
-checks with unchanged source inputs. The separate exact-commit hosted result
-is recorded on PR #3, not inferred from successful baseline run #33.
+for `abs(r)<=R`, `R>=0`, `X,xStar>0`. The original conditional integral and OLD
+boundary term are preserved. This direct matrix proof is an alternative to the
+review's proposed six-frequency expansion, with a stronger constant than its
+safe factor `1/2`. The literal six-frequency identity is not assumed or added.
 
-All earlier actual Hankel normalization/benchmark/open-region proofs, original
-cross-noise resolvent, Bures/probability theory, general local-L1 construction and
-sharp scalar integral are preserved. Remaining source applications include the
-sharp entrywise MS-kernel correspondence, integer-order Hankel continuation,
-finite-turn geometry/jets and actual ODE/numerical/figure certificates.
+## Verification and cost policy
 
-## Actions cost control
+Seven independent source contracts are in `Mukanov/Paper/ReviewV24Spec.lean`.
+The fixed audit manifest contains **1357 targets**, preserving all **1200** v23
+targets and adding **157 named theorem/lemma targets** in fourteen modules.
+There are **199 project modules**, **201 audited Lean source files**, **90 guard
+tests**, **179 canonical equation labels**, and **179 registered claims**.
+These are verification scope, not completion percentages.
 
-The existing workflow is unchanged: no ordinary-push/synchronize trigger, one
-Ubuntu job, exact-head checkout, project-only build cache, concurrency
-cancellation, full verification gates and a 30-minute cap. Work is batched for
-one source/evidence push and at most one new hosted integration request.
-Billing records are not accessed; no currency amount is inferred from runtime.
-Canonical manuscript, requested Drive snapshot, bibliography and Lean/mathlib
-pins are unchanged. This branch update does not merge main.
+```
+python3 scripts/verify_release.py --output verification/review-v24-release
+```
+
+The full release result requires all 12 stages, an unchanged source fingerprint
+inventory and the complete fixed axiom audit, allowing only `propext`,
+`Classical.choice` and `Quot.sound`. Evidence and raw logs are stored in the
+release directory. Editor checks and earlier green commits are not substitute
+release evidence. The exact published-head hosted outcome is recorded on PR #3.
+
+No ordinary-push/synchronize CI trigger is added. The unchanged workflow keeps
+one Ubuntu job, exact-head checkout, project/mathlib cache reuse, cancellation
+of duplicate runs, full verification gates and a 30-minute cap. Work is batched
+into one source/evidence push and at most one new exact-head integration run.
+No billing amount is inferred. Main is not merged by this update.
+
+All earlier actual Hankel/physical-region, uniform physical MS/BD, retained
+noise, original local-L1 dynamics, scalar oscillatory, source resolvent,
+Bures and finite-observation results remain. Integer-order Hankel, finite-turn
+geometry/jets, actual ODE enclosures and all quoted numerical/figure claims
+still have separate acceptance conditions. Source snapshots, bibliography,
+Lean/mathlib pins and workflow bytes are unchanged.

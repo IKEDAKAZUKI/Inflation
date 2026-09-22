@@ -1,3 +1,26 @@
+## Review v24 — 2026-09-22
+
+- Preserve every one of the 1200 v23 audit targets and all earlier mathematical
+  modules. Add 157 named theorem/lemma targets and seven independent source
+  contracts in fourteen modules (1357 total targets, 199 modules, 90 tests).
+- Add the typed actual trace-class domain, an extended norm with a divergent
+  identity regression, basis independence, faithful finite norm, positive-cone
+  and CFC Jordan results, and operator-norm domination.
+- Derive actual TMSV ladder/quadrature domains, cross moments and source input
+  covariance, plus isotropic oscillator reference excitation n omega.
+- Prove the actual unnormalized density cutoff error by CFC rank-two analysis,
+  and close the PT graph through two independent domain-safe trace-norm limits.
+- Construct actual normal CP unitary density maps, arbitrary-reference local
+  phase action, and the same TMSV output covariance/PT/norm and both cutoffs.
+  Explicitly retain generic noisy Gaussian channel/all-reference EB gaps.
+- Construct actual signed geometric spectral operators and their CFC absolute
+  values, exact trace norms, positivity threshold and one/two-mode log norms.
+- Prove the original dressed MS matrix/old-boundary sharp inverse-square
+  remainder by a direct second matrix IBP, with a stronger 1/4 constant. Do not
+  claim the separate proposed six-frequency identity has been implemented.
+- Preserve manuscript/pins/workflow; batch one non-force proof/evidence push
+  and at most one exact-head hosted run after complete local verification.
+
 ## Review v23 — 2026-09-22
 
 - Instantiate the generic uniform theorem with actual bounded physical MS

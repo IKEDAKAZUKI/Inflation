@@ -1,0 +1,108 @@
+{
+  "release": "review-v24",
+  "review_package": "Inflation_formalization_review_v16",
+  "base_commit": "0286d04afca06c0fd1b121e2f59976b5ac6fbc36",
+  "full_paper_complete": false,
+  "domain_safe_trace_class_subtype_proved": true,
+  "extended_trace_norm_finiteness_proved": true,
+  "trace_norm_basis_independence_proved": true,
+  "operator_norm_control_proved": true,
+  "selfadjoint_Jordan_sign_criterion_proved": true,
+  "general_trace_class_Banach_API_proved": false,
+  "general_trace_triangle_ideal_density_completeness_proved": false,
+  "actual_TMSV_input_quadratic_form_covariance_proved": true,
+  "actual_TMSV_isotropic_excitation_energy_proved": true,
+  "general_reference_Hamiltonian_unitary_bridge_proved": false,
+  "actual_TMSV_density_cutoff_trace_norm_proved": true,
+  "independent_two_trace_norm_PT_graph_proved": true,
+  "actual_normal_unitary_density_channels_proved": true,
+  "actual_arbitrary_reference_local_phase_channels_proved": true,
+  "actual_phase_output_PT_two_limits_covariance_proved": true,
+  "arbitrary_noisy_Gaussian_channel_constructed": false,
+  "all_reference_operator_EB_proved": false,
+  "actual_signed_geometric_spectral_operators_proved": true,
+  "general_output_negativity_spectral_bridge_proved": false,
+  "operator_TG_equals_NEB_proved": false,
+  "actual_MS_sharp_matrix_tail_proved": true,
+  "literal_six_frequency_expansion_proved": false,
+  "global_integer_order_hankel_extension_proved": false,
+  "finite_turn_geometry_proved": false,
+  "all_source_numerics_certified": false,
+  "old_1200_targets_preserved": true,
+  "new_named_audit_targets": 157,
+  "all_audit_targets": 1357,
+  "project_modules": 199,
+  "canonical_equation_labels": 179,
+  "registered_claims": 179,
+  "workflow_changed": false,
+  "ordinary_push_triggers_CI": false,
+  "maximum_new_hosted_runs_requested": 1,
+  "verification_evidence": "verification/review-v24-release/RESULT.json",
+  "source_inputs_unchanged_requirement": true,
+  "proof_counts_are_completion_percentages": false,
+  "items": [
+    {
+      "id": "V24-00",
+      "status": "PRESERVED",
+      "scope": "All 1200 v23 targets remain. Original physical MS/BD family, retained environment, infinite TMSV/PT, actual noninteger Hankel benchmark/open regions, local-L1 dynamics, sharp scalar integral, resolvent and probability/Bures results are unchanged."
+    },
+    {
+      "id": "V24-01",
+      "status": "PROVED",
+      "scope": "Typed actual trace-class subtype, extended nonnegative trace retaining infinity, finiteness iff existing domain, raw identity norm-zero regression, faithful finite norm and complex scalar compatibility. The raw selector was not made a global bounded-operator Norm instance."
+    },
+    {
+      "id": "V24-02",
+      "status": "PARTIAL_GENERAL_API",
+      "scope": "Basis independence for every complete orthonormal basis, operator-norm control, scalar domain stability, positive-cone additivity/monotonicity, CFC Jordan decomposition and trace-one positivity/log-norm criterion proved. General triangle inequality, two-sided ideal inequality, full finite-rank density and Banach completeness remain. The exact rank-two cutoff proof does not assume or replace those general results."
+    },
+    {
+      "id": "V24-03",
+      "status": "PROVED_INPUT_AND_ISOTROPIC_ENERGY",
+      "scope": "Actual canonical ladder/quadrature coordinate graphs have explicit l2 images on the same source vector. Cross moment sqrt(n(n+1)), zero first moments and all sixteen quadratic-form covariance entries agree with existing tmsvCovariance. The source oscillator reference energy is evaluated from these actual forms, with excitation n omega. A general positive h_S-to-oscillator implementing Gaussian unitary remains."
+    },
+    {
+      "id": "V24-04",
+      "status": "PARTIAL_ACTUAL_UNITARY_CHANNELS",
+      "scope": "Actual Hilbert unitary conjugation is a star-algebra equivalence, completely positive at all finite matrix amplifications, preserves operator suprema and all positive trace-class input traces/norms. Concrete local phase unitary and identity-reference extension are constructed for every reference index type. Arbitrary noisy Gaussian channels, the physical MS symplectic-unitary lift, Gaussian environment/partial trace realization, general Weyl action and rank-deficient noisy X cases are not claimed complete."
+    },
+    {
+      "id": "V24-05",
+      "status": "PROVED_TWO_LIMIT_MECHANISM_AND_PHASE_OUTPUT",
+      "scope": "Actual density cutoff norm <=2 lambda^K is proved via a CFC rank-two absolute value, separately from existing PT cutoff norm. Domain-safe trace-norm control yields a general two-independent-limit closed PT graph. The constructed local number-phase channel satisfies both limits and finite cutoff PT relations, and its actual output covariance/trace norm/NPT are identified. Generic noisy output PT and moment preservation remain."
+    },
+    {
+      "id": "V24-06",
+      "status": "PROVED_SPECTRAL_OPERATOR_REMAINING_OUTPUT_IDENTIFICATION",
+      "scope": "Actual signed summable diagonal operators have CFC absolute value diag(abs weights). G_nu has trace one, is self-adjoint and trace class with norm max(1,1/(2nu)), is positive iff nu>=1/2, and has the natural-log norm formula. Two-mode signed products and their exact norms/logs are proved. Their Gaussian characteristic functions and Williamson-unitary identification with general physical output PT are not asserted."
+    },
+    {
+      "id": "V24-07",
+      "status": "REMAINING",
+      "scope": "Actual Gaussian POVMs, weak normalization, trace-class output integration, arbitrary-reference trace-norm-closed convex separability and full operator EB equivalence/clock identity remain. A local unitary channel on all references is not an all-reference EB construction."
+    },
+    {
+      "id": "V24-08",
+      "status": "ACTUAL_SHARP_BOUND_PROVED_BY_SECOND_MATRIX_IBP",
+      "scope": "The original conditional matrix integral and old msBoundaryTerm have uniform remainder <=(1+R/2)(R+1)(R+4)/(4X^2). This is proved by a second integration by parts on the actual ordered matrix kernel, with absolute integrability only for the differentiated remainders. The factor is stronger than the review safe 1/2. The separate proposed six-frequency literal coordinate identity is not added, not assumed, and not needed by this proof."
+    },
+    {
+      "id": "V24-09",
+      "status": "REMAINING",
+      "scope": "Integer Hankel continuation through orders 1 and 0 with recurrence/Wronskian remains; all established noninteger results remain."
+    },
+    {
+      "id": "V24-10",
+      "status": "REMAINING",
+      "scope": "Finite-turn action/connection/Hessian/turn/entropy mass and smooth global completion with jets remain. Neither an ODE solution nor the isotropic reference energy claim is this geometric derivation."
+    },
+    {
+      "id": "V24-11",
+      "status": "REMAINING",
+      "scope": "Actual-generator ODE residual/enclosures, root counts/uniqueness, full-interval purity, every quoted numerical output negativity/onset and figures remain. Input/reference cutoff does not make a generic noisy system output finite-dimensional."
+    }
+  ],
+  "proof_escape_source_files": 201,
+  "local_guard_tests": 90,
+  "hosted_guard_tests_expected": 90
+}

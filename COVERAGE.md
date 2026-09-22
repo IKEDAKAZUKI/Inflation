@@ -101,7 +101,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:gaussian_cp_matrix_condition` | DEFINED | Gaussian/CompletePositivity |
 | `eq:gaussian_measure_prepare_split` | DERIVED | Gaussian/MeasurePrepare |
 | `eq:gaussian_measurement_characteristic` | PENDING |  |
-| `eq:tmsv_covariance` | DEFINED | Gaussian/TMSVCovariance |
+| `eq:tmsv_covariance` | DEFINED | Gaussian/TMSVCovariance; Paper/OperatorSourceBridge.source_tmsv_operator_covariance now derives the actual positive-Schmidt n-parametric input matrix. The displayed signed hyperbolic squeezing reparametrization is a separate source-coordinate obligation. |
 | `eq:tmsv_ppt_block` | PENDING |  |
 | `eq:tmsv_reference_inverse` | DERIVED | Gaussian/TMSVCovariance |
 | `eq:tmsv_schur_complement` | DERIVED | Gaussian/TMSVCovariance |
@@ -133,7 +133,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:state_uv_limit` | PENDING |  |
 | `eq:state_factorization_proof` | PENDING |  |
 | `eq:oscillatory_boundary_sign` | DERIVED | Paper/ReviewV22Spec.originalSharpOscillatoryTail_checked (literal complex kernel, both signs, uniform inverse-square remainder) |
-| `eq:ms_oscillatory_tail` | PENDING |  |
+| `eq:ms_oscillatory_tail` | PENDING | Literal six-frequency coordinate expansion remains separate; Paper/ReviewV24Spec.originalActualMSSharp_checked proves the original matrix/old-boundary sharp remainder directly by second matrix integration by parts. |
 | `eq:bd_symplectic_normalization` | DERIVED | MS/PositiveFrequencyCovariance |
 | `eq:bd_dressed_mode_matrix` | DERIVED | MS/PositiveFrequency; MS/ModelConstruction (tail domain) |
 | `eq:free_positive_frequency_matrix` | PENDING |  |
@@ -189,11 +189,21 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 
 ## Current scope note
 
-Review v23 derives common UV/multiplier/finite-mass inputs from actual bounded
-physical constant-turn MS parameters and connects state and actual varying
-retained-noise estimates to the same independent BD modes and raw W. Actual
-infinite Fock TMSV INPUT operators, spectral number moments, trace-class PT and
-unnormalized trace-norm truncations are constructed. Normal Gaussian channels,
-output covariance/EB equivalence and all-reference operator meaning remain
-separate. No output negativity equation is closed by the input construction.
-See FORMALIZATION_STATUS.md and paper/REVIEW_V23_ACCEPTANCE.json.
+Review v24 preserves every previously established physical MS/BD, retained
+environment and actual input/PT result. New derived prose claims register
+the typed trace-class domain and basis independence, actual TMSV quadrature
+forms/cross moments and n-parametric input covariance, actual isotropic
+reference excitation, two independent cutoff limits, normal unitary maps
+and concrete arbitrary-reference phase outputs, signed geometric spectral
+operators, and the actual old-kernel/old-boundary sharp matrix remainder.
+
+The matrix sharp bound is proved by a direct second integration by parts;
+the literal six-frequency expansion label is not silently marked complete.
+The input matrix is derived in positive-Schmidt n coordinates; the original
+signed hyperbolic squeezing-coordinate statement is not claimed from that
+identity alone. The actual channel-output specialization has Y=0, and does
+not close generic noisy Gaussian/MS/QSI output or all-reference EB claims.
+General trace-class Banach/ideal/density, Weyl/POVM/partial-trace realization,
+integer Hankel, finite-turn geometry and actual numerical/figure certificates
+remain subject to separate acceptance conditions.
+See FORMALIZATION_STATUS.md and paper/REVIEW_V24_ACCEPTANCE.json.

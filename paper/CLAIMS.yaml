@@ -1143,6 +1143,97 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV23.noGlobalBoundedPT_checked",
       "scope": "Actual finite-rank entangled density operators embedded in the infinite two-mode Fock Hilbert space have input trace norm 1 and PT norm d. This rules out a single bound C on even those states; PT is implemented as a matrix-coefficient relation with a proved input domain, not a globally bounded trace-class map."
+    },
+    {
+      "id": "prose:trace_class_domain_and_basis",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalTraceDomain_checked",
+      "scope": "Typed actual Fock trace-class domain and extended trace norm; divergence is infinity and identity is excluded, while its old raw selector equals zero. Finite norm is faithful, basis independent and bounds the operator norm. General trace-norm Banach/triangle/ideal/density API remains separate."
+    },
+    {
+      "id": "prose:actual_trace_one_Jordan_negativity_sign",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.selfadjoint_trace_one_log_norm",
+      "scope": "Actual CFC Jordan decomposition of every self-adjoint trace-class trace-one operator proves norm at least one, norm-one iff positive, and zero/positive natural-log norm iff positivity/nonpositivity. No Gaussian eigenvalue formula is used as a definition."
+    },
+    {
+      "id": "prose:actual_TMSV_source_quadratic_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalTMSVCovariance_checked",
+      "scope": "The same infinite sourceTMSV density has actual l2 canonical ladder/quadrature graph images, zero means, cross moment sqrt(n(n+1)) and all sixteen entries of the existing tmsvCovariance matrix. This is a quadratic-form domain statement, not arbitrary-channel moment preservation."
+    },
+    {
+      "id": "prose:actual_TMSV_oscillator_excitation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.source_tmsv_isotropic_excitation_energy",
+      "scope": "The source isotropic reference Hamiltonian is evaluated using actual q/p quadratic-form images, giving excitation n omega. The general positive h_S implementing Gaussian unitary and the instantaneous coupled Hamiltonian remain distinct."
+    },
+    {
+      "id": "prose:actual_TMSV_density_cutoff_trace_norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.tmsv_density_cutoff_trace_bound",
+      "scope": "The same unnormalized finite-rank density cutoffs have actual trace-norm error <=2 lambda^K. A positive CFC square-root candidate computes the exact general orthogonal rank-two difference; this does not assume a general trace-class triangle inequality."
+    },
+    {
+      "id": "prose:two_independent_trace_norm_PT_graph",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.reference_partial_transpose_two_trace_limits",
+      "scope": "Two separate trace-norm limits, each with its actual trace-class domain, imply the reference PT coefficient relation at the limit. Operator-norm domination is proved first. No bounded global partial transpose is introduced."
+    },
+    {
+      "id": "prose:actual_normal_unitary_density_channels",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalNormalUnitaryChannel_checked",
+      "scope": "Actual Hilbert unitary conjugation supplies a completely positive operator-algebra map, supremum preservation/normality, trace-class norm invariance and trace-preserving maps of every input density operator. This is not existence of a Gaussian implementing unitary for arbitrary physical symplectic data."
+    },
+    {
+      "id": "prose:actual_local_phase_arbitrary_reference",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalAllReferencePhase_checked",
+      "scope": "Concrete phase multiplication is an infinite Hilbert unitary. Its local system action with identity on every reference index type is constructed and its exact matrix-unit coefficient action is proved for every input. This all-reference unitary is not an EB measure-and-prepare construction."
+    },
+    {
+      "id": "prose:actual_number_phase_output_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.source_tmsv_actual_phase_output",
+      "scope": "The same genuine number-phase channel output of sourceTMSV has the literal one-sided source covariance with derived X=[[re z,-im z],[im z,re z]], Y=0, including all cross entries and actual unbounded quadrature images. Generic noisy Gaussian outputs remain separate."
+    },
+    {
+      "id": "prose:actual_number_phase_output_PT_two_limits",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalActualPhaseOutput_checked",
+      "scope": "The actual local phase output has self-adjoint trace-one trace-class NPT, exact PT norm and positive natural-log norm. Its own density and PT cutoffs obey distinct bounds and limits; a second proof derives output PT through the two-limit graph theorem. Not a general noisy Gaussian channel/EB equivalence."
+    },
+    {
+      "id": "prose:actual_signed_geometric_spectral_operator",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalSignedSpectralOperator_checked",
+      "scope": "Actual signed diagonal G_nu is constructed by a convergent operator series and its CFC absolute value is proved. Trace one, self-adjointness, trace-class norm max(1,1/(2nu)), positivity iff nu>=1/2 and natural-log norm are derived. No density positivity is assumed below half."
+    },
+    {
+      "id": "prose:actual_signed_spectral_pair_norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.signed_gaussian_pair_log_norm",
+      "scope": "Actual two-mode signed diagonal product has trace one, trace-class norm equal to the product of single-mode max expressions and additive log norm. Identifying it with a general physical Gaussian output PT via characteristic functions/Williamson remains."
+    },
+    {
+      "id": "prose:actual_MS_sharp_matrix_remainder",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalActualMSSharp_checked",
+      "scope": "Second integration by parts on the original ordered dressed MS matrix kernel and existing improper selector proves the unchanged msBoundaryTerm remainder <=(1+R/2)(R+1)(R+4)/(4X^2), uniformly in bounded r without an xStar upper bound. No supplied integral/solution estimate and no absolute integrability of the original 1/u oscillation. The proposed six-frequency identity is not assumed or added."
     }
   ]
 }
