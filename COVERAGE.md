@@ -55,9 +55,9 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:interaction_picture_definition` | PENDING |  |
 | `eq:interaction_generator` | DERIVED | MS/InteractionKernel (actual constant-turn instance) |
 | `eq:uv_tail_assumptions` | PENDING |  |
-| `eq:uv_one_period_main` | DERIVED | Persistent/L1UVCompletion.uv_L1_global_state_channel (original locally-L1/AC scope; fixed final time and parameters) |
+| `eq:uv_one_period_main` | DERIVED | Paper/ReviewV22Spec.originalUniformStateChannel_checked (same W and common cutoff under explicit common tail and finite-L1 coefficient envelopes) |
 | `eq:initialization_tail` | PENDING |  |
-| `eq:state_uv_bound` | DERIVED | Persistent/L1UVCompletion.raw_state_bound_from_global_tail (same global W; locally-L1/AC construction) |
+| `eq:state_uv_bound` | DERIVED | Persistent/UniformUV.uv_uniform_L1_state (common parameter/final-interval state bound from raw local-L1 coefficients) |
 | `eq:ms_uv_rate_main` | PENDING |  |
 | `eq:bd_identification_main` | PENDING |  |
 | `eq:exact_bd_surface_consistency` | PENDING |  |
@@ -132,7 +132,7 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:sqrt_det_regular_bound` | DERIVED | Persistent/RegularStratum |
 | `eq:state_uv_limit` | PENDING |  |
 | `eq:state_factorization_proof` | PENDING |  |
-| `eq:oscillatory_boundary_sign` | PENDING | Analysis/ConditionalPrimitive proves the tail sign; the displayed uniform complex leading term and inverse-square remainder are not yet proved |
+| `eq:oscillatory_boundary_sign` | DERIVED | Paper/ReviewV22Spec.originalSharpOscillatoryTail_checked (literal complex kernel, both signs, uniform inverse-square remainder) |
 | `eq:ms_oscillatory_tail` | PENDING |  |
 | `eq:bd_symplectic_normalization` | DERIVED | MS/PositiveFrequencyCovariance |
 | `eq:bd_dressed_mode_matrix` | DERIVED | MS/PositiveFrequency; MS/ModelConstruction (tail domain) |
@@ -186,26 +186,12 @@ Status meanings: `DEFINED` = object/formula encoded but manuscript derivation no
 | `eq:qsi_mtime_bound` | DERIVED | QSI/FiniteAccuracy.qsi_finite_stationary_window_bound (all finite J>=1 and all three protocols; no path-space claim) |
 | `eq:qsi_instantaneous_variance` | PENDING |  |
 
-## Historical review-v7 scope
 
-The integrable transformed equation and its variable exponential tail are now constructed and proved. This does not close the conditional oscillatory F equation, earlier-time continuation, compact-parameter uniformity, full MS Theorem 2, or state-level EB. Noise-split PSD, symplectic inverse/covariance bounds and exact-purity environmental estimates are independent audited helpers. See FORMALIZATION_STATUS.md for the remaining semantic and model obligations.
+## Current scope note
 
-## Historical review-v8 scope note
-
-The canonical source and the 179-equation registry are unchanged. The new
-raw-frame and positive-final-scale state bounds are tracked as derived
-coefficient-conditional claims in `paper/CLAIMS.yaml`. They do not promote the
-complete Theorem 2, concrete MS/BD equations, or channel-periodicity equations
-to fully proved status. The new noise continuity theorem retains the fixed
-one-mode environment and does not substitute a pure-vacuum preparation.
-
-## Historical review-v9 scope
-
-The original locally-L1/locally-absolutely-continuous fixed-parameter forms of
-`eq:uv_one_period_main` and `eq:state_uv_bound` are derived by
-`uv_L1_global_state_channel` and checked independently by
-`PaperSpecV21.originalTheoremTwoL1_checked`. The continuous-coefficient results
-remain preserved. The appendix's common compact-parameter estimates and the
-independent sharp complex oscillatory remainder are still separate open claims.
-The retained-BD-environment variation is derived from the actual global modes
-and is no longer an outstanding substitute-fixed-environment hypothesis.
+The table records equation-level scope, not a completion percentage. Review v22
+adds the literal signed oscillatory boundary remainder and common-envelope
+parameter/final-interval state/channel estimates. The uniform raw propagator
+bound is derived from finite coefficient L1 bounds. See FORMALIZATION_STATUS.md
+for concrete instantiation and operator/numerical obligations. Historical scope
+notes are archived under paper/history; they do not override completed results.

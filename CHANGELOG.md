@@ -1,3 +1,14 @@
+## Review v22 — 2026-09-22 (UTC)
+
+- Prove the literal source complex oscillatory tail for both frequency signs,
+  its negative boundary term, and explicit uniform inverse-square remainder.
+- Derive common normalization cutoffs, finite raw-L1 propagation bounds and
+  uniform raw covariance/channel invariants for the same global AC solution.
+- Add three independent source contracts, 36 named results and nine guards;
+  preserve 1054 baseline axiom targets and extend the full audit to 1090.
+- Keep source snapshots, toolchain pins and the cost-bounded workflow unchanged.
+  Preserve explicit operator, concrete-instantiation and numerical boundaries.
+
 ## Review v21 integration recovery — 2026-09-21
 
 - Recover the unpublished local-L1/AC and varying-BD-environment extension;

@@ -1,164 +1,128 @@
-# Formalization status — Review v21
+# Formalization status — Review v22
 
-**Full-paper formalization is not complete.** This is the current authoritative
-scope record. Review-v20 status and older mixed coverage prose are archived in
-`paper/history/`; prior successful results are not reclassified as outstanding.
-The 12 review-v14 acceptance conditions remain in `paper/REVIEW_V21_ACCEPTANCE.json`.
+**Full-paper formalization is not complete.** This file is the current scope
+record. Historical v21 text is archived in `paper/history/`. The acceptance
+matrix is `paper/REVIEW_V22_ACCEPTANCE.json` and the detailed response is
+`paper/REVIEW_V22_RESPONSE.md`.
 
-## Baseline actually found and verified
+## Verified starting revision and preserved results
 
-This update starts from branch commit
-`da754d78bcb213ac87c48fd1f8073112fbd4d0d3`, not the older v19 commit in the
-attached review. At this exact baseline the repository has **979** fixed audit
-targets and 169 project modules. The PR description's different target count
-was stale and is not verification evidence. The associated run #31 was cancelled;
-it is not described as a successful exact-head integration result.
+The actual starting revision is `875aaa1f3f9fe060c9d65dc1bd6d56a7de330c40`
+on `formalize/unified-manuscript`, with successful exact-head hosted run #32,
+1054 fixed axiom targets and 173 reachable project modules. The attached review
+addresses the older v19 revision; its Hankel/resolvent requests are already
+implemented by v20/v21 and are preserved rather than recreated.
 
-Before adding these proofs, this task completed a local full-library build and
-an exact-source 979/979-target audit, allowing only propext, Classical.choice and
-Quot.sound. Raw baseline logs are retained with this release. Existing Hankel,
-resolvent, Bures, finite-observation, MS and BD results are preserved.
+Preserved results include the actual canonical noninteger Hankel amplitudes,
+signed Wronskian -1/2, phase-free moments, actual benchmark box membership,
+same-diffusion clock inequalities and physical open region; the all-protocol
+cross-noise resolvent with the correct sign, sqrt(mu) and matrix order; actual
+PSD/singular Bures transport and all finite-observation protocols; original
+local-L1/AC global dynamics and uniqueness; and the same-global-W retained,
+preparation-dependent BD entropy environment and its noise-periodicity bound.
 
-## New original local-L1 / locally-AC theorem
+## New literal sharp oscillatory tail
 
-`Analysis/L1Hamiltonian.lean` proves local absolute continuity and the a.e. ODE
-for the actual pre-existing Volterra series. The source conditional improper
-primitive is handled without imposing absolute integrability of its oscillatory
-kernel at infinity. A countable finite-interval cover provides its a.e. derivative.
-Absolute continuity is the standard mathlib property in the actual matrix norm,
-not an entrywise proxy with an unproved norm bridge.
+`Analysis/SharpOscillatory.lean` proves a conditional improper-integral theorem
+for a complete normed target, then two integrations by parts for the literal
+source complex kernel. For X>0, |omega|=2 and |beta|<=B, the integral exists and
 
-The Hamiltonian pairing of two locally AC solutions is absolutely continuous
-and has derivative zero almost everywhere. Thus the pairing is constant at every
-point, and infinity normalization yields pointwise symplecticity and uniqueness.
-For merely locally-L1 raw coefficients, finite cutoffs give globally-integrable
-Volterra systems. Their normalized solutions are matched at a common positive
-anchor and glued on a countable increasing cover of x>0. This constructs one
-locally AC global W with the same given UV tail and an a.e. raw equation. The
-singular endpoint x=0 is not extended or normalized artificially.
+    | integral_X^infinity exp(i omega u) u^(i beta-1) du
+        + exp(i omega X) X^(i beta-1)/(i omega) |
+      <= (B+1)(B+4)/(8 X^2).
 
-`Persistent/L1UVCompletion.lean` restores the original integrated turn and
-free/beam-splitter frame at locally AC regularity. Its a.e. frame derivative is
-derived from the original coefficient decomposition. Required tail smallness,
-rotated-coefficient measurability and transformed Hamiltonian structure are all
-derived from the original data, not supplied as conclusion-level assumptions.
+This proves the negative leading boundary sign and a single explicit
+inverse-square remainder constant for both signs and all bounded orders.
+The complex-power expression is proved equal to its phase/rational-factor
+representation only on the positive domain. Its integral is NOT defined to
+equal the desired answer. The oscillatory 1/u kernel is not assumed absolutely
+integrable at infinity. The integrable remainder and endpoint limit are proved.
+`PaperSpecV22.OriginalSharpOscillatoryTail` independently spells out the source
+integrand and the finite-interval-integral limit, not a proxy covariance/model.
 
-The source-facing theorem `uv_L1_global_state_channel` takes UVHypotheses,
-standard `LocallyIntegrableOn` raw coefficients on x>0 and an a.e. Hamiltonian
-identity. It constructs the same W and proves the actual state bound and limit,
-fixed-environment response/noise-determinant periodicity and matrix-CP dilation.
-There is no `Continuous` or `ContinuousOn` coefficient hypothesis. The companion
-`uv_L1_normalized_global_unique` compares ALL locally AC normalized solutions,
-not only the selected patch construction. Previously proved one-environment
-noise-amplitude inequalities continue to apply to the same symplectic flow.
+## New uniform local-L1 state/channel theorem
 
-This closes the original fixed-final-time/fixed-parameter local-L1/AC regularity
-condition. It does not automatically prove the appendix's stronger common
-compact-parameter envelope/cutoff/propagator assertion. That remains distinct.
+`Persistent/UniformUV.lean` proves the common cutoff before choosing a family
+member. Inputs are common UV and initialization envelopes tending to zero,
+a common cK, local-L1 raw coefficients, an a.e. Hamiltonian identity, and a
+common finite-interval integral bound on the RAW coefficient norm. For the
+fixed-per-parameter one-mode environment, its determinant has a common bound.
+These uniform analytic inputs are explicit; pointwise convergence plus
+compactness is never used to manufacture uniform convergence.
 
-## New actual retained-BD-environment periodicity
+The canonical dressed Volterra family is locally AC, normalized, symplectic
+and quantitatively close to the identity, with one cutoff for the whole family.
+The same tail is continued to the entire positive half-line. A separate finite
+L1 propagation proof cuts off the raw coefficient, constructs its actual
+Volterra solution and uses AC initial-value uniqueness to derive
 
-`Persistent/RetainedEnvironment.lean` uses the actual entropy block of the
-independently specified global BD modes. It is not replaced by the vacuum,
-a fixed mixed matrix, or a product initial reference trajectory. The physical
-constant-turn coefficient remains massRatio^2+r^2.
+    norm(W(x)) <= exp(M) norm(W(b))
 
-The actual BD covariance tail implies
+from integral_[l,b] norm(rawGenerator) <= M. The propagator norm bound is a
+CONCLUSION, not an independently assumed bound on W. In particular a common
+2 exp(M) bound propagates the normalized tail to any positive compact interval.
 
-    nu_E(t)-1/2 = O(1/t),
-    epsilon_E(t) = |nu_E(t exp(T))-nu_E(t)| = O(1/t).
+The state theorem derives the original raw-frame covariance bound. The channel
+theorem derives the original response and noise-determinant periodic bounds.
+It applies to ANY given globally normalized solution and identifies it with
+the canonical auxiliary solution by the proved L1 normalization uniqueness.
+Thus the state and channel theorems are not merely about separately chosen W's.
+`PaperSpecV22.originalUniformStateChannel_checked` constructs one W family,
+then proves both inequalities with a common preparation cutoff and common
+constants for every parameter and final time in a positive compact interval.
+It additionally supplies the epsilon/common-cutoff uniform convergence statement.
 
-For the same global W and its two distinct preparation-dependent entropy
-marginals, the source bound is proved:
-
-    |tau(t exp(T))-tau(t)| + |y(t exp(T))-y(t)|
-       <= C [epsilon_UV(t)+epsilon_E(t)].
-
-The actual periodic limit follows. No positive lower bound on det(Y), no pure
-entropy marginal and no constant-environment substitution is needed. A zero-noise
-auxiliary specialization is used only to extract an existing response-only bound;
-it is not used as the retained-environment model. The final independent contract
-quantifies the actual BD mode family, its uniqueness, the same W, physicality,
-noise variation and the original physical mass convention.
-
-## Preserved actual Hankel and cross-resolvent completion
-
-The v20 canonical Gamma/regularized-hypergeometric construction supplies the
-source noninteger first-kind Hankel amplitudes, analytic signed Wronskian -1/2,
-phase-free moments and proved membership of the ACTUAL source benchmark in the
-previously certified normalized s,q box. Gamma interval proofs use its actual
-integral and proven analytic tails, not the unformalized external Stirling script.
-The original ENNReal clock theorem is instantiated by that same diffusion,
-giving Nacc(1)<=0.1<T_G<0.3<=Nacc(10). Joint continuity and the fixed-time strict
-certificate give a nonempty open neighborhood in the ORIGINAL (mu,sigma_c)
-parameter plane. The local noninteger chart contains the source benchmark;
-an integer-order extension over the full mass range remains unproved.
-
-The original three-protocol cross-noise integral equals its A+lambda I resolvent
-with the correct sqrt(mu) factor and product order. Physical invertibility is
-derived; D need not commute with the drift. Oriented integral identities extend
-to all real times, but probability and CP applications retain nonnegative time.
-These completed claims are not recreated from the attached external diagnostics.
-
-The source 2x2 PSD Bures identity, all finite-J three-protocol laws and bounds,
-coincident-time normalization, original slow clock, global concrete MS/BD
-solutions and all earlier audit targets remain unchanged.
+This closes the abstract common-envelope uniformity and independent sharp-tail
+obligations. It does NOT automatically construct common analytic envelopes for
+every concrete physical parameter family, assert uniform retained-environment
+variation from its pointwise proof, or identify every MS matrix entry with a
+finite sum of the displayed complex kernels. Those instantiations remain
+separate from the proved uniform analytic theorem.
 
 ## Current remaining manuscript obligations
 
-1. Actual bosonic Hilbert-space states, Gaussian POVMs, normal CPTP channels,
-   all-reference trace-norm-closed separability, and TMSV partial-transpose,
-   trace-norm and negativity semantics. Only after that bridge identify the
-   Gaussian matrix zero T_G with operator-level N_EB.
-2. A common compact-parameter/final-time uniform theorem with common envelopes,
-   cutoffs and finite-interval propagation bounds; and the independently stated
-   sharp complex oscillatory boundary term with its uniform inverse-square
-   remainder. Pointwise convergence plus compactness is not used as a shortcut.
-3. Canonical integer-order Hankel continuation over the full original mass
-   range, rather than defining it everywhere by a noninteger sine denominator.
-4. Finite-turn covariant action/metric, connection/Hessian, turn/entropy mass,
-   smooth global completion with preserved jets, and their dynamical identities.
-5. Validated actual ODE and all source numerical/figure claims: root counts and
-   uniqueness, all-interval purity, quoted onset/probe/TMSV/negativity values.
-   The already proved benchmark clock inequalities do not certify every number.
+1. Actual infinite-dimensional bosonic states, Gaussian POVMs, normal CPTP
+   maps, arbitrary-reference trace-norm-closed separability, and the actual
+   TMSV partial transpose/trace norm/negativity semantics. Only after that
+   bridge can the Gaussian matrix threshold T_G be identified with N_EB.
+2. Concrete compact-family discharge of the common analytic envelopes and
+   finite raw L1 bounds where claimed, explicit entrywise source reduction to
+   the sharp oscillatory kernels, and a uniform upgrade for the actual varying
+   retained BD environment. The abstract uniform theorem is no longer pending.
+3. Integer-order Hankel continuation across the entire original mass range;
+   the already verified local noninteger physical benchmark is retained.
+4. Finite-turn covariant action, metric/connection/Hessian, turn/entropy mass,
+   smooth completion preserving jets, and their full dynamical identities.
+5. Validated actual ODE trajectories and every source numerical/figure claim,
+   including root counts and uniqueness, full-interval purity, quoted onset,
+   probe and negativity values. Existing benchmark inequalities do not certify
+   all plotted or quoted numbers.
 
-The newly proved local-L1/AC theorem and actual retained-environment periodicity
-are removed from this pending list, not silently left as historical obligations.
-The remaining operator and uniformity layers are not hidden behind a build count.
+## Verification and cost boundary
 
-## Verification, provenance and cost
+There are two new production modules and one independent specification module,
+with 36 new named theorems/lemmas. All 1054 baseline audit targets are retained;
+the fixed manifest now has 1090. The graph contains 176 project modules. Nine
+new regression guards join the 42 existing tests, preserving source, baseline,
+coefficient regularity, signed remainder and common-quantifier-order checks.
+These guards supplement, rather than replace, the Lean kernel and specifications.
 
-There are three new production modules and an independent source specification,
-containing **75 new named theorems/lemmas**. All 979 previous audit targets remain;
-the full fixed manifest is **1054**. The source graph has **173 project modules**.
-The recovered unpublished proof layout was already bundled by logical layer.
-Its standalone L1 build had stopped on missing imports; this revision explicitly
-imports the existing symplectic evolution lemmas and checks the production modules
-individually and through the root. No statement or mathematical premise is weakened.
-Original-layout timing is not used as evidence of the present build result.
+Exact local release results, input fingerprints and raw logs are recorded in
+`verification/review-v22-release/RESULT.json` and its adjacent logs. A result is
+valid only when all checks succeeded and the source-input fingerprints did not
+change. Editor checks and inherited successful CI are not final-release evidence.
+All proofs retain the allowlist propext, Classical.choice and Quot.sound only.
 
-The canonical manuscript SHA256 is
-`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
-The requested Drive snapshot SHA256 is
+The canonical manuscript remains
+`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`;
+the requested Drive snapshot remains
 `9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd`.
-Both sources, bibliography and Lean/mathlib pins are unchanged. The latest Drive
-metadata still identifies the manuscript last modified on 2026-09-10.
+Bibliography, Lean and mathlib pins are unchanged. Build counts are not paper
+completion percentages, and cache reuse is not a source rebuild of mathlib.
 
-Seven new negative/positive integrity tests reject baseline loss, duplicate
-targets, substitution of continuous coefficients, zero environment variation or
-the wrong physical mass. They are not substitutes for the independent Lean
-specifications. Existing certificate, source, import and escape guards remain.
-The local immutable records and raw build/audit logs are in
-`verification/review-v21-release/`; final exact-head hosted status is recorded
-separately on PR#3. A cancelled older run is never used as evidence for a new head.
-
-The previous exact-head run #31 stopped at its 20-minute cold-build ceiling.
-The updated workflow retains one Ubuntu job, explicit head checkout, distribution
-cache and every verification gate, adds a project-only `.lake/build` cache, and
-allows a bounded 30-minute cold run. It never archives all of `.lake` or dependency
-packages. The three source-version guard tests now run in hosted CI as well,
-giving 42 local and 42 hosted guard tests. Ordinary pushes still do not run CI.
-The workflow-only commit is `99b54aac3ec415e5bdc8525680723e1ef3f67607`; proof changes
-are then batched in a non-force push, followed by one requested exact-head run.
-Actual elapsed time is read from that run, not predicted. Billing is not accessed.
-Counts are not completion percentages; cached mathlib is not a source rebuild.
+The v21 workflow is unchanged: ordinary pushes do not run CI; one Ubuntu job,
+project-only build cache, exact-head checkout, all verification gates,
+concurrency cancellation and a 30-minute upper bound. The release is batched
+into one proof/evidence push after local checks, with at most one new hosted
+integration request. Actual run outcome and billing are not inferred from
+configuration; exact-head hosted status is recorded separately on the PR.

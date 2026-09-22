@@ -29,7 +29,7 @@
       "category": "THEOREM",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV21.originalTheoremTwoL1_checked",
-      "scope": "Original locally-L1 raw coefficients and locally-AC/a.e. global dynamics now yield the normalized state limit and fixed-environment tau/detY preparation-period bound for the same W. General one-environment noise-amplitude continuity remains a proved algebraic consequence. This is the theorem at fixed final time/parameters; the additional uniform compact-family appendix assertion stays a separate pending claim."
+      "scope": "The original fixed-parameter local-L1/locally-AC global theorem remains proved, including matrix CP. The separate uniform appendix contract is now proved by PaperSpecV22 under explicit common tail, input and finite-interval coefficient envelopes; it uses the same W for state and channel invariants."
     },
     {
       "id": "prose:measure_prepare_implies_eb",
@@ -93,7 +93,7 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "ALGEBRAIC_CORE",
       "target": "Mukanov.qsiPatchGaussianData_cp",
-      "scope": "Actual X/Y composition and nonnegative-time matrix CP are proved. ShellDiffusion derives the infinitesimal CP input from complex mode amplitudes and a normalized Wronskian. Deriving that normalization for actual Hankel functions and normal bosonic channel semantics remain open."
+      "scope": "Actual response/noise and nonnegative-time matrix CP are proved. The v20 canonical noninteger Hankel construction derives the signed Wronskian for the actual benchmark. Normal bosonic channel semantics remains separate."
     },
     {
       "id": "prose:qsi_wasserstein_synchronous_coupling",
@@ -1070,9 +1070,23 @@
     {
       "id": "prose:UV_compact_parameter_uniformity",
       "category": "PROSE_MATHEMATICAL",
-      "status": "PENDING",
-      "target": "Mukanov.uv_L1_global_state_channel",
-      "scope": "The fixed-parameter L1 global theorem does not yet supply common compact-parameter envelopes, common cutoff and uniform finite-interval propagator bounds. Pointwise convergence plus compactness is not declared to imply uniform convergence."
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.originalUniformStateChannel_checked",
+      "scope": "Same globally normalized W, common preparation cutoff and constants for every parameter and positive compact final-time interval. Raw coefficient local-L1 regularity, common UV/init envelopes tending to zero, a common finite-interval raw coefficient L1 bound, and bounded environment determinants are explicit. Finite propagation bounds are derived from those coefficient bounds. This does not automatically discharge the common envelopes for every concrete physical compact family or promote the retained varying-environment result to a uniform one."
+    },
+    {
+      "id": "prose:sharp_complex_oscillatory_boundary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.originalSharpOscillatoryTail_checked",
+      "scope": "Literal exp(i omega u) u^(i beta-1) conditional improper integral, omega=+2 or -2, signed negative boundary term and explicit uniform remainder (B+1)(B+4)/(8 X^2) for |beta|<=B and every X>0. No absolute integrability assumption on the 1/u kernel."
+    },
+    {
+      "id": "prose:uniform_raw_finite_L1_propagation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.finiteRawL1Propagation_checked",
+      "scope": "The same locally-AC Hamiltonian solution on a finite interval satisfies norm(W(x))<=exp(M)norm(W(b)) from the actual coefficient norm integral <=M, using integrable cutoffs, the Volterra series and initial-value uniqueness. The propagator bound is a conclusion."
     }
   ]
 }
