@@ -1369,6 +1369,62 @@
       "status": "DERIVED",
       "target": "Mukanov.Bosonic.FockTraceClass.pure_loss_zero_eb_first_time",
       "scope": "Equality of logzero and actual EB threshold sets for arbitrary time-parametrized eta in [0,1] is proved before taking their real sInf. This neither asserts a finite threshold exists nor identifies the general Gaussian TG/NEB manuscript clocks."
+    },
+    {
+      "id": "prose:v27_hs_rows",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalHilbertSchmidtRows_checked",
+      "scope": "Construct actual bounded Hilbert-Schmidt maps from square-summable rows, with exact coordinates and HS norm."
+    },
+    {
+      "id": "prose:v27_finite_energy_quadrature_domains",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalFiniteEnergyQuadratures_checked",
+      "scope": "Positive finite-energy states have actual Hilbert-Schmidt quadrature images on the entire range of the CFC square root, without purity or Gaussianity."
+    },
+    {
+      "id": "prose:v27_intrinsic_finite_energy_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalIntrinsicCovariance_checked",
+      "scope": "Construct real means and centered Hilbert-Schmidt images satisfying the unchanged intrinsic covariance predicate for every finite-energy density."
+    },
+    {
+      "id": "prose:v27_actual_loss_energy",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalLossEnergyPreservation_checked",
+      "scope": "Derive finite-energy preservation and a nonincrease bound for the actual infinite pure-loss channel from positive weighted Kraus sums."
+    },
+    {
+      "id": "prose:v27_actual_noisy_centered_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalNoisyCenteredCovariance_checked",
+      "scope": "The same source TMSV noisy output has centered mixed covariance and the actual NPT witness; the pure predicate is false. An explicit Gaussian X,Y formula is not yet proved."
+    },
+    {
+      "id": "prose:v27_positive_pt_moments",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalPositivePTMoments_checked",
+      "scope": "An existing positive trace-class PT inherits finite-energy quadrature and intrinsic covariance domains. The PT covariance transformation and general Gaussian EB bridge remain pending."
+    },
+    {
+      "id": "prose:v27_hs_row_fubini",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalHilbertSchmidtRowGram_checked",
+      "scope": "Absolute summability of HS matrix-entry products justifies row-column Fubini and the adjoint Gram identity."
+    },
+    {
+      "id": "prose:v27_intrinsic_moment_uniqueness_and_matrix_positivity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalMixedMomentsUniquePositive_checked",
+      "scope": "For the unchanged actual mixed covariance predicate, both the real means and covariance are unique at the same density. Full real covariance and actual complex HS moment Grams are positive semidefinite; all real quadrature variances are nonnegative. The complex Gram is not yet identified with V+i Omega/2, and no Gaussian X,Y law or general EB conclusion is inferred."
     }
   ]
 }

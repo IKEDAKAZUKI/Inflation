@@ -1,4 +1,25 @@
-# Review v26 — closed separability and actual pure-loss EB
+# Review v27 — actual finite-energy mixed covariance
+
+Construct whole-range Hilbert-Schmidt images of oscillator quadratures times
+the actual CFC density square root. Prove real means and intrinsic centered
+covariance for arbitrary finite-energy two-mode densities, actual infinite
+pure-loss energy control, and centered mixed covariance for the same noisy
+TMSV output alongside its preserved NPT witness. Transfer finite-energy
+domains to an existing positive PT without a global PT map.
+
+Adds 93 audit targets in 11 modules, eight independent source contracts and
+29 scope mutation tests plus 11 audit-preflight tests; retains every one of the 1648 previous targets. Explicit
+Gaussian X,Y and PT covariance laws and all remaining original-paper
+obligations stay separately tracked. Manuscripts, dependency pins and the
+one-job/30-minute workflow are unchanged.
+
+The covariance is positive as a full matrix, both mean and covariance are
+unique, and all real quadrature variances are nonnegative. The actual complex
+moment Gram is positive but is not yet identified with V+i Omega/2. The audit
+end-marker defect is repaired with source preflight tests; original failed
+release evidence is retained without weakening the kernel-output checker.
+
+## Review v26 — closed separability and actual pure-loss EB
 
 Extends published v25 without rewriting prior proof modules. Adds literal l2
 product states, full trace-norm-closed separability, CFC positive-density

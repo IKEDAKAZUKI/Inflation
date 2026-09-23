@@ -1,149 +1,144 @@
-# Formalization status — review v26
+# Formalization status — review v27
 
-**Full-paper formalization remains in progress.** This release extends the
-published v25 base `cdf0c3038bd8e696d2c1da940bc09873aa45afe0`, rather than treating
-the external v17 review's older v24 worktree as the current GitHub revision.
-All previously audited results and manuscript versions are retained.
+**Full-paper formalization remains in progress.** The published starting point
+is v26 `46f12263aea5b203070d46713b7dc37ad6553559` on
+`formalize/unified-manuscript`. Its exact-head hosted run #36 succeeded.
+That success is baseline evidence, not evidence for the new revision.
+External review v17 concerns an older v24 worktree; its accepted results are
+preserved, not rebuilt from a stale snapshot. The v26 status and all 1648
+previous audit targets are archived in `paper/history/`.
 
-## 1. Completed operator connection in this release
+## 1. Finite energy gives actual quadrature domains
 
-The separable set is the **trace-norm closed real convex hull** of normalized
-actual product pure states in `FockTraceClass (iota × kappa)`. Product vectors
-are constructed in the actual l2 Hilbert space, with literal product
-coordinates, multiplicative norms and basis conjugation. A separate source
-contract writes these coordinates and the closure again before proving
-agreement with the implementation. No finite-support or finite-reference
-restriction is introduced. In particular, the definition does not require a
-countable product decomposition of every separable state.
+For a positive bounded operator on the actual two-mode Fock Hilbert space
+`l2(N x N)`, finite oscillator energy is the explicit summability condition
 
-The CFC square root of an arbitrary positive trace-class density supplies a
-trace-norm convergent rank-one expansion. The squared column norms sum to one.
-Normalizing nonzero columns proves that every density belongs to the closed
-convex hull of pure states. These are ordinary pure states, not an asserted
-product decomposition of an entangled or non-countably-decomposable state.
-Pure-factor embeddings and their trace-preserving sandwich maps then prove
-separability of arbitrary mixed local/reference product factors.
+    sum_(m,n) (m+n+1) <m,n|rho|m,n> < infinity.
 
-## 2. Full closed separability implies positivity of an existing PT
+`FockEnergy.lean` keeps this domain separate from trace-class membership.
+The same manuscript source TMSV has weighted energy `2n+1`. This is the
+number-operator convention, not a newly proved general h_S energy transform.
 
-`SeparablePPT.lean` constructs, for every finite ket v_s, the actual bounded
-finite-rank witness `(rankOne v_s v_s)^{Gamma_R}`. Its trace pairing with rho
-is identified with the quadratic form of any bounded S satisfying the
-literal reference-PT coefficient relation. Product-state positivity extends
-through convexity and trace-norm closure by the bounded trace pairing. Hilbert
-finite-ket density and boundedness of S finish the positivity proof.
+`HilbertSchmidtRows.lean` constructs a bounded Hilbert-Schmidt map from actual
+square-summable Hilbert rows, proves its literal coordinates and adjoint basis
+images, and derives the exact Hilbert-Schmidt norm. The construction works for
+arbitrary row/column index types; the oscillator application has two modes.
 
-Thus **separable rho implies S >= 0 for any existing bounded reference PT S**.
-S is not required to be trace-class for this implication. Trace-class is
-required only for the separate logarithmic-norm conclusion, where the
-preserved Jordan theorem gives `log norm_1(S) = 0`. No global bounded PT map,
-PT-continuity axiom, or convergence of the approximants' PT is used.
+`FockLadderIndices.lean` preserves the vacuum boundary and both oscillator
+indices. `FiniteEnergyQuadratures.lean` uses the CFC square-root columns and
+weighted energy to construct actual `a sqrt(rho)` and `a† sqrt(rho)`, and hence
+`R_i sqrt(rho)`, as Hilbert-Schmidt maps. Their coefficient graphs hold on the
+ENTIRE range of sqrt(rho), not only on basis kets or finite photon cutoffs.
+The quadratures themselves are not declared bounded, and no new unbounded
+self-adjoint functional calculus or Weyl representation is assumed.
 
-This proves actual nonseparability of the v25 noisy TMSV output for every
-positive transmission, not merely violation of a covariance-matrix condition.
+## 2. Intrinsic mixed covariance is constructed, not postulated
 
-## 3. Actual all-reference EB for pure loss
+`QuadratureSymmetry.lean` proves the annihilation/creation graph pairing by
+convergent l2 inner-product series, an injective index shift and the vacuum
+boundary. It derives real quadrature means on the actual square-root domain.
+`FiniteEnergyCovariance.lean` then constructs
 
-For every trace-class input, the zero-transmission channel factors as the
-vacuum pure state tensor its actual mixed reference marginal. This is an
-operator identity proved from the previously constructed Kraus coefficients.
-Compression of a positive output gives a positive marginal; the proved
-factorization and trace preservation give marginal trace one. The arbitrary
-mixed-product theorem proves reset separability for **all input densities and
-all reference index types**, without Gaussianity, finite rank or a PT limit.
+    d_i = Re <sqrt(rho), R_i sqrt(rho)>_HS,
+    F_i = (R_i-d_i) sqrt(rho),
+    V_ij = Re <F_i,F_j>_HS.
 
-For positive transmission, the same source TMSV gives the converse obstruction.
-Consequently the actual pure-loss channel is all-reference entanglement
-breaking **if and only if eta = 0**. For the source's identical finite-energy
-input `n > 0`, the actual output PT exists, is self-adjoint, trace-class and
-trace one, and its logarithmic norm vanishes **if and only if the constructed
-channel is all-reference EB**.
+The means are proved real, the centered means vanish, and the same maps satisfy
+the UNCHANGED `HasFockCovariance` predicate. Symmetry and nonnegative diagonal
+variances are proved. This applies to every finite-energy two-mode density,
+with no purity or Gaussianity assumption. The pure predicate and its previous
+inclusion and uniqueness theorems are unchanged.
 
-The threshold sets of zero logarithmic norm and EB are proved equal for an
-arbitrary time-parametrized pure-loss family before their infima are taken.
-This does not assert existence of a finite first time, and does not identify
-the manuscript's general Gaussian `T_G = N_EB` clocks.
+## 3. Actual loss output energy and centered mixed covariance
 
-## 4. Actual local composition, EB stability and revival obstruction
+`PureLossEnergy.lean` proves the nonincrease of the vacuum-offset number energy
+for the actual infinite Kraus channel on positive trace-class two-mode inputs.
+Binomial normalization is first used on nonnegative extended sums. A weighted
+summability bound precedes regrouping into output diagonals. Trace-norm
+convergence is never asserted to control an unbounded observable by itself.
+Thus every finite-energy input has an output in the constructed moment domain.
+`HilbertSchmidtGram.lean` proves absolute summability of matrix-entry products
+and the actual row/column Gram identity. `CenteredNoisyCovariance.lean` uses
+that identity to derive vanishing means from missing adjacent Fock coherences,
+proves this coefficient condition for the source TMSV, and preserves it using
+the actual pure-loss Kraus series.
 
-`FockChannel` carries an actual complex-linear bounded trace-class map, its
-positive trace-preserving extension to every reference, and literal product
-compatibility. Neither separability preservation nor EB preservation is a
-field. These are derived from product action, the positive-density expansion,
-and trace-norm continuity on the closed separable set.
+For the SAME source n>0 and every 0<eta<1, one connected contract now contains
+actual centered mixed covariance, failure of the unchanged pure-covariance
+predicate, and the preserved trace-class NPT/log-trace-norm witness. It is not
+a different unitary output, a supplied Gaussian matrix, or a cutoff-only state.
+Covariance existence also holds at both endpoints.
 
-Composition is literal composition of the local maps and every reference
-extension. Both post-processing and pre-processing preserve EB. An actual EB
-revival excludes factorization by an intermediate channel in this interface.
-The interface has a constructed identity and, more importantly, a **concrete
-noisy pure-loss realization**. Its single-mode map is obtained through an
-actual one-dimensional-reference isometry; its arbitrary-reference extension
-is exactly the existing binomial pure-loss map. Product compatibility is
-proved for every trace-class input using convergent Kraus coefficients.
-The v25 bounded Heisenberg CP/normality and trace-duality theorems are retained.
+**Not yet proved:** the explicit numerical covariance transformation
+`X=sqrt(eta) I`, `Y=(1-eta) I/2`, all its source covariance entries, and the Weyl
+characteristic identity. Intrinsic covariance existence is not that formula.
 
-This is not a construction of a general Gaussian MS/QSI channel, and does not
-certify the manuscript's particular numerical finite-turn revival.
+## 4. Positive existing PT receives actual moment domains
 
-## 5. Previous completed work protected
+The coefficient PT relation preserves every diagonal entry, and hence the
+two number moments and weighted finite-energy condition. If the existing PT
+is positive, the new construction supplies its actual square-root quadrature
+images. If it is also trace-class, the preserved trace relation supplies a
+density and an intrinsic covariance. No continuous global PT map is introduced.
+The PT covariance transformation `V -> Lambda V Lambda` and its quantum
+uncertainty/Schur-complement connection are still separate obligations.
 
-All 1528 v25 audit targets remain. This includes the same CFC trace-norm
-Banach/ideal/triangle/trace-pairing core; intrinsic mixed covariance and pure
-inclusion; actual TMSV quadratures; signed spectral model operators; independent
-unnormalized density/PT cutoffs; concrete noisy loss, duality and normality;
-and the sharp actual MS matrix oscillatory-tail estimate. None is replaced by
-a weaker definition, a fresh unconnected completion, or an assumed theorem.
-The v25 status and fixed audit bytes are archived in `paper/history/`.
+## 5. Original-paper obligations still open
 
-## 6. Remaining full-paper obligations
+General Gaussian Weyl/unitary realization and actual MS/QSI channels, Gaussian
+measure-and-prepare with the singular rank-one response, and the general
+finite-energy EB equivalence and `T_G=N_EB` remain open implementation work.
+Quantitative Williamson/spectral negativity, general positive h_S coordinates,
+integer-order Hankel continuation through 1/0, full finite-turn covariant
+action/geometry/jets, and all original ODE/numerical/figure certifications also
+remain. The original finite-turn parameters, preparations and quoted roots
+are not replaced with easier examples. The accepted sharp actual MS matrix
+remainder is preserved; the finite-frequency prose identity is tracked separately.
 
-Actual mixed-output quadrature Hilbert-Schmidt images, the Gaussian X,Y/Weyl
-action (including canonical pure loss), and the actual general noisy MS/QSI
-Gaussian realization remain. General measure-and-prepare must include the
-singular rank-one response layer, not just vacuum reset. The general Gaussian
-finite-energy EB/zero criterion and general clock equality are therefore not
-marked complete. Quantitative negativity still requires identification of
-the actual PT with the spectral/Williamson/Weyl construction. The Gaussian
-unitary for general positive h_S energy coordinates also remains.
+## 6. Verification, provenance and Actions budget
 
-Further source obligations remain: integer-order Hankel continuation through
-orders 1 and 0, recurrences/Wronskian/normalization; finite-turn action,
-connection, Hessian, turn rate, entropy mass, smooth completion and jets; and
-certified actual ODE residuals, root existence/uniqueness/counts, interval
-purity, quoted negativity/onsets and figures. The manuscript parameters and
-initialization are not replaced by nearby examples. The literal finite-frequency
-MS identity and two-integration-by-parts prose clarification remain tracked
-separately from the already completed sharp matrix-tail estimate.
+This release adds **93 named audit targets in 11 modules**, including eight
+independent source-facing contracts. All **1648** earlier targets remain in
+the **1741-target** audit. The project has **239 rooted modules**, **241 Lean
+sources** in escape checks, **175 guard-test executions**, **179 canonical equation
+labels**, and **206 registered claims**. These are scope counts, not a paper
+completion percentage. Twenty-nine new scope mutation tests protect energy, actual
+sqrt graphs, same noisy source, PT domains and non-promotion of pending claims.
 
-## 7. Verification scope and release policy
+The authoritative local evidence is `verification/review-v27-release/RESULT.json`
+and adjacent logs. Publication requires passed=true, source_unchanged=true,
+full incremental library compilation and the entire kernel axiom audit, with
+only propext, Classical.choice and Quot.sound. The final Git blobs must match
+all verified input bytes. Cache reuse is explicit; this is not a cold rebuild.
 
-There are **120 new named audit targets in 9 new modules**, retaining all
-1528 previous targets for **1648 total**. Six independent v26 source contracts
-are compiled. There are **228 rooted project modules**, **230 Lean sources**
-in proof-escape checks, **135 guard tests** (13 audit,119 claim/source,3 version),
-**179 canonical equation labels**, and **198 registered claims**.
-These are verification-scope counts, never paper-completion percentages.
+The unchanged workflow has one Ubuntu job, a 30-minute cap, exact-head checkout,
+project-only caching and no ordinary push/synchronize trigger. One consolidated
+push and at most one new hosted integration request are used. The actual new
+head/run is recorded on PR #3; baseline run #36 is not reused. Billing is not
+accessed, main is not merged, and no unrelated worktree is reset.
 
-Release acceptance requires `verification/review-v26-release/RESULT.json` to
-have `passed=true` and `source_unchanged=true`, a successful complete library
-build and the full fixed axiom audit. Only `propext`, `Classical.choice`, and
-`Quot.sound` are allowed. The verifier hashes every source input before/after;
-those bytes are compared with the final committed Git blobs before publishing.
-Compilation reuses existing project and dependency caches: no project-clean
-or dependency-cold build is claimed. Development compile attempts are not
-substituted for the final immutable release run.
+## 7. Resumed candidate: stronger moments and release recovery
 
-The workflow is unchanged: no ordinary-push/synchronize heavy job, one Ubuntu
-job, exact-head checkout, project-only cache, concurrency protection, full
-audits, 30-minute maximum. Publication is one consolidated push and at most
-one new hosted exact-head request; the actual hosted result belongs on PR #3.
-The earlier v25 Actions #35 is not evidence for this new revision. Billing
-records are not accessed and no exact monetary cost is claimed. Main remains
-unmerged.
+`CovariancePositivity.lean` additionally proves full positive semidefiniteness
+of the real covariance and actual complex centered Hilbert-Schmidt Gram,
+nonnegative variance for every real linear combination, and uniqueness of BOTH
+the mean and covariance at the same density. Equality of the means is proved,
+not assumed. This applies to the unchanged intrinsic mixed covariance predicate.
+The complex Gram is not yet identified with V+i Omega/2; the canonical CCR and
+PT covariance law are still required before the uncertainty/EB bridge.
 
-Canonical manuscript SHA256:
-`1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521`.
-Requested Drive manuscript SHA256:
+The existing candidate had compiled, but its saved release result was FAILED:
+84 new print-axiom commands occurred after the audit end marker. All saved
+source hashes matched before editing. Complete original failure evidence is
+retained in `verification/review-v27-initial-failed-audit/`. The marker now comes
+after ALL targets; a new source preflight and eleven regression tests detect
+misplaced or inactive markers before the costly build. The kernel-output
+validator still rejects missing targets, extra records and unapproved axioms.
+
+The original Drive TeX was fetched again and its 102080 bytes match SHA256
 `9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd`.
-Both manuscript versions, bibliography, toolchain, mathlib pin and workflow
-remain byte-identical to v25.
+The current 175 guard-test executions include repeated provenance checks across
+release stages. They are not 175 independently proved mathematical statements.
+The fresh final release RESULT, unchanged-input hashes and exact Git blobs are
+the publication evidence; neither the old failed run nor v26's hosted success
+is treated as proof of this revision.

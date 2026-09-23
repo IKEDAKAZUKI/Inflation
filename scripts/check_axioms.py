@@ -9,6 +9,35 @@ from audit_common import lean_code
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 BEGIN, END = "AXIOM_AUDIT_BEGIN", "AXIOM_AUDIT_END"
 
+def validate_source(text: str, expected: set[str]) -> int:
+    """Reject misplaced active source markers BEFORE loading the Lean library.
+
+    This preflight does not replace the kernel-output audit below. Comments and
+    strings are stripped by the same parser used for theorem-target discovery.
+    """
+    code_lines = lean_code(text).splitlines()
+    raw_lines = text.splitlines()
+    markers = {BEGIN: [], END: []}
+    targets = []
+    for index, (raw, code) in enumerate(zip(raw_lines, code_lines)):
+        match = re.fullmatch(r"\s*#print\s+axioms\s+([\w.]+)\s*", code)
+        if match:
+            targets.append((index, match[1]))
+        if code.strip() == "#eval IO.println":
+            match = re.fullmatch(r'\s*#eval\s+IO\.println\s+"(AXIOM_AUDIT_BEGIN|AXIOM_AUDIT_END)"\s*', raw)
+            if match:
+                markers[match[1]].append(index)
+    if any(len(indices) != 1 for indices in markers.values()):
+        raise ValueError("Source audit requires exactly one active begin/end marker")
+    begin, end = markers[BEGIN][0], markers[END][0]
+    if begin >= end:
+        raise ValueError("Source audit markers are out of order")
+    if not expected or collections.Counter(name for _, name in targets) != collections.Counter(expected):
+        raise ValueError("Source audit targets differ from fixed manifest")
+    if any(not begin < index < end for index, _ in targets):
+        raise ValueError("Source audit target lies outside begin/end markers")
+    return len(targets)
+
 def validate(text: str, expected: set[str]) -> int:
     if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) >= text.index(END):
         raise ValueError("Missing, duplicate or misplaced audit completion markers")
@@ -39,9 +68,8 @@ def main() -> None:
     args = parser.parse_args()
     target_list = json.loads(Path("paper/AXIOM_TARGETS.json").read_text())
     if len(target_list) != len(set(target_list)): raise SystemExit("Duplicate expected axiom targets")
-    source_targets = re.findall(r"(?m)^#print\s+axioms\s+([\w.]+)\s*$", lean_code(Path("AxiomAudit.lean").read_text()))
-    if collections.Counter(source_targets) != collections.Counter(target_list):
-        raise SystemExit("AxiomAudit.lean differs from fixed target manifest")
+    try: validate_source(Path("AxiomAudit.lean").read_text(), set(target_list))
+    except ValueError as exc: raise SystemExit(str(exc)) from exc
     try: n = validate(args.log.read_text(encoding="utf-8"), set(target_list))
     except ValueError as exc: raise SystemExit(str(exc)) from exc
     print(f"axiom dependency audit OK: {n}/{len(target_list)} targets; allowlist={sorted(ALLOWED)}")

@@ -14,6 +14,7 @@ from check_v23_contracts import verify as verify_v23_contracts
 from check_v24_contracts import verify as verify_v24_contracts
 from check_v25_contracts import verify as verify_v25_contracts
 from check_v26_contracts import verify as verify_v26_contracts
+from check_v27_contracts import verify as verify_v27_contracts
 
 STATUSES = {"DERIVED", "ALGEBRAIC_CORE", "DEFINED", "SEMANTICALLY_CLOSED", "NUMERICAL_PENDING", "NUMERICAL_CERTIFIED", "PENDING"}
 CATEGORIES = {"THEOREM", "PROPOSITION", "COROLLARY", "LEMMA", "PROSE_MATHEMATICAL", "NUMERICAL", "FIGURE"}
@@ -52,6 +53,7 @@ def main() -> None:
     verify_v24_contracts()
     verify_v25_contracts()
     verify_v26_contracts()
+    verify_v27_contracts()
     manifest = json.loads(Path("paper/CLAIMS.yaml").read_text())
     raw = Path("paper/manuscript/main.tex").read_bytes()
     sha = Path("paper/MANUSCRIPT_SHA256").read_text().strip()

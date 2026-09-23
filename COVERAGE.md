@@ -215,3 +215,25 @@ Gaussian measure-and-prepare at singular rank-one response. General source
 `eq:finite_energy_eb_equivalence`, Gaussian clocks, actual MS/QSI realization
 and numerical figure claims are not promoted on the strength of pure loss.
 See the eight narrowly scoped additions in `paper/CLAIMS.yaml`.
+
+## Review v27: finite-energy mixed covariance and actual noisy domains
+
+The existing 179-label table and original pending Gaussian/numerical scope are
+retained. Seven new source contracts add actual whole-range Hilbert-Schmidt
+quadrature graphs, real centered mixed covariance for every finite-energy
+two-mode density, the actual pure-loss energy bound, and centered mixed
+covariance of the same noisy source TMSV. Positive existing PTs inherit
+finite-energy quadrature and covariance domains by their diagonal relation.
+These are not a claim of explicit Gaussian X,Y entries, the general PT
+covariance/uncertainty bridge, or general Gaussian EB/clock completion.
+
+See `Mukanov/Paper/ReviewV27Spec.lean`, `paper/REVIEW_V27_RESPONSE.md` and
+`paper/REVIEW_V27_ACCEPTANCE.json`. All 1648 older targets are retained in
+the 1741-target audit; 206 claims are registered. Scope counts are not a
+completion percentage. The original pure and mixed covariance predicates
+and all non-aggregator mathematical modules are unchanged.
+
+The v27 extension proves full intrinsic covariance matrix positivity, actual
+complex centered Gram positivity, and uniqueness of both mean and covariance.
+Canonical uncertainty, explicit Gaussian X,Y and PT covariance transformation
+remain pending and are not inferred from Gram positivity alone.

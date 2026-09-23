@@ -8,6 +8,7 @@ from test_v23_contract_guards import SourceScopeV23Guards
 from test_v24_contract_guards import SourceScopeV24Guards
 from test_v25_contract_guards import SourceScopeV25Guards
 from test_v26_contract_guards import SourceScopeV26Guards
+from test_v27_contract_guards import SourceScopeV27Guards
 from test_boundary_certificate_guards import BoundaryCertificateGuards
 from test_hankel_certificate_guards import HankelCertificateGuards
 class ClaimGuards(unittest.TestCase):
