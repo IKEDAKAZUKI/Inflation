@@ -200,3 +200,18 @@ are not marked complete by the particular pure-loss operator example. The
 accepted direct sharp MS matrix estimate remains complete; fixed-source prose
 clarification and finite-frequency coordinate identity are tracked separately.
 See FORMALIZATION_STATUS.md and paper/REVIEW_V25_ACCEPTANCE.json.
+
+## Review v26 operator-scope addition
+
+`Paper/ReviewV26Spec` adds six independently stated contracts for literal
+trace-norm-closed separability, positive CFC-density expansion, positivity of
+an existing bounded PT, all-input/all-reference pure-loss EB, the same source
+TMSV zero/EB criterion, and actual local tensor post-processing with a concrete
+noisy realization. All 1528 old axiom targets are retained (1648 total).
+
+This closes the separable-to-existing-PT direction without a global PT map.
+It does not prove the converse for arbitrary states, nor instantiate general
+Gaussian measure-and-prepare at singular rank-one response. General source
+`eq:finite_energy_eb_equivalence`, Gaussian clocks, actual MS/QSI realization
+and numerical figure claims are not promoted on the strength of pure loss.
+See the eight narrowly scoped additions in `paper/CLAIMS.yaml`.

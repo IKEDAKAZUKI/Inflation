@@ -1,9 +1,9 @@
 # Inflation — Lean 4 formalization
 
-**Review v25. Full-paper formalization remains in progress.**
+**Review v26. Full-paper formalization remains in progress.**
 Current scope: `FORMALIZATION_STATUS.md`.
-External review v17 response: `paper/REVIEW_V25_RESPONSE.md`.
-Acceptance matrix: `paper/REVIEW_V25_ACCEPTANCE.json`.
+External review v17 response: `paper/REVIEW_V26_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V26_ACCEPTANCE.json`.
 
 ## Same CFC trace norm, now a Banach space
 
@@ -60,42 +60,49 @@ actual vacuum-reset/reference-marginal coefficient formula. For this TMSV output
 family, `log norm_1(outputPT)=0 iff eta=0` is proved. This is not relabeled the
 general all-reference Gaussian EB theorem or `T_G=N_EB`.
 
+## Closed separability, actual EB and local post-processing
+
+Review v26 constructs full trace-norm-closed separability, proves that a
+separable state has positive **existing bounded** partial transpose using
+finite bounded witnesses, and connects the same source TMSV's actual noisy
+output to nonseparability. A CFC-square-root positive-density expansion permits
+arbitrary mixed reference marginals. The constructed pure-loss channel is
+all-input/all-reference EB exactly at zero transmission, and its source TMSV
+logarithmic negativity vanishes exactly in that case.
+
+Actual local tensor extensions and composition preserve closed separability
+and EB. This is a derived theorem, not a channel-record field. The record is
+realized by the concrete noisy loss channel; its product action is proved
+for all trace-class inputs. A reset-to-positive-transmission revival excludes
+an intermediate local channel factorization. General Gaussian MS/QSI
+realization and the paper's numerical revival are still separate obligations.
+
 ## Scope and verification
 
-Six independent contracts are in `Mukanov/Paper/ReviewV25Spec.lean`. There are
-**171 new named results**, **20 new modules**, **1528 fixed axiom targets**
-including every one of the **1357** v24 targets, **219 rooted project modules**,
-**221 Lean source files** in proof-escape checks, **115 guard tests**,
-**179 canonical equation labels**, and **190 registered claims**.
-Counts describe verification scope, not completion percentages.
-
-Run:
+Six independent contracts are in `Mukanov/Paper/ReviewV26Spec.lean`. There are
+**120 new named audit targets**, **9 new modules**, and **1648 fixed axiom targets**
+retaining every one of the **1528** v25 targets. All **228 project modules** are
+rooted; **230 Lean sources** enter escape checks, with **135 guard tests**,
+**179 canonical equation labels**, and **198 registered claims**.
+Counts describe verification scope, not paper-completion percentages.
 
 ```
-python3 scripts/verify_release.py --output verification/review-v25-release
+python3 scripts/verify_release.py --output verification/review-v26-release
 ```
 
-The full release result records immutable source fingerprints, the complete
-incremental library build, all guards/source checks and the fixed axiom audit.
-Only `propext`, `Classical.choice` and `Quot.sound` are allowed. Successful local
-results must have unchanged source inputs; their bytes are checked against the
-published Git blobs. The separate exact-head hosted outcome is recorded on PR #3.
-Neither cached dependencies nor an incremental build are called a clean/cold
-rebuild. Prior v23 run #34 is not reused as a result for v24/v25.
+A successful release records immutable source fingerprints, full incremental
+library compilation, all guards/source checks and every fixed axiom target.
+Only `propext`, `Classical.choice`, and `Quot.sound` are allowed. The source
+bytes must be unchanged during verification and match the committed Git blobs.
+The separate exact-head hosted result is recorded on PR #3. Cache reuse is
+explicit; no clean/cold rebuild is claimed, and v25 Actions #35 is not reused
+as evidence for v26. One consolidated push and at most one hosted request are
+used with the unchanged 30-minute single-job workflow. Billing is not accessed.
 
-Remaining work includes actual mixed-output Gaussian covariance/Weyl identities,
-general noisy MS/QSI channel realization, closed-convex all-reference separability
-and EB, singular rank-one Gaussian measurements, general output spectral
-negativity and clock equality, general h_S energy coordinates, integer Hankel,
-finite-turn geometry/jets and actual ODE/numerical/figure certificates. Accepted
-sharp MS estimates and earlier physical/probability certificates remain protected.
-
-## Bounded Actions cost
-
-The public base is v24 `3b3ca5ed6acf4e7fb344f0cddbb80640479e8d6a`.
-The workflow and all manuscript/bibliography/toolchain pins are unchanged:
-no ordinary-push/synchronize trigger, one Ubuntu job, exact-head checkout,
-project-only cache, concurrency cancellation, full guards and a 30-minute cap.
-Changes are batched into one proof/evidence push and at most one new hosted
-integration request after local verification. Actual runtime/status is reported
-from that run; no currency cost is inferred. Main remains unmerged.
+Full-paper gaps are listed in `FORMALIZATION_STATUS.md` and the acceptance
+matrix: actual noisy Gaussian moments/Weyl action and general MS/QSI channel
+realization; general Gaussian measure-and-prepare, including singular rank-one
+response; the general finite-energy EB/clock theorem; quantitative spectral
+negativity and general energy coordinates; integer Hankel continuation;
+finite-turn geometry/jets; and the actual ODE/numerical/figure certifications.
+The paper, source versions, bibliography and dependency pins are preserved.

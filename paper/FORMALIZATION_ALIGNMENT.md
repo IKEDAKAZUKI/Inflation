@@ -45,3 +45,12 @@ Appendix D contains explicit proofs of the QSI semigroup proposition, the slow-r
 The paper includes only the statements needed for mathematical readability. Lean4 may split these results into additional helper lemmas for matrix identities, oscillatory primitives, Volterra estimates, and numerical certificates. Those Lean helper lemmas should not be mirrored one-for-one in the manuscript.
 
 Numerical claims have deliberately not been rephrased as machine-certified interval statements until the corresponding Lean/certificate layer exists.
+
+## Review v26 operator connection
+
+The closed-separability/PPT implication and actual local-channel EB
+post-processing argument are now proved on the true trace-class domain. The
+concrete pure-loss instance has an all-reference EB/zero criterion and actual
+composition obstruction. These support, but do not by themselves complete,
+the general Gaussian finite-energy theorem or instantiate the paper's MS/QSI
+and finite-turn channel families. No manuscript/provenance bytes were changed.

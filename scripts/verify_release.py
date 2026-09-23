@@ -8,6 +8,7 @@ def source_inventory() -> dict[str,str]:
     paths |= {Path(s) for s in ["Mukanov.lean","Main.lean","AxiomAudit.lean","lakefile.toml","lake-manifest.json","lean-toolchain","paper/MANUSCRIPT_SHA256","paper/REFERENCES_SHA256","paper/AXIOM_TARGETS.json","paper/CLAIMS.yaml","paper/REVIEW_V16_ACCEPTANCE.json","paper/manuscript/main.tex","paper/manuscript/references.bib","paper/SOURCE_VERSIONS.json","paper/versions/drive-20260910-manuscript.tex","COVERAGE.md","FORMALIZATION_STATUS.md","CHANGELOG.md","README.md"]}
     paths |= set(Path("paper").glob("REVIEW_V*_ACCEPTANCE.json")) | set(Path("paper").glob("REVIEW_V*_RESPONSE.md"))
     paths |= set(Path("paper/history").glob("*.md")) | set(Path("paper/history").glob("*.json"))
+    paths |= {p for p in Path("paper").rglob("*") if p.is_file() and p.suffix in {".tex", ".bib", ".json", ".md"}}
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
 
 def main() -> None:

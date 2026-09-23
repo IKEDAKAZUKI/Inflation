@@ -1,3 +1,15 @@
+# Review v26 — closed separability and actual pure-loss EB
+
+Extends published v25 without rewriting prior proof modules. Adds literal l2
+product states, full trace-norm-closed separability, CFC positive-density
+expansions, bounded finite-ket PT witnesses, all-reference pure-loss EB iff zero,
+the same source TMSV log-zero/EB equivalence, and actual local tensor-channel
+composition/EB stability with a concrete noisy loss realization. Six independent
+contracts and twenty mutation guards supplement all retained audit targets.
+General Gaussian MS/QSI, quantitative negativity, Hankel/geometry and numerical
+source obligations remain explicit. See `paper/REVIEW_V26_RESPONSE.md` and
+`paper/REVIEW_V26_ACCEPTANCE.json`. Source versions and workflow are unchanged.
+
 ## Review v25 — 2026-09-22
 
 - Complete the same CFC trace-class Banach core with polar/HS ideal estimates,

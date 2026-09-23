@@ -41,7 +41,8 @@
       "id": "prose:finite_energy_ppt_separable",
       "category": "PROSE_MATHEMATICAL",
       "status": "PENDING",
-      "target": null
+      "target": null,
+      "scope": "The general Gaussian source statement remains pending. v26 proves the full trace-norm-closed separable-to-existing-PT implication and all-reference/zero equivalence for the constructed pure-loss family, not arbitrary Gaussian MS/QSI output or PPT-to-separable Gaussian sufficiency."
     },
     {
       "id": "prose:volterra_normalized_existence_uniqueness",
@@ -230,7 +231,8 @@
       "id": "prop:finite_energy_eb",
       "category": "PROPOSITION",
       "status": "PENDING",
-      "target": null
+      "target": null,
+      "scope": "The general Gaussian source statement remains pending. v26 proves the full trace-norm-closed separable-to-existing-PT implication and all-reference/zero equivalence for the constructed pure-loss family, not arbitrary Gaussian MS/QSI output or PPT-to-separable Gaussian sufficiency."
     },
     {
       "id": "prop:ms_uv_hypotheses",
@@ -1275,7 +1277,7 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
-      "scope": "Constructed Schr\u00f6dinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
+      "scope": "Constructed Schrödinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
     },
     {
       "id": "prose:pure_loss_domain_PT_transport",
@@ -1311,6 +1313,62 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV25.originalLossEndpoints_checked",
       "scope": "Eta=1 is identity on every trace-class/reference input; eta=0 has the literal vacuum-reset/reference-marginal coefficient identity. Actual TMSV PT logarithmic norm is zero iff eta=0. This is the pure-loss sign/zero result, NOT a proof of Gaussian matrix threshold equals all-reference EB, nor a construction of the rank-one singular Gaussian observable."
+    },
+    {
+      "id": "prose:actual_trace_norm_closed_separability",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalClosedSeparablePPT_checked",
+      "scope": "Separability uses the trace-norm closure of the real convex hull of actual normalized product vectors, with literal product-coordinate equivalence. It is not restricted to finite/countable product mixtures."
+    },
+    {
+      "id": "prose:actual_positive_density_pure_expansion",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalPositiveExpansion_checked",
+      "scope": "Every positive trace-one operator has an actual CFC-square-root-column rank-one trace-norm series with weights summing to one, hence belongs to the closed convex hull of pure states. This does not assert a countable product decomposition of every separable state."
+    },
+    {
+      "id": "prose:actual_separable_existing_PT_positive",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalClosedSeparablePPT_checked",
+      "scope": "Full closed separability implies positivity of any existing bounded reference PT, by finite bounded witnesses and Hilbert finite-ket density. Only the logarithmic trace-norm conclusion additionally requires the existing PT to be trace-class. No globally continuous PT map is used."
+    },
+    {
+      "id": "prose:actual_pure_loss_all_reference_EB",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalNoisyAllReferenceEB_checked",
+      "scope": "The constructed pure-loss channel on every actual input and arbitrary reference is entanglement breaking iff eta=0. Reset separability uses its actual mixed reference marginal; positive eta is excluded by actual TMSV NPT. Not the general Gaussian criterion."
+    },
+    {
+      "id": "prose:actual_source_loss_zero_EB",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalSourceZeroEB_checked",
+      "scope": "For the same sourceTMSV n>0, existence/self-adjointness/trace-class/trace-one of its actual output PT precede lognorm zero iff all-reference EB of the constructed pure-loss family. The general prop:finite_energy_eb remains pending."
+    },
+    {
+      "id": "prose:actual_local_EB_postprocessing",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalLocalPostprocessing_checked",
+      "scope": "Derived closed-separability and all-reference EB preservation for actual trace-class local maps with positive TP tensor extensions and literal product compatibility. Preservation of separability or EB is not an interface field. Actual composition and generic EB-revival obstruction are derived; the paper MS/QSI channel realization is not supplied by this theorem."
+    },
+    {
+      "id": "prose:actual_pure_loss_local_tensor_realization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalConcreteLossRealization_checked",
+      "scope": "A concrete nonunitary local-channel record is constructed from the existing binomial isometry/reduction channel, with a local map obtained by a one-dimensional reference isometry and arbitrary-reference extensions exactly equal to pureLoss. Product action is proved for every trace-class input using convergent Kraus coefficients."
+    },
+    {
+      "id": "prose:actual_pure_loss_zero_EB_threshold_sets",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.pure_loss_zero_eb_first_time",
+      "scope": "Equality of logzero and actual EB threshold sets for arbitrary time-parametrized eta in [0,1] is proved before taking their real sInf. This neither asserts a finite threshold exists nor identifies the general Gaussian TG/NEB manuscript clocks."
     }
   ]
 }
