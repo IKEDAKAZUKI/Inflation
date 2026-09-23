@@ -1277,7 +1277,7 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
-      "scope": "Constructed Schrödinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
+      "scope": "Constructed Schr\u00f6dinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
     },
     {
       "id": "prose:pure_loss_domain_PT_transport",
@@ -1425,6 +1425,48 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV27.originalMixedMomentsUniquePositive_checked",
       "scope": "For the unchanged actual mixed covariance predicate, both the real means and covariance are unique at the same density. Full real covariance and actual complex HS moment Grams are positive semidefinite; all real quadrature variances are nonnegative. The complex Gram is not yet identified with V+i Omega/2, and no Gaussian X,Y law or general EB conclusion is inferred."
+    },
+    {
+      "id": "prose:v28_WeakCCR",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalWeakCCR_checked",
+      "scope": "All sixteen weak canonical commutators on actual first-ladder graph domains, retaining the unnormalized vector norm and no strong products or fourth moment."
+    },
+    {
+      "id": "prose:v28_CanonicalGram",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalCanonicalGram_checked",
+      "scope": "The actual centered Hilbert-Schmidt Gram equals V+i Omega4/2 for every finite-energy two-mode density; full quantum uncertainty follows from existing Gram PSD."
+    },
+    {
+      "id": "prose:v28_PositiveBoundedPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalPositiveBoundedPT_checked",
+      "scope": "Any existing positive bounded reference PT inherits trace-class, exact momentum-flipped first/second moments and actual PT uncertainty; no globally continuous PT map."
+    },
+    {
+      "id": "prose:v28_ActualLossMoments",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalActualLossMoments_checked",
+      "scope": "First/second moments of the same infinite binomial pure-loss output for every finite-energy mixed input, including non-Gaussian inputs and both transmission endpoints; not all-input Weyl action."
+    },
+    {
+      "id": "prose:v28_SourceLossEntries",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalSourceLossEntries_checked",
+      "scope": "All sixteen literal source TMSV noisy output covariance entries, connected to the actual channel and identified with the intrinsic covariance by uniqueness; not Gaussian-characteristic or negativity formula."
+    },
+    {
+      "id": "prose:v28_ActualPPTThreshold",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalActualPPTThreshold_checked",
+      "scope": "Conditional general-X,Y bridge: an actual finite-energy density whose covariance is identified with the source TMSV output, and a positive existing PT, imply the Gaussian scalar threshold. The actual general Gaussian channel realization remains an explicit separate obligation."
     }
   ]
 }

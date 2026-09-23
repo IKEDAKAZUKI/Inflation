@@ -1,4 +1,15 @@
-# Review v27 — actual finite-energy mixed covariance
+# Review v28 — actual CCR, PT uncertainty and noisy covariance
+
+Derive the weak canonical forms, actual K=V+i Omega4/2 and quantum uncertainty.
+Transfer exact first/second moments to a positive existing bounded PT, deriving
+its trace-class domain. Derive all-finite-energy pure-loss moment action, both
+endpoints and all sixteen same-source TMSV covariance entries. Add the conditional
+actual-PT to general source-Schur threshold bridge. Add six independent contracts
+and 46 scope mutations, preserving all 1741 earlier audit targets. The explicit
+cutoff graph-tail estimate, all-input Weyl/general Gaussian realization and
+original remaining paper obligations stay separate. No cold rebuild is claimed.
+
+## Review v27 — actual finite-energy mixed covariance
 
 Construct whole-range Hilbert-Schmidt images of oscillator quadratures times
 the actual CFC density square root. Prove real means and intrinsic centered

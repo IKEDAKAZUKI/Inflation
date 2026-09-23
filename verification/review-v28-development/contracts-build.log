@@ -1,0 +1,1224 @@
+⚠ [3523/3575] Replayed Mukanov.Bosonic.FockTrace
+warning: Mukanov/Bosonic/FockTrace.lean:141:45: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:146:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Bosonic/FockTrace.lean:176:45: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:188:16: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, ket_inner, ket_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:191:10: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm h, e.injective.ne h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:191:22: This simp argument is unused:
+  e.injective.ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:202:13: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+warning: Mukanov/Bosonic/FockTrace.lean:278:49: This simp argument is unused:
+  lp.coeFn_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:278:63: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, lp.coeFn_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:278:77: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, ket_inner, ket_apply, schmidtDensity, rankOne_apply,
+    schmidt_vector_coefficient c hc hn, inner_ket, lp.coeFn_smul, Pi.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:38: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, hj, Prod.mk.injEq, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:60: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/FockTrace.lean:280:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/FockTrace.lean:351:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:375:10: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, schmidt_vector_coefficient c hc hn, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:375:72: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_smul_right, inner_ket, schmidt_vector_coefficient c hc hn, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/FockTrace.lean:416:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:470:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/FockTrace.lean:494:41: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Bosonic/FockTrace.lean:505:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/FockTrace.lean:532:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3525/3575] Replayed Mukanov.Bosonic.TMSVMoments
+warning: Mukanov/Bosonic/TMSVMoments.lean:176:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3531/3586] Replayed Mukanov.Bosonic.TraceDomain
+warning: Mukanov/Bosonic/TraceDomain.lean:64:33: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+warning: Mukanov/Bosonic/TraceDomain.lean:87:6: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+⚠ [3532/3586] Replayed Mukanov.Bosonic.TraceJordan
+warning: Mukanov/Bosonic/TraceJordan.lean:14:14: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/TraceJordan.lean:44:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/TraceJordan.lean:54:4: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/TraceJordan.lean:81:8: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+⚠ [3533/3586] Replayed Mukanov.Bosonic.TraceControl
+warning: Mukanov/Bosonic/TraceControl.lean:20:61: This simp argument is unused:
+  one_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hij, ite_true, hj, inner_self_eq_norm_sq_to_K, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TraceControl.lean:83:8: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+⚠ [3534/3586] Replayed Mukanov.Bosonic.TMSVQuadratures
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:56:8: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, lower_diagonal_coefficient a ha, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:64:8: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, upper_diagonal_coefficient a ha, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:72:10: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, lower_diagonal_coefficient a ha, show k ≠ k + 1 + 1 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:84:10: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, schmidt_vector_coefficient c hc hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:95:10: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_ket, schmidt_vector_coefficient c hc hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:192:8: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:192:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:218:60: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [creationCoefficient, ite_true, tmsvUpperVector, upper_diagonal_coefficient _ ha, sourceTMSVVector,
+    schmidt_vector_coefficient _ hc hp, Nat.add_right_cancel_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:231:8: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [creationCoefficient, show (1 : Fin 2) ≠ 0 by decide, ite_false, tmsvLowerVector,
+    lower_diagonal_coefficient _ ha, sourceTMSVVector, schmidt_vector_coefficient _ hc hp, Nat.add_right_cancel_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:211:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:224:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:291:6: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tmsvQuadratureVector, tmsvAnnihilationVector, tmsvCreationVector, tmsvQuadratureWeights, Prod.snd,
+    ite_true, ite_false, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, show (1 : Fin 2) ≠ 0 by decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:291:15: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tmsvQuadratureVector, tmsvAnnihilationVector, tmsvCreationVector, tmsvQuadratureWeights, Prod.fst,
+    ite_true, ite_false, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, show (1 : Fin 2) ≠ 0 by decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVQuadratures.lean:356:32: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tmsvQuadratureWeights, Complex.mul_re, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3536/3586] Replayed Mukanov.Bosonic.RankTwoTrace
+warning: Mukanov/Bosonic/RankTwoTrace.lean:49:48: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+warning: Mukanov/Bosonic/RankTwoTrace.lean:50:4: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/RankTwoTrace.lean:50:35: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/RankTwoTrace.lean:50:65: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/RankTwoTrace.lean:51:18: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_right, inner_smul_left,
+    inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:51:33: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_smul_left,
+    inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:51:49: This simp argument is unused:
+  inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:51:65: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:4: This simp argument is unused:
+  inner_sub_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:19: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_left, map_smul, map_add, map_sub, huv, hvu, mul_zero, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:68: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, zero_mul,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:77: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero,
+    add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:86: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero,
+    zero_mul, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/RankTwoTrace.lean:52:95: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rankTwoNumerator, rankTwoDifference, ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, rankOne_apply, inner_add_left, inner_add_right,
+    inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, map_smul, map_add, map_sub, huv, hvu, mul_zero,
+    zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3549/3603] Replayed Mukanov.Bosonic.PolarFactor
+warning: Mukanov/Bosonic/PolarFactor.lean:16:8: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+warning: Mukanov/Bosonic/PolarFactor.lean:17:6: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+warning: Mukanov/Bosonic/PolarFactor.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3550/3603] Replayed Mukanov.Bosonic.HilbertSchmidt
+warning: Mukanov/Bosonic/HilbertSchmidt.lean:24:41: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Bosonic/HilbertSchmidt.lean:118:37: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/HilbertSchmidt.lean:129:35: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+⚠ [3552/3603] Replayed Mukanov.Bosonic.TraceNorm
+warning: Mukanov/Bosonic/TraceNorm.lean:20:24: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/TraceNorm.lean:34:11: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/TraceNorm.lean:93:24: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/TraceNorm.lean:99:24: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/TraceNorm.lean:101:58: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3553/3603] Replayed Mukanov.Bosonic.TraceBanach
+warning: Mukanov/Bosonic/TraceBanach.lean:33:12: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+warning: Mukanov/Bosonic/TraceBanach.lean:64:0: Definition `traceNormCore` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [3570/3611] Replayed Mukanov.Bosonic.MixedCovariance
+warning: Mukanov/Bosonic/MixedCovariance.lean:106:14: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+⚠ [3571/3611] Replayed Mukanov.Bosonic.TraceMaps
+warning: Mukanov/Bosonic/TraceMaps.lean:46:48: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/TraceMaps.lean:53:48: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+⚠ [3590/3621] Replayed Mukanov.Bosonic.FockLadderIndices
+warning: Mukanov/Bosonic/FockLadderIndices.lean:38:73: Unused tactic linter: `positivity` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/FockLadderIndices.lean:38:73: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3593/3621] Replayed Mukanov.Bosonic.PureLossTMSV
+warning: Mukanov/Bosonic/PureLossTMSV.lean:102:2: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3605/3640] Replayed Mukanov.Bosonic.FiniteEnergyQuadratures
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:53:4: Unused tactic linter: `change ‖creationSqrtRows rho side (fockRaise side p)‖ ^ 2 ≤ _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:117:27: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:117:58: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:118:4: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:117:27: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:117:58: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyQuadratures.lean:118:4: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+⚠ [3606/3640] Replayed Mukanov.Bosonic.QuadratureSymmetry
+warning: Mukanov/Bosonic/QuadratureSymmetry.lean:66:73: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.sub_re, Complex.sub_im, Complex.star_def, Complex.conj_re, Complex.conj_im, sub_self, one_mul, zero_mul,
+    mul_zero, zero_sub, zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureSymmetry.lean:67:6: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.sub_re, Complex.sub_im, Complex.star_def, Complex.conj_re, Complex.conj_im, sub_self, one_mul, zero_mul,
+    mul_zero, sub_zero, zero_add, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3609/3640] Replayed Mukanov.Bosonic.FiniteEnergyCovariance
+warning: Mukanov/Bosonic/FiniteEnergyCovariance.lean:15:26: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/FiniteEnergyCovariance.lean:21:26: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+⚠ [3610/3640] Replayed Mukanov.Bosonic.PureLossMixedOutput
+warning: Mukanov/Bosonic/PureLossMixedOutput.lean:106:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3611/3640] Replayed Mukanov.Bosonic.CenteredNoisyCovariance
+warning: Mukanov/Bosonic/CenteredNoisyCovariance.lean:24:26: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+⚠ [8744/8775] Replayed Mukanov.Bosonic.WeakLadderForms
+warning: Mukanov/Bosonic/WeakLadderForms.lean:79:44: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [shift, hc0 _, hc1 _, ha1 _, ha0 _, creationCoefficient, annihilationCoefficient, ↓reduceIte,
+    show (1 : Fin 2) ≠ 0 by decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakLadderForms.lean:107:102: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fockOccupation, fockRaise, annihilationCoefficient, ↓reduceIte, show (1 : Fin 2) ≠ 0 by decide]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8745/8775] Replayed Mukanov.Bosonic.WeakCCR
+warning: Mukanov/Bosonic/WeakCCR.lean:28:13: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_ne_zero, if_false, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:56:15: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:56:24: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:56:35: This simp argument is unused:
+  inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:56:51: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:57:6: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_right, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:57:21: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_sub_left,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:57:37: This simp argument is unused:
+  inner_sub_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right,
+    inner_sub_right, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:57:52: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right,
+    inner_sub_left, map_mul, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:58:6: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, Complex.conj_ofReal, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:58:14: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, map_mul, Complex.conj_I, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/WeakCCR.lean:58:34: This simp argument is unused:
+  Complex.conj_I
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ↓reduceIte, inner_smul_left, inner_smul_right, inner_add_left, inner_add_right,
+    inner_sub_left, inner_sub_right, map_mul, Complex.conj_ofReal, hcc, hcc', hca, hca']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8746/8775] Replayed Mukanov.Bosonic.QuantumUncertainty
+warning: Mukanov/Bosonic/QuantumUncertainty.lean:15:26: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+warning: Mukanov/Bosonic/QuantumUncertainty.lean:21:26: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+⚠ [8748/8775] Replayed Mukanov.Bosonic.FockPhases
+warning: Mukanov/Bosonic/FockPhases.lean:11:8: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RCLike.conj_mul, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8749/8775] Replayed Mukanov.Bosonic.TMSVPhaseOutput
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:33:42: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [creationCoefficient, hU, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:34:44: This simp argument is unused:
+  Fin.reduceFinMk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.zero_eta, Fin.isValue, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:125:6: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tmsvPhaseQuadratureVector, tmsvPhaseQuadratureWeights, tmsvAnnihilationVector, tmsvCreationVector,
+    Prod.snd, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, ite_true, ite_false, show (1 : Fin 2) ≠ 0 by decide, map_smul,
+    map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:125:15: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tmsvPhaseQuadratureVector, tmsvPhaseQuadratureWeights, tmsvAnnihilationVector, tmsvCreationVector,
+    Prod.fst, Fin.zero_eta, Fin.isValue, Fin.reduceFinMk, ite_true, ite_false, show (1 : Fin 2) ≠ 0 by decide, map_smul,
+    map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:166:37: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tmsvPhaseQuadratureWeights, Complex.mul_re, Complex.mul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:169:65: Unused tactic linter: `linear_combination -z.im * hc` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/TMSVPhaseOutput.lean:169:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [8753/8775] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8758/8775] Replayed Mukanov.Bosonic.QuadratureMomentChart
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:98:15: This simp argument is unused:
+  inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_right, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:98:31: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:98:48: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_right, inner_sub_left, inner_sub_right, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:98:63: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_sub_left, inner_sub_right, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:99:6: This simp argument is unused:
+  inner_sub_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_right, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:99:21: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left, hab, had, hcb,
+    hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im, Complex.add_re,
+    Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re, Complex.conj_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:99:53: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:99:61: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_I, Complex.star_def, Complex.mul_re, Complex.mul_im,
+    Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:100:6: This simp argument is unused:
+  Complex.conj_I
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.star_def, Complex.mul_re, Complex.mul_im,
+    Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:100:38: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_im,
+    Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:100:53: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:101:21: This simp argument is unused:
+  Complex.sub_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_im, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:101:36: This simp argument is unused:
+  Complex.sub_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.neg_re, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:101:51: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_im, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:101:66: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.conj_re,
+    Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:103:6: This simp argument is unused:
+  Complex.I_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:103:19: This simp argument is unused:
+  Complex.I_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left,
+    inner_sub_right, hab, had, hcb, hcd, map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.star_def, Complex.mul_re,
+    Complex.mul_im, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.neg_re, Complex.neg_im,
+    Complex.conj_re, Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:103:80: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/QuadratureMomentChart.lean:103:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [8761/8775] Replayed Mukanov.Bosonic.PureLossMomentWeights
+warning: Mukanov/Bosonic/PureLossMomentWeights.lean:36:59: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, Nat.add_sub_cancel, pow_succ, Nat.cast_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8762/8775] Replayed Mukanov.Bosonic.PureLossMomentTransport
+warning: Mukanov/Bosonic/PureLossMomentTransport.lean:35:36: This simp argument is unused:
+  ← Complex.ofReal_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [g, ← Finset.sum_mul, hw, one_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8763/8775] Replayed Mukanov.Bosonic.PureLossLadderMoments
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:17:4: This simp argument is unused:
+  show (1 : Fin 2) ≠ 0 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise, if_true,
+    if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:17:39: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:38: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:51: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:65: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:18:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:27:31: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:51: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:65: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:28:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:37:4: This simp argument is unused:
+  show (1 : Fin 2) ≠ 0 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise, if_true,
+    if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:37:39: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:37:54: This simp argument is unused:
+  Nat.add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:38:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:38:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:38:38: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:38:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:38:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:47:31: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:47:48: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:48:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:48:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:48:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:48:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:58:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:58:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:58:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:58:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:67:4: This simp argument is unused:
+  show (1 : Fin 2) ≠ 0 by decide
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise, if_true,
+    if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:67:39: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:68:38: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:68:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:68:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:77:31: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:78:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:78:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:88:4: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_one, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:88:17: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, mul_one, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:88:38: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lossMomentSummand, photonLoweringWeight, fockLadderWeight, fockOccupation, fockRaise,
+    show (1 : Fin 2) ≠ 0 by decide, if_true, if_false, id_eq, Nat.add_zero, Nat.cast_add, Nat.cast_one, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:88:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Bosonic/PureLossLadderMoments.lean:88:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8766/8775] Replayed Mukanov.Gaussian.TMSVCovariance
+warning: Mukanov/Gaussian/TMSVCovariance.lean:194:21: This simp argument is unused:
+  complexify2_transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mat2.mul, Mat2.transpose, complexify2_add, complexify2_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8767/8775] Replayed Mukanov.Paper.OperatorSourceBridge
+warning: Mukanov/Paper/OperatorSourceBridge.lean:34:74: Variable name `homega` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _homega
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Paper/OperatorSourceBridge.lean:72:93: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Paper/OperatorSourceBridge.lean:72:93: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [8769/8775] Replayed Mukanov.MS.ChannelDictionary
+warning: Mukanov/MS/ChannelDictionary.lean:32:52: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.transpose_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:4: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:28: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:53:4: This simp argument is unused:
+  Matrix.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msJointCovariance, msInitialCrossContribution, Matrix.add_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:167:6: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8770/8775] Replayed Mukanov.Gaussian.PolynomialWitness
+warning: Mukanov/Gaussian/PolynomialWitness.lean:107:5: Variable name `helo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _helo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8772/8775] Replayed Mukanov.Gaussian.TMSVOutput
+warning: Mukanov/Gaussian/TMSVOutput.lean:36:48: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tmsvOutputPTUncertainty, sumQuadraturePhase, partialTransposeReference, referencePTSign,
+    tmsvOutputCovariance, tmsvCovariance, fromBlocks, tmsvPPTSystemBlock, tmsvPPTCrossBlock, tmsvReferenceBlock,
+    complexify2, omega4, Mat2.omega, tmsvZ, Mat2.ofEntries, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:44:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8774/8775] Built Mukanov.Bosonic.PureLossSourceCovariance (216s)
+✔ [8775/8775] Built Mukanov.Paper.ReviewV28Spec (189s)
+Build completed successfully (8775 jobs).

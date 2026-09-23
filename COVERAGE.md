@@ -237,3 +237,14 @@ The v27 extension proves full intrinsic covariance matrix positivity, actual
 complex centered Gram positivity, and uniqueness of both mean and covariance.
 Canonical uncertainty, explicit Gaussian X,Y and PT covariance transformation
 remain pending and are not inferred from Gram positivity alone.
+
+
+## Review v28: actual uncertainty, PT moments and pure-loss source entries
+
+The new six source-facing contracts close weak form CCR and K=V+i Omega4/2
+for finite-energy two-mode densities, actual bounded-positive-PT mean/covariance
+reversal, and all-finite-energy actual pure-loss moment action with all sixteen
+same-source output entries. General-X,Y PT-to-Schur necessity explicitly retains
+the actual covariance-identification hypothesis. It is not the general Gaussian
+channel/Weyl/measure-prepare theorem. The original 179-label table is not promoted
+merely from the 1871-target audit or the 212-claim registry. See current status.

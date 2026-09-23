@@ -1,0 +1,147 @@
+{
+  "version": 28,
+  "verified_at_utc": "2026-09-23T20:28:35.152862+00:00",
+  "verified_base_commit": "351aefde356c35140e2ea1660aea6d66ea8ef95c",
+  "passed": true,
+  "source_unchanged": true,
+  "verified_source_inputs": 361,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checks": [
+    {
+      "name": "imports",
+      "command": [
+        "python3",
+        "scripts/check_imports.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.38
+    },
+    {
+      "name": "proof-escapes",
+      "command": [
+        "python3",
+        "scripts/check_proof_escapes.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "name": "audit-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.72
+    },
+    {
+      "name": "claim-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_claim_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.81
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "python3",
+        "scripts/check_coverage.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.05
+    },
+    {
+      "name": "source-versions",
+      "command": [
+        "python3",
+        "scripts/check_source_versions.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.05
+    },
+    {
+      "name": "source-version-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_source_version_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.32
+    },
+    {
+      "name": "claims",
+      "command": [
+        "python3",
+        "scripts/check_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.21
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 814.22
+    },
+    {
+      "name": "prepare-audit",
+      "command": [
+        "python3",
+        "scripts/prepare_release_audit.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.89
+    },
+    {
+      "name": "lean-audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "GeneratedReleaseAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 93.43
+    },
+    {
+      "name": "axiom-check",
+      "command": [
+        "python3",
+        "scripts/check_axioms.py",
+        "verification/review-v28-release/lean-audit.log"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2
+    }
+  ],
+  "axiom_targets_checked": 1871,
+  "baseline_targets_retained": 1741,
+  "new_audit_targets": 130,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "new_modules": 14,
+  "independent_source_contracts": 6,
+  "rooted_modules": 253,
+  "lean_source_files_scanned": 255,
+  "test_suite_executions": {
+    "audit-guard-tests": 24,
+    "claim-guard-tests": 194,
+    "source-version-guard-tests": 3
+  },
+  "total_guard_test_executions": 221,
+  "new_scope_guard_tests": 46,
+  "canonical_equation_labels_mapped": 179,
+  "registered_claims": 212,
+  "incremental_build_not_cold_rebuild": true,
+  "full_paper_complete": false,
+  "report_scope": "Local immutable-source verification. Exact committed Git-blob match and new-head hosted run are recorded separately on PR #3."
+}
