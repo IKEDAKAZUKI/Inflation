@@ -1,0 +1,159 @@
+{
+  "baseline": "e11ff33229905279b5d70da136283d96f3c84361",
+  "passed": true,
+  "source_unchanged": true,
+  "input_count": 380,
+  "checks": [
+    {
+      "name": "imports",
+      "command": [
+        "python3",
+        "scripts/check_imports.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.4
+    },
+    {
+      "name": "proof-escapes",
+      "command": [
+        "python3",
+        "scripts/check_proof_escapes.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "name": "audit-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.34
+    },
+    {
+      "name": "claim-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_claim_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.98
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "python3",
+        "scripts/check_coverage.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04
+    },
+    {
+      "name": "source-versions",
+      "command": [
+        "python3",
+        "scripts/check_source_versions.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04
+    },
+    {
+      "name": "source-version-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_source_version_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "name": "claims",
+      "command": [
+        "python3",
+        "scripts/check_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.24
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 714.8
+    },
+    {
+      "name": "prepare-audit",
+      "command": [
+        "python3",
+        "scripts/prepare_release_audit.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.16
+    },
+    {
+      "name": "lean-audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "GeneratedReleaseAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 439.44
+    },
+    {
+      "name": "axiom-check",
+      "command": [
+        "python3",
+        "scripts/check_axioms.py",
+        "verification/review-v29-release/lean-audit.log"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.21
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "incremental_build": true,
+  "verified_at_utc": "2026-09-24T07:04:08.478016+00:00",
+  "axiom_targets": 1971,
+  "baseline_targets_retained": 1871,
+  "new_targets": 100,
+  "new_modules": 11,
+  "independent_contracts": 10,
+  "modules": 264,
+  "lean_sources": 266,
+  "guard_test_executions": 270,
+  "new_scope_guard_tests": 49,
+  "registered_claims": 222,
+  "canonical_equation_labels": 179,
+  "preserved_baseline_files": 303,
+  "recovered_candidate_targets": 88,
+  "additional_finalization_targets": 12,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "all_paper_complete": false,
+  "result_sha256": "5eecde399f35965df54783063ef923499e7aef6124fe45e58586248a9c3b068e",
+  "log_sha256": {
+    "audit-guard-tests.log": "59bb1a381795c2d4376e07b7e4aad0096b50d95f08ac1aae4bd3f38e2b051655",
+    "axiom-check.log": "066194e790cb3f0d4d9fbacdc75b6140e20a5734a1fe4e09a46c0e1c2b95db2d",
+    "build.log": "f2d3654b38bef9dd6b76e9e299a6ddd025ab1ae6a453d740ea5e72d66ad9b9ba",
+    "claim-guard-tests.log": "50731753d2a750078c3f5e751a67fd7e0c61ebff2c607b554ea2f78c0b9cd875",
+    "claims.log": "be38c8ff1c52594d29627d11d53d4ec04b69b88ca4018cb7f29562a412313043",
+    "coverage.log": "fa5748e49aed64d53879a21ebe54564725e515e5fb1ded02bc76c8135dd74a64",
+    "imports.log": "f69a4038bab6dc887d1c5136c5a6275cf2a1ae53001ec2e7cf89d27d3eadbd5d",
+    "lean-audit.log": "de60ae1c3a6f2ebbc223aeb230ee7a20b94426ea31ebe790065d624a4d5926ff",
+    "prepare-audit.log": "9e7c17bd2f12a4c42649cdd00289e7a819aff99fbfadb388ee8c86b9686c8b23",
+    "proof-escapes.log": "4d208840761e378f0310c43fac788b9df44e303104992103aa44bc880ba3bba3",
+    "source-version-guard-tests.log": "51f6f57220dfd592e2a426b45bad2e0c4d88338a7afc5c39e7ebdf6a17904b74",
+    "source-versions.log": "a4ca99f6386d67c9105b7f2bcaba5cbd17934a621f516f23ee7b98cf48e3160a"
+  },
+  "claims_note": "Declaration and test counts are not paper-completion percentages; quantitative Gaussian negativity and general actual Gaussian EB remain pending."
+}

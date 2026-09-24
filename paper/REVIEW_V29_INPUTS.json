@@ -1,0 +1,39 @@
+{
+  "review_version": 29,
+  "external_review_version": 19,
+  "baseline_commit": "e11ff33229905279b5d70da136283d96f3c84361",
+  "feedback": {
+    "name": "貼り付けたマークダウン（1）(20260924-062143).md",
+    "bytes": 25054,
+    "sha256": "c2fc25a28860f752ede20b95799171e2fb248cdb2752df7e0ddec27595b045f4",
+    "basis": "Full attached review text; linked review-v19 ZIP was not supplied as an attachment in this turn.",
+    "previous_attachment_name": "貼り付けたマークダウン（1）(20260924-035302).md",
+    "latest_and_previous_bytes_identical": true
+  },
+  "manuscript": {
+    "drive_file_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5",
+    "drive_folder_id": "13XjiLpYGKZVWp-WOZcCl6dBfsMtMGL8B",
+    "name": "manuscript.tex",
+    "bytes": 102080,
+    "modified_time": "2026-09-10T18:14:05.273Z",
+    "metadata_rechecked": true,
+    "downloaded_again": false,
+    "raw_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+    "metadata_rechecked_during_finalization": true
+  },
+  "dependency_cache": {
+    "isolated_copy": true,
+    "source": "same toolchain and nine exact manifest revisions, checked clean",
+    "cold_rebuild_claimed": false
+  },
+  "development": "Ten new source modules written in an isolated v28-based clone. Prior proof/manuscript/workflow files are preserved. LSP and failed development checks are not substituted for the final release build.",
+  "finalization": {
+    "recovered_candidate_modules": 10,
+    "additional_mathematical_theorems": 8,
+    "additional_source_contracts": 2,
+    "new_scope_guard_tests": 49,
+    "candidate_backup_record": "verification/review-v29-development/CANDIDATE_RECOVERY.json",
+    "raw_manuscript_redownloaded": false,
+    "metadata_observed_modified_time": "2026-09-10T18:14:05.273Z"
+  }
+}

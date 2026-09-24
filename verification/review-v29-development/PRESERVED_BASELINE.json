@@ -1,0 +1,1239 @@
+{
+  "base": "e11ff33229905279b5d70da136283d96f3c84361",
+  "checked": 308,
+  "all_unchanged": true,
+  "files": [
+    {
+      "path": ".github/workflows/lean.yml",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/ConditionalPrimitive.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/CovariancePerturbation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/DressedEstimates.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/DressedFundamental.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/ImproperIntegralAtTop.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/ImproperIntegralHalfLine.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/L1Hamiltonian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/MatrixExponential.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/NearIdentityDressing.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/SharpOscillatory.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraConstruction.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraHalfLine.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraHalfLineUnique.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraInfinity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraOperator.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraScalar.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Analysis/VolterraSeries.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Basic/Indices.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Basic/RealLemmas.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/ActualPPTCriterion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/CenteredNoisyCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/CovariancePositivity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FiniteEnergyCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FiniteEnergyQuadratures.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockAmplification.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockEnergy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockLadderIndices.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockPhases.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockSlices.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockTensor.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/FockTrace.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/HilbertSchmidt.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/HilbertSchmidtGram.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/HilbertSchmidtRows.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/LadderMomentChart.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/LocalChannels.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/MixedCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/NuclearSeries.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PartialTrace.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PartialTransposeCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PartialTransposeDomain.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PartialTransposeMoments.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PolarFactor.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PositiveDecomposition.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/ProductStates.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossChannel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossDual.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossEB.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossEnergy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossIsometry.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossLadderMoments.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossLimits.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossLocal.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossMixedOutput.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossMomentTransport.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossMomentWeights.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossSourceCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/PureLossTMSV.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/QuadratureMomentChart.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/QuadratureSymmetry.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/QuantumUncertainty.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/RankTwoTrace.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/Separability.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/SeparablePPT.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/SignedDiagonal.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVCutoff.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVDomain.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVMoments.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVPhaseCutoff.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVPhaseOutput.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TMSVQuadratures.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceBanach.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceControl.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceDomain.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceIdeal.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceJordan.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceMaps.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TraceNorm.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/TracePairing.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/UnitaryChannels.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/WeakCCR.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Bosonic/WeakLadderForms.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CPDivisibility.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/FiniteTurn/GlobalCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Model.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/Channel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/CompletePositivity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/ConstructedCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/Covariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/EntanglementBreaking.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/EnvironmentMargin.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/Invariants.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/MeasurePrepare.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/MeasurePrepareMatrices.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/OneEnvironmentContinuity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/PolynomialWitness.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/PureEnvironment.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/PureEnvironmentTail.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/Regression.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/TMSV.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/TMSVCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/TMSVOutput.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Gaussian/TwoByTwoPSD.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/BDTail.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/ChannelDictionary.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/Generator.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/GeneratorDecomposition.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/InteractionKernel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/KernelRegularity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/ModelBoundary.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/ModelConstruction.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/OscillatoryPrimitive.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/OscillatoryTail.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/PositiveFrequency.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/PositiveFrequencyCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/QuadraticHamiltonian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/SharpMatrixTail.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/UVHypotheses.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/UVInstance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/UVRate.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/UniformLogMass.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/MS/UniformParameterBounds.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ActualResponseSpec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/AllResults.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ConcreteCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ConcreteUniformMS.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ConcreteUniformRetainedMS.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ConstructionSpec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/GlobalCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/OperatorSourceBridge.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ResponseMemory.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV12Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV13Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV15Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV18Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV19Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV20Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV21Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV22Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV23Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV24Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV25Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV26Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV27Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV28Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV7Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV8Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/ReviewV9Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Paper/Spec.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/ActualSubsequences.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/BeamSplitter.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/ChannelPeriodicity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/ConstantTurnSeparation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/L1UVCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/PhaseSeparation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/PhysicalUV.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/PreparationSubsequences.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/RegularStratum.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/RetainedEnvironment.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/SlowRoll.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/Subsequences.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVConstruction.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVPhysicalConstruction.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVPositiveScale.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVStateChannel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UVStateChannelCompletion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UniformRetainedEnvironment.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Persistent/UniformUV.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/AccuracyClock.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BesselTruncation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BesselWronskian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BoundaryBenchmark.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BoundaryDiffusion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BoundarySourceCertificate.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/BuresMatrix2.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CausalKernel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CoherentProbe.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CoincidentSource.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CrossCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CrossProtocolResolvent.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/CrossResolvent.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/DiagonalTransport.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Drift.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/ElementaryBounds.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/FiniteAccuracy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/FiniteNoiseGram.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/FiniteObservation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/FiniteProtocols.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/FiniteSourceCompatibility.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GammaTruncation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GaussianBures.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GaussianMoments.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GaussianProjections.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GaussianRealWasserstein.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/GaussianReplacement.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBenchmark.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBenchmarkConstants.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBesselNegNu.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBesselNu.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBesselNuMinusOne.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelBesselOneMinusNu.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelCertificateArithmetic.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelContinuity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelGammaNu.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelGammaTwoMinusNu.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelInput.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelOpenRegions.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelPhysicalParameters.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/HankelSourceCertificate.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/InputEnergy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/JointGaussian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/JointLawCovariances.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/MatrixSemigroup.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Noise.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/NoiseCP.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/NoiseComposition.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/NoiseDeterminant.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/ObservationEnergy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/OneTimeGaussian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Ordering.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/OrderingTopology.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/RationalBounds.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/RationalCertificates.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/RationalElementary.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/RegularizedBessel.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Relaxation.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/ResponseDeterminant.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Semigroup.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/ShellDiffusion.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SlowBound.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SlowNoise.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SlowResponse.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SourceBridgesV19.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SourceParameterContinuity.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/StationaryCovariance.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/StationaryDynamics.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/StationaryPhysical.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/StochasticAccuracy.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/SynchronousCoupling.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/Threshold.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/TwoTimeGaussian.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/QSI/WassersteinCoupling.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/Blocks.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/FundamentalEvolution.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/GlobalFundamental.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/InverseBounds.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/NormalizedFlow.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/NormalizedLimit.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/Omega.lean",
+      "same": true
+    },
+    {
+      "path": "Mukanov/Symplectic/RawGauge.lean",
+      "same": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "same": true
+    },
+    {
+      "path": "lakefile.toml",
+      "same": true
+    },
+    {
+      "path": "lean-toolchain",
+      "same": true
+    },
+    {
+      "path": "paper/MANUSCRIPT_SHA256",
+      "same": true
+    },
+    {
+      "path": "paper/REFERENCES_SHA256",
+      "same": true
+    },
+    {
+      "path": "paper/SOURCE_VERSIONS.json",
+      "same": true
+    },
+    {
+      "path": "paper/manuscript/README.md",
+      "same": true
+    },
+    {
+      "path": "paper/manuscript/main.tex",
+      "same": true
+    },
+    {
+      "path": "paper/manuscript/references.bib",
+      "same": true
+    },
+    {
+      "path": "paper/versions/README.md",
+      "same": true
+    },
+    {
+      "path": "paper/versions/aligned-179/MANUSCRIPT_SHA256",
+      "same": true
+    },
+    {
+      "path": "paper/versions/aligned-179/README.md",
+      "same": true
+    },
+    {
+      "path": "paper/versions/aligned-179/equation_labels.generated.tex",
+      "same": true
+    },
+    {
+      "path": "paper/versions/aligned-179/main.tex",
+      "same": true
+    },
+    {
+      "path": "paper/versions/drive-20260910-manuscript.tex",
+      "same": true
+    },
+    {
+      "path": "paper/versions/submission-164/MANUSCRIPT_SHA256",
+      "same": true
+    },
+    {
+      "path": "paper/versions/submission-164/README.md",
+      "same": true
+    },
+    {
+      "path": "paper/versions/submission-164/REFERENCES_SHA256",
+      "same": true
+    },
+    {
+      "path": "paper/versions/submission-164/main.tex",
+      "same": true
+    },
+    {
+      "path": "paper/versions/submission-164/references.bib",
+      "same": true
+    },
+    {
+      "path": "scripts/audit_common.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_axioms.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_boundary_certificate.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_claims.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_coverage.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_hankel_certificate.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_imports.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_proof_escapes.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_source_versions.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v21_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v22_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v23_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v24_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v25_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v26_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v27_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/check_v28_contracts.py",
+      "same": true
+    },
+    {
+      "path": "scripts/generate_boundary_certificate.py",
+      "same": true
+    },
+    {
+      "path": "scripts/generate_hankel_certificate.py",
+      "same": true
+    },
+    {
+      "path": "scripts/prepare_release_audit.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_audit_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_boundary_certificate_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_claim_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_hankel_certificate_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_source_version_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v21_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v22_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v23_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v24_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v25_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v26_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v27_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/test_v28_contract_guards.py",
+      "same": true
+    },
+    {
+      "path": "scripts/verify_git_inputs.py",
+      "same": true
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "same": true
+    }
+  ]
+}

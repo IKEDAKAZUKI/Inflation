@@ -1,0 +1,28 @@
+ScratchV29.lean:3:7: error(lean.unknownIdentifier): Unknown identifier `summable_prod_iff_of_nonneg`
+ScratchV29.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `summable_prod_iff`
+Summable.prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] {f : β × γ → α} (h : Summable f) : Summable fun b => ∑' (c : γ), f (b, c)
+Summable.prod_factor.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] {f : β × γ → α} (h : Summable f) (b : β) : Summable fun c => f (b, c)
+ScratchV29.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Summable.prod_left`
+ScratchV29.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Summable.prod_right`
+Summable.tsum_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {f : β × γ → α} (h : Summable f) :
+  ∑' (p : β × γ), f p = ∑' (b : β) (c : γ), f (b, c)
+Summable.prod_symm.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  {f : β × γ → α} (hf : Summable f) : Summable fun p => f p.swap
+Equiv.summable_iff.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  {f : β → α} (e : γ ≃ β) : Summable (f ∘ ⇑e) ↔ Summable f
+Equiv.tsum_eq.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  (e : γ ≃ β) (f : β → α) : ∑' (c : γ), f (e c) = ∑' (b : β), f b
+ScratchV29.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `inner_ket`
+Mukanov.Bosonic.inner_ket.{u_1} {ι : Type u_1} (x : ↥(Mukanov.Bosonic.FockSpace ι)) (i : ι) :
+  inner ℂ x (Mukanov.Bosonic.ket i) = star (↑x i)
+Mukanov.Bosonic.fock_coordinate_square_sum.{u_1} {ι : Type u_1} (x : ↥(Mukanov.Bosonic.FockSpace ι)) :
+  HasSum (fun i => ‖↑x i‖ ^ 2) (‖x‖ ^ 2)
+Mukanov.Bosonic.reference_partial_transpose_unique.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  {T S U : Mukanov.Bosonic.FockOperator (ι × κ)} (hS : Mukanov.Bosonic.HasReferencePartialTranspose T S)
+  (hU : Mukanov.Bosonic.HasReferencePartialTranspose T U) : S = U
+ContinuousLinearMap.ext_iff.{u_1, u_2, u_4, u_6} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂]
+  [AddCommMonoid M₂] [Module R₁ M₁] [Module R₂ M₂] {f g : M₁ →SL[σ₁₂] M₂} : f = g ↔ ∀ (x : M₁), f x = g x

@@ -1,0 +1,9 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.Paper.ReviewV29Spec"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1525.44
+}

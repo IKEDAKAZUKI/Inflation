@@ -1277,7 +1277,7 @@
       "category": "PROSE_MATHEMATICAL",
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
-      "scope": "Constructed Schr\u00f6dinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
+      "scope": "Constructed Schrödinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
     },
     {
       "id": "prose:pure_loss_domain_PT_transport",
@@ -1467,6 +1467,76 @@
       "status": "DERIVED",
       "target": "Mukanov.PaperSpecV28.originalActualPPTThreshold_checked",
       "scope": "Conditional general-X,Y bridge: an actual finite-energy density whose covariance is identified with the source TMSV output, and a positive existing PT, imply the Gaussian scalar threshold. The actual general Gaussian channel realization remains an explicit separate obligation."
+    },
+    {
+      "id": "prose:v29_HSReferencePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalHSReferencePT_checked",
+      "scope": "Actual bounded HS partial transpose, exact HS isometry and involution; no trace-class output assumption."
+    },
+    {
+      "id": "prose:v29_CanonicalReferencePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalCanonicalReferencePT_checked",
+      "scope": "Canonical S1-to-S2-to-bounded-operator PT and the full operator/HS/trace norm chain; not S1-to-S1 continuity."
+    },
+    {
+      "id": "prose:v29_ClosedSeparablePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalClosedSeparablePT_checked",
+      "scope": "Trace-norm closed separability implies canonical PT positivity without a supplied PT or countable product decomposition."
+    },
+    {
+      "id": "prose:v29_ActualWitness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalActualWitness_checked",
+      "scope": "Actual mixed-state nonseparability witness without an external PT operator; general source covariance identification remains explicit."
+    },
+    {
+      "id": "prose:v29_LocalPTTransport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalLocalPTTransport_checked",
+      "scope": "General actual local-channel PT transport for a trace-class input/PT pair, and identification with the canonical output PT."
+    },
+    {
+      "id": "prose:v29_LocalNormContraction",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalLocalNormContraction_checked",
+      "scope": "Self-adjoint trace-norm contraction of the actual local map at every reference, derived by CFC Jordan decomposition."
+    },
+    {
+      "id": "prose:v29_SameTMSVOutputPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalSameTMSVOutputPT_checked",
+      "scope": "Same source TMSV through any local channel: constructed trace-class output PT, trace one, norm bounds and qualitative logarithmic zero test; not a Gaussian spectral formula."
+    },
+    {
+      "id": "prose:v29_EBTMSVZeroNecessary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalEBTMSVZeroNecessary_checked",
+      "scope": "Actual all-reference EB implies zero logarithmic PT norm for the same TMSV output; no unproved Gaussian converse."
+    },
+    {
+      "id": "review-v29-local-log-norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "SEMANTICALLY_CLOSED",
+      "target": "Mukanov.PaperSpecV29.originalLocalLogNorm_checked",
+      "scope": "Domain-safe actual logarithmic PT norm is nonincreasing under any actual local channel; trace-class PT remains explicit."
+    },
+    {
+      "id": "review-v29-cp-divisible-no-revival",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "SEMANTICALLY_CLOSED",
+      "target": "Mukanov.PaperSpecV29.originalCPDivisibleNoRevival_checked",
+      "scope": "Same finite-energy source TMSV output logarithmic PT norm is antitone for an actual CP-divisible family; strict revival rules out such divisibility. No original numerical revival is certified."
     }
   ]
 }

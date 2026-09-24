@@ -1,9 +1,22 @@
 # Inflation — Lean 4 formalization
 
-**Review v28. Full-paper formalization remains in progress.**
+**Review v29. Full-paper formalization remains in progress.**
 Current scope: `FORMALIZATION_STATUS.md`.
-External review v18 response: `paper/REVIEW_V28_RESPONSE.md`.
-Acceptance matrix: `paper/REVIEW_V28_ACCEPTANCE.json`.
+External review v19 response: `paper/REVIEW_V29_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V29_ACCEPTANCE.json`.
+
+## Actual canonical partial transpose and general local transport
+
+Review v29 constructs the bounded Hilbert–Schmidt partial transpose of every
+original trace-class input, proves its HS isometry/involution/adjoint laws,
+and derives trace-norm-to-operator-norm continuity. Closed separability now
+implies positivity without an externally supplied PT. General local-channel
+PT transport is proved using complex polarization and reference-block
+naturality on all trace-class inputs. The SAME source TMSV output has a
+constructed trace-class PT, norm bounds and the Jordan qualitative zero test.
+Actual EB implies this zero test; a general Gaussian converse is still pending.
+This is not a globally bounded S1-to-S1 PT or a quantitative Williamson formula.
+Ten new independent contracts are included without removing any old targets.
 
 ## Same CFC trace norm, now a Banach space
 
@@ -59,8 +72,8 @@ matrices or a unitary endpoint.
 The original finite Schmidt cutoffs are unnormalized, with trace
 `1-lambda^(2K)`. The actual density and PT output errors are separately bounded
 by `2lambda^K` and `2(1+lambda)/(1-lambda)lambda^K`, and both limits are proved
-in the same Banach trace norm. PT remains a coefficient relation on its proved
-domain, never a globally trace-norm continuous map.
+in the same Banach trace norm. The trace-class PT relation retains its proved domain. Review v29 additionally
+constructs a continuous S1-to-bounded-operator PT, not an S1-to-S1 map.
 
 `eta=1` is identity on every trace-class input/reference. `eta=0` satisfies the
 actual vacuum-reset/reference-marginal coefficient formula. For this TMSV output
@@ -86,25 +99,30 @@ realization and the paper's numerical revival are still separate obligations.
 
 ## Scope and verification
 
-Six new independent contracts are in `Mukanov/Paper/ReviewV28Spec.lean`.
-There are **130 new named audit targets in 14 new modules**, and **1871 fixed
-axiom targets**, retaining all **1741** v27 targets. All **253 project modules**
-are rooted; **255 Lean sources** enter escape checks, with **221 guard-test executions**,
-**179 canonical equation labels**, and **212 registered claims**.
-Counts describe verification scope, not paper-completion percentages.
+Ten independent contracts are in `Mukanov/Paper/ReviewV29Spec.lean`.
+There are **100 added named audit targets in 11 new modules**, with **1971 fixed
+axiom targets**, retaining all **1871** v28 targets. All **264 project modules**
+are rooted; **266 Lean sources** enter escape checks. There are **270 guard-test
+executions**, including 49 added v29 scope tests, **179 canonical equation labels**,
+and **222 registered claims**. Counts are not paper-completion percentages.
+
+`LocalNegativity.lean` also proves actual logarithmic PT-norm monotonicity under
+local post-processing, persistence of a zero, and exclusion of CP divisibility
+by strict revival for the same finite-energy TMSV input. This is not a numerical
+certificate of the original finite-turn plot or the general Gaussian EB converse.
 
 ```
-python3 scripts/verify_release.py --output verification/review-v28-release
+python3 scripts/verify_release.py --output verification/review-v29-release
 ```
 
-A successful release records immutable source fingerprints, full incremental
-library compilation, all guards/source checks and every fixed axiom target.
-Only `propext`, `Classical.choice`, and `Quot.sound` are allowed. The source
-bytes must be unchanged during verification and match the committed Git blobs.
-The separate exact-head hosted result is recorded on PR #3. Cache reuse is
-explicit; no clean/cold rebuild is claimed, and v27 Actions #37 is not reused
-as evidence for v28. One consolidated push and at most one hosted request are
-used with the unchanged 30-minute single-job workflow. Billing is not accessed.
+The release records immutable source fingerprints, full incremental library
+compilation, all guards/source checks and every fixed axiom target. Only
+`propext`, `Classical.choice`, and `Quot.sound` are allowed. Source bytes must
+be unchanged during verification and match the committed Git blobs. The
+separate exact-head hosted result is recorded on PR #3. Cache reuse is explicit;
+no cold rebuild is claimed, and v28 Actions #38 is not reused as v29 evidence.
+One consolidated push and at most one hosted request use the unchanged
+30-minute single-job workflow. Billing is not accessed.
 
 Full-paper gaps are listed in `FORMALIZATION_STATUS.md` and the acceptance
 matrix: general Gaussian covariance/Weyl laws and general MS/QSI channel

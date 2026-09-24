@@ -1,0 +1,30 @@
+{
+  "baseline": "e11ff33229905279b5d70da136283d96f3c84361",
+  "preserved_candidate_zip": "/private/tmp/Inflation-v29-candidate-before-final.zip",
+  "candidate_zip_sha256": "37e9a0768d6c7ae8e7f1d1f8cc9b6b196fda406b8f413fc441937cfe7319b129",
+  "source_inputs": {
+    "AxiomAudit.lean": "067bd3d425848e3ab517c8ad39633f515939e8538f43ee1393b8a25ba244204d",
+    "CHANGELOG.md": "e591408dd208953eac066df620f7e744e8b7249b20af504a096703f2ff30009d",
+    "FORMALIZATION_STATUS.md": "ceaa6e4a89846ac05980f60e3a6d616890ddd08ca7808364cd7ad127da30d18f",
+    "Mukanov.lean": "c0d5bcd8dc46f019da393b2ba193c10bfa4d47641516fe7ecabae724f52cc8c6",
+    "README.md": "c938d02eb813370366caf73a90e9ad75d197e002ac608d4780c7ac649a8ca059",
+    "paper/AXIOM_TARGETS.json": "74b39707496deb205a078ed89aabd9ea994a1699dbd4fff5f08d4e8e63252a27",
+    "paper/CLAIMS.yaml": "888282a7b4f5a2b3ea83c1e533cd0e2fb98df36ce03e7dec752dbef2e2513bc8",
+    "Mukanov/Bosonic/CanonicalPPTWitness.lean": "3045a676e124f860d90b3426063af641d806c7ccd351c70e292ae0dd37135f93",
+    "Mukanov/Bosonic/CanonicalPartialTranspose.lean": "5d4f0fb3b050de54069f0b75ffa3d5e272831121a5b50a6ef1642bcf62503efc",
+    "Mukanov/Bosonic/HSNormBounds.lean": "da5e30b95933c32a6cde56d0e778cf8e8a50cdc2909b5f4fc65f49841e999a1b",
+    "Mukanov/Bosonic/HSPartialTranspose.lean": "fb09b9d3ec7485e8eb4c0737971bf25c651b02169970d2717338f6bec8ee433a",
+    "Mukanov/Bosonic/LocalChannelPartialTranspose.lean": "863c22fa818b16219fd4891602d1c661707aec670f7a851ad4a40b7f46979c78",
+    "Mukanov/Bosonic/LocalChannelTMSV.lean": "d71845dbd09713f2ae091b263ccf3f5be95dc1755906c020fd33bf91d9f09200",
+    "Mukanov/Bosonic/PositiveMapTraceNorm.lean": "f8267ba8a3fd8767c3b2ca3067abb5179314870c6fc7989836ddec17083f440f",
+    "Mukanov/Bosonic/ReferenceBlocks.lean": "9fdef910418ca7be4428933766e2f5d259a70bcaaa3ad846b4438282011c9ca6",
+    "Mukanov/Bosonic/TraceMatrixUnits.lean": "1446a463738ef742fb86795d5d7b1e907fba76d105c0ddc38e0f3be158e9545f",
+    "Mukanov/Paper/ReviewV29Spec.lean": "f1f4afe4a2cbdc32d92961c9b55a5e8b87041ade7a4dc20defa6040d3bacbfe9",
+    "paper/REVIEW_V29_ACCEPTANCE.json": "2f7ae0321d3af0f810f9a3d4a940b0b627adac6dabd80300962c4a8c2659a2c5",
+    "paper/REVIEW_V29_INPUTS.json": "28c2fa7f0615390b5899c17efd707106987579e9c7d2e4f05b4911787f3ac391",
+    "paper/REVIEW_V29_RESPONSE.md": "63da0363476ad3373a5f8fdf7b3b6fc09902071432e6da26e9382c5dc2a4f532",
+    "paper/history/AXIOM_TARGETS_v28.json": "4cf1c86386edd6363340590d93d1e57ee2b7b6a7a64d478fdcab9e9c4d7d1f36",
+    "paper/history/CLAIMS_v28.json": "f279856669986bf57e03247a262ea4506d237819572f2a0ed005ac7d7713d96e",
+    "paper/history/FORMALIZATION_STATUS_v28.md": "c6efcb5d4f5f40a01ea1fbbc10cd32a1f252379e5c58e779e83851a41a09ffb7"
+  }
+}

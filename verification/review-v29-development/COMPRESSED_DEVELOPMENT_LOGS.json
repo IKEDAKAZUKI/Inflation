@@ -1,0 +1,30 @@
+[
+  {
+    "original": "verification/review-v29-development/lsp-contracts-elaborated.json",
+    "gzip": "verification/review-v29-development/lsp-contracts-elaborated.json.gz",
+    "original_bytes": 18555965,
+    "original_sha256": "04b1045b7e4af716cf4184e197447c30769ce479afa1585c32754e65fa588b67",
+    "gzip_sha256": "b5c460dcb654fafb598ccdbc888473318940f77f071a2ab9f4dd94448bffca23"
+  },
+  {
+    "original": "verification/review-v29-development/lsp-final-development-check.json",
+    "gzip": "verification/review-v29-development/lsp-final-development-check.json.gz",
+    "original_bytes": 18555965,
+    "original_sha256": "04b1045b7e4af716cf4184e197447c30769ce479afa1585c32754e65fa588b67",
+    "gzip_sha256": "b5c460dcb654fafb598ccdbc888473318940f77f071a2ab9f4dd94448bffca23"
+  },
+  {
+    "original": "verification/review-v29-development/lsp-first-complete-diagnostics.json",
+    "gzip": "verification/review-v29-development/lsp-first-complete-diagnostics.json.gz",
+    "original_bytes": 6418431,
+    "original_sha256": "0190f8cfa8403b98fe7a891c56d50ffd89ce6c57209c5ceaf9aeefad22bd36e4",
+    "gzip_sha256": "9740d279aa187f24e7042f03517e3d29f8625099d388b95fd4b15d6ecf771401"
+  },
+  {
+    "original": "verification/review-v29-development/lsp-initial-auto-build.json",
+    "gzip": "verification/review-v29-development/lsp-initial-auto-build.json.gz",
+    "original_bytes": 687008,
+    "original_sha256": "064ee2bc58459973f5bc8f7eb2c7137d79d3124555bf02189de5b956ac5df454",
+    "gzip_sha256": "32d421c7937d4919b1ca0c60f5f7b03b690f142614deba5a0420efd82e2ef9a2"
+  }
+]

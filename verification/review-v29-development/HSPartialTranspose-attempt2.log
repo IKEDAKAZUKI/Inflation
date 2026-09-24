@@ -1,0 +1,20 @@
+/private/tmp/Inflation-v29-development-nxvylczt/Mukanov/Bosonic/HSPartialTranspose.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑' (p : ?m.76 × ?m.77), ?m.78 p.1 p.2
+in the target expression
+  ∑' (p : κ × ι), ENNReal.ofReal (‖↑(A (ket p.2)) p.1‖ ^ 2) = ∑' (i : ι), ENNReal.ofReal (‖A (ket i)‖ ^ 2)
+
+ι : Type u_1
+κ : Type u_2
+A : ↥(FockSpace ι) →L[ℂ] ↥(FockSpace κ)
+⊢ ∑' (p : κ × ι), ENNReal.ofReal (‖↑(A (ket p.2)) p.1‖ ^ 2) = ∑' (i : ι), ENNReal.ofReal (‖A (ket i)‖ ^ 2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x => x ∈ lp (fun x => ℂ) 2
+  has type
+    (PreLp fun x => ℂ) → Prop
+  but is expected to have type
+    ((i : κ) → (fun x => ℂ) i) → Prop
+  in the application
+    @Subtype.val ((i : κ) → (fun x => ℂ) i) fun x => x ∈ lp (fun x => ℂ) 2

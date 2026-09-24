@@ -1,3 +1,20 @@
+# Review v29 — canonical HS PT and general local-channel transport
+
+Construct the actual bounded HS partial transpose, exact isometry, involution
+and adjoint compatibility. Derive the canonical S1-to-bounded map and closed
+separability positivity, eliminating external PT inputs from actual witnesses.
+Prove finite-matrix-unit trace-class density, complex reference polarization,
+reference-block naturality, general local-channel PT transport and CFC Jordan
+self-adjoint trace-norm contraction. Apply the same channel to the same source
+TMSV and its PT, deriving the output domain, norm bounds and qualitative zero
+test. Add ten independent contracts and retain all 1871 v28 audit targets.
+General Gaussian realization, EB sufficiency, clocks, quantitative negativity
+and the original remaining paper obligations are not claimed complete.
+Add actual logarithmic PT-norm post-processing, zero persistence and the
+strict-revival obstruction to CP divisibility for the same source TMSV. Add 49
+scope-mutation tests without removing old checks. The workflow is unchanged.
+Total: 100 added targets, 11 new modules, 1971 audit targets; no full-paper claim.
+
 # Review v28 — actual CCR, PT uncertainty and noisy covariance
 
 Derive the weak canonical forms, actual K=V+i Omega4/2 and quantum uncertainty.
