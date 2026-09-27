@@ -1,0 +1,96 @@
+name: Fixed v29 project build export
+
+on:
+  pull_request:
+    types: [ready_for_review]
+    branches: ['formalize/unified-manuscript']
+    paths: ['.github/workflows/v29-project-cache.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v29-project-export-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  export:
+    if: github.head_ref == 'maintenance/v29-project-cache-20260927'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5cbef6ae61209396f69f9f2268769b09916494ec
+          persist-credentials: false
+      - name: Verify unchanged v29 sources and all original guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 5cbef6ae61209396f69f9f2268769b09916494ec
+          python3 scripts/check_proof_escapes.py
+          python3 scripts/check_imports.py
+          python3 scripts/test_audit_guards.py
+          python3 scripts/test_claim_guards.py
+          python3 scripts/test_source_version_guards.py
+          python3 scripts/check_coverage.py
+          python3 scripts/check_claims.py
+      - uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-5cbef6ae61209396f69f9f2268769b09916494ec
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+          test: false
+          lint: false
+      - name: Full original fixed-target axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/prepare_release_audit.py
+          lake env lean GeneratedReleaseAudit.lean 2>&1 | tee axiom-audit.log
+          python3 scripts/check_axioms.py axiom-audit.log
+      - name: Export only project artifacts and bind all tracked source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v29-project"
+          tar -I 'zstd -T2 -3' -cf "$RUNNER_TEMP/v29-project/project-build.tar.zst" .lake/build
+          cp axiom-audit.log "$RUNNER_TEMP/v29-project/"
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          root=Path.cwd(); out=Path(os.environ['RUNNER_TEMP'])/'v29-project'
+          sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          assert sha=='5cbef6ae61209396f69f9f2268769b09916494ec'
+          assert not subprocess.check_output(['git','diff','--name-only'])
+          inventory={}
+          for name in subprocess.check_output(['git','ls-files','-z']).decode().split('\0'):
+              if name:
+                  p=root/name
+                  inventory[name]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size}
+          archive=out/'project-build.tar.zst'
+          assert archive.stat().st_size < 480*1024**2, 'Do not exceed connector transfer limit'
+          with archive.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          record={'purpose':'fixed v29 project build and full original audit; not v30 proof verification',
+                  'mathematical_head':sha,'workflow_head':os.environ['GITHUB_SHA'],
+                  'archive_sha256':digest,'archive_bytes':archive.stat().st_size,
+                  'source_inventory':inventory,'run_id':os.environ['GITHUB_RUN_ID']}
+          (out/'provenance.json').write_text(json.dumps(record,indent=2)+'\n')
+          print('Fixed mathematical head:',sha,'tracked source files:',len(inventory),
+                'archive bytes:',archive.stat().st_size,'SHA256:',digest)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v29-project-build-5cbef6ae61209396f69f9f2268769b09916494ec
+          path: ${{ runner.temp }}/v29-project/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
