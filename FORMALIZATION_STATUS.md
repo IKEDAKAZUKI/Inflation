@@ -1,3 +1,47 @@
+## Review v31 — local candidate: characteristic uniqueness and quadrature test-family bridge
+
+**Full-paper formalization is not complete.** The new candidate is based on
+`f8bb918278488844a56c6ec4cca491b6026ce058` (v30). It adds constructive injectivity
+of the literal Weyl characteristic function on every complex trace-class input,
+equality of full channels including all reference extensions, and the actual
+same-Kraus pure-loss composition law including both endpoints. It also connects
+the same Weyl strong derivative to the old quadrature graphs on a proved
+Hilbert-dense coherent-product test family; maximal/graph-norm domains remain open.
+
+There are **13 new modules, 7 independent propositions and 103 fixed new audit
+targets**. Existing 2,077 targets remain unchanged; complete integration requires
+**2,180 targets**. No count is a paper-completion percentage. General actual
+Gaussian MS/QSI realization, premise-free output covariance, normalized
+measure-and-prepare (including rank one), general EB/clock equivalence and the
+original numerical certifications remain pending.
+
+See [the response and scope](paper/REVIEW_V31_RESPONSE.md),
+[the acceptance matrix](paper/REVIEW_V31_ACCEPTANCE.json), and
+[the local verification receipt](verification/review-v31-local/RESULT.json).
+A targeted local result is not a new full-library build or a hosted CI result.
+The remote branch has not been updated by these local artifacts.
+
+Fresh targeted verification in an existing pinned environment:
+
+```sh
+python3 scripts/verify_v31_targeted.py --output verification/review-v31-recheck
+```
+
+Full integration, in a new output directory (never overwrite frozen v29/v30 receipts):
+
+```sh
+python3 scripts/verify_release.py --output verification/review-v31-full
+```
+
+The production Actions workflow is unchanged: no heavy ordinary-push or
+synchronize trigger, exact-head checkout, one Ubuntu job, project-only cache,
+all guards/all fixed targets, and a 30-minute cap. No new Actions request or
+billing claim is made by this local update.
+
+---
+
+## Historical status retained below
+
 # Formalization status — review v30
 
 **Full-paper formalization is not complete.** This revision responds to review

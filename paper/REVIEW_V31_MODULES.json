@@ -1,0 +1,15 @@
+[
+  "Mukanov/Bosonic/ChannelCharacteristicUniqueness.lean",
+  "Mukanov/Bosonic/CharacteristicUniqueness.lean",
+  "Mukanov/Bosonic/ComplexPlaneGaussian.lean",
+  "Mukanov/Bosonic/DisplacementGenerator.lean",
+  "Mukanov/Bosonic/ExponentialDerivative.lean",
+  "Mukanov/Bosonic/ExponentialLadder.lean",
+  "Mukanov/Bosonic/ExponentialProducts.lean",
+  "Mukanov/Bosonic/ExponentialQuadratures.lean",
+  "Mukanov/Bosonic/PureLossComposition.lean",
+  "Mukanov/Bosonic/TraceCharacteristicContinuity.lean",
+  "Mukanov/Bosonic/WeylGaussianIntegral.lean",
+  "Mukanov/Bosonic/WeylQuadratureCore.lean",
+  "Mukanov/Paper/ReviewV31Spec.lean"
+]

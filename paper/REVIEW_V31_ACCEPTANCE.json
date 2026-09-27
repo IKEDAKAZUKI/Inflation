@@ -1,0 +1,32 @@
+{
+  "revision": "review-v31",
+  "external_review": "v20",
+  "mathematical_base": "f8bb918278488844a56c6ec4cca491b6026ce058",
+  "verification_status": "Final local verification is recorded separately; no new-head hosted CI or remote push is asserted here.",
+  "completed": {
+    "maximal_quadrature_generator_domain_identification": false,
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false,
+    "strong_exponential_derivative_with_original_coefficients": true,
+    "old_quadrature_images_on_hilbert_dense_test_family": true,
+    "same_weyl_strong_vector_dyad_reconstruction": true,
+    "all_trace_class_characteristic_function_uniqueness": true,
+    "all_reference_channel_uniqueness": true,
+    "same_kraus_all_reference_composition_including_endpoints": true
+  },
+  "quadrature_scope": "Hilbert-dense coherent product test family only; NOT graph-norm core density, essential self-adjointness, or maximal-generator-domain equality.",
+  "generality_scope": "All complex S1 inputs and all channel reference extensions for uniqueness. Pure-loss composition is a calibration, NOT general MS/QSI realization.",
+  "unchanged_source_claims": {
+    "equation_labels": 179,
+    "registered_claims": 222
+  },
+  "counts_are_not_completion_percentages": true
+}

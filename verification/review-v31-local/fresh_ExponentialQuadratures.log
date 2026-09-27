@@ -1,0 +1,14 @@
+Mukanov/Bosonic/ExponentialQuadratures.lean:55:52: warning: This simp argument is unused:
+  exponentialProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exponentialProductCreation, hs, creationCoefficient, fock_product_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ExponentialQuadratures.lean:62:52: warning: This simp argument is unused:
+  exponentialProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exponentialProductCreation, hs, creationCoefficient, fock_product_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

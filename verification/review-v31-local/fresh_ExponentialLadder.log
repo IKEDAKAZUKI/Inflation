@@ -1,0 +1,7 @@
+Mukanov/Bosonic/ExponentialLadder.lean:66:28: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Complex.exp_conj, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

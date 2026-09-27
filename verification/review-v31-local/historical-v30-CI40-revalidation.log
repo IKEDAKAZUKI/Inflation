@@ -1,0 +1,1 @@
+axiom dependency audit OK: 2077/2077 targets; legacy=1971; v30=106; allowlist=['Classical.choice', 'Quot.sound', 'propext']

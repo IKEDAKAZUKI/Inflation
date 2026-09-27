@@ -1,0 +1,65 @@
+{
+  "observed_at_utc": "2026-09-27T16:42:33.977046+00:00",
+  "remote_repository": "IKEDAKAZUKI/Inflation",
+  "remote_branch": "formalize/unified-manuscript",
+  "remote_head_rechecked": "f8bb918278488844a56c6ec4cca491b6026ce058",
+  "remote_push_performed": false,
+  "remote_merge_performed": false,
+  "repository_visibility_changed": false,
+  "writer_connection": "Available GitHub actions are reads. Authorized Remote Desktop device was checked twice and is offline.",
+  "new_github_actions_requested": 0,
+  "billing_records_accessed": false,
+  "prior_ci": {
+    "run_number": 40,
+    "run_id": 36313123574,
+    "head": "f8bb918278488844a56c6ec4cca491b6026ce058",
+    "conclusion": "success",
+    "existing_audit_artifact_id": 10929806724,
+    "artifact_zip_sha256": "5f6dff1c5ccd40224a483a953c9fc7c696181bbbff5f6d18939fa8644d2f799a",
+    "audit_revalidated_targets": 2077,
+    "is_new_change_verification": false
+  },
+  "manuscript": {
+    "drive_file_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5",
+    "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+    "repo_original": "paper/versions/drive-20260910-manuscript.tex",
+    "same_bytes": true
+  },
+  "feedback": {
+    "markdown_filename": "貼り付けたマークダウン（1）(20260927-154628).md",
+    "markdown_sha256": "2e2571744ac064a3e954dba88e7d2d13a5da89df2ae13970ff5a23f412263f24",
+    "zip_filename": "Inflation_formalization_review_v20(1).zip",
+    "zip_sha256": "69cfa6c4dea452be2848b19fe8a33ed85e1a39ba548008e5a4c7bd4e5eff709e",
+    "finite_algebra_checks": 66,
+    "is_analytic_or_lean_proof": false
+  },
+  "environment_reuse": {
+    "source_transport_run": 36321960770,
+    "source_artifact_id": 10931664427,
+    "source_artifact_sha256": "637a36d0113c32b588ff7d5593cd0674043cf3193c47fe8fb439e485b1b41970",
+    "compiler_and_dependencies_transport_run": 36287354003,
+    "new_transport_runs_requested": 0,
+    "local_parallel_baseline_attempt": "Cancelled for memory pressure; replaced with serial dependency compilation. Not a mathematical failure or a successful full build."
+  },
+  "full_paper_complete": false,
+  "local_verification": {
+    "passed": true,
+    "completed_at_utc": "2026-09-27T16:44:59.620070+00:00",
+    "new_modules_fresh": 13,
+    "independent_propositions": 7,
+    "new_kernel_targets": 103,
+    "fixed_total_targets": 2180,
+    "guard_test_cases": 400,
+    "new_guard_cases": 86,
+    "rooted_modules_static": 289,
+    "proof_escape_sources": 293,
+    "protected_v30_source_inputs": 394,
+    "source_inputs_unchanged": 424,
+    "local_check_commands_passed": 25,
+    "full_library_fresh_build": false,
+    "all_2180_target_local_run": false,
+    "new_head_hosted_ci": false,
+    "dependencies_checked_after_run": 9,
+    "receipt_sha256": "af0d039f11d8dd8a9bc51c5396c414c2b3fcc9af60c7ee690f6ca4a2806549d1"
+  }
+}
