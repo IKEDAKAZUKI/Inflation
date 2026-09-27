@@ -1,0 +1,41 @@
+{
+  "revision": "review-v30",
+  "external_review": "v20",
+  "mathematical_base": "5cbef6ae61209396f69f9f2268769b09916494ec",
+  "verification_status": "New contracts compiled locally; final evidence is in verification/review-v30-local/RESULT.json; exact-head full integration is recorded separately in PR #3.",
+  "completed": {
+    "unbounded_quadrature_generator_identification": false,
+    "characteristic_function_uniqueness": false,
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false,
+    "actual_exponential_vectors_kernel_totality": true,
+    "actual_displacement_unitary_strong_continuity": true,
+    "weyl_phase_euclidean_vacuum_convention": true,
+    "original_kraus_exponential_action_closed_eta_interval": true,
+    "trace_norm_absolute_kraus_dyads_and_density": true,
+    "same_pure_loss_all_trace_class_weyl": true,
+    "physical_domain_cp_divisibility_no_revival": true
+  },
+  "new_contracts": [
+    "actual exponential vectors, kernel and totality",
+    "constructed unitary displacement and strong continuity",
+    "Weyl negative phase and Euclidean vacuum factor",
+    "old Kraus action including eta=0,1",
+    "trace-norm absolute Kraus dyads and dyad density",
+    "same pureLoss map all-trace-class Weyl trace formula",
+    "physical-domain CP divisibility and no revival"
+  ],
+  "unchanged_source_claims": {
+    "equation_labels": 179,
+    "registered_claims": 222
+  },
+  "counts_are_not_completion_percentages": true
+}

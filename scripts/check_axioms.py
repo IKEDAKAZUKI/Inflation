@@ -66,11 +66,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("log", type=Path)
     args = parser.parse_args()
-    target_list = json.loads(Path("paper/AXIOM_TARGETS.json").read_text())
-    if len(target_list) != len(set(target_list)): raise SystemExit("Duplicate expected axiom targets")
-    try: validate_source(Path("AxiomAudit.lean").read_text(), set(target_list))
-    except ValueError as exc: raise SystemExit(str(exc)) from exc
-    try: n = validate(args.log.read_text(encoding="utf-8"), set(target_list))
-    except ValueError as exc: raise SystemExit(str(exc)) from exc
-    print(f"axiom dependency audit OK: {n}/{len(target_list)} targets; allowlist={sorted(ALLOWED)}")
+    from v30_audit import validate_sources, validate_combined
+    try:
+        old, new = validate_sources(Path.cwd())
+        nold, nnew = validate_combined(args.log.read_text(encoding="utf-8"), old, new)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    print(f"axiom dependency audit OK: {nold+nnew}/{len(old)+len(new)} targets; "
+          f"legacy={nold}; v30={nnew}; allowlist={sorted(ALLOWED)}")
+
 if __name__ == "__main__": main()

@@ -1,9 +1,28 @@
 # Inflation — Lean 4 formalization
 
-**Review v29. Full-paper formalization remains in progress.**
+**Review v30. Full-paper formalization remains in progress.**
 Current scope: `FORMALIZATION_STATUS.md`.
-External review v19 response: `paper/REVIEW_V29_RESPONSE.md`.
-Acceptance matrix: `paper/REVIEW_V29_ACCEPTANCE.json`.
+External review v20 response: `paper/REVIEW_V30_RESPONSE.md`.
+Acceptance matrix: `paper/REVIEW_V30_ACCEPTANCE.json`.
+
+## New: constructed Weyl operators and SAME pure-loss map
+
+Review v30 constructs actual exponential vectors, proves their totality,
+constructs unitary displacement operators and their strong continuity, and
+proves the Weyl phase and Euclidean vacuum factor. It derives the SAME old
+Kraus action on off-diagonal exponential dyads and extends it in trace norm
+to **every trace-class input**, including eta=0,1, without Gaussianity,
+positivity, normalization, or finite-energy premises. Physical-time-domain
+CP divisibility and no-revival results are also added.
+
+Eleven independent contracts and all 106 new named targets are mandatory
+additions to the unchanged 1,971-target audit: **2,077 targets**, not a
+paper-completion percentage. Local targeted evidence and exact-head hosted
+integration are distinguished in the response and PR #3. General MS/QSI
+realization, quadrature generators, general EB sufficiency and original
+numerical certifications remain pending.
+
+The following sections retain the v29 baseline and its historical evidence.
 
 ## Actual canonical partial transpose and general local transport
 
@@ -35,8 +54,8 @@ centered means for every finite-energy two-mode density, then proves finite
 energy and centered intrinsic mixed covariance for the actual noisy TMSV output.
 Review v28 derives weak CCR, actual quantum uncertainty, bounded positive-PT
 momentum reversal and the all-finite-energy pure-loss moment law with its
-explicit same-source TMSV entries. All-input Weyl action and general MS/QSI
-Gaussian realization remain separate pending obligations.
+explicit same-source TMSV entries. The pure-loss all-input Weyl action is added in v30; general MS/QSI
+Gaussian realization and quadrature-generator identification remain pending.
 
 ## Actual noisy pure loss, not another unitary example
 
@@ -97,7 +116,7 @@ for all trace-class inputs. A reset-to-positive-transmission revival excludes
 an intermediate local channel factorization. General Gaussian MS/QSI
 realization and the paper's numerical revival are still separate obligations.
 
-## Scope and verification
+## Historical v29 scope and current verification command
 
 Ten independent contracts are in `Mukanov/Paper/ReviewV29Spec.lean`.
 There are **100 added named audit targets in 11 new modules**, with **1971 fixed
@@ -112,7 +131,7 @@ by strict revival for the same finite-energy TMSV input. This is not a numerical
 certificate of the original finite-turn plot or the general Gaussian EB converse.
 
 ```
-python3 scripts/verify_release.py --output verification/review-v29-release
+python3 scripts/verify_release.py --output verification/review-v30-release
 ```
 
 The release records immutable source fingerprints, full incremental library

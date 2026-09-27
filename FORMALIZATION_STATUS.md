@@ -1,140 +1,76 @@
-# Formalization status — review v29
+# Formalization status — review v30
 
-**Full-paper formalization is not complete.** This revision starts from
-published v28 `e11ff33229905279b5d70da136283d96f3c84361` and responds to external
-review v19. The successful v28 Actions #38 is baseline evidence only.
-The exact new-head release evidence is recorded separately, not inferred here.
+**Full-paper formalization is not complete.** This revision responds to review
+v20 and starts from mathematical v29 `5cbef6ae61209396f69f9f2268769b09916494ec`.
+The full new response is `paper/REVIEW_V30_RESPONSE.md`, with explicit
+acceptance boundaries in `paper/REVIEW_V30_ACCEPTANCE.json`.
 
-## 1. Actual Hilbert–Schmidt partial transpose
+## New operator-level connection
 
-`HSNormBounds.lean` connects the original CFC trace class to Hilbert–Schmidt
-operators and proves `operator norm <= HS norm <= trace norm` on the correct
-domains. `HSPartialTranspose.lean` permutes the four actual Fock coefficients,
-constructs conjugate square-summable rows, and uses the existing row operator
-construction to produce a BOUNDED operator. Literal partial transpose, exact
-HS isometry, involution and commutation with adjoints are proved.
+Actual exponential vectors with the original Fock coefficients, Hilbert
+series convergence, exponential inner product and totality are constructed.
+Gram preservation gives an actual bounded displacement operator; its inverse,
+unitary equivalence, composition law and strong continuity are proved. The
+Weyl convention uses Euclidean coordinates, negative symplectic phase and
+vacuum factor exp(-||xi||^2/4). No operator-norm continuity is asserted.
+The unbounded-quadrature generator identification remains pending.
 
-`CanonicalPartialTranspose.lean` applies this construction to every original
-trace-class input. The resulting continuous linear map has codomain B(H),
-not trace class. Its norm chain is
+The unchanged pure-loss Kraus family acts on arbitrary off-diagonal
+exponential dyads, including eta=0,1 and arbitrary reference factors.
+Absolute trace-norm Kraus summability and trace-norm density of exponential
+dyads are proved. For the SAME original pureLossLocal, the literal trace
+formula holds for every T in S1, without any Gaussian/state/energy premise.
+No replacement channel is defined by prescribing that formula.
 
-    ||PT(T)||op <= ||PT(T)||HS = ||T||HS <= ||T||1.
+Actual CP divisibility on an arbitrary physical time set gives AntitoneOn
+of the SAME source TMSV logarithmic PT norm, zero persistence and a strict-
+growth obstruction. The finite-turn corollary starts at the preparation
+surface. The nonnegative semigroup corollary is conditional on the ACTUAL
+map composition law; it does not construct the general QSI semigroup.
 
-Differences obey the corresponding trace-norm-to-operator-norm Lipschitz bound.
-This does not assert S1-to-S1 continuity or that a finite-energy state's PT
-is always trace class. The earlier obstruction to global S1-to-S1 continuity
-remains unchanged. The paper's spectral-norm notation is not reused for HS.
+## Verification and audit boundary
 
-## 2. Closed separability and witnesses without an external PT
+Twelve new modules, 106 added named targets and eleven independent
+specifications supplement the unchanged 1,971-target legacy audit. The
+combined fixed-target total is 2,077. Counts include definitions and contracts
+and are not percentages or counts of independent paper theorems. The
+canonical equation and claim registries remain 179 and 222.
 
-Trace-norm-closed separability implies positivity of the canonical bounded PT
-using the existing closed-separability theorem. No countable product-state
-decomposition is imposed. `CanonicalPPTWitness.lean` consequently returns
-nonseparability of the SAME actual finite-energy density from a violated PT
-uncertainty matrix or the root-free source witness, without receiving a PT
-operator as an input. The source Schur necessary threshold also follows from
-closed separability without an external PT argument.
+All old guards are retained. An additional 23 audit and 21 scope/preservation
+mutation tests are mandatory. The legacy validator functions remain exact;
+373 old source inputs are hash-protected, including old mathematics, the
+original paper/versions, pins and production workflow. The new independent
+propositions cannot silently add an input-state premise or exclude endpoints.
 
-For GENERAL X,Y, the SAME density's covariance identification with the source
-TMSV output remains an explicit hypothesis. This revision does not silently
-turn that hypothesis into a construction of a general Gaussian channel.
+Local targeted compilation, its old dependency closure, new kernel audit,
+source hashes and dependency checks are in `verification/review-v30-local/`.
+They are not a fresh full lake build. Exact-head full integration status is
+recorded separately in PR #3; previous v29 success is not v30 evidence.
 
-## 3. General local-channel partial-transpose transport
+## Pending original-paper obligations
 
-`TraceMatrixUnits.lean` proves trace-norm convergence of rank-one finite-ket
-approximations and that continuous trace-class maps are determined by their
-finite Fock matrix units. `ReferenceBlocks.lean` derives off-diagonal reference
-product action by complex polarization and constructs actual trace-class
-reference blocks. `LocalChannelPartialTranspose.lean` then proves block
-naturality and
+General actual MS/QSI Gaussian realization with the SAME retained environment;
+characteristic uniqueness; output finite-moment domain and covariance as
+conclusions rather than premises; normalized measurement-and-preparation
+including det X=0 nonzero rank-one response; equality with the SAME channel
+and general all-reference EB sufficiency; exact-zero/EB/time-set/clock
+equivalence including empty sets and infinity; quantitative Williamson
+negativity; general positive h_S coordinates; integer Hankel continuation;
+full finite-turn action/geometry/Hessian/jets; original ODE enclosures,
+root counts, whole-interval purity, quoted values and figure certifications.
 
-    PT((C tensor id)(T)) = (C tensor id)(S), when S is a trace-class PT of T.
+The general output-covariance identification hypothesis is STILL present.
+Pure loss is a completed connection unit, not a replacement for the paper's
+generality. Initializations, preparations, retained entropy and energy
+conventions are unchanged.
 
-Both T and S remain in the original trace-class domain. Equality with the
-canonical output PT is proved. This uses coefficient blocks, polarization and
-trace-class density, not a globally continuous S1-to-S1 PT or the specific
-rectangular-cutoff bound suggested as an optional route in the review.
+## Preserved earlier mathematics
 
-## 4. Jordan contraction and the SAME source TMSV output
-
-`PositiveMapTraceNorm.lean` derives preservation of trace norm on positive
-inputs and contraction on self-adjoint inputs from the original CFC Jordan
-parts and positivity/trace preservation of the actual map. No Gaussianity,
-contractivity field or invalid noncommutative absolute-value inequality is used.
-
-`LocalChannelTMSV.lean` applies ANY actual local channel to the original source
-TMSV and its already proved trace-class PT. It constructs the same output's
-trace-class PT, proves self-adjointness and trace one, and derives
-
-    1 <= ||T_out||1 <= (1+lambda)/(1-lambda), lambda=sqrt(n/(n+1)), n>0.
-    log ||T_out||1 = 0  iff  the canonical PT of the same output is positive.
-
-Actual all-reference EB implies this zero test. The general Gaussian converse
-is NOT proved here. The qualitative test is not the quantitative Williamson
-formula for logarithmic negativity. No finite-energy output hypothesis is
-needed for this generic local-channel PT result.
-
-## 5. Actual logarithmic PT-norm monotonicity and revival
-
-`LocalNegativity.lean` derives local logarithmic trace-norm contraction on the
-actual trace-class PT graph. The original source TMSV is fixed through actual
-map composition; its logarithmic PT norm cannot increase under local
-post-processing and a zero remains zero. An actual CP-divisible channel family
-has an antitone diagnostic, so any strict revival excludes CP divisibility.
-This does not assume PPT implies separability, does not prove the general
-Gaussian EB converse, and does not certify the original plotted revival.
-
-## 6. Preserved work and remaining full-paper obligations
-
-All prior mathematical modules are retained. Theorem 2's L1/absolutely-continuous
-solutions, the same BD and retained-environment families, sharp actual MS
-remainder, completed QSI probability/finite-time analysis, weak CCR, actual
-uncertainty, positive-PT moments, actual all-finite-energy pure-loss covariance,
-and existing all-reference pure-loss EB/post-processing remain in place.
-
-Pending: actual bounded Weyl operators with their original quadrature connection,
-strong continuity and characteristic uniqueness; general actual Gaussian/MS/QSI
-maps with the original retained environment; all-reference measure-and-prepare
-including singular rank-one response; general finite-energy EB converse and
-clock equality; quantitative Gaussian spectral/Williamson negativity; general
-positive h_S Gaussian-unitary coordinates; integer Hankel continuation through
-orders 1 and 0 and normalization; complete finite-turn action/connection/Hessian/
-jets; original ODE enclosures, root existence/uniqueness/counts, interval purity,
-and all original numerical/figure certifications. Original preparations and
-numerical parameters are unchanged. The optional quantitative cutoff graph-tail
-lemma and the review's infinite-series counterexample are not newly proved.
-
-## 7. Verification, provenance and cost
-
-The 1871 v28 fixed audit targets are archived and retained; 100 named declarations
-in eleven new modules, including ten independent source-facing contracts, bring
-the target set to 1971. Counts include definitions and are not paper completion
-percentages. The claim registry has 222 entries; registration is not a proof of
-every original claim. All old scope/provenance/audit validators and tests are retained. The two
-claim dispatchers additionally execute 49 new v29 scope-mutation tests and
-ten frozen source-facing proposition checks; these are not kernel proofs.
-The total guard execution count is 270, including repeated provenance checks.
-
-The release authority is `verification/review-v29-release/RESULT.json` with its
-raw logs. Publication requires all twelve stages, `passed=true`, unchanged source
-inputs, all-module compilation, all-target kernel axiom checks and exact Git-blob
-comparison. Only propext, Classical.choice and Quot.sound are allowed. Development
-failures and LSP diagnostics are retained separately, not passed off as release
-verification. The isolated cache uses the same nine checked dependency pins;
-this is an incremental build, not a cold rebuild.
-
-Raw/canonical manuscripts, references, dependency pins and workflow are retained.
-The original Drive metadata was rechecked: manuscript.tex, 102080 bytes, last
-modified 2026-09-10T18:14:05.273Z. No new manuscript download is claimed. The latest
-feedback's exact attachment fingerprint is in `paper/REVIEW_V29_INPUTS.json`.
-
-The publication policy remains one consolidated non-force push and at most one
-new-head integration request. Ordinary push/synchronize does not start heavy CI.
-Exact-head checkout, one Ubuntu job, project-only cache, concurrency protection,
-the thirty-minute cap and all existing proof/source gates are unchanged. Actual
-commit/run/outcome are recorded on PR #3. No billing amount is inferred and no
-merge to main is performed.
-
-Finalization recovered an unpublished ten-module candidate (88 targets), preserved
-a backup and added eight mathematical theorems plus two checked contracts
-(12 targets). The final release must verify the combined sources afresh.
+The complete historical v29 status and evidence remain in Git history and
+`paper/REVIEW_V29_RESPONSE.md` and its release receipt. The v29 canonical
+bounded Hilbert–Schmidt PT, local PT transport, same-TMSV PT domain, Jordan
+zero test and logarithmic post-processing monotonicity are unchanged. No
+global bounded S1-to-S1 PT or non-Gaussian PPT-to-EB converse is introduced.
+All previous MS L1/absolute-continuity, exact BD/retained-environment, uniform
+sharp-tail results and QSI probability/Wasserstein/Bures/multitime results
+are retained byte for byte.

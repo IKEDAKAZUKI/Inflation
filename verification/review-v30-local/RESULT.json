@@ -1,0 +1,178 @@
+{
+  "verified_at_utc": "2026-09-27T10:29:36.105650+00:00",
+  "base_commit": "5cbef6ae61209396f69f9f2268769b09916494ec",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "verification_scope": "new-module dependency compilation during development, fresh independent specification, all static guards, and fixed NEW target audit; NOT a fresh full lake build or all-old-target local audit",
+  "source_unchanged": true,
+  "checks": [
+    {
+      "name": "check_imports",
+      "command": [
+        "python3",
+        "scripts/check_imports.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.125
+    },
+    {
+      "name": "check_proof_escapes",
+      "command": [
+        "python3",
+        "scripts/check_proof_escapes.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.084
+    },
+    {
+      "name": "test_audit_guards",
+      "command": [
+        "python3",
+        "scripts/test_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.379
+    },
+    {
+      "name": "test_claim_guards",
+      "command": [
+        "python3",
+        "scripts/test_claim_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.573
+    },
+    {
+      "name": "test_source_version_guards",
+      "command": [
+        "python3",
+        "scripts/test_source_version_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.353
+    },
+    {
+      "name": "check_coverage",
+      "command": [
+        "python3",
+        "scripts/check_coverage.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.668
+    },
+    {
+      "name": "check_claims",
+      "command": [
+        "python3",
+        "scripts/check_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.673
+    },
+    {
+      "name": "check_v30_contracts",
+      "command": [
+        "python3",
+        "scripts/check_v30_contracts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.616
+    },
+    {
+      "name": "test_v30_audit_guards",
+      "command": [
+        "python3",
+        "scripts/test_v30_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.619
+    },
+    {
+      "name": "test_v30_contract_guards",
+      "command": [
+        "python3",
+        "scripts/test_v30_contract_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.069
+    },
+    {
+      "name": "prepare_release_audit",
+      "command": [
+        "python3",
+        "scripts/prepare_release_audit.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.325
+    },
+    {
+      "name": "independent_spec_fresh",
+      "command": [
+        "lean",
+        "Mukanov/Paper/ReviewV30Spec.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 37.574
+    },
+    {
+      "name": "new_target_kernel_audit",
+      "command": [
+        "lean",
+        "verification/review-v30-local/NewTargetAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 30.415
+    }
+  ],
+  "passed": true,
+  "new_kernel_targets": 106,
+  "legacy_kernel_targets_retained": 1971,
+  "full_paper_complete": false,
+  "hosted_exact_head_verification": "separate PR #3 record",
+  "source_input_baseline": {
+    "path": "verification/review-v29-release/RESULT.json",
+    "sha256": "5eecde399f35965df54783063ef923499e7aef6124fe45e58586248a9c3b068e",
+    "excluded_inputs": [
+      "FORMALIZATION_STATUS.md",
+      "Mukanov.lean",
+      "README.md",
+      "scripts/check_axioms.py",
+      "scripts/check_proof_escapes.py",
+      "scripts/prepare_release_audit.py",
+      "scripts/verify_release.py"
+    ]
+  },
+  "source_input_delta": {
+    "AxiomAuditV30.lean": "ab947f5f053c89505a20d2143436da90993714a5a889fcc996c7f5a74cf9747f",
+    "FORMALIZATION_STATUS.md": "cdf64baa3cb81e564f40d78b366a0562cae2ead4b08a981d697623c30c80106b",
+    "Mukanov/Bosonic/Displacement.lean": "5206ce0755f221f44897dcd4a6bbe881bc0fac58afeba96f831cb8b5e0635a93",
+    "Mukanov/Bosonic/DisplacementContinuity.lean": "2d04617bdd617175c007275161deacae3daa037d2c43be4632dcb5bd52842cd7",
+    "Mukanov/Bosonic/DisplacementLaws.lean": "62df3d3e0a6ca54ad96d65e9e43ecca0abd6e13f2511dff12b47d8330cadcf92",
+    "Mukanov/Bosonic/ExponentialTotality.lean": "9660a22cc35754ffdd90fa3e02c4dbcf6d5584b2df1e92e4bab0d5f6f353ef13",
+    "Mukanov/Bosonic/ExponentialTraceDensity.lean": "bbb57d0998df052bf93fef9643b0b4fbfb97be09fa416f258f5e167bf3a5cf7e",
+    "Mukanov/Bosonic/ExponentialVectors.lean": "3d82157dcd1dcd732e7fc7a9ae6190d739dcac9a9e35dc3f59f0d93d40c07c81",
+    "Mukanov/Bosonic/PhysicalTimeDivisibility.lean": "1f34a41f6004aaf75d16c82e900b658c220776bda0b0c43f5f627758a025f497",
+    "Mukanov/Bosonic/PureLossExponential.lean": "613ec5284eb5193f1d1b3996bf32f46563190ff69b05451edb6f76fe852cd9f9",
+    "Mukanov/Bosonic/PureLossExponentialCoefficients.lean": "3d12f98d4e45fbd958c98070e8cc87d3922c64abacf271c3b1aee524d1270f40",
+    "Mukanov/Bosonic/PureLossWeyl.lean": "b6ff70220a013b6d87a93eca736da4f5468c1b8fb44b322fc353b162a47beea5",
+    "Mukanov/Bosonic/Weyl.lean": "1811f1b6bf79d3a90d6e979cea8c0bbce6f3b5bdb5b3aaaf143e0076be4c0186",
+    "Mukanov/Paper/ReviewV30Spec.lean": "65ccd4bfb085e16e6b643eb819fab84067372c6808f9ab58f07f48d3c91c6c2e",
+    "Mukanov.lean": "d22079f2741ac312d696b1939d0bb7be8283fd6656fa7da5229463171d80dd60",
+    "README.md": "f9daaedc663fd292e743354af9dd3b7a629555c563a1451775d395a245515f7b",
+    "paper/AXIOM_TARGETS_V30.json": "55c2cc59741287188c399064bb0c86c79ae66ea0147ecbf75378dbda0ede7cee",
+    "paper/REVIEW_V30_ACCEPTANCE.json": "89f73ab7d7ab78421cbe95828587270cd282858898c6c68a5e2e1a1a7b42bf2b",
+    "paper/REVIEW_V30_MODULES.json": "efa7fb49d4e897a35aabd8216a8fbf8b6ed3e4ad06f81bb55c86df96589c3c10",
+    "paper/REVIEW_V30_RESPONSE.md": "c4efba5e42361e4c375b513deb35fd14e6077ef40fb773309344e7177ae5c883",
+    "scripts/check_axioms.py": "c5b1c16aa8a8c927628d50b2c319ab98c71f2bec76eaca860d232eb908840e06",
+    "scripts/check_proof_escapes.py": "50dd303ec472e4a2f07a5483f6b4704e418d3349ba6464e73656abc91e825ae7",
+    "scripts/check_v30_contracts.py": "576fdb4a848ef1ea251b551f3ae4c63f2fef49d1fe83f78bb576706d06b7d4e1",
+    "scripts/prepare_release_audit.py": "f96ba09a9216ede4d1d604fe11fecd505dbb7e8ae2f24924e3c85039c467b23b",
+    "scripts/test_v30_audit_guards.py": "381f548e209123d345cc07de1ff9acd09d4f302b2316c29f01cff82233f02d41",
+    "scripts/test_v30_contract_guards.py": "2095a93ceae53a6845a5a14486a201781baccd7bed96cb5bbba0144773ace5fb",
+    "scripts/v30_audit.py": "f9b92ceadd54042d1b6d20cf10a7d573570eb253764e40633023f5ae5bfffafa",
+    "scripts/verify_release.py": "f685c5dc255bcac4b9d22a311404ef23ebcf3eb8e2bfb4044e0ce2e7375c923c"
+  },
+  "source_input_total": 401,
+  "source_input_canonical_sha256": "27d5e9728cb845ba052987a16c2ff66c461ee1d998bd62140a1a569e053c90e7",
+  "source_inventory_format": "Expand frozen baseline source_inputs, remove excluded_inputs, then add source_input_delta. This exactly reconstructs all 401 original verification inputs.",
+  "original_full_local_receipt_sha256": "7ee267246a695b0c92b38eeffaea3c8845ff963b911d2a4205fb52f5e2c55298"
+}
