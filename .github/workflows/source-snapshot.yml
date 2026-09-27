@@ -1,0 +1,38 @@
+name: One-shot source snapshot transport
+on:
+  pull_request:
+    types: [opened]
+    branches: ['formalize/unified-manuscript']
+    paths: ['.github/workflows/source-snapshot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: source-snapshot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  export:
+    if: github.head_ref == 'maintenance/source-v30-20260927'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f8bb918278488844a56c6ec4cca491b6026ce058
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Export exact source without credentials or compiler downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f8bb918278488844a56c6ec4cca491b6026ce058
+          mkdir -p "$RUNNER_TEMP/source-export"
+          git archive --format=tar HEAD | gzip -n > "$RUNNER_TEMP/source-export/source.tar.gz"
+          git bundle create "$RUNNER_TEMP/source-export/history.bundle" HEAD
+          cd "$RUNNER_TEMP/source-export"
+          sha256sum source.tar.gz history.bundle > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-v30-f8bb918278488844a56c6ec4cca491b6026ce058
+          path: ${{ runner.temp }}/source-export/
+          retention-days: 1
+          if-no-files-found: error
