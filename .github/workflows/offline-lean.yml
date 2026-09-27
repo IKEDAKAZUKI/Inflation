@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: offline-lean-${{ github.event.pull_request.number }}
@@ -17,107 +18,101 @@ jobs:
   export:
     if: github.head_ref == 'maintenance/lean-offline-20260927'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Reserve scratch space on this disposable hosted runner
+          name: offline-lean-b0b0d7f488888881a80bdf366ec1b66322418850
+          path: ${{ runner.temp }}/lean-original
+          run-id: 36286925588
+          github-token: ${{ github.token }}
+      - name: Verify and split the existing artifact below the connector size limit
         shell: bash
         run: |
           set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          df -h . "$RUNNER_TEMP"
-          # These preinstalled SDKs are not used by Lean. Never runs on a user device.
-          for sdk in /usr/local/lib/android /usr/share/dotnet /opt/ghc; do
-            if [ -d "$sdk" ] && [ ! -L "$sdk" ]; then
-              sudo du -sh "$sdk"
-              sudo rm -rf -- "$sdk"
-            fi
-          done
-          df -h . "$RUNNER_TEMP"
-      - uses: leanprover/lean-action@v1
-        with:
-          use-mathlib-cache: true
-          use-github-cache: false
-          build: false
-          test: false
-          lint: false
-      - name: Export pinned source and compiler without credentials
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path, PurePosixPath
-          import hashlib, json, os, posixpath, shutil, subprocess, tarfile
-          project = Path.cwd().resolve()
-          lean = Path(subprocess.check_output(['elan','which','lean'], text=True).strip()).resolve().parent.parent
-          out = Path(os.environ['RUNNER_TEMP']) / 'offline-lean-export'
-          out.mkdir()
-          def git(p, *args):
-              return subprocess.check_output(['git','-C',str(p),*args], text=True).strip()
-          manifest = json.loads((project/'lake-manifest.json').read_text())
-          record = {'purpose':'environment transport only; NOT a proof verification',
-                    'head':git(project,'rev-parse','HEAD'),
-                    'base':git(project,'rev-parse','HEAD^'),
-                    'mathematical_base':'5cbef6ae61209396f69f9f2268769b09916494ec',
-                    'lean_toolchain':(project/'lean-toolchain').read_text().strip(),
-                    'lean_version':subprocess.check_output([str(lean/'bin/lean'),'--version'],text=True).strip(),
-                    'dependencies':[], 'source_sha256':{}, 'omitted_external_symlinks':[]}
-          for dep in manifest['packages']:
-              p = project/'.lake/packages'/dep['name']
-              actual = git(p,'rev-parse','HEAD')
-              if dep.get('type') == 'git' and actual != dep['rev']:
-                  raise RuntimeError('Dependency revision mismatch: '+dep['name'])
-              record['dependencies'].append({'name':dep['name'],'head':actual,'url':dep.get('url')})
-          for name in subprocess.check_output(['git','ls-files','-z']).decode().split('\0'):
-              if name:
-                  record['source_sha256'][name] = hashlib.sha256((project/name).read_bytes()).hexdigest()
-          allowed_git = {'HEAD','index','objects','refs','packed-refs','shallow'}
-          def safe(info):
-              parts = PurePosixPath(info.name).parts
-              if '.git' in parts:
-                  at = parts.index('.git')
-                  if len(parts)>at+1 and parts[at+1] not in allowed_git:
-                      return None
-              if info.issym():
-                  root = project if parts[0]=='project' else lean
-                  resolved = (root/Path(*parts[1:])).resolve()
-                  target = None
-                  for base, prefix in [(project,'project'),(lean,'toolchain')]:
-                      if resolved.is_relative_to(base):
-                          target = str(PurePosixPath(prefix)/resolved.relative_to(base).as_posix())
-                          break
-                  if target is None:
-                      record['omitted_external_symlinks'].append(info.name)
-                      return None
-                  info.linkname = posixpath.relpath(target, posixpath.dirname(info.name))
-              info.uid=0; info.gid=0; info.uname=''; info.gname=''
-              return info
-          if shutil.disk_usage(out).free < 4*1024**3:
-              raise RuntimeError('Insufficient scratch disk for the bounded export')
-          archive = out/'lean-environment.tar.zst'
-          proc = subprocess.Popen(['zstd','-T2','-3','-q','-o',str(archive)], stdin=subprocess.PIPE)
-          try:
-              with tarfile.open(fileobj=proc.stdin, mode='w|', dereference=False) as tar:
-                  tar.add(project, arcname='project', filter=safe)
-                  tar.add(lean, arcname='toolchain', filter=safe)
-          finally:
-              proc.stdin.close()
-          if proc.wait() != 0:
-              raise RuntimeError('Compression failed')
-          record['archive_bytes']=archive.stat().st_size
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import hashlib, json, os, shutil
+          src = Path(os.environ['RUNNER_TEMP'])/'lean-original'
+          out = Path(os.environ['RUNNER_TEMP'])/'lean-parts'
+          record = json.loads((src/'environment.json').read_text())
+          archive = src/'lean-environment.tar.zst'
+          assert record['head'] == 'b0b0d7f488888881a80bdf366ec1b66322418850'
+          assert record['mathematical_base'] == '5cbef6ae61209396f69f9f2268769b09916494ec'
           with archive.open('rb') as f:
-              record['archive_sha256']=hashlib.file_digest(f,'sha256').hexdigest()
-          (out/'environment.json').write_text(json.dumps(record,indent=2)+'\n')
-          print(json.dumps({k:v for k,v in record.items() if k!='source_sha256'},indent=2))
-          PY
+              assert hashlib.file_digest(f,'sha256').hexdigest() == record['archive_sha256']
+          assert archive.stat().st_size == record['archive_bytes']
+          assert shutil.disk_usage(src).free > record['archive_bytes'] + 1024**3
+          parts=[]
+          with archive.open('rb') as f:
+              for i in range(7):
+                  directory=out/f'part-{i}'
+                  directory.mkdir(parents=True)
+                  part=directory/'archive.part'
+                  remaining=480*1024**2
+                  digest=hashlib.sha256()
+                  with part.open('wb') as g:
+                      while remaining and (chunk:=f.read(min(2**20,remaining))):
+                          g.write(chunk); digest.update(chunk); remaining-=len(chunk)
+                  assert part.stat().st_size > 0
+                  parts.append({'index':i,'bytes':part.stat().st_size,'sha256':digest.hexdigest()})
+              assert not f.read(1), 'Unexpected eighth part'
+          manifest={'purpose':'transport only; no Lean build or proof verification',
+                    'original_run':36286925588, 'original_artifact':10920684229,
+                    'archive_bytes':record['archive_bytes'],'archive_sha256':record['archive_sha256'],
+                    'parts':parts}
+          for i in range(7):
+              directory=out/f'part-{i}'
+              (directory/'parts.json').write_text(json.dumps(manifest,indent=2)+'\n')
+              shutil.copyfile(src/'environment.json',directory/'environment.json')
+          print(json.dumps(manifest,indent=2))
+          PYTHON
       - uses: actions/upload-artifact@v4
         with:
-          name: offline-lean-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/offline-lean-export/
+          name: offline-lean-part-0-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-0/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-1-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-1/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-2-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-2/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-3-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-3/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-4-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-4/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-5-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-5/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-lean-part-6-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-parts/part-6/
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
