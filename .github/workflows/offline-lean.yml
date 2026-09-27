@@ -22,8 +22,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
+      - name: Reserve scratch space on this disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          df -h . "$RUNNER_TEMP"
+          # These preinstalled SDKs are not used by Lean. Never runs on a user device.
+          for sdk in /usr/local/lib/android /usr/share/dotnet /opt/ghc; do
+            if [ -d "$sdk" ] && [ ! -L "$sdk" ]; then
+              sudo du -sh "$sdk"
+              sudo rm -rf -- "$sdk"
+            fi
+          done
+          df -h . "$RUNNER_TEMP"
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
@@ -48,6 +62,7 @@ jobs:
           record = {'purpose':'environment transport only; NOT a proof verification',
                     'head':git(project,'rev-parse','HEAD'),
                     'base':git(project,'rev-parse','HEAD^'),
+                    'mathematical_base':'5cbef6ae61209396f69f9f2268769b09916494ec',
                     'lean_toolchain':(project/'lean-toolchain').read_text().strip(),
                     'lean_version':subprocess.check_output([str(lean/'bin/lean'),'--version'],text=True).strip(),
                     'dependencies':[], 'source_sha256':{}, 'omitted_external_symlinks':[]}
