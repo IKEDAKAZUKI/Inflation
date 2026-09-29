@@ -1,0 +1,128 @@
+name: One-shot exact v33 integration and project export
+
+on:
+  pull_request:
+    types: [opened]
+    paths: ['.github/workflows/v33-integrate-once.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: inflation-v33-integration-once
+  cancel-in-progress: false
+
+jobs:
+  verify-and-import:
+    if: github.event.pull_request.head.ref == 'maintenance/v33-full-integration-20260929' && github.event.pull_request.head.repo.full_name == 'IKEDAKAZUKI/Inflation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6526db61545b55b0cbff8261787e320f4790dfc5
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Import only the pinned local v33 objects and verify the source inventory
+        env:
+          BUNDLE_URL: 'https://sdmntprcentralus.oaiusercontent.com/files/00000000-b2f4-81f5-9602-acb03b89ce72/raw?se=2026-09-29T16%3A41%3A49Z&sp=r&sv=2026-02-06&sr=b&scid=fbc3d433-ad98-55aa-bffe-5a36f5c3a824&skoid=a1be202a-6464-476c-a496-723317c4a4db&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-09-29T15%3A19%3A32Z&ske=2026-09-30T15%3A19%3A32Z&sks=b&skv=2026-02-06&sig=28DfwOAXxcLENcujmSMn7oMyCYTSsYfgrHHliUEHcM8%3D'
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 60 "$BUNDLE_URL" -o "$RUNNER_TEMP/v33.bundle"
+          echo 'd20e58ad89086438203e48bad692d9e11ccadc7c8e11a21d28ec9a8b25672911  '"$RUNNER_TEMP/v33.bundle" | sha256sum -c -
+          test "$(stat -c %s "$RUNNER_TEMP/v33.bundle")" = 72089
+          git bundle verify "$RUNNER_TEMP/v33.bundle"
+          git fetch "$RUNNER_TEMP/v33.bundle" refs/heads/work/v33:refs/heads/verified-v33
+          test "$(git rev-parse verified-v33)" = 2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          test "$(git rev-parse verified-v33^)" = 6526db61545b55b0cbff8261787e320f4790dfc5
+          test "$(git rev-parse verified-v33^{tree})" = b2f7543c98b899787c5184c560056dd3f012e160
+          git checkout --detach verified-v33
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('verification/review-v33-local/RESULT.json')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='8b9d23a5e4ee066651d39e73331ebc62b3e2fb9280a5d708501858dcf7a3f9bd'
+          r=json.loads(p.read_text())
+          assert len(r['source_inputs'])==461
+          for name,expected in r['source_inputs'].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+          print('All 461 exact v33 source inputs match the frozen local receipt.')
+          PY
+          rm "$RUNNER_TEMP/v33.bundle"
+
+      - name: Original proof and source guards
+        run: |
+          set -euo pipefail
+          python3 scripts/check_proof_escapes.py
+          python3 scripts/check_imports.py
+          python3 scripts/test_audit_guards.py
+          python3 scripts/test_claim_guards.py
+          python3 scripts/test_source_version_guards.py
+          python3 scripts/check_source_versions.py
+          python3 scripts/check_coverage.py
+          python3 scripts/check_claims.py
+
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+          test: false
+          lint: false
+
+      - name: Complete exact-source release verification and all five audit generations
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          python3 scripts/verify_release.py --output verification/runtime-v33-integration
+          git diff --exit-code HEAD --
+
+      - name: Export only project build artifacts and verification evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v33-export"
+          test -z "$(find .lake/build -type l -print -quit)"
+          tar --zstd -cf "$RUNNER_TEMP/v33-export/project-build.tar.zst" .lake/build
+          cp -r verification/runtime-v33-integration "$RUNNER_TEMP/v33-export/verification"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'v33-export'
+          files={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(pathlib.Path('.lake/build').rglob('*')) if p.is_file()}
+          r=json.loads(pathlib.Path('verification/runtime-v33-integration/RESULT.json').read_text())
+          assert r['passed'] and r['source_unchanged'] and len(r['source_inputs'])==461
+          record={'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'tree':subprocess.check_output(['git','rev-parse','HEAD^{tree}'],text=True).strip(),'lean':subprocess.check_output(['lake','env','lean','--version'],text=True).strip(),'project_build_files':files,'source_inputs':r['source_inputs'],'dependencies':json.loads(pathlib.Path('lake-manifest.json').read_text()),'full_paper_complete':False}
+          (root/'MANIFEST.json').write_text(json.dumps(record,indent=2)+'\n')
+          names=['MANIFEST.json','project-build.tar.zst']
+          (root/'SHA256SUMS').write_text(''.join(hashlib.sha256((root/n).read_bytes()).hexdigest()+'  '+n+'\n' for n in names))
+          assert (root/'project-build.tar.zst').stat().st_size < 480*1024*1024
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-v33-project-2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          path: ${{ runner.temp }}/v33-export
+          if-no-files-found: error
+          retention-days: 2
+
+      - name: Publish the exact verified v33 commit with a non-force update
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/formalize/unified-manuscript | cut -f1)
+          test "$current" = 6526db61545b55b0cbff8261787e320f4790dfc5
+          git merge-base --is-ancestor "$current" HEAD
+          git push origin HEAD:refs/heads/formalize/unified-manuscript
+          test "$(git ls-remote origin refs/heads/formalize/unified-manuscript | cut -f1)" = 2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+
+      - name: Preserve logs even if verification or publication stops
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v33-integration-attempt-${{ github.run_id }}
+          path: verification/runtime-v33-integration
+          if-no-files-found: ignore
+          retention-days: 7
