@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 from audit_common import lean_code
-paths = sorted(Path("Mukanov").rglob("*.lean")) + [Path("Mukanov.lean"), Path("Main.lean"), Path("AxiomAudit.lean"), Path("AxiomAuditV30.lean"), Path("AxiomAuditV31.lean"), Path("AxiomAuditV32.lean")]
+paths = sorted(Path("Mukanov").rglob("*.lean")) + [Path("Mukanov.lean"), Path("Main.lean"), Path("AxiomAudit.lean"), Path("AxiomAuditV30.lean"), Path("AxiomAuditV31.lean"), Path("AxiomAuditV32.lean"), Path("AxiomAuditV33.lean")]
 bad = []
 for p in paths:
     code = lean_code(p.read_text())

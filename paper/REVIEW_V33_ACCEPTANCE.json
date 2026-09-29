@@ -1,0 +1,31 @@
+{
+  "revision": "review-v33",
+  "mathematical_base": "6526db61545b55b0cbff8261787e320f4790dfc5",
+  "full_paper_complete": false,
+  "gaussian_implementer_existence": "explicit_two_mode_squeezer_only",
+  "completed": {
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "maximal_quadrature_generator_domain_identification": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false
+  },
+  "added_obligations": [
+    "original_tmsv_closed_joint_characteristic",
+    "strong_gaussian_integral_for_original_tmsv",
+    "actual_two_mode_squeezing_unitary",
+    "full_hilbert_bogoliubov_observable_action",
+    "original_tmsv_preparation_energy_covariance",
+    "actual_vacuum_amplifier_all_input_weyl_law",
+    "same_amplifier_source_tmsv_joint_characteristic"
+  ],
+  "verification": "Declarations are accepted only with separate successful compiler and audit receipts. This manifest describes the intended scope.",
+  "scope": "The explicitly constructed active Gaussian family is a two-mode squeezer and its vacuum amplifier. General symplectic implementers, the original retained MS reference evolution, and general same-output energy/covariance remain open. Existing he and hV premises are unchanged. The joint prepared TMSV energy/covariance result does not discharge local Gaussian output he/hV.",
+  "counts_are_not_completion_percentages": true
+}

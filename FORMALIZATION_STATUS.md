@@ -1,3 +1,33 @@
+# Review v33 local candidate — constructive two-mode squeezing
+
+This candidate constructs the original TMSV's closed joint characteristic, an
+actual two-mode squeezing unitary on the original Fock space, and its actual
+reduced amplifier with an all-input Weyl law. The same source density is prepared
+by the unitary and the same amplifier source output has a closed joint law.
+
+The live baseline is v32 `6526db61545b55b0cbff8261787e320f4790dfc5`, whose exact-head
+CI #41 succeeded. This v33 candidate has not been pushed or hosted-integrated.
+Local proof evidence is recorded in `verification/review-v33-local/RESULT.json`.
+See [the implementation and scope](paper/REVIEW_V33_RESPONSE.md),
+[the fixed specifications](Mukanov/Paper/ReviewV33Spec.lean), and
+[the acceptance boundary](paper/REVIEW_V33_ACCEPTANCE.json).
+
+The additive audit preserves 2,282 old targets and requires 103 new targets,
+for 2,385 in a full integration. Existing 494 guard executions are retained,
+with 98 new mutations. These counts do not measure paper completion. The
+original workflow, manuscript, preparation conventions, and dependencies are
+unchanged. No new Actions were requested for this local candidate.
+
+General Gaussian MS/QSI realization, the original reference evolution, and the
+general same-output `he`/`hV` obligations remain open. The source-preparation
+energy/covariance result concerns the joint prepared state. `full_paper_complete`
+remains false. Full local project build and new-head hosted integration are
+separate outstanding verification stages.
+
+---
+
+## Historical v32 snapshot (later exact-head CI #41 succeeded)
+
 # Review v32 — joint Weyl separation and actual retained-environment dilation
 
 **Full-paper formalization remains incomplete.** The existing local v31 history

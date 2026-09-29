@@ -1,0 +1,74 @@
+Mukanov/Bosonic/SqueezingAlgebra.lean:43:55: warning: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_neg, star_mul, star_add, Complex.star_def, Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:50:55: warning: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_neg, star_mul, star_add, Complex.star_def, Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:71:49: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudePhase, squeezingAmplitude, Prod.snd, star_mul, star_add, star_star, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:71:59: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudePhase, squeezingAmplitude, Prod.fst, star_mul, star_add, star_star, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:72:24: warning: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudePhase, squeezingAmplitude, Prod.fst, Prod.snd, star_mul, star_add, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:86:50: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudeSquare, squeezingAmplitude, Prod.snd, star_mul, star_add, star_star, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:86:60: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudeSquare, squeezingAmplitude, Prod.fst, star_mul, star_add, star_star, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:87:24: warning: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [amplitudeSquare, squeezingAmplitude, Prod.fst, Prod.snd, star_mul, star_add, Complex.star_def,
+    Complex.conj_ofReal, Complex.conj_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:103:21: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:107:21: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:103:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Mukanov/Bosonic/SqueezingAlgebra.lean:107:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
