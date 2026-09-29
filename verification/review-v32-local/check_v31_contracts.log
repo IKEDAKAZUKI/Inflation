@@ -1,0 +1,10 @@
+{
+  "legacy_targets": 1971,
+  "v30_targets": 106,
+  "v31_targets": 103,
+  "total_targets": 2180,
+  "protected_v30_inputs": 394,
+  "independent_propositions": 7,
+  "new_modules": 13,
+  "full_paper_complete": false
+}

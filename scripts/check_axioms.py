@@ -67,12 +67,13 @@ def main() -> None:
     parser.add_argument("log", type=Path)
     args = parser.parse_args()
     from v31_audit import validate_sources, validate_combined
+    from v32_audit import validate_sources as validate_v32_sources, validate_combined as validate_v32_combined
     try:
-        old, v30, new = validate_sources(Path.cwd())
-        nold, nv30, nnew = validate_combined(args.log.read_text(encoding="utf-8"), old, v30, new)
+        old, v30, v31, new = validate_v32_sources(Path.cwd())
+        nold, nv30, nv31, nnew = validate_v32_combined(args.log.read_text(encoding="utf-8"), old, v30, v31, new)
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
-    print(f"axiom dependency audit OK: {nold+nv30+nnew}/{len(old)+len(v30)+len(new)} targets; "
-          f"legacy={nold}; v30={nv30}; v31={nnew}; allowlist={sorted(ALLOWED)}")
+    print(f"axiom dependency audit OK: {nold+nv30+nv31+nnew}/{len(old)+len(v30)+len(v31)+len(new)} targets; "
+          f"legacy={nold}; v30={nv30}; v31={nv31}; v32={nnew}; allowlist={sorted(ALLOWED)}")
 
 if __name__ == "__main__": main()

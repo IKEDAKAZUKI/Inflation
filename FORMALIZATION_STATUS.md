@@ -1,3 +1,39 @@
+# Review v32 — joint Weyl separation and actual retained-environment dilation
+
+**Full-paper formalization remains incomplete.** The existing local v31 history
+is retained, with a new operator-level construction layer responding to external
+review v22. The update connects joint Weyl injectivity, all-reference isometry
+and partial-trace channels, arbitrary mixed-environment preparation, and the
+same retained-environment dilation and source TMSV joint law.
+
+The actual Hilbert unitary and actual reference density remain inputs. Gaussian
+implementer/reference-evolution existence, finite output energy and same-output
+covariance are still open. The original conditional he/hV theorem is unchanged.
+This is not a full general Gaussian MS/QSI realization or an EB sufficiency proof.
+
+Seven independently stated specifications and 102 new named audit targets are
+added to all 2,180 preserved targets. The combined audit requires **2,282** targets;
+494 guard executions retain the old 400 and add 94 mutations. These are verification
+counts, not completion percentages. See [the response](paper/REVIEW_V32_RESPONSE.md)
+and [the exact acceptance boundary](paper/REVIEW_V32_ACCEPTANCE.json).
+
+Use a fresh directory for local verification:
+
+```sh
+python3 scripts/verify_v32_targeted.py --reuse-built-dependencies --output verification/review-v32-recheck
+python3 scripts/verify_release.py --output verification/review-v32-full
+```
+
+The targeted receipt and the hosted exact-head integration in PR #3 are separate
+records. The historical v30 run #40 (36313123574, attempt 1) succeeded; it does not
+verify this update. The production workflow and manuscript are byte-identical to
+the baseline. One cache-only maintenance attempt failed immediately and was not
+rerun; its failure is recorded in the response. No billing claim is made.
+
+---
+
+## Historical snapshots below (their local-only and pending statements are historical)
+
 ## Review v31 — local candidate: characteristic uniqueness and quadrature test-family bridge
 
 **Full-paper formalization is not complete.** The new candidate is based on

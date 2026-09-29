@@ -1,0 +1,9 @@
+[
+  "Mukanov/Bosonic/FockReindex.lean",
+  "Mukanov/Bosonic/TensorObservables.lean",
+  "Mukanov/Bosonic/JointCharacteristic.lean",
+  "Mukanov/Bosonic/IsometryChannels.lean",
+  "Mukanov/Bosonic/DensityPreparation.lean",
+  "Mukanov/Bosonic/PreparedDilation.lean",
+  "Mukanov/Paper/ReviewV32Spec.lean"
+]
