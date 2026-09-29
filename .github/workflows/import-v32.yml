@@ -1,0 +1,52 @@
+name: One-shot verified v32 bundle import
+on:
+  pull_request:
+    types: [opened]
+    paths: ['.github/workflows/import-v32.yml']
+permissions:
+  contents: read
+concurrency:
+  group: verified-v32-bundle-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.head_ref == 'maintenance/import-v32-20260928' && github.event.pull_request.base.ref == 'formalize/unified-manuscript'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f8bb918278488844a56c6ec4cca491b6026ce058
+          fetch-depth: 1
+      - name: Verify the exact bundle and advance the unchanged branch without force
+        env:
+          BUNDLE_URL: 'https://sdmntprcentralus.oaiusercontent.com/files/00000000-0788-81f5-816d-9ff4647f4a94/raw?se=2026-09-29T02%3A47%3A51Z&sp=r&sv=2026-02-06&sr=b&scid=25d4e9a5-3fe3-5fdb-b118-51964ff6f175&skoid=a1be202a-6464-476c-a496-723317c4a4db&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-09-29T00%3A15%3A33Z&ske=2026-09-30T00%3A15%3A33Z&sks=b&skv=2026-02-06&sig=xijYVUmXFMTMumXfrWqf2fXACz5zcZj4gYwMmjVvAtE%3D'
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$BUNDLE_URL"
+          base=f8bb918278488844a56c6ec4cca491b6026ce058
+          expected=6526db61545b55b0cbff8261787e320f4790dfc5
+          tree=3057800e53efc645731e7829cf4ade580c6e7a58
+          test "$(git rev-parse HEAD)" = "$base"
+          remote=$(git ls-remote --heads origin refs/heads/formalize/unified-manuscript | cut -f1)
+          test "$remote" = "$base"
+          curl --fail --location --proto '=https' --tlsv1.2 --connect-timeout 20 --max-time 90 "$BUNDLE_URL" -o /tmp/verified-update.bundle
+          test "$(stat -c %s /tmp/verified-update.bundle)" = 174604
+          echo '1f361a7ac73db62a755795602a67761d31e9417a453ae4419829567f4f639cb3  /tmp/verified-update.bundle' | sha256sum -c -
+          git bundle verify /tmp/verified-update.bundle
+          git fetch /tmp/verified-update.bundle refs/heads/review-v32-delivery:refs/heads/verified-v32-import
+          test "$(git rev-parse verified-v32-import)" = "$expected"
+          test "$(git rev-parse verified-v32-import^{tree})" = "$tree"
+          git merge-base --is-ancestor "$base" "$expected"
+          git merge-base --is-ancestor d336fdba5c6b1a0a2ab77f0ea5aea2ed0a09b71f "$expected"
+          test "$(git ls-remote --heads origin refs/heads/formalize/unified-manuscript | cut -f1)" = "$base"
+          git push origin "$expected:refs/heads/formalize/unified-manuscript"
+          test "$(git ls-remote --heads origin refs/heads/formalize/unified-manuscript | cut -f1)" = "$expected"
+          echo "Verified non-force branch update: $expected; tree $tree"
+          echo 'Transport only. Full project build and all-2282-target integration are a separate exact-head run.'
+          rm -f /tmp/verified-update.bundle
