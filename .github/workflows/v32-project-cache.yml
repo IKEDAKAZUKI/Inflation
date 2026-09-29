@@ -1,0 +1,48 @@
+name: One-shot v30 project cache transport
+on:
+  pull_request:
+    types: [opened]
+    paths: ['.github/workflows/v32-project-cache.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.head_ref == 'maintenance/v32-project-cache-20260928'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f8bb918278488844a56c6ec4cca491b6026ce058
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-f8bb918278488844a56c6ec4cca491b6026ce058
+          fail-on-cache-miss: true
+      - name: Export only the existing project cache
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f8bb918278488844a56c6ec4cca491b6026ce058
+          test -f .lake/build/lib/lean/Mukanov.olean
+          if find .lake/build -type l -print -quit | grep -q .; then
+            echo 'Refusing cache with symlinks'; exit 1
+          fi
+          mkdir -p transport
+          git rev-parse HEAD > transport/SOURCE_COMMIT
+          sha256sum lean-toolchain lake-manifest.json lakefile.toml > transport/DEPENDENCY_SHA256SUMS
+          tar --use-compress-program='zstd -T2 -3' -cf transport/project-cache.tar.zst .lake/build
+          test "$(stat -c %s transport/project-cache.tar.zst)" -lt 500000000
+          (cd transport && sha256sum project-cache.tar.zst > SHA256SUMS)
+          echo 'Cache transport only; no source elaboration or proof audit was performed.' > transport/SCOPE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-v30-project-cache-f8bb918278488844a56c6ec4cca491b6026ce058
+          path: transport/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
