@@ -1,0 +1,13 @@
+{
+  "legacy_targets": 1971,
+  "v30_targets": 106,
+  "v31_targets": 103,
+  "v32_targets": 102,
+  "v33_targets": 103,
+  "v34_targets": 55,
+  "total_targets": 2440,
+  "protected_v33_inputs": 454,
+  "independent_propositions": 4,
+  "full_paper_complete": false,
+  "scope": "actual_factor_and_affine_graph_bridges"
+}

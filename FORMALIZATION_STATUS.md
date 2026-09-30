@@ -1,3 +1,7 @@
+## Review v34 local candidate
+
+The actual factor/affine-graph moment bridge is implemented in `Mukanov/Paper/ReviewV34Spec.lean`. See `paper/REVIEW_V34_RESPONSE.md` and `paper/REVIEW_V34_ACCEPTANCE.json` for exact hypotheses and remaining scope. General Gaussian/MS/QSI output covariance and full-paper completion remain open. All old targets are preserved and the combined audit now requires 2440 targets. The delivery receipt distinguishes fresh local checks from full build and hosted CI. A new local candidate is not a statement that it has been pushed.
+
 # Review v33 local candidate — constructive two-mode squeezing
 
 This candidate constructs the original TMSV's closed joint characteristic, an

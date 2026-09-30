@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/mnt/data/work_v34/env/toolchain/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/mnt/data/work_v34/Inflation/.lake/build/lib/lean/Mukanov/Bosonic/FiniteEnergyConverse.olean",
+    "Mukanov/Bosonic/FiniteEnergyConverse.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 41.673492431640625,
+  "sha256": "d793cb39ec4495a44e8f6f8666143ccd74691a1b4b34921eeee99fc94c373245",
+  "path": "Mukanov/Bosonic/FiniteEnergyConverse.lean"
+}

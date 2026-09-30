@@ -1,0 +1,16 @@
+{
+  "run_id": 36667359258,
+  "artifact_id": 11076691361,
+  "source_commit": "2ff6c9b047e652e43e862ae696f2b55226ac8b6e",
+  "archive_sha256": "10516a13159632963e0f80cc5d03f1f480e7f67a7c6aafd93a442020e084abb5",
+  "audit_log_sha256": "ed3516fb221e7865a977e49fabbd96f78092f9e3fc65b57bbdc1522b2c492fa5",
+  "counts": [
+    1971,
+    106,
+    103,
+    102,
+    103
+  ],
+  "verified_total": 2385,
+  "scope": "reanalysis_of_old_CI42_log_only"
+}

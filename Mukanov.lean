@@ -8,3 +8,11 @@ import Mukanov.Paper.ReviewV31Spec
 
 import Mukanov.Paper.ReviewV32Spec
 import Mukanov.Paper.ReviewV33Spec
+
+import Mukanov.Bosonic.FiniteEnergyConverse
+import Mukanov.Bosonic.UnitaryQuadratureTransport
+import Mukanov.Bosonic.AffineCovarianceTransport
+import Mukanov.Bosonic.PurificationEnergy
+import Mukanov.Bosonic.PurificationCovariance
+import Mukanov.Bosonic.SameSourceOutputMoments
+import Mukanov.Paper.ReviewV34Spec

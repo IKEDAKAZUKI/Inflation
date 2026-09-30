@@ -1,0 +1,9 @@
+[
+  "Mukanov/Bosonic/FiniteEnergyConverse.lean",
+  "Mukanov/Bosonic/UnitaryQuadratureTransport.lean",
+  "Mukanov/Bosonic/AffineCovarianceTransport.lean",
+  "Mukanov/Bosonic/PurificationEnergy.lean",
+  "Mukanov/Bosonic/PurificationCovariance.lean",
+  "Mukanov/Bosonic/SameSourceOutputMoments.lean",
+  "Mukanov/Paper/ReviewV34Spec.lean"
+]

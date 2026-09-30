@@ -1,0 +1,194 @@
+[
+  {
+    "name": "test_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 2.843,
+    "executed_tests": 24,
+    "log": "suite_test_audit_guards.log",
+    "sha256": "5a4dd181441ddc525145fd335a9925e639d8dd0d21584a77f40e473f644f46da"
+  },
+  {
+    "name": "test_boundary_certificate_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.768,
+    "executed_tests": 5,
+    "log": "suite_test_boundary_certificate_guards.log",
+    "sha256": "9f169aa04896ef0203477ff61d8d57406ec0dab00b71ec15cf38cdae22509147"
+  },
+  {
+    "name": "test_claim_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 2.27,
+    "executed_tests": 243,
+    "log": "suite_test_claim_guards.log",
+    "sha256": "27352b693498b90c1a64666f14f66b408f7b6872a1514d8d97201ad30eafb3f0"
+  },
+  {
+    "name": "test_hankel_certificate_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.816,
+    "executed_tests": 6,
+    "log": "suite_test_hankel_certificate_guards.log",
+    "sha256": "056be428f93d5c221fb5111f4d266e542ea3d7ce13f6fa95f050091739b87b53"
+  },
+  {
+    "name": "test_source_version_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 2.73,
+    "executed_tests": 3,
+    "log": "suite_test_source_version_guards.log",
+    "sha256": "ef6cbc15d29577e41380acc5b9e1781182764b125b8788b88d119668a10e1335"
+  },
+  {
+    "name": "test_v21_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.669,
+    "executed_tests": 7,
+    "log": "suite_test_v21_contract_guards.log",
+    "sha256": "670a39115e7523a8984e4842e16547cb2094b03fad392b037b4b9dc8b2656e62"
+  },
+  {
+    "name": "test_v22_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.67,
+    "executed_tests": 9,
+    "log": "suite_test_v22_contract_guards.log",
+    "sha256": "5684d13977a1f6829bcd5f644c72b35ab6f8d42951d571a5f230c4cc35a359f3"
+  },
+  {
+    "name": "test_v23_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.768,
+    "executed_tests": 16,
+    "log": "suite_test_v23_contract_guards.log",
+    "sha256": "b0a08a295b0eb95350538bdd949c7b42d30e4d0416988b205e6ac6c20a4a26b5"
+  },
+  {
+    "name": "test_v24_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.927,
+    "executed_tests": 23,
+    "log": "suite_test_v24_contract_guards.log",
+    "sha256": "3335639d314a02fc670be88f97016008ae42918b202cea06b543a34f5e2c1c0d"
+  },
+  {
+    "name": "test_v25_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.869,
+    "executed_tests": 25,
+    "log": "suite_test_v25_contract_guards.log",
+    "sha256": "b2d9c675888b700a5cef2c2d47d8ec6048f6bf25f575af37838e68c35a307b02"
+  },
+  {
+    "name": "test_v26_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.82,
+    "executed_tests": 20,
+    "log": "suite_test_v26_contract_guards.log",
+    "sha256": "6c23fbb5662dbdc5c2e2d849e3bad26f758f6678e9d1d9cb5cfee9bd61a2e42c"
+  },
+  {
+    "name": "test_v27_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.821,
+    "executed_tests": 29,
+    "log": "suite_test_v27_contract_guards.log",
+    "sha256": "aa501e5252806efb4adda7357a85c582070bd91fa83f2bdd4950aac7b9a1e10f"
+  },
+  {
+    "name": "test_v28_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 1.29,
+    "executed_tests": 46,
+    "log": "suite_test_v28_contract_guards.log",
+    "sha256": "0a41b20747b783bc3de8d848805076f56b77e59b073dcc6d6888d1156e7a6184"
+  },
+  {
+    "name": "test_v29_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 1.117,
+    "executed_tests": 49,
+    "log": "suite_test_v29_contract_guards.log",
+    "sha256": "05f1cbca6802bd9468561b8b2711deea9ac39ed0960999f14448583128696080"
+  },
+  {
+    "name": "test_v30_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.769,
+    "executed_tests": 0,
+    "log": "suite_test_v30_audit_guards.log",
+    "sha256": "ff748e0138a55ccb6730c5d8b979c770947ae1cb24978454062934d82063af84"
+  },
+  {
+    "name": "test_v30_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 1.574,
+    "executed_tests": 0,
+    "log": "suite_test_v30_contract_guards.log",
+    "sha256": "a576ee7197f6dfebd20800a7311b120d6a580e62fee386be710b1240284addc7"
+  },
+  {
+    "name": "test_v31_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.97,
+    "executed_tests": 0,
+    "log": "suite_test_v31_audit_guards.log",
+    "sha256": "c3b08cc1b1ad3197888380d96a2e98e25873dd186393f0cb86b4ebfab69babd2"
+  },
+  {
+    "name": "test_v31_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 3.778,
+    "executed_tests": 0,
+    "log": "suite_test_v31_contract_guards.log",
+    "sha256": "9fe5fc689461d9c30b1612c0c0e267f2f7898c84f9d5891e8fbc161adc1132df"
+  },
+  {
+    "name": "test_v32_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.718,
+    "executed_tests": 60,
+    "log": "suite_test_v32_audit_guards.log",
+    "sha256": "bb9330e98169203c0c9d9d28e1bd8fc8ec0811212aa5204cae511842365476f1"
+  },
+  {
+    "name": "test_v32_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 4.68,
+    "executed_tests": 34,
+    "log": "suite_test_v32_contract_guards.log",
+    "sha256": "c9fa878f05ca9bff113725f6e6edc6c99360c59a12cec7c71b298836d3b578d1"
+  },
+  {
+    "name": "test_v33_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.771,
+    "executed_tests": 64,
+    "log": "suite_test_v33_audit_guards.log",
+    "sha256": "d6fc89d2b5b61c0cd407e5faf873b14478c4d835ade6f5b333de825bd140125f"
+  },
+  {
+    "name": "test_v33_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 6.384,
+    "executed_tests": 34,
+    "log": "suite_test_v33_contract_guards.log",
+    "sha256": "a9a77c0bdf2a2c2b326fd5efde06e77e7d0bdc6ba48a157e55d7041fe6f7892e"
+  },
+  {
+    "name": "test_v34_audit_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 0.669,
+    "executed_tests": 75,
+    "log": "suite_test_v34_audit_guards.log",
+    "sha256": "c8f019e3a23287613a303ca77f589bacc0522bdf7d93835fbd80353fc25b93f6"
+  },
+  {
+    "name": "test_v34_contract_guards",
+    "exit_code": 0,
+    "elapsed_seconds": 8.301,
+    "executed_tests": 37,
+    "log": "suite_test_v34_contract_guards.log",
+    "sha256": "903a15482b4d00e5c5fc99ef6f6bc5a5deab83ad0efa355935a7e93782420c1a"
+  }
+]
