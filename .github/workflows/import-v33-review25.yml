@@ -1,0 +1,46 @@
+name: One-shot exact v33 import
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  contents: write
+concurrency:
+  group: exact-v33-import-review25
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'maintenance/import-v33-review25' && github.event.pull_request.base.ref == 'formalize/unified-manuscript'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6526db61545b55b0cbff8261787e320f4790dfc5
+          fetch-depth: 0
+      - name: Verify the exact bundle and advance the unchanged formalization branch
+        env:
+          BUNDLE_URL: 'https://sdmntprcentralus.oaiusercontent.com/files/00000000-5500-81f5-96c8-e7917b9dfdb9/raw?se=2026-09-30T04%3A09%3A20Z&sp=r&sv=2026-02-06&sr=b&scid=a190648f-1ab3-5c61-b399-f60c2c75e6e8&skoid=a1be202a-6464-476c-a496-723317c4a4db&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-09-30T03%3A02%3A49Z&ske=2026-10-01T03%3A02%3A49Z&sks=b&skv=2026-02-06&sig=DHU%2BkAmQWuCrbgzQS5kl3k97NfBBocxlqH/0tmmbTPU%3D'
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$BUNDLE_URL"
+          base=6526db61545b55b0cbff8261787e320f4790dfc5
+          candidate=2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          branch=refs/heads/formalize/unified-manuscript
+          test "$(git rev-parse HEAD)" = "$base"
+          test "$(git ls-remote origin "$branch" | cut -f1)" = "$base"
+          curl --fail --silent --show-error --location --max-time 60 "$BUNDLE_URL" -o "$RUNNER_TEMP/v33.bundle"
+          test "$(stat -c%s "$RUNNER_TEMP/v33.bundle")" = 72089
+          echo 'd20e58ad89086438203e48bad692d9e11ccadc7c8e11a21d28ec9a8b25672911  '"$RUNNER_TEMP/v33.bundle" | sha256sum --check
+          git bundle verify "$RUNNER_TEMP/v33.bundle"
+          git fetch "$RUNNER_TEMP/v33.bundle" refs/heads/work/v33
+          test "$(git rev-parse FETCH_HEAD)" = "$candidate"
+          test "$(git rev-parse "$candidate^1")" = "$base"
+          test "$(git rev-parse "$candidate^{tree}")" = b2f7543c98b899787c5184c560056dd3f012e160
+          git merge-base --is-ancestor "$base" "$candidate"
+          test "$(git ls-remote origin "$branch" | cut -f1)" = "$base"
+          git push origin "$candidate:$branch"
+          test "$(git ls-remote origin "$branch" | cut -f1)" = "$candidate"
+          echo 'Exact v33 non-force import succeeded. Full mathematical integration is a separate required run.'
