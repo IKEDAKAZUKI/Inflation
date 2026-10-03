@@ -1,0 +1,58 @@
+Mukanov/Gaussian/PositiveCanonicalization.lean:62:2: error: linarith failed to find a contradiction
+case e'_5.h1
+Y : Mat2
+hY : Matrix.PosSemidef Y
+hd : 0 < Matrix.det Y
+hy : 0 < √(Matrix.det Y)
+hsym : (CFC.sqrt Y).transpose = CFC.sqrt Y
+hc : √(Matrix.det Y) * ((√√(Matrix.det Y))⁻¹ * (√√(Matrix.det Y))⁻¹) = 1
+a✝ : √(Matrix.det Y) * (√√(Matrix.det Y))⁻¹ < 1
+⊢ False
+failed
+Mukanov/Gaussian/PositiveCanonicalization.lean:58:32: warning: This simp argument is unused:
+  Matrix.transpose_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveNoiseLeft, hsym, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, smul_smul,
+    CFC.sqrt_mul_sqrt_self Y hY.nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/PositiveCanonicalization.lean:58:55: warning: This simp argument is unused:
+  hsym
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveNoiseLeft, Matrix.transpose_smul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
+    smul_smul, CFC.sqrt_mul_sqrt_self Y hY.nonneg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/PositiveCanonicalization.lean:60:4: warning: This simp argument is unused:
+  CFC.sqrt_mul_sqrt_self Y hY.nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveNoiseLeft, Matrix.transpose_smul, hsym, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
+    smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/PositiveCanonicalization.lean:82:39: error: unsolved goals
+X Y : Mat2
+hY : Matrix.PosSemidef Y
+hd : 0 < Matrix.det Y
+ht : 0 < Matrix.det X
+hs : √(Matrix.det X) ≠ 0
+hi : IsUnit (Matrix.det (positiveNoiseLeft Y))
+⊢ ((√(Matrix.det X))⁻¹ * √(Matrix.det X)) • X = X
+Mukanov/Gaussian/PositiveCanonicalization.lean:88:31: warning: This simp argument is unused:
+  mul_inv_cancel₀ hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveResponseRight, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, smul_smul, one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/PositiveCanonicalization.lean:88:51: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positiveResponseRight, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, smul_smul,
+    mul_inv_cancel₀ hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

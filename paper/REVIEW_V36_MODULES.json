@@ -1,0 +1,21 @@
+[
+  "Mukanov/Bosonic/ColumnPurification.lean",
+  "Mukanov/Bosonic/PreparedKrausPurification.lean",
+  "Mukanov/Bosonic/OneModeMomentDomain.lean",
+  "Mukanov/Bosonic/PreparedFamilyGram.lean",
+  "Mukanov/Bosonic/SpectatorQuadratures.lean",
+  "Mukanov/Bosonic/PreparedOutputFactors.lean",
+  "Mukanov/Bosonic/PreparedOutputCovariance.lean",
+  "Mukanov/Bosonic/SqueezingGraph.lean",
+  "Mukanov/Bosonic/VacuumMomentDomain.lean",
+  "Mukanov/Bosonic/SpectralMomentEnergy.lean",
+  "Mukanov/Bosonic/AmplifierOutput.lean",
+  "Mukanov/Bosonic/RetainedEnvironmentMoments.lean",
+  "Mukanov/Bosonic/PreparedSourceBridge.lean",
+  "Mukanov/Bosonic/PreparedPurificationNormalization.lean",
+  "Mukanov/Bosonic/LossAmplifierParameters.lean",
+  "Mukanov/Bosonic/LossAmplifierChannel.lean",
+  "Mukanov/Gaussian/PositiveCanonicalization.lean",
+  "Mukanov/Bosonic/QSICanonicalCore.lean",
+  "Mukanov/Paper/ReviewV36Spec.lean"
+]

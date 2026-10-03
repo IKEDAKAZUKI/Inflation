@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-03T05:01:01.261879+00:00",
+  "finished_at_utc": "2026-10-03T05:01:06.436101+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v36-_xk7h0q7/source/.lake/build/lib/lean/Mukanov/Bosonic/.SqueezingGraph-rx9vikxf.olean",
+    "Mukanov/Bosonic/SqueezingGraph.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v36-_xk7h0q7/source",
+  "source": "/private/tmp/inflation-v36-_xk7h0q7/source/Mukanov/Bosonic/SqueezingGraph.lean",
+  "source_sha256_before": "c9ce5976e67eff6de4d5dce7f4c5f8b441a0a29ad523a2efc3fae643be248b6c",
+  "source_sha256_after": "c9ce5976e67eff6de4d5dce7f4c5f8b441a0a29ad523a2efc3fae643be248b6c",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 5.174,
+  "log": "/private/tmp/inflation-v36-_xk7h0q7/source/verification/review-v36-local/SqueezingGraph.lean.log",
+  "log_sha256": "df973c73c11c50234521f59880c637dd5dc0c1e2b70b3048b66ad95bf7b4abd3",
+  "output": "/private/tmp/inflation-v36-_xk7h0q7/source/.lake/build/lib/lean/Mukanov/Bosonic/SqueezingGraph.olean",
+  "previous_output_sha256": "cba967c07ab9f3ae5f74948a1708d036bef490996342de29cdcaf43eeb6705fa",
+  "output_sha256_after": "6698577937a01b544fd7e0a92b5639c06da079ed2cb3695a9bcbd7ef25dcb9c1",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

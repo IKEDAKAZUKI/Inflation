@@ -1,4 +1,16 @@
-# Review v35 candidate and verification scope
+# Review v36 — same-output moments and constructive QSI canonical core
+
+The original retained-environment source output now has an explicit Hilbert--Schmidt purification, derived finite energy, and all sixteen entries of the original covariance formula, given its actual unitary and bounded Weyl law. The original vacuum amplifier has parameter-only output moments, exact spectral energy, actual NPT and positive logarithmic PT norm, including zero squeezing.
+
+The canonical loss-amplifier channel is constructed from the existing actual channels. Its unrestricted Weyl law, uniqueness, all-reference composition and identity endpoint are proved. The original QSI microscopic CP input supplies its finite-time canonical core. At positive time, the original noise is positive definite and the constructed symplectic matrices L,R reconstruct the original X,Y exactly. The actual Gaussian conjugating Hilbert unitaries and original anisotropic QSI semigroup remain separate obligations; matrix identities alone do not construct them.
+
+There are 19 new modules, 199 additive audit targets and 12 independently stated propositions. The complete eight-generation audit requires all 2,680 targets. These counts include definitions and helper lemmas and are not paper-completion percentages. The earlier 2,481 targets, 28 guard suites, manuscript, workflow and dependency pins are preserved.
+
+The recovered failed receipt `verification/review-v36-local/RESULT.json` remains unchanged. The joined audit-file Path error is repaired and covered by an executed 29-case regression suite. The new final verification is recorded separately in `verification/review-v36-verified-local/RESULT.json`; read its `passed`, source-inventory, build and audit fields. Publication and exact-head hosted CI are recorded separately in PR #3.
+
+See `paper/REVIEW_V36_RESPONSE.md`, `paper/REVIEW_V36_ACCEPTANCE.json` and `paper/NEXT_AFTER_V36.md` for the exact theorem scope, reproducible verification and remaining original-paper obligations. **Full-paper formalization remains incomplete.**
+
+## Historical v35 snapshot
 
 This candidate closes the given-unitary Weyl-to-original-common-quadrature-
 graph bridge and applies v34 mixed-state moment transport to the same joint

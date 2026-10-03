@@ -1,0 +1,22 @@
+Mukanov/Bosonic/SqueezingGraph.lean:24:6: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, squeezingSymplectic, squeezingAmplitude, weylAmplitude,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingGraph.lean:39:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at hleft hright
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SqueezingGraph.lean:39:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at hleft hright
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

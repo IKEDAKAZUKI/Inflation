@@ -1,0 +1,20 @@
+Mukanov/Bosonic/LossAmplifierChannel.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (squeezingScale (gainSqueezingParameter G) * gainSqueezingParameter G) ^ 2
+in the target expression
+  -(squeezingScale lam ^ 2 * lam ^ 2) * ‖xi‖ ^ 2 / 4 + -(1 - eta) * (squeezingScale lam * ‖xi‖) ^ 2 / 4 =
+    -y * ‖xi‖ ^ 2 / 2
+
+tau y : ℝ
+ht : 0 ≤ tau
+hcp : |1 - tau| / 2 ≤ y
+T : FockTraceClass ℕ
+xi : WeylSpace
+G : ℝ := canonicalAmplifierGain tau y
+eta : ℝ := canonicalLossTransmission tau y
+lam : ℝ := gainSqueezingParameter G
+hG : 1 ≤ G
+he : 0 ≤ canonicalLossTransmission tau y ∧ canonicalLossTransmission tau y ≤ 1
+hl : 0 ≤ gainSqueezingParameter G ∧ gainSqueezingParameter G < 1
+hc : 0 ≤ squeezingScale lam
+⊢ -(squeezingScale lam ^ 2 * lam ^ 2) * ‖xi‖ ^ 2 / 4 + -(1 - eta) * (squeezingScale lam * ‖xi‖) ^ 2 / 4 =
+    -y * ‖xi‖ ^ 2 / 2

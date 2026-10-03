@@ -1,0 +1,86 @@
+{
+  "version": "v36",
+  "external_review": "v27",
+  "base_commit": "55aac56d5319760f1c5a3b2d2975b8221132404e",
+  "full_paper_complete": false,
+  "scope": "same_reduced_output_moments_and_actual_amplifier",
+  "completed": {
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "maximal_quadrature_generator_domain_identification": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false
+  },
+  "proved_bridges": {
+    "actual_all_reference_kraus_purification": true,
+    "exact_column_normalization": true,
+    "original_one_mode_square_root_moment_domain": true,
+    "spectator_graph_transport": true,
+    "actual_reduced_source_energy_before_covariance": true,
+    "full_sixteen_entry_reduced_covariance": true,
+    "same_retained_marginal_finite_energy": true,
+    "original_tmsvOutputCovariance_identification_for_given_dilation": true,
+    "constructed_amplifier_output_covariance": true,
+    "constructed_amplifier_exact_spectral_energy": true,
+    "constructed_amplifier_actual_NPT_and_positive_log_PT": true,
+    "zero_squeezing_endpoint": true,
+    "derived_loss_amplifier_parameter_range": true,
+    "actual_canonical_loss_amplifier_all_input_weyl": true,
+    "actual_canonical_channel_reference_composition": true,
+    "actual_qsi_canonical_core_from_original_cp": true,
+    "qsi_canonical_zero_time_identity": true,
+    "original_qsi_noise_positive_definite_at_positive_time": true,
+    "original_qsi_constructed_symplectic_canonical_matrices": true
+  },
+  "remaining_inputs": {
+    "general_dilation": [
+      "actual_joint_unitary",
+      "all_direction_bounded_Weyl_law",
+      "finite_energy_actual_environment"
+    ],
+    "retained_dilation": [
+      "actual_joint_unitary",
+      "all_direction_bounded_Weyl_law",
+      "finite_energy_actual_reference_density"
+    ],
+    "amplifier": [
+      "0 <= lambda < 1",
+      "n > 0"
+    ],
+    "original_model": [
+      "construct_general_MS_QSI_implementers",
+      "construct_original_reference_evolution_on_same_preparation_surfaces",
+      "normalized_measure_prepare_and_general_EB_clock_theorems",
+      "original_validated_ODE_and_figure_obligations"
+    ]
+  },
+  "original_labels": {
+    "eq:ms_covariance_decomposition": "The same given-unitary prepared dilation and source output are constructed. Its moment domain and original block covariance are conclusions.",
+    "eq:replacement_channel": "The actual retained marginal is preserved. Its finite moment domain follows from the reference density. Original MS implementing dynamics remain open.",
+    "eq:finite_energy_eb_equivalence": "Actual amplifier NPT and non-EB are proved. General Gaussian EB sufficiency remains open."
+  },
+  "audited_declarations": 199,
+  "independent_propositions": 12,
+  "new_modules": 19,
+  "qsi_canonicalization_scope": {
+    "actual_isotropic_core_constructed": true,
+    "original_matrix_X_Y_reconstruction_proved": true,
+    "actual_gaussian_conjugating_Hilbert_unitaries_constructed": false,
+    "original_anisotropic_QSI_channel_constructed": false,
+    "original_anisotropic_QSI_semigroup_proved": false,
+    "warning": "Scalar canonical-core composition does not identify the original anisotropic QSI semigroup."
+  },
+  "verification_evidence": {
+    "failed_recovered_receipt": "verification/review-v36-local/RESULT.json",
+    "failed_recovered_receipt_sha256": "5da83d207727e4ddc2900ce41da6dfb9881552357a4595d44864f3f1fd317d99",
+    "final_receipt_path": "verification/review-v36-verified-local/RESULT.json",
+    "final_receipt_is_separate_from_failed_recovered_receipt": true,
+    "scanner_regression_suite": "scripts/test_proof_escape_scan_guards.py"
+  }
+}

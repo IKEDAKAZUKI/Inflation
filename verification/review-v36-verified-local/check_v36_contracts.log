@@ -1,0 +1,15 @@
+{
+  "legacy_targets": 1971,
+  "v30_targets": 106,
+  "v31_targets": 103,
+  "v32_targets": 102,
+  "v33_targets": 103,
+  "v34_targets": 55,
+  "v35_targets": 41,
+  "v36_targets": 199,
+  "total_targets": 2680,
+  "protected_v35_inputs": 493,
+  "independent_propositions": 12,
+  "full_paper_complete": false,
+  "scope": "same_reduced_output_moments_and_actual_amplifier"
+}
