@@ -1,0 +1,14 @@
+{
+  "legacy_targets": 1971,
+  "v30_targets": 106,
+  "v31_targets": 103,
+  "v32_targets": 102,
+  "v33_targets": 103,
+  "v34_targets": 55,
+  "v35_targets": 41,
+  "total_targets": 2481,
+  "protected_v34_inputs": 471,
+  "independent_propositions": 4,
+  "full_paper_complete": false,
+  "scope": "weyl_common_domain_graph_transport"
+}

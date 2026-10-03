@@ -1,0 +1,8 @@
+[
+  "Mukanov/Bosonic/CommonQuadraturePairing.lean",
+  "Mukanov/Bosonic/JointWeylFlow.lean",
+  "Mukanov/Bosonic/WeylCommonDomain.lean",
+  "Mukanov/Bosonic/WeylGraphRecovery.lean",
+  "Mukanov/Bosonic/WeylAffineTransport.lean",
+  "Mukanov/Paper/ReviewV35Spec.lean"
+]

@@ -1,0 +1,1 @@
+Development compiler logs and exit-code receipts are retained, including unsuccessful attempts. The baseline build was v34. The final v35 receipt is in ../review-v35-local/RESULT.json. Final verification is separate from setup and development. General original-paper completion remains false.

@@ -1,3 +1,23 @@
+# Review v35 candidate and verification scope
+
+This candidate closes the given-unitary Weyl-to-original-common-quadrature-
+graph bridge and applies v34 mixed-state moment transport to the same joint
+output. Four independent specifications and 41 additive targets are required.
+The complete audit now requires all 2481 targets in seven generations.
+General MS/QSI implementing dynamics, retained-environment output covariance,
+measure-and-prepare, general EB/exact-zero/clock equivalence, and the remaining
+original-paper analytical and numerical obligations are unfinished.
+
+The runner/counting repairs and the historical 809-to-939 guard accounting
+supplement are described in `paper/REVIEW_V35_RESPONSE.md`. Immutable earlier
+receipts retain their original time-of-verification fields. Final local
+results are stored in `verification/review-v35-local/RESULT.json`. Subsequent
+publication and exact-head hosted CI status are recorded in PR #3.
+
+## Historical status entries
+
+The following entries describe the earlier versions at their own recorded times.
+
 ## Review v34 local candidate
 
 The actual factor/affine-graph moment bridge is implemented in `Mukanov/Paper/ReviewV34Spec.lean`. See `paper/REVIEW_V34_RESPONSE.md` and `paper/REVIEW_V34_ACCEPTANCE.json` for exact hypotheses and remaining scope. General Gaussian/MS/QSI output covariance and full-paper completion remain open. All old targets are preserved and the combined audit now requires 2440 targets. The delivery receipt distinguishes fresh local checks from full build and hosted CI. A new local candidate is not a statement that it has been pushed.
