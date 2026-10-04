@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:08:21.485797+00:00",
+  "finished_at_utc": "2026-10-04T08:10:40.011585+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.JointImplementation-5zhphljy.olean",
+    "Mukanov/Bosonic/JointImplementation.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/JointImplementation.lean",
+  "source_sha256_before": "de16654bb5633dda624ed718f57530e876de7ebcd5610de996e1fa762fa343b6",
+  "source_sha256_after": "de16654bb5633dda624ed718f57530e876de7ebcd5610de996e1fa762fa343b6",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 138.488,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/JointImplementation-04.log",
+  "log_sha256": "91472c43e96ce48c9a1ab5e5395661631655c35ea1f0d741c54688c670808420",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/JointImplementation.olean",
+  "previous_output_sha256": "8058e3f19d76ab0f1c7c0a7db40a93b61be9a9c5beb0079a7cad3fdc1a1ea381",
+  "output_sha256_after": "33ccef7d89ddd6d3d921fa3f0a89e04e4558f02925267a6336d292fb5b617841",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

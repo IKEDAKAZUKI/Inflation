@@ -1,0 +1,51 @@
+Mukanov/Bosonic/MixedPreparedFactor.lean:23:2: error: Type mismatch: After simplification, term
+  Summable.hasSum hs
+ has type
+  @HasSum ℝ (α × ε) Real.instAddCommMonoid PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun p => ‖(fockSlice p.2) (preparedJointVector U x (Q (ket p.1)))‖ ^ 2) (‖x‖ ^ 2 * ∑' (b : α), ‖Q (ket b)‖ ^ 2)
+    (SummationFilter.unconditional (α × ε))
+but is expected to have type
+  @HasSum ℝ (α × ε) Real.instAddCommMonoid PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun p => ‖(fockSlice p.2) (preparedJointVector U x (Q (ket p.1)))‖ ^ 2) (‖x‖ ^ 2 * fockHSSquare Q)
+    (SummationFilter.unconditional (α × ε))
+Mukanov/Bosonic/MixedPreparedFactor.lean:79:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  HasSum
+    (fun i =>
+      ⟪(fockSlice i.2) (preparedJointVector U (A (ket j)) (Q (ket i.1))),
+        (fockSlice i.2) (preparedJointVector U (B (ket j)) (P (ket i.1)))⟫_ℂ)
+    (∑' (i : α × ε),
+      ⟪(fockSlice i.2) (preparedJointVector U (A (ket j)) (Q (ket i.1))),
+        (fockSlice i.2) (preparedJointVector U (B (ket j)) (P (ket i.1)))⟫_ℂ)
+but is expected to have type
+  HasSum
+    (fun p =>
+      ⟪(fockSlice p.2) (preparedJointVector U (A (ket j)) (Q (ket p.1))),
+        (fockSlice p.2) (preparedJointVector U (B (ket j)) (P (ket p.1)))⟫_ℂ)
+    (fockHSInner (preparedFamilyFactor U (A (ket j)) Q hQ) (preparedFamilyFactor U (B (ket j)) P hP))
+Mukanov/Bosonic/MixedPreparedFactor.lean:107:2: error: Type mismatch: After simplification, term
+  Summable.hasSum hs
+ has type
+  HasSum
+    (fun p =>
+      rankOneOp
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1))))
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1)))))
+    (∑' (p : (ι × κ) × ε × ε),
+      rankOneOp
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1))))
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1)))))
+but is expected to have type
+  HasSum
+    (fun p =>
+      rankOneOp
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1))))
+        ((fockSlice p.2.2)
+          (preparedJointVector U ((CFC.sqrt rho.operator) (ket p.1)) ((CFC.sqrt sigma.operator) (ket p.2.1)))))
+    (((preparedDilation U ⟨sigma.operator, ⋯⟩ ⋯).tensor κ) ⟨rho.operator, ⋯⟩)

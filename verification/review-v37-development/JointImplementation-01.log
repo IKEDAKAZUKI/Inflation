@@ -1,0 +1,232 @@
+Mukanov/Bosonic/JointImplementation.lean:12:74: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:15:81: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:15:96: error: unsolved goals
+a : JointQuadratureDirection
+j : Fin 2 × Fin 2
+⊢ ∑ x, a x * sorry () x j = a j
+Mukanov/Bosonic/JointImplementation.lean:17:27: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylPullback]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:19:32: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:19:32: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:22:32: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jointWeylPullback, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:22:66: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jointWeylPullback, Matrix.mul_apply, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:32:11: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:32:11: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:33:41: error: unsolved goals
+case S
+U V : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+S : sorry
+T : sorry
+hU : ImplementsJoint U S
+hV : ImplementsJoint V T
+a : JointQuadratureDirection
+x : ↥(FockSpace (ℕ × ℕ))
+⊢ sorry
+
+case T
+U V : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+S : sorry
+T : sorry
+hU : ImplementsJoint U S
+hV : ImplementsJoint V T
+a : JointQuadratureDirection
+x : ↥(FockSpace (ℕ × ℕ))
+⊢ sorry
+Mukanov/Bosonic/JointImplementation.lean:40:11: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:40:11: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:49:74: error: unsolved goals
+a : JointQuadratureDirection
+x : ↥(FockSpace (ℕ × ℕ))
+⊢ (jointWeyl a) x = (jointWeyl (jointWeylPullback (sorry ()) a)) x
+Mukanov/Bosonic/JointImplementation.lean:51:8: warning: This simp argument is unused:
+  joint_pullback_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:53:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Mukanov/Bosonic/JointImplementation.lean:69:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Mukanov/Bosonic/JointImplementation.lean:79:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:79:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:85:28: error(lean.unknownIdentifier): Unknown identifier `Mat4`
+
+Note: It is not possible to treat `Mat4` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«0».«0».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (0, 0) (0, 0) * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«0».«0».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«0».«1».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(sorry () (0, 0) (1, 0) * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«0».«1».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«1».«0».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«1».«0».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (0, 1) (0, 1) * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«1».«1».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «0».«1».«1».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(sorry () (0, 1) (1, 1) * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«0».«0».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (1, 0) (0, 0) * s < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«0».«0».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«0».«1».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (1, 0) (1, 0) * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«0».«1».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«1».«0».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«1».«0».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (1, 1) (0, 1) * s < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«1».«1».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:91: error: linarith failed to find a contradiction
+case «1».«1».«1».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : sorry () (1, 1) (1, 1) * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:88:10: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [passiveMixMatrix, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:88:46: warning: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, passiveMixMatrix, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:88:69: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, passiveMixMatrix, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

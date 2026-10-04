@@ -1,0 +1,50 @@
+Mukanov/Bosonic/ChannelMomentLaw.lean:41:16: error: Tactic `rfl` failed: The left-hand side
+  0
+is not definitionally equal to the right-hand side
+  0 + 0
+
+case neg
+Y Z : OnePhaseMatrix
+i j : Fin 2 × Fin 2
+h✝ : ¬(i.1 = 0 ∧ j.1 = 0)
+⊢ 0 = 0 + 0
+Try this:
+  [apply] abel_nf
+Mukanov/Bosonic/ChannelMomentLaw.lean:59:67: error: unsolved goals
+XD YD XC YC : OnePhaseMatrix
+V : JointPhaseMatrix
+⊢ firstModeMatrix XD *
+        (firstModeMatrix XC * (V * (Matrix.transpose (firstModeMatrix XC) * Matrix.transpose (firstModeMatrix XD)))) +
+      (firstModeMatrix XD * (firstModeNoise YC * Matrix.transpose (firstModeMatrix XD)) + firstModeNoise YD) =
+    firstModeMatrix XD *
+        (firstModeMatrix XC * (V * (Matrix.transpose (firstModeMatrix XC) * Matrix.transpose (firstModeMatrix XD)))) +
+      (firstModeNoise YD + firstModeNoise (XD * (YC * Matrix.transpose XD)))
+Mukanov/Bosonic/ChannelMomentLaw.lean:61:4: warning: This simp argument is unused:
+  first_mode_noise_congruence
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [channelMomentCovariance, first_mode_matrix_mul, first_mode_noise_add, Matrix.mul_add,
+    Matrix.add_mul, Matrix.transpose_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ChannelMomentLaw.lean:78:13: error(lean.unknownIdentifier): Unknown identifier `mixed_fock_moments_unique`
+Mukanov/Bosonic/ChannelMomentLaw.lean:74:68: error: unsolved goals
+C D : FockChannel ℕ ℕ
+XC YC XD YD : OnePhaseMatrix
+hC : HasJointMomentLaw C XC YC
+hD : HasJointMomentLaw D XD YD
+rho : FockDensity (ℕ × ℕ)
+he : HasFiniteFockEnergy rho.operator
+heC : HasFiniteFockEnergy (channelOutputDensity C rho).operator
+hVC :
+  HasFockCovariance (channelOutputDensity C rho).operator (channelMomentMean XC (densityQuadratureMean rho he))
+    (channelMomentCovariance XC YC (finiteEnergyCovariance rho he))
+heD : HasFiniteFockEnergy (channelOutputDensity D (channelOutputDensity C rho)).operator
+hVD :
+  HasFockCovariance (channelOutputDensity D (channelOutputDensity C rho)).operator
+    (channelMomentMean XD (densityQuadratureMean (channelOutputDensity C rho) heC))
+    (channelMomentCovariance XD YD (finiteEnergyCovariance (channelOutputDensity C rho) heC))
+⊢ HasFiniteFockEnergy (channelOutputDensity (D.comp C) rho).operator ∧
+    HasFockCovariance (channelOutputDensity (D.comp C) rho).operator
+      (channelMomentMean (XD * XC) (densityQuadratureMean rho he))
+      (channelMomentCovariance (XD * XC) (YD + XD * YC * Matrix.transpose XD) (finiteEnergyCovariance rho he))

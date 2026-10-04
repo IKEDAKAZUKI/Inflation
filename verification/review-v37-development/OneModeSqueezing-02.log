@@ -1,0 +1,27 @@
+Mukanov/Bosonic/OneModeSqueezing.lean:70:22: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylAmplitude, oneWeylPullback, diagonalOneMatrix, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/OneModeSqueezing.lean:95:41: error: unsolved goals
+case e'_3
+c s : ℝ
+hc : 1 ≤ c
+hs : 0 ≤ s
+h : c ^ 2 - s ^ 2 = 1
+a : ℂ
+x : ↥(FockSpace ℕ)
+hu :
+  (displacement a) ((positiveDiagonalUnitary (c + s) ⋯) x) =
+    (positiveDiagonalUnitary (c + s) ⋯)
+      ((displacement ((fun a => ↑((c + s + (c - s)) / 2) * a + ↑((c - s - (c + s)) / 2) * star a) a)) x)
+⊢ (hyperbolicOneUnitary c s hc hs) ((displacement (↑c * a - ↑s * star a)) x) =
+    (positiveDiagonalUnitary (c + s) ⋯) ((displacement (↑c * a - ↑s * star a)) x)

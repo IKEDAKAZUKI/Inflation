@@ -1,0 +1,14 @@
+Mukanov/Bosonic/NoisyChannelMoments.lean:28:82: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/NoisyChannelMoments.lean:28:82: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Mukanov/Bosonic/NoisyChannelMoments.lean:32:23: error(lean.unknownIdentifier): Unknown identifier `pureLossFockChannel`
+
+Note: It is not possible to treat `pureLossFockChannel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/NoisyChannelMoments.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

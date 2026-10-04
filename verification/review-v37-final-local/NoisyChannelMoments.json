@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:56:19.263054+00:00",
+  "finished_at_utc": "2026-10-04T14:57:11.183280+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.NoisyChannelMoments-d7f2tvgh.olean",
+    "Mukanov/Bosonic/NoisyChannelMoments.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/NoisyChannelMoments.lean",
+  "source_sha256_before": "9384154077cf8b66f1a7115b26a9f2012c0a0574b6bdd9f66774bb0ae042ab9c",
+  "source_sha256_after": "9384154077cf8b66f1a7115b26a9f2012c0a0574b6bdd9f66774bb0ae042ab9c",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 51.919,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/NoisyChannelMoments.lean.log",
+  "log_sha256": "fdf6f3f8127b1b14752f606b9d18ba7c1527602e70c3abdec6498d2e7bc0db25",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/NoisyChannelMoments.olean",
+  "previous_output_sha256": "9cb6ebbe46324766a3b37159cf12a5f112c24d1d9e3d2b704cd0b09601413bbc",
+  "output_sha256_after": "9cb6ebbe46324766a3b37159cf12a5f112c24d1d9e3d2b704cd0b09601413bbc",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

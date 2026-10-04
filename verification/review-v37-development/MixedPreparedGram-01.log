@@ -1,0 +1,35 @@
+Mukanov/Bosonic/MixedPreparedGram.lean:63:51: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mixedMomentBasis, mixed_prepared_factor_gram, density_sqrt_hs_inner, mul_one, one_mul,
+    density_mean_as_complex, density_reverse_mean_as_complex, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, sub_zero, one_mode_reverse_mean_re, mixedBasisRawGram, oneModeMean, oneModeRawGram]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/MixedPreparedGram.lean:64:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/MixedPreparedGram.lean:80:67: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/MixedPreparedGram.lean:80:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/MixedPreparedGram.lean:86:41: error: unsolved goals
+case e_a
+J : Type u_1
+inst✝ : Fintype J
+a b d : J → ℝ
+G : J → J → ℝ
+i : J
+a✝¹ : i ∈ Finset.univ
+j : J
+a✝ : j ∈ Finset.univ
+⊢ a j * d j * b i * d i = d j * d i * a i * b j

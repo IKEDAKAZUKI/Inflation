@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:03:05.767154+00:00",
+  "finished_at_utc": "2026-10-04T08:07:05.988765+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.GaussianWeylAction-o6hmmkdn.olean",
+    "Mukanov/Bosonic/GaussianWeylAction.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/GaussianWeylAction.lean",
+  "source_sha256_before": "85be132de5efa06caf88b809ed76f64cf6828be5a1991efbdcd007e8f2299513",
+  "source_sha256_after": "85be132de5efa06caf88b809ed76f64cf6828be5a1991efbdcd007e8f2299513",
+  "child_exit_code": -9,
+  "exit_code": 124,
+  "timed_out": true,
+  "elapsed_seconds": 240.25,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/GaussianWeylAction-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/GaussianWeylAction.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

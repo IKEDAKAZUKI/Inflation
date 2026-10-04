@@ -1,0 +1,19 @@
+{
+  "new_modules": 33,
+  "independent_propositions": 14,
+  "audit_counts": [
+    1971,
+    106,
+    103,
+    102,
+    103,
+    55,
+    41,
+    199,
+    90
+  ],
+  "total_targets": 2770,
+  "protected_v36_inputs": 526,
+  "full_paper_complete": false,
+  "scope": "qsi_anisotropic_channel_and_same_output_moments"
+}

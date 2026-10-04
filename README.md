@@ -1,3 +1,17 @@
+# Review v37
+
+The original anisotropic QSI map is constructed from actual one-mode Fock unitaries and the existing loss-amplifier channel. Its unrestricted Weyl law, zero-time identity and all-reference semigroup are proved from the original matrix functions. General finite-energy mixed-input moment laws derive the same source output's energy, covariance and actual NPT witness.
+
+The original Hankel benchmark now connects certified slow stochastic accuracy with actual entanglement transmission. Its Hamiltonian input normalization is implemented by a genuine unitary, with excitation n*mu above the original mu/2 ground energy. The fixed input-prepared family is distinguished from the raw QSI semigroup.
+
+The candidate adds 33 Lean modules, 14 independent source propositions and 90 selected named audit targets. The complete nine-generation audit retains all 2,680 old targets and requires 2,770 targets. Counts do not measure paper completion. All original workflows, dependency pins, historical mathematics and 31 old guard suites are preserved.
+
+Actual local verification results belong to `verification/review-v37-final-local/RESULT.json`. Publication and exact-head hosted CI are recorded separately in PR #3. Earlier development errors and timeouts retain their own receipts. See `paper/REVIEW_V37_RESPONSE.md`, `paper/REVIEW_V37_ACCEPTANCE.json` and `paper/NEXT_AFTER_V37.md` for the precise mathematical scope.
+
+Full-paper formalization remains incomplete. General MS implementing/reference dynamics, normalized measure-and-prepare including nonzero rank-one response, general actual Gaussian EB sufficiency and exact clocks, quantitative Williamson, general positive h_S, remaining maximal domains, integer Hankel, finite-turn geometry and original numerical certificates remain separate obligations.
+
+## Historical v36 record
+
 # Review v36 — same-output moments and constructive QSI canonical core
 
 The original retained-environment source output now has an explicit Hilbert--Schmidt purification, derived finite energy, and all sixteen entries of the original covariance formula, given its actual unitary and bounded Weyl law. The original vacuum amplifier has parameter-only output moments, exact spectral energy, actual NPT and positive logarithmic PT norm, including zero squeezing.

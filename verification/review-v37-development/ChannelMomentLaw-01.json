@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:27:58.540306+00:00",
+  "finished_at_utc": "2026-10-04T08:28:03.561346+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.ChannelMomentLaw-yhnsesjq.olean",
+    "Mukanov/Bosonic/ChannelMomentLaw.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/ChannelMomentLaw.lean",
+  "source_sha256_before": "6be4568135e171bc0adb0dd9d9f3366253e4cad0ebf3e86ac9183f237d4292a9",
+  "source_sha256_after": "6be4568135e171bc0adb0dd9d9f3366253e4cad0ebf3e86ac9183f237d4292a9",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 5.021,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/ChannelMomentLaw-01.log",
+  "log_sha256": "7e7f8dd2ad9db077f607bb259b270b411173c3a6e648484e77ade93475f0cc8a",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/ChannelMomentLaw.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

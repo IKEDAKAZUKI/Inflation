@@ -1,0 +1,32 @@
+Mukanov/Bosonic/OneModePhase.lean:67:2: error: linarith failed to find a contradiction
+case h1
+z : ℂ
+hz : ‖z‖ = 1
+hn : 1 ^ 2 = z.re * z.re + z.im * z.im
+a✝ :
+  !![z.re, z.im; -z.im, z.re] 0 0 * !![z.re, z.im; -z.im, z.re] 1 1 -
+      !![z.re, z.im; -z.im, z.re] 0 1 * !![z.re, z.im; -z.im, z.re] 1 0 <
+    1
+⊢ False
+failed
+Mukanov/Bosonic/OneModePhase.lean:65:49: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [onePhaseMatrix, Matrix.det_fin_two, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OneModePhase.lean:66:4: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [onePhaseMatrix, Matrix.det_fin_two, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OneModePhase.lean:66:25: warning: This simp argument is unused:
+  Matrix.cons_val_fin_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [onePhaseMatrix, Matrix.det_fin_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:34:31.501589+00:00",
+  "finished_at_utc": "2026-10-04T14:37:27.921759+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.HankelEnergyDiagnostic-892xk3pb.olean",
+    "Mukanov/Bosonic/HankelEnergyDiagnostic.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/HankelEnergyDiagnostic.lean",
+  "source_sha256_before": "9f2bb0a19cd5eaf7ea47e1e2c2fffa70950e6f3a2843c6e333e3d159bbc08d88",
+  "source_sha256_after": "9f2bb0a19cd5eaf7ea47e1e2c2fffa70950e6f3a2843c6e333e3d159bbc08d88",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 176.413,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-development/HankelEnergyDiagnostic-02.log",
+  "log_sha256": "accfaac0292455d2670710a02e3eb613ebaa4a1e974bba0b4664c655d93bc9e4",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/HankelEnergyDiagnostic.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

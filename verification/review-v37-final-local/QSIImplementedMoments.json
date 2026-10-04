@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:58:34.170518+00:00",
+  "finished_at_utc": "2026-10-04T14:58:41.539519+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.QSIImplementedMoments-q9il3elz.olean",
+    "Mukanov/Bosonic/QSIImplementedMoments.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/QSIImplementedMoments.lean",
+  "source_sha256_before": "6daa2dc3fc08b6a797dd682db1a701c3965171f5d493772cec355f57e8c5b317",
+  "source_sha256_after": "6daa2dc3fc08b6a797dd682db1a701c3965171f5d493772cec355f57e8c5b317",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.367,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/QSIImplementedMoments.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/QSIImplementedMoments.olean",
+  "previous_output_sha256": "539c4c79a22983f70e82d34b60b2d896552eb1a484163d126f79b33c032ffa26",
+  "output_sha256_after": "539c4c79a22983f70e82d34b60b2d896552eb1a484163d126f79b33c032ffa26",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

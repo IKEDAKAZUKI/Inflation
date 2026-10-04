@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:49:29.916112+00:00",
+  "finished_at_utc": "2026-10-04T14:49:34.748771+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.QuarterPhase-fbwe3nc2.olean",
+    "Mukanov/Bosonic/QuarterPhase.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/QuarterPhase.lean",
+  "source_sha256_before": "9c4af623d39d0b0e83cc42c05c51362f2471e012ba70252e9f57aa12e8775aa3",
+  "source_sha256_after": "9c4af623d39d0b0e83cc42c05c51362f2471e012ba70252e9f57aa12e8775aa3",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.832,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/QuarterPhase.lean.log",
+  "log_sha256": "cdfdca1ee7692f90934846ff2e110a9f1756d0010d02a79f50dd641e107485f1",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/QuarterPhase.olean",
+  "previous_output_sha256": "e201937925df599170c35ee67aceb110790d26a47d01e443b6a3ce8959d93012",
+  "output_sha256_after": "e201937925df599170c35ee67aceb110790d26a47d01e443b6a3ce8959d93012",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

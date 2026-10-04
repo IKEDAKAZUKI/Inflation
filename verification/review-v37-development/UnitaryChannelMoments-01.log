@@ -1,0 +1,8 @@
+Mukanov/Bosonic/UnitaryChannelMoments.lean:44:8: error: Type mismatch: After simplification, term
+  hW
+ has type
+  ImplementsJoint (referenceUnitary U ℕ) (firstModeMatrix M)
+but is expected to have type
+  ∀ (a : JointQuadratureDirection) (x : ↥(FockSpace (ℕ × ℕ))),
+    (jointWeyl a) ((referenceUnitary U ℕ) x) =
+      (referenceUnitary U ℕ) ((jointWeyl (jointWeylPullback (firstModeMatrix M) a)) x)

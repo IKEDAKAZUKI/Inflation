@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:29:16.115846+00:00",
+  "finished_at_utc": "2026-10-04T08:29:20.313889+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.ReferenceUnitary-jwsa27wr.olean",
+    "Mukanov/Bosonic/ReferenceUnitary.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/ReferenceUnitary.lean",
+  "source_sha256_before": "8b9a0c91b7643d4b3f91f1eb6166824b592418c5f08ac0867b904ac688d005a0",
+  "source_sha256_after": "8b9a0c91b7643d4b3f91f1eb6166824b592418c5f08ac0867b904ac688d005a0",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.198,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/ReferenceUnitary-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/ReferenceUnitary.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "21445bfe92c38235df4ba1335409d515f49b2b5985370a8a95f31fba9a330f74",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

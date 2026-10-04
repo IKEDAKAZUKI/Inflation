@@ -1,0 +1,4 @@
+Mukanov/Bosonic/OneModePhase.lean:65:2: error: 'change' tactic failed, pattern
+  z.re * z.re - z.im * -z.im = 1
+is not definitionally equal to target
+  Matrix.det (onePhaseMatrix z) = 1

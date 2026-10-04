@@ -1,0 +1,10 @@
+Mukanov/Bosonic/ChannelSourceMoments.lean:62:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasSum ℝ (ℕ × ℕ) Real.instAddCommMonoid PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun p => (↑p.1 + ↑p.2 + 1) * fockDiagonal (channelOutputDensity C (sourceTMSV n hn)).operator p)
+    ((∑ x, tmsvOutputCovariance Phi n x x) / 2) (SummationFilter.unconditional (ℕ × ℕ))
+but is expected to have type
+  @HasSum ℝ (ℕ × ℕ) Real.instAddCommMonoid PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun p => (↑p.1 + ↑p.2 + 1) * fockDiagonal (↑(C.sourceTMSVOutput n hn)) p)
+    ((∑ i, tmsvOutputCovariance Phi n i i) / 2) (SummationFilter.unconditional (ℕ × ℕ))

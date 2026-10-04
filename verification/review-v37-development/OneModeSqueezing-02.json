@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:13:02.978129+00:00",
+  "finished_at_utc": "2026-10-04T08:13:08.494834+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.OneModeSqueezing-kivb2l77.olean",
+    "Mukanov/Bosonic/OneModeSqueezing.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/OneModeSqueezing.lean",
+  "source_sha256_before": "f2898c38da7d2833fd8c9d848a3a478db344fc43eb1e01d4247aeb25e604ecee",
+  "source_sha256_after": "f2898c38da7d2833fd8c9d848a3a478db344fc43eb1e01d4247aeb25e604ecee",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 5.516,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/OneModeSqueezing-02.log",
+  "log_sha256": "b27b506b88e5b16068e3f190924a12bcc65800f745c80fa1932df9186a4e4c2f",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/OneModeSqueezing.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

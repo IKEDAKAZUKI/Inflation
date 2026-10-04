@@ -1,0 +1,38 @@
+Mukanov/Bosonic/BogoliubovImplementer.lean:49:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q * (↑‖u‖ * (p * ?a) - ↑‖v‖ * star (p * ?a))
+in the target expression
+  (displacement a) (((LinearIsometryEquiv.trans Uq H).trans Up) x) =
+    ((LinearIsometryEquiv.trans Uq H).trans Up)
+      ((displacement ((fun a => q * (↑‖u‖ * (p * a) - ↑‖v‖ * star (p * a))) a)) x)
+
+case neg
+u v : ℂ
+h : ‖u‖ ^ 2 - ‖v‖ ^ 2 = 1
+hv : ¬v = 0
+p : ℂ := bogoliubovFirstPhase u v
+q : ℂ := bogoliubovSecondPhase u v
+Up : OneFockUnitary := onePhaseUnitary p ⋯
+Uq : OneFockUnitary := onePhaseUnitary q ⋯
+H : OneFockUnitary := hyperbolicOneUnitary ‖u‖ ‖v‖ ⋯ ⋯
+hp : OneAmplitudeLaw Up fun a => p * a
+hq : OneAmplitudeLaw Uq fun a => q * a
+hH : OneAmplitudeLaw H fun a => ↑‖u‖ * a - ↑‖v‖ * star a
+hu : OneAmplitudeLaw ((LinearIsometryEquiv.trans Uq H).trans Up) fun a => q * (↑‖u‖ * (p * a) - ↑‖v‖ * star (p * a))
+h1 : ↑‖u‖ * bogoliubovSecondPhase u v * bogoliubovFirstPhase u v = u
+h2 : -↑‖v‖ * bogoliubovSecondPhase u v * star (bogoliubovFirstPhase u v) = v
+he : ∀ (a : ℂ), q * (↑‖u‖ * (p * a) - ↑‖v‖ * star (p * a)) = u * a + v * star a
+a : ℂ
+x : ↥(FockSpace ℕ)
+hx :
+  (displacement a) (((LinearIsometryEquiv.trans Uq H).trans Up) x) =
+    ((LinearIsometryEquiv.trans Uq H).trans Up)
+      ((displacement ((fun a => q * (↑‖u‖ * (p * a) - ↑‖v‖ * star (p * a))) a)) x)
+⊢ (displacement a)
+      (((LinearIsometryEquiv.trans (onePhaseUnitary (bogoliubovSecondPhase u v) ⋯)
+              (hyperbolicOneUnitary ‖u‖ ‖v‖ ⋯ ⋯)).trans
+          (onePhaseUnitary (bogoliubovFirstPhase u v) ⋯))
+        x) =
+    ((LinearIsometryEquiv.trans (onePhaseUnitary (bogoliubovSecondPhase u v) ⋯)
+            (hyperbolicOneUnitary ‖u‖ ‖v‖ ⋯ ⋯)).trans
+        (onePhaseUnitary (bogoliubovFirstPhase u v) ⋯))
+      ((displacement ((fun a => u * a + v * star a) a)) x)

@@ -1,0 +1,7 @@
+Mukanov/Bosonic/OneModeImplementation.lean:52:24: warning: This simp argument is unused:
+  show ∀ j : Fin 2, j = 0 ∨ j = 1 from fun j => by fin_cases j <;> simp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylPullback, firstModeMatrix, ancillaWeylDirection, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

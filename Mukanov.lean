@@ -19,3 +19,6 @@ import Mukanov.Paper.ReviewV34Spec
 import Mukanov.Paper.ReviewV35Spec
 
 import Mukanov.Paper.ReviewV36Spec
+
+import Mukanov.Paper.ReviewV37Spec
+import Mukanov.Bosonic.HankelEnergyDiagnostic

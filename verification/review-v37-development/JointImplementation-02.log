@@ -1,0 +1,139 @@
+Mukanov/Bosonic/JointImplementation.lean:80:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:80:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«0».«0».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : c * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«0».«0».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«0».«1».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(s * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«0».«1».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«1».«0».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«1».«0».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : c * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«1».«1».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «0».«1».«1».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(s * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«0».«0».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(s * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«0».«0».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«0».«1».«0».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : c * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«0».«1».«1»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«1».«0».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«1».«0».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : -(s * s) < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«1».«1».«0»
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:91: error: linarith failed to find a contradiction
+case «1».«1».«1».«1».h1
+c s : ℝ
+h : c ^ 2 + s ^ 2 = 1
+a✝ : c * c < 1
+⊢ False
+failed
+Mukanov/Bosonic/JointImplementation.lean:89:10: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [passiveMixMatrix, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:89:46: warning: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, passiveMixMatrix, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:89:69: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, passiveMixMatrix, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

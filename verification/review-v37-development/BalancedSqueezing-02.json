@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T08:12:01.994935+00:00",
+  "finished_at_utc": "2026-10-04T08:12:45.366650+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.BalancedSqueezing-r_x9mkd8.olean",
+    "Mukanov/Bosonic/BalancedSqueezing.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/BalancedSqueezing.lean",
+  "source_sha256_before": "034774d7b7e71639fdf1e12831016b98d70d3e548bd9ef47ffd79a3a8cb79922",
+  "source_sha256_after": "034774d7b7e71639fdf1e12831016b98d70d3e548bd9ef47ffd79a3a8cb79922",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 43.369,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/BalancedSqueezing-02.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/BalancedSqueezing.olean",
+  "previous_output_sha256": "c012fc3e0769840c3537084d45dc8c7d9a80e08b8857cf6f6b619a9645885359",
+  "output_sha256_after": "a868d24654141e2c544cc12e494d24dd95f4bb576adc8346342e5846ab8c360f",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}
