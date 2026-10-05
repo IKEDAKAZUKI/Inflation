@@ -1,0 +1,11 @@
+Mukanov/Bosonic/SpectralReduction.lean:35:77: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+x y : ↥(FockSpace ι)
+B : Set ℝ
+hB : MeasurableSet B
+A : FockOperator κ
+⊢ ⟪J y, (realL2Projection B hB) ((ContinuousLinearMap.compLpL 2 volume A) (J x))⟫_ℂ =
+    ⟪J.toContinuousLinearMap y,
+      (realL2Projection B hB) ((ContinuousLinearMap.compLpL 2 volume A) (J.toContinuousLinearMap x))⟫_ℂ

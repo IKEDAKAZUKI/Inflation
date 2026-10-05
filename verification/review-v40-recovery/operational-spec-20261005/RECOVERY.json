@@ -1,0 +1,10 @@
+{
+  "time_utc": "2026-10-05T22:59:32.083586+00:00",
+  "base_commit": "157bdb92da6403919ddb57712b4d109399fca90d",
+  "before": {
+    "Mukanov/Paper/ReviewV40OperationalSpec.lean": "d9eb91eda50549564d634f71ca4544caec6b44a83374d95c59c2453599148164",
+    "paper/REVIEW_V40_FROZEN.json": "4bb0fe8971d3af1f20041302ce5816b21617966b91d56ef5e0c1cb60d962112e",
+    "scripts/check_v40_contracts.py": "8185d8d28f6d700629b24180006d9e42d7e7e85faf72b8e0f6d50add68db98e9"
+  },
+  "change": "Unfold independently stated OriginalSharpBoundaryParameters in its proof; its proposition is unchanged. Earlier failed receipts and old sources retained."
+}

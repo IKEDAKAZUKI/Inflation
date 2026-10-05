@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T21:14:18.173790+00:00",
+  "finished_at_utc": "2026-10-05T21:14:33.889791+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.RealL1Integrals-9j5q100_.olean",
+    "Mukanov/Bosonic/RealL1Integrals.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/RealL1Integrals.lean",
+  "source_sha256_before": "425cd4001530eb125bbd22b6389f0c2216945b8731f51ef46f717ac77d3387c1",
+  "source_sha256_after": "425cd4001530eb125bbd22b6389f0c2216945b8731f51ef46f717ac77d3387c1",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 15.716,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local/RealL1Integrals.lean.log",
+  "log_sha256": "091d7c31e1c6f1697efac9a28c8f2984d33c82a22a364694e092bc67f4c543a8",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/RealL1Integrals.olean",
+  "previous_output_sha256": "fbec72f011e773a0c1e53a9b78aa86bfd36de78a8b490bdb151b64e33f3ddec0",
+  "output_sha256_after": "fbec72f011e773a0c1e53a9b78aa86bfd36de78a8b490bdb151b64e33f3ddec0",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

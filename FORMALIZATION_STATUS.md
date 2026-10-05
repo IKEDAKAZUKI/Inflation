@@ -1,3 +1,15 @@
+# Review v40: sharp rank-one Gaussian channels and all-rank exact zero tests
+
+The original nonzero rank-one response now has an onto Fock-to-real-L2 realization, a genuine sharp PVM with weak and strong countable additivity, the original Weyl Fourier law, and an actual normalized measurement-and-preparation integral on every complex trace-class input and every reference. The pure noise boundary and a nonreset rank-one example are retained. Literal Theorem 1 includes det X=0.
+
+The same actual Gaussian channel satisfies EB iff the original scalar threshold for every rank. Every fixed finite canonical n>0 source has zero actual logarithmic PT norm exactly at EB. Singular-noise necessity uses a constructed isotropic postprocessing channel and only a scalar determinant limit. The corresponding exact event sets and extended clocks agree. General h_S preparation, full singular-original-output moment identification and the quantitative Williamson formula remain separate obligations.
+
+There are 40 new modules, 41 independent source propositions and 412 selected new audit targets. All 3,106 previous targets are retained, giving 3518 targets in twelve generations. All 38 prior guard suites and three additional suites are mandatory. Counts include definitions/helper lemmas and repeated test executions, and are not paper-completion percentages.
+
+Read `paper/REVIEW_V40_RESPONSE.md`, `paper/REVIEW_V40_ACCEPTANCE.json` and `paper/NEXT_AFTER_V40.md`. Completed verification is established by the immutable `verification/review-v40-final-local-r3/RESULT.json` and matching-head hosted CI recorded separately in PR #3. Full-paper formalization remains incomplete. The original manuscript, dependency pins, workflows, previous proofs and receipts remain preserved.
+
+## Historical records
+
 # Review v39 — actual Gaussian measurement/preparation and QSI exact clocks
 
 The original invertible one-mode Gaussian channel now has a normalized state-weighted measurement-and-preparation integral for every complex trace-class input and every reference extension. Both determinant signs and the equality boundary are included. The actual prepared density and measurement outcome distribution have precisely the original Y_P and Y_M characteristic laws. The rank-zero response is separately an actual EB reset.

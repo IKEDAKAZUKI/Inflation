@@ -1,0 +1,16 @@
+Mukanov/Bosonic/RealFourierUniqueness.lean:17:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∫ (ξ : ℝ), VectorFourier.fourierIntegral 𝐞 volume (innerₗ ℝ) f ξ * g ξ ∂volume =
+    ∫ (x : ℝ), f x * VectorFourier.fourierIntegral 𝐞 volume (innerₗ ℝ).flip g x ∂volume
+but is expected to have type
+  ∫ (t : ℝ), (∫ (v : ℝ), 𝐞 (-inner ℝ t v) • f v) * g t = ∫ (x : ℝ), f x * ∫ (v : ℝ), 𝐞 (-inner ℝ x v) • g v
+Mukanov/Bosonic/RealFourierUniqueness.lean:33:23: error: expected token
+Mukanov/Bosonic/RealFourierUniqueness.lean:28:47: error: typeclass instance problem is stuck
+  FourierInvPair 𝓢(ℝ, ℂ) ?m.98
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, third, and fourth type arguments to `FourierInvPair` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Mukanov/Bosonic/RealFourierUniqueness.lean:33:12: error: type expected, got
+  (ContDiff ℝ : WithTop ℕ∞ → (?m.163 → ?m.166) → Prop)

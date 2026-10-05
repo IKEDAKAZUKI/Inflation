@@ -1,0 +1,7 @@
+Mukanov/Bosonic/PositionOutcomeWeights.lean:33:2: error: No goals to be solved
+Mukanov/Bosonic/PositionOutcomeWeights.lean:61:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  ↑↑(positionAnalysis x) q * star (↑↑(positionAnalysis x) q) = ↑‖↑↑(positionAnalysis x) q‖ ^ 2
+but is expected to have type
+  ↑↑(positionAnalysis x) q * star (↑↑(positionAnalysis x) q) = ↑(‖↑↑(positionAnalysis x) q‖ ^ 2)

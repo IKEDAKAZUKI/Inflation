@@ -1,0 +1,11 @@
+Mukanov/Bosonic/SharpPVMStrong.lean:47:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℂ ↥(FockSpace ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/SharpPVMStrong.lean:46:71: error: unsolved goals
+U : OneFockUnitary
+B : ℕ → Set ℝ
+hB : ∀ (n : ℕ), MeasurableSet (B n)
+hd : Pairwise fun i j => Disjoint (B i) (B j)
+x : ↥(FockSpace ℕ)
+⊢ HasSum (fun n => (unitaryPositionPVM U (B n) ⋯) x) ((unitaryPositionPVM U (⋃ n, B n) ⋯) x)

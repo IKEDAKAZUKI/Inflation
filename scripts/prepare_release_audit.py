@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""All eleven fixed target/spec generations in one mandatory Lean load."""
+"""All twelve fixed target/spec generations in one mandatory Lean load."""
 from pathlib import Path
 import subprocess, sys
 from v31_audit import validate_sources
@@ -42,24 +42,30 @@ from check_v39_contracts import check as check_v39
 from v39_audit import validate_sources as validate_v39_sources
 check_v39(Path.cwd())
 subprocess.run([sys.executable, "scripts/check_v39_proof_escapes.py"], check=True)
+from check_v40_contracts import check as check_v40
+from v40_audit import validate_sources as validate_v40_sources
+from v40_guard_suites import suite_args
+check_v40(Path.cwd())
+subprocess.run([sys.executable, "scripts/check_v40_proof_escapes.py"], check=True)
 # Preserve every earlier explicit guard above and execute the complete discovered
 # suite set. Structured accounting comes from the unchanged guard reporter.
 import tempfile, json
-with tempfile.TemporaryDirectory(prefix="inflation-v39-guards-") as tmp:
+with tempfile.TemporaryDirectory(prefix="inflation-v40-guards-") as tmp:
     output=Path(tmp)/"guards"
     subprocess.run([sys.executable,"scripts/guard_report.py","--root",str(Path.cwd()),
-                    "--output",str(output)],check=True)
+                    "--output",str(output),*suite_args(Path.cwd())],check=True)
     report=json.loads((output/"SUMMARY.json").read_text())
-    if not report['passed'] or report['completed_suites']!=38:
-        raise ValueError('All 36 previous and two new guard suites must complete')
-    print("V39_ALL_GUARD_RESULT "+json.dumps({
+    if not report['passed'] or report['completed_suites']!=41:
+        raise ValueError('All 38 previous and three new guard suites must complete')
+    print("V40_ALL_GUARD_RESULT "+json.dumps({
         'passed':report['passed'],'completed_suites':report['completed_suites'],
         'total_executions':report['total_executions']}),flush=True)
 fixed = validate_v38_sources(Path.cwd())
 fixed = validate_v39_sources(Path.cwd())
+fixed = validate_v40_sources(Path.cwd())
 parts = ["import Mukanov\n"]
-for name in ["Main.lean", "GeneratedClaimAudit.lean", "AxiomAudit.lean", "AxiomAuditV30.lean", "AxiomAuditV31.lean", "AxiomAuditV32.lean", "AxiomAuditV33.lean", "AxiomAuditV34.lean", "AxiomAuditV35.lean", "AxiomAuditV36.lean", "AxiomAuditV37.lean", "AxiomAuditV38.lean", "AxiomAuditV39.lean"]:
+for name in ["Main.lean", "GeneratedClaimAudit.lean", "AxiomAudit.lean", "AxiomAuditV30.lean", "AxiomAuditV31.lean", "AxiomAuditV32.lean", "AxiomAuditV33.lean", "AxiomAuditV34.lean", "AxiomAuditV35.lean", "AxiomAuditV36.lean", "AxiomAuditV37.lean", "AxiomAuditV38.lean", "AxiomAuditV39.lean", "AxiomAuditV40.lean"]:
     parts.append("\n".join(line for line in Path(name).read_text().splitlines()
                             if not line.startswith("import ")))
 Path("GeneratedReleaseAudit.lean").write_text("\n\n".join(parts) + "\n")
-print(f"Prepared one combined name/claim/axiom audit: {len(old)} old + {len(v30)} v30 + {len(v31)} v31 + {len(new)} v32 + {len(fixed[4])} v33 + {len(fixed[5])} v34 + {len(fixed[6])} v35 + {len(fixed[7])} v36 + {len(fixed[8])} v37 + {len(fixed[9])} v38 + {len(fixed[10])} v39 targets")
+print(f"Prepared one combined name/claim/axiom audit: {len(old)} old + {len(v30)} v30 + {len(v31)} v31 + {len(new)} v32 + {len(fixed[4])} v33 + {len(fixed[5])} v34 + {len(fixed[6])} v35 + {len(fixed[7])} v36 + {len(fixed[8])} v37 + {len(fixed[9])} v38 + {len(fixed[10])} v39 + {len(fixed[11])} v40 targets")

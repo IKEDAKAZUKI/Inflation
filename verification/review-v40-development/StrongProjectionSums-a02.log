@@ -1,0 +1,20 @@
+Mukanov/Bosonic/StrongProjectionSums.lean:40:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (⟪∑ i ∈ s, f i, y⟫_ℂ).re
+in the target expression
+  (∑ i ∈ s, ⟪y, f i⟫_ℂ).re - 2 * RCLike.re ⟪∑ i ∈ s, f i, y⟫_ℂ + ‖y‖ ^ 2 = (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+f : ι → E
+y : E
+ho : Pairwise fun i j => ⟪f i, f j⟫_ℂ = 0
+hp : ∀ (i : ι), ⟪y, f i⟫_ℂ = ⟪f i, f i⟫_ℂ
+hw : HasSum (fun i => ⟪y, f i⟫_ℂ) ⟪y, y⟫_ℂ
+hs : ∀ (s : Finset ι), ⟪∑ i ∈ s, f i, ∑ i ∈ s, f i⟫_ℂ = ∑ i ∈ s, ⟪y, f i⟫_ℂ
+hreal : ∀ (i : ι), (⟪f i, y⟫_ℂ).re = (⟪y, f i⟫_ℂ).re
+s : Finset ι
+hss : ‖∑ i ∈ s, f i‖ ^ 2 = (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+hh : (⟪∑ i ∈ s, f i, y⟫_ℂ).re = (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+⊢ (∑ i ∈ s, ⟪y, f i⟫_ℂ).re - 2 * RCLike.re ⟪∑ i ∈ s, f i, y⟫_ℂ + ‖y‖ ^ 2 = (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re

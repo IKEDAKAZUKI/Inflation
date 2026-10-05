@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T20:35:33.624989+00:00",
+  "finished_at_utc": "2026-10-05T20:36:57.167069+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.SharpQuadratureCore-97l1i4x_.olean",
+    "Mukanov/Bosonic/SharpQuadratureCore.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/SharpQuadratureCore.lean",
+  "source_sha256_before": "0cc42e4733a3e416f64cb7d807d9dfc566148149b36088664707481f2b8ea90f",
+  "source_sha256_after": "0cc42e4733a3e416f64cb7d807d9dfc566148149b36088664707481f2b8ea90f",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 83.541,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-development/SharpQuadratureCore-a01.log",
+  "log_sha256": "ca157bd047c99b99d509af06fdf47f71c457ea3d5f0bc6874f8c912add8cb12d",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/SharpQuadratureCore.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

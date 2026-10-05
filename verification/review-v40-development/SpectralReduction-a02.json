@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:15:19.214167+00:00",
+  "finished_at_utc": "2026-10-05T19:15:24.174818+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.SpectralReduction-8y0vppy6.olean",
+    "Mukanov/Bosonic/SpectralReduction.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/SpectralReduction.lean",
+  "source_sha256_before": "51ee0fbfd1056b1fb924b3f4c0ae92b2f6012c0604bbd0480bd5c60d62758daf",
+  "source_sha256_after": "51ee0fbfd1056b1fb924b3f4c0ae92b2f6012c0604bbd0480bd5c60d62758daf",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.961,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/SpectralReduction-a02.log",
+  "log_sha256": "7c4ca599469490e14cd0a1b41e4736f9a10815ddaeeffab7db82347c61ff0fe2",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/SpectralReduction.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

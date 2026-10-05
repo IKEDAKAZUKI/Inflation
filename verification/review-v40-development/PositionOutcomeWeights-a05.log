@@ -1,0 +1,6 @@
+Mukanov/Bosonic/PositionOutcomeWeights.lean:28:4: error: Type mismatch: After simplification, term
+  norm_fock_trace_le (↑S) S.property
+ has type
+  @LE.le ℝ Real.instLE ‖fockTrace ↑S‖ (fockTraceNorm ↑S)
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖trace S‖ ‖S‖

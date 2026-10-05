@@ -1,0 +1,25 @@
+{
+  "manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "matches": [
+    {
+      "source": "Theorem 1, thm:phase_conjugating_eb, eq:cp_eb_scalar",
+      "proof": "ActualPhaseConjugatingEB; AllRankGaussianZero",
+      "spec": "OriginalTheoremOne; OriginalAllRankEBEquivalence"
+    },
+    {
+      "source": "Appendix A, eq:gaussian_measure_prepare_split, eq:gaussian_measurement_characteristic, tau=0 joint spectral measure",
+      "proof": "RankOnePVM; SharpPVMStrong; RankOneGaussianIntegral",
+      "spec": "OriginalRankOnePreparedCharacteristic; OriginalRankOneZeroMeasurementNoise; OriginalRankOneSameChannelIntegral"
+    },
+    {
+      "source": "eq:finite_energy_eb_equivalence, Appendix A Schur complement",
+      "proof": "AllRankGaussianZero",
+      "scope": "Same actual canonical n>0 source operator zero equivalence; quantitative eigenvalue formula and general hS remain separate"
+    },
+    {
+      "source": "eq:qsi_eb_time and exact-zero clock discussion",
+      "proof": "AllRankGaussianClocks plus preserved QSIExactClocks",
+      "scope": "Exact event-set and extended-infimum equality; positive detection delta and certified accuracy clocks stay distinct"
+    }
+  ]
+}

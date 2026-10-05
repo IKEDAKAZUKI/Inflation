@@ -1,0 +1,14 @@
+..................F............
+======================================================================
+FAIL: test_no_weakening_OriginalSharpBoundaryParameters (__main__.OriginalScope.test_no_weakening_OriginalSharpBoundaryParameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/inflation-v40-verified-i5cshyqh/source/scripts/test_v40_original_scope.py", line 48, in test
+    with self.assertRaises(ValueError):validate_literals(self.root)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 31 tests in 2.217s
+
+FAILED (failures=1)

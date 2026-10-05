@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T23:08:01.264294+00:00",
+  "finished_at_utc": "2026-10-05T23:08:07.701035+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.SpectralReduction-53mnn644.olean",
+    "Mukanov/Bosonic/SpectralReduction.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/SpectralReduction.lean",
+  "source_sha256_before": "8faf9c717210e9495ea638428beaf0c2895e513138fa191409610e46363b5624",
+  "source_sha256_after": "8faf9c717210e9495ea638428beaf0c2895e513138fa191409610e46363b5624",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 6.436,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local-r3/SpectralReduction.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/SpectralReduction.olean",
+  "previous_output_sha256": "307546de77715680e291add61ba9ee553dafb24824129934743a5c0b6e02154f",
+  "output_sha256_after": "307546de77715680e291add61ba9ee553dafb24824129934743a5c0b6e02154f",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

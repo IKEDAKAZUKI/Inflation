@@ -1,0 +1,25 @@
+Mukanov/Bosonic/SharpStateWeightedOutput.lean:49:20: error: don't know how to synthesize implicit argument `μ`
+  @norm_integral_le_integral_norm ℝ (FockTraceClass ℕ) instNormedAddCommGroup fockTraceClassRealNormedSpace ?m.294
+    ?m.295 fun q => ↑↑f q • rankOneOp (out q) (out q)
+context:
+out : ℝ → ↥(FockSpace ℕ)
+hout : Continuous out
+hn : ∀ (q : ℝ), ‖out q‖ = 1
+f : ↥(RealL1 ℂ)
+⊢ Measure ℝ
+Mukanov/Bosonic/SharpStateWeightedOutput.lean:49:20: error: don't know how to synthesize implicit argument `m`
+  @norm_integral_le_integral_norm ℝ (FockTraceClass ℕ) instNormedAddCommGroup fockTraceClassRealNormedSpace ?m.294
+    ?m.295 fun q => ↑↑f q • rankOneOp (out q) (out q)
+context:
+out : ℝ → ↥(FockSpace ℕ)
+hout : Continuous out
+hn : ∀ (q : ℝ), ‖out q‖ = 1
+f : ↥(RealL1 ℂ)
+⊢ MeasurableSpace ℝ
+Mukanov/Bosonic/SharpStateWeightedOutput.lean:49:15: error: failed to infer `have` declaration type
+Mukanov/Bosonic/SharpStateWeightedOutput.lean:45:87: error: unsolved goals
+out : ℝ → ↥(FockSpace ℕ)
+hout : Continuous out
+hn : ∀ (q : ℝ), ‖out q‖ = 1
+f : ↥(RealL1 ℂ)
+⊢ ‖∫ (q : ℝ), ↑↑f q • rankOneOp (out q) (out q)‖ ≤ ∫ (a : ℝ), ‖↑↑f a‖

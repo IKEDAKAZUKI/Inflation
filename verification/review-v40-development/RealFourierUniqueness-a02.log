@@ -1,0 +1,13 @@
+Mukanov/Bosonic/RealFourierUniqueness.lean:34:23: error: Application type mismatch: The argument
+  ∞
+has type
+  ℝ≥0∞
+but is expected to have type
+  WithTop ℕ∞
+in the application
+  ContDiff ℝ ∞
+Mukanov/Bosonic/RealFourierUniqueness.lean:34:55: error: `fun_prop` was unable to prove `ContDiff ℝ sorry (⇑Complex.ofRealCLM ∘ g)`
+
+Issues:
+  No theorems found for `Complex.ofRealCLM` in order to prove `ContDiff ℝ sorry fun a0 => Complex.ofRealCLM a0`
+  No theorems found for `Complex.ofRealCLM` in order to prove `ContDiff ℝ sorry fun a => Complex.ofRealCLM (g a)`

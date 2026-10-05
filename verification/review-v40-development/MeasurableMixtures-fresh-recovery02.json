@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T20:28:00.469767+00:00",
+  "finished_at_utc": "2026-10-05T20:28:20.384064+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.MeasurableMixtures-l67uj27s.olean",
+    "Mukanov/Bosonic/MeasurableMixtures.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/MeasurableMixtures.lean",
+  "source_sha256_before": "5314874664a90fbc04dc768478ac68574ddacc1d74dad0aedd2e85d95835e73f",
+  "source_sha256_after": "5314874664a90fbc04dc768478ac68574ddacc1d74dad0aedd2e85d95835e73f",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 19.914,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-development/MeasurableMixtures-fresh-recovery02.log",
+  "log_sha256": "c6636bab5f24b9dbe63da9bcc0b322a8a52522bb0926745ff234afb0d7d05a91",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/MeasurableMixtures.olean",
+  "previous_output_sha256": "c14a3af63966d77ea294a756a4234b585c488925dffc64b70a065fdd3d96b666",
+  "output_sha256_after": "c14a3af63966d77ea294a756a4234b585c488925dffc64b70a065fdd3d96b666",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

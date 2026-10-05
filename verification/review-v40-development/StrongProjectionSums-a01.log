@@ -1,0 +1,72 @@
+Mukanov/Bosonic/StrongProjectionSums.lean:39:45: error(lean.unknownIdentifier): Unknown constant `Complex.sum_re`
+Mukanov/Bosonic/StrongProjectionSums.lean:39:6: error: `simp` made no progress
+Mukanov/Bosonic/StrongProjectionSums.lean:41:4: error: linarith failed to find a contradiction
+case h1
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+f : ι → E
+y : E
+ho : Pairwise fun i j => ⟪f i, f j⟫_ℂ = 0
+hp : ∀ (i : ι), ⟪y, f i⟫_ℂ = ⟪f i, f i⟫_ℂ
+hw : HasSum (fun i => ⟪y, f i⟫_ℂ) ⟪y, y⟫_ℂ
+hs : ∀ (s : Finset ι), ⟪∑ i ∈ s, f i, ∑ i ∈ s, f i⟫_ℂ = ∑ i ∈ s, ⟪y, f i⟫_ℂ
+hreal : ∀ (i : ι), (⟪f i, y⟫_ℂ).re = (⟪y, f i⟫_ℂ).re
+s : Finset ι
+h : ⟪∑ i ∈ s, f i - y, ∑ i ∈ s, f i - y⟫_ℂ = ↑‖∑ i ∈ s, f i - y‖ ^ 2
+hr :
+  (∑ x ∈ s, (∑ i ∈ s, ⟪f i, f x⟫_ℂ - ⟪y, f x⟫_ℂ)).re - ((∑ i ∈ s, ⟪y, f i⟫_ℂ).re - (⟪y, y⟫_ℂ).re) =
+    (↑‖∑ i ∈ s, f i - y‖ ^ 2).re
+hh : (∑ i ∈ s, ⟪f i, y⟫_ℂ).re = (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+a✝ : ‖∑ i ∈ s, f i - y‖ ^ 2 < (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+⊢ False
+failed
+Mukanov/Bosonic/StrongProjectionSums.lean:36:46: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, sum_inner, inner_sum, map_sub, Complex.sub_re, Complex.add_re,
+    ← Complex.ofReal_pow, Complex.ofReal_re] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/StrongProjectionSums.lean:37:6: warning: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, hs, sum_inner, inner_sum, Complex.sub_re, Complex.add_re,
+    ← Complex.ofReal_pow, Complex.ofReal_re] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/StrongProjectionSums.lean:37:29: warning: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, hs, sum_inner, inner_sum, map_sub, Complex.sub_re,
+    ← Complex.ofReal_pow, Complex.ofReal_re] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/StrongProjectionSums.lean:37:44: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, hs, sum_inner, inner_sum, map_sub, Complex.sub_re, Complex.add_re,
+    Complex.ofReal_re] at hr
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/StrongProjectionSums.lean:37:65: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, hs, sum_inner, inner_sum, map_sub, Complex.sub_re, Complex.add_re,
+    ← Complex.ofReal_pow] at hr
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/StrongProjectionSums.lean:75:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  star ⟪(P i) x, Q x⟫_ℂ = star ⟪(P i) x, (P i) x⟫_ℂ
+but is expected to have type
+  ⟪Q x, (P i) x⟫_ℂ = ⟪(P i) x, (P i) x⟫_ℂ

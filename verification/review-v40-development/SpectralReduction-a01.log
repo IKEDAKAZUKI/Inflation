@@ -1,0 +1,102 @@
+Mukanov/Bosonic/SpectralReduction.lean:21:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+ι : Type u_1
+T : FockTraceClass ι
+x✝ :
+  ∃ u v, (Summable fun i => ‖u i‖ * ‖v i‖) ∧ ∑' (i : ι), ‖u i‖ * ‖v i‖ ≤ ‖T‖ ∧ HasSum (fun i => rankOneOp (u i) (v i)) T
+⊢ ActualNuclearSeries T
+Mukanov/Bosonic/SpectralReduction.lean:35:77: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+x y : ↥(FockSpace ι)
+B : Set ℝ
+hB : MeasurableSet B
+A : FockOperator κ
+⊢ ⟪J y, (realL2Projection B ?hB) ((ContinuousLinearMap.compLpL 2 volume A) (J x))⟫_ℂ =
+    ⟪J.toContinuousLinearMap y,
+      (realL2Projection B hB) ((ContinuousLinearMap.compLpL 2 volume A) (J.toContinuousLinearMap x))⟫_ℂ
+
+case hB
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+x y : ↥(FockSpace ι)
+B : Set ℝ
+hB : MeasurableSet B
+A : FockOperator κ
+⊢ MeasurableSet B
+Mukanov/Bosonic/SpectralReduction.lean:63:43: error(lean.unknownIdentifier): Unknown identifier `i`
+Mukanov/Bosonic/SpectralReduction.lean:62:18: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+T : FockTraceClass ι
+i : ↥(RealL2 ↥(FockSpace κ))
+⊢ ∀ (f g : ↥(RealL2 ↥(FockSpace (?m.115 i)))), ‖realL2Dyad f g‖ ≤ ‖f‖ * ‖g‖
+Mukanov/Bosonic/SpectralReduction.lean:77:18: error: Application type mismatch: The argument
+  hR
+has type
+  HasSum
+    (fun b =>
+      DFunLike.coe.{max 1 (u_1 + 1), u_1 + 1, 1} (boundedPairing (spectralOutcomeObservable J B hB A))
+        (rankOneOp ((actualNuclearSeries T).left b) ((actualNuclearSeries T).right b)))
+    ((boundedPairing (spectralOutcomeObservable J B hB A)) T)
+but is expected to have type
+  HasSum
+    (fun b =>
+      DFunLike.coe.{max (u_2 + 1) 1, u_2 + 1, 1} (boundedPairing A)
+        ((realSetIntegral B) (realL2Dyad (J ((actualNuclearSeries T).left b)) (J ((actualNuclearSeries T).right b)))))
+    ((boundedPairing (spectralOutcomeObservable J B hB A)) T)
+in the application
+  HasSum.unique hL hR
+Mukanov/Bosonic/SpectralReduction.lean:76:44: warning: This simp argument is unused:
+  spectral_dyad_set_pairing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply] at hL
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectralReduction.lean:80:92: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+T S : FockTraceClass ι
+B : Set ℝ
+hB : MeasurableSet B
+A : FockOperator κ
+⊢ (boundedPairing A) ((realSetIntegral B) (spectralReductionValue J (T + S))) =
+    (boundedPairing A) ((realSetIntegral B) (spectralReductionValue J T)) +
+      (boundedPairing A) ((realSetIntegral B) (spectralReductionValue J S))
+Mukanov/Bosonic/SpectralReduction.lean:83:21: warning: This simp argument is unused:
+  spectral_reduction_value_pairing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectralReduction.lean:86:71: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+J : ↥(FockSpace ι) →ₗᵢ[ℂ] ↥(RealL2 ↥(FockSpace κ))
+z : ℂ
+T : FockTraceClass ι
+B : Set ℝ
+hB : MeasurableSet B
+A : FockOperator κ
+⊢ (boundedPairing A) ((realSetIntegral B) (spectralReductionValue J (z • T))) =
+    z • (boundedPairing A) ((realSetIntegral B) (spectralReductionValue J T))
+Mukanov/Bosonic/SpectralReduction.lean:89:22: warning: This simp argument is unused:
+  spectral_reduction_value_pairing
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectralReduction.lean:97:21: error: Type mismatch: After simplification, term
+  spectral_reduction_value_norm J T
+ has type
+  @LE.le ℝ Real.instLE ‖spectralReductionValue J T‖ ‖T‖
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖{ toFun := spectralReductionValue J, map_add' := ⋯, map_smul' := ⋯ } T‖ ‖T‖

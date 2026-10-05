@@ -1,0 +1,9 @@
+Mukanov/Bosonic/SharpProductOutputs.lean:17:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Integrable ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace SeminormedAddGroup.toContinuousENorm ℝ
+    Real.measureSpace.toMeasurableSpace
+    (fun x_1 => ↑↑(positionAnalysis x) x_1 * (starRingEnd ℂ) (↑↑(positionAnalysis y) x_1)) volume
+but is expected to have type
+  @Integrable ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace SeminormedAddGroup.toContinuousENorm ℝ
+    Real.measureSpace.toMeasurableSpace (positionDyadWeight x y) volume

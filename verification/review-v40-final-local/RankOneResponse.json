@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T21:13:31.169860+00:00",
+  "finished_at_utc": "2026-10-05T21:14:18.067015+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.RankOneResponse-ev04kl_8.olean",
+    "Mukanov/Bosonic/RankOneResponse.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/RankOneResponse.lean",
+  "source_sha256_before": "ff2de45ebd1b63d69e7e2ac39280cafbb72626361feac70278d36f2e533ac897",
+  "source_sha256_after": "ff2de45ebd1b63d69e7e2ac39280cafbb72626361feac70278d36f2e533ac897",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 46.896,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local/RankOneResponse.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/RankOneResponse.olean",
+  "previous_output_sha256": "52149233e946e273cd44b03f7984446e337a8d19b2cf29232def0b756d96b534",
+  "output_sha256_after": "52149233e946e273cd44b03f7984446e337a8d19b2cf29232def0b756d96b534",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

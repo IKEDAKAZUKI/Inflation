@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:14:10.587842+00:00",
+  "finished_at_utc": "2026-10-05T19:14:15.395324+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.RealL2Fibres-p5cn2q68.olean",
+    "Mukanov/Bosonic/RealL2Fibres.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/RealL2Fibres.lean",
+  "source_sha256_before": "4279eaa8db79574db830cf875f04d471a4365c2ff31cd0f324c88410f8caa762",
+  "source_sha256_after": "4279eaa8db79574db830cf875f04d471a4365c2ff31cd0f324c88410f8caa762",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.807,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/RealL2Fibres-a01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/RealL2Fibres.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "4e11f622b05550474f9ca4d48bb1e845bf2b3e92ca1e0bffd2778d31b8ae5d5b",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

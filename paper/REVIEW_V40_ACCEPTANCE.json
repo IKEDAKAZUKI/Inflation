@@ -1,0 +1,108 @@
+{
+  "version": "v40",
+  "external_review": "v30",
+  "parent_commit": "157bdb92da6403919ddb57712b4d109399fca90d",
+  "review_archive_sha256": "d544037f14902ec624f18e2c5ece0cfce232ad781a15e4bdfd335c257777b477",
+  "fresh_drive_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "new_modules": 40,
+  "independent_propositions": 41,
+  "audit_counts": [
+    1971,
+    106,
+    103,
+    102,
+    103,
+    55,
+    41,
+    199,
+    90,
+    103,
+    233,
+    412
+  ],
+  "preserved_guard_suites": 38,
+  "additional_guard_suites": 3,
+  "total_guard_suites": 41,
+  "implemented_original_obligations": {
+    "original_real_line_position_kernel_Gram_and_onto_unitary": true,
+    "original_sharp_PVM_normalization_projection_weak_and_strong_additivity": true,
+    "same_original_Weyl_Fourier_and_strong_derivative_graph": true,
+    "original_rank_one_factors_from_det_zero_and_nonzero_response": true,
+    "same_Y_actual_prepared_densities_and_pure_equality_boundary": true,
+    "representation_independent_L1_measurement_and_full_complex_trace_class_output": true,
+    "same_all_reference_integral_and_closed_separability": true,
+    "selective_instrument_trace_norm_additivity_and_all_reference_positivity": true,
+    "same_original_rank_one_channel_and_literal_Theorem_1_tau_nonpositive": true,
+    "all_rank_actual_Gaussian_EB_iff_scalar": true,
+    "all_rank_same_canonical_finite_source_operator_PT_zero_iff_actual_EB": true,
+    "all_rank_exact_event_sets_and_extended_clocks": true,
+    "regular_positive_response_full_mixed_input_moment_law": true,
+    "actual_noise_postprocessing_and_scalar_limit_for_singular_noise_necessity": true,
+    "nonreset_nonzero_rank_one_exact_pure_boundary_regression": true
+  },
+  "remaining_original_obligations": {
+    "original_singular_output_full_energy_and_covariance_identification": false,
+    "quantitative_Williamson_logarithmic_negativity_formula": false,
+    "general_positive_hS_input_preparation_and_energy_bound": false,
+    "general_MS_two_mode_Fock_implementer_and_actual_two_time_dynamics": false,
+    "original_BD_and_finite_surface_density_and_retained_entropy_marginal": false,
+    "remaining_maximal_quadrature_generator_domains": false,
+    "integer_Hankel_order_continuation": false,
+    "full_finite_turn_action_geometry_and_jets": false,
+    "remaining_original_ODE_roots_whole_interval_purity_values_figures": false
+  },
+  "external_review_mapping": {
+    "R1": {
+      "status": "proved",
+      "spec": "OriginalOntoPositionRealization"
+    },
+    "R2": {
+      "status": "proved",
+      "spec": "OriginalStrongRankOneAdditivity; OriginalRankOneJointFourier"
+    },
+    "R3": {
+      "status": "proved",
+      "spec": "OriginalNonzeroRankOneFactors"
+    },
+    "R4": {
+      "status": "proved_characteristic_law",
+      "spec": "OriginalRankOnePreparedDensities; OriginalRankOnePreparedCharacteristic; OriginalSharpBoundaryParameters"
+    },
+    "R5": {
+      "status": "proved",
+      "spec": "OriginalTraceClassOutcomeConstruction; OriginalRankOneSameChannelIntegral"
+    },
+    "R6": {
+      "status": "proved",
+      "spec": "OriginalRankOneEveryReferenceIntegral; OriginalAllRankEBSufficiency"
+    },
+    "R7": {
+      "status": "proved",
+      "spec": "OriginalTheoremOne"
+    },
+    "R8": {
+      "status": "operator_zero_equivalence_proved_with_explicit_remaining_moment_scope",
+      "alternative_proof": "Regularize the same actual output PT by a constructed isotropic channel. Derive the regularized output moments and take only a scalar determinant limit. No original-output moment assumption and no output-moment limit is used.",
+      "still_pending": "Full singular-original-output energy/covariance identification, quantitative Williamson formula, and general positive h_S preparation remain separate."
+    },
+    "M1": {
+      "status": "pending"
+    },
+    "M2": {
+      "status": "pending"
+    },
+    "P1": {
+      "status": "pending"
+    },
+    "V1": {
+      "status": "requires_completed_exact_source_local_receipt_and_matching_head_CI"
+    }
+  },
+  "full_paper_complete": false,
+  "counts_are_paper_completion_percentages": false,
+  "axiom_audit_is_independent_alternative_kernel_replay": false,
+  "bounded_L2_point_evaluation_assumed": false,
+  "output_moment_limit_assumed": false,
+  "quantitative_log_negativity_formula_claimed": false,
+  "evidence_rule": "Only completed immutable exact-source local receipts and matching-head hosted CI establish successful release verification."
+}

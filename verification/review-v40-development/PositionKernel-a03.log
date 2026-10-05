@@ -1,0 +1,25 @@
+Mukanov/Bosonic/PositionKernel.lean:36:42: error: unsolved goals
+w z : ℂ
+q : ℝ
+⊢ (starRingEnd ℂ) 2 = 2
+Mukanov/Bosonic/PositionKernel.lean:37:25: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positionKernel, ← Complex.exp_conj, hc2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:60:31: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.normSq_apply, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:60:48: warning: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.normSq_apply, Complex.star_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

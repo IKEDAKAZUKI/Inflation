@@ -1,0 +1,262 @@
+# Review v40: sharp rank-one Gaussian channels and all-rank exact zero tests
+
+The original nonzero rank-one response now has an onto Fock-to-real-L2 realization, a genuine sharp PVM with weak and strong countable additivity, the original Weyl Fourier law, and an actual normalized measurement-and-preparation integral on every complex trace-class input and every reference. The pure noise boundary and a nonreset rank-one example are retained. Literal Theorem 1 includes det X=0.
+
+The same actual Gaussian channel satisfies EB iff the original scalar threshold for every rank. Every fixed finite canonical n>0 source has zero actual logarithmic PT norm exactly at EB. Singular-noise necessity uses a constructed isotropic postprocessing channel and only a scalar determinant limit. The corresponding exact event sets and extended clocks agree. General h_S preparation, full singular-original-output moment identification and the quantitative Williamson formula remain separate obligations.
+
+There are 40 new modules, 41 independent source propositions and 412 selected new audit targets. All 3,106 previous targets are retained, giving 3518 targets in twelve generations. All 38 prior guard suites and three additional suites are mandatory. Counts include definitions/helper lemmas and repeated test executions, and are not paper-completion percentages.
+
+Read `paper/REVIEW_V40_RESPONSE.md`, `paper/REVIEW_V40_ACCEPTANCE.json` and `paper/NEXT_AFTER_V40.md`. Completed verification is established by the immutable `verification/review-v40-final-local/RESULT.json` and matching-head hosted CI recorded separately in PR #3. Full-paper formalization remains incomplete. The original manuscript, dependency pins, workflows, previous proofs and receipts remain preserved.
+
+## Historical records
+
+# Review v39 — actual Gaussian measurement/preparation and QSI exact clocks
+
+The original invertible one-mode Gaussian channel now has a normalized state-weighted measurement-and-preparation integral for every complex trace-class input and every reference extension. Both determinant signs and the equality boundary are included. The actual prepared density and measurement outcome distribution have precisely the original Y_P and Y_M characteristic laws. The rank-zero response is separately an actual EB reset.
+
+The original anisotropic QSI threshold is equivalent to operator-level EB and to the same finite-energy raw or Hamiltonian-prepared source output's exact-zero logarithmic PT norm. Physical event sets are equal before taking extended infima. The original Hankel benchmark proves both energy-aligned operational nonimplications and the corresponding actual clock orderings.
+
+This proof unit adds 28 modules, 21 independent source propositions and 233 selected audit targets. All 2,873 earlier targets are retained, for 3106 targets across eleven generations. All 36 earlier guard suites and two new suites are mandatory. Counts include definitions and helper lemmas and are not paper-completion percentages. Existing workflows and dependency pins are unchanged.
+
+See `paper/REVIEW_V39_RESPONSE.md`, `paper/REVIEW_V39_ACCEPTANCE.json` and `paper/NEXT_AFTER_V39.md`. Fresh immutable local receipts are under `verification/review-v39-*`; publication and matching-head hosted CI are recorded in PR #3. Read their actual completion and source-hash fields rather than treating a development log as release verification.
+
+Full-paper formalization remains incomplete. The nonzero rank-one sharp quadrature case, general all-rank equivalence and quantitative Williamson, general MS/BD/finite-surface construction, general h_S, remaining maximal domains, integer Hankel, finite-turn geometry and remaining original numerical certificates remain explicit obligations.
+
+## Historical records
+
+# Review v37
+
+The original anisotropic QSI map is constructed from actual one-mode Fock unitaries and the existing loss-amplifier channel. Its unrestricted Weyl law, zero-time identity and all-reference semigroup are proved from the original matrix functions. General finite-energy mixed-input moment laws derive the same source output's energy, covariance and actual NPT witness.
+
+The original Hankel benchmark now connects certified slow stochastic accuracy with actual entanglement transmission. Its Hamiltonian input normalization is implemented by a genuine unitary, with excitation n*mu above the original mu/2 ground energy. The fixed input-prepared family is distinguished from the raw QSI semigroup.
+
+The candidate adds 33 Lean modules, 14 independent source propositions and 90 selected named audit targets. The complete nine-generation audit retains all 2,680 old targets and requires 2,770 targets. Counts do not measure paper completion. All original workflows, dependency pins, historical mathematics and 31 old guard suites are preserved.
+
+Actual local verification results belong to `verification/review-v37-final-local/RESULT.json`. Publication and exact-head hosted CI are recorded separately in PR #3. Earlier development errors and timeouts retain their own receipts. See `paper/REVIEW_V37_RESPONSE.md`, `paper/REVIEW_V37_ACCEPTANCE.json` and `paper/NEXT_AFTER_V37.md` for the precise mathematical scope.
+
+Full-paper formalization remains incomplete. General MS implementing/reference dynamics, normalized measure-and-prepare including nonzero rank-one response, general actual Gaussian EB sufficiency and exact clocks, quantitative Williamson, general positive h_S, remaining maximal domains, integer Hankel, finite-turn geometry and original numerical certificates remain separate obligations.
+
+## Historical v36 record
+
+# Review v36 — same-output moments and constructive QSI canonical core
+
+The original retained-environment source output now has an explicit Hilbert--Schmidt purification, derived finite energy, and all sixteen entries of the original covariance formula, given its actual unitary and bounded Weyl law. The original vacuum amplifier has parameter-only output moments, exact spectral energy, actual NPT and positive logarithmic PT norm, including zero squeezing.
+
+The canonical loss-amplifier channel is constructed from the existing actual channels. Its unrestricted Weyl law, uniqueness, all-reference composition and identity endpoint are proved. The original QSI microscopic CP input supplies its finite-time canonical core. At positive time, the original noise is positive definite and the constructed symplectic matrices L,R reconstruct the original X,Y exactly. The actual Gaussian conjugating Hilbert unitaries and original anisotropic QSI semigroup remain separate obligations; matrix identities alone do not construct them.
+
+There are 19 new modules, 199 additive audit targets and 12 independently stated propositions. The complete eight-generation audit requires all 2,680 targets. These counts include definitions and helper lemmas and are not paper-completion percentages. The earlier 2,481 targets, 28 guard suites, manuscript, workflow and dependency pins are preserved.
+
+The recovered failed receipt `verification/review-v36-local/RESULT.json` remains unchanged. The joined audit-file Path error is repaired and covered by an executed 29-case regression suite. The new final verification is recorded separately in `verification/review-v36-verified-local/RESULT.json`; read its `passed`, source-inventory, build and audit fields. Publication and exact-head hosted CI are recorded separately in PR #3.
+
+See `paper/REVIEW_V36_RESPONSE.md`, `paper/REVIEW_V36_ACCEPTANCE.json` and `paper/NEXT_AFTER_V36.md` for the exact theorem scope, reproducible verification and remaining original-paper obligations. **Full-paper formalization remains incomplete.**
+
+## Historical v35 snapshot
+
+This candidate closes the given-unitary Weyl-to-original-common-quadrature-
+graph bridge and applies v34 mixed-state moment transport to the same joint
+output. Four independent specifications and 41 additive targets are required.
+The complete audit now requires all 2481 targets in seven generations.
+General MS/QSI implementing dynamics, retained-environment output covariance,
+measure-and-prepare, general EB/exact-zero/clock equivalence, and the remaining
+original-paper analytical and numerical obligations are unfinished.
+
+The runner/counting repairs and the historical 809-to-939 guard accounting
+supplement are described in `paper/REVIEW_V35_RESPONSE.md`. Immutable earlier
+receipts retain their original time-of-verification fields. Final local
+results are stored in `verification/review-v35-local/RESULT.json`. Subsequent
+publication and exact-head hosted CI status are recorded in PR #3.
+
+## Historical status entries
+
+The following entries describe the earlier versions at their own recorded times.
+
+## Review v34 local candidate
+
+The actual factor/affine-graph moment bridge is implemented in `Mukanov/Paper/ReviewV34Spec.lean`. See `paper/REVIEW_V34_RESPONSE.md` and `paper/REVIEW_V34_ACCEPTANCE.json` for exact hypotheses and remaining scope. General Gaussian/MS/QSI output covariance and full-paper completion remain open. All old targets are preserved and the combined audit now requires 2440 targets. The delivery receipt distinguishes fresh local checks from full build and hosted CI. A new local candidate is not a statement that it has been pushed.
+
+# Review v33 local candidate — constructive two-mode squeezing
+
+This candidate constructs the original TMSV's closed joint characteristic, an
+actual two-mode squeezing unitary on the original Fock space, and its actual
+reduced amplifier with an all-input Weyl law. The same source density is prepared
+by the unitary and the same amplifier source output has a closed joint law.
+
+The live baseline is v32 `6526db61545b55b0cbff8261787e320f4790dfc5`, whose exact-head
+CI #41 succeeded. This v33 candidate has not been pushed or hosted-integrated.
+Local proof evidence is recorded in `verification/review-v33-local/RESULT.json`.
+See [the implementation and scope](paper/REVIEW_V33_RESPONSE.md),
+[the fixed specifications](Mukanov/Paper/ReviewV33Spec.lean), and
+[the acceptance boundary](paper/REVIEW_V33_ACCEPTANCE.json).
+
+The additive audit preserves 2,282 old targets and requires 103 new targets,
+for 2,385 in a full integration. Existing 494 guard executions are retained,
+with 98 new mutations. These counts do not measure paper completion. The
+original workflow, manuscript, preparation conventions, and dependencies are
+unchanged. No new Actions were requested for this local candidate.
+
+General Gaussian MS/QSI realization, the original reference evolution, and the
+general same-output `he`/`hV` obligations remain open. The source-preparation
+energy/covariance result concerns the joint prepared state. `full_paper_complete`
+remains false. Full local project build and new-head hosted integration are
+separate outstanding verification stages.
+
+---
+
+## Historical v32 snapshot (later exact-head CI #41 succeeded)
+
+# Review v32 — joint Weyl separation and actual retained-environment dilation
+
+**Full-paper formalization remains incomplete.** The existing local v31 history
+is retained, with a new operator-level construction layer responding to external
+review v22. The update connects joint Weyl injectivity, all-reference isometry
+and partial-trace channels, arbitrary mixed-environment preparation, and the
+same retained-environment dilation and source TMSV joint law.
+
+The actual Hilbert unitary and actual reference density remain inputs. Gaussian
+implementer/reference-evolution existence, finite output energy and same-output
+covariance are still open. The original conditional he/hV theorem is unchanged.
+This is not a full general Gaussian MS/QSI realization or an EB sufficiency proof.
+
+Seven independently stated specifications and 102 new named audit targets are
+added to all 2,180 preserved targets. The combined audit requires **2,282** targets;
+494 guard executions retain the old 400 and add 94 mutations. These are verification
+counts, not completion percentages. See [the response](paper/REVIEW_V32_RESPONSE.md)
+and [the exact acceptance boundary](paper/REVIEW_V32_ACCEPTANCE.json).
+
+Use a fresh directory for local verification:
+
+```sh
+python3 scripts/verify_v32_targeted.py --reuse-built-dependencies --output verification/review-v32-recheck
+python3 scripts/verify_release.py --output verification/review-v32-full
+```
+
+The targeted receipt and the hosted exact-head integration in PR #3 are separate
+records. The historical v30 run #40 (36313123574, attempt 1) succeeded; it does not
+verify this update. The production workflow and manuscript are byte-identical to
+the baseline. One cache-only maintenance attempt failed immediately and was not
+rerun; its failure is recorded in the response. No billing claim is made.
+
+---
+
+## Historical snapshots below (their local-only and pending statements are historical)
+
+## Review v31 — local candidate: characteristic uniqueness and quadrature test-family bridge
+
+**Full-paper formalization is not complete.** The new candidate is based on
+`f8bb918278488844a56c6ec4cca491b6026ce058` (v30). It adds constructive injectivity
+of the literal Weyl characteristic function on every complex trace-class input,
+equality of full channels including all reference extensions, and the actual
+same-Kraus pure-loss composition law including both endpoints. It also connects
+the same Weyl strong derivative to the old quadrature graphs on a proved
+Hilbert-dense coherent-product test family; maximal/graph-norm domains remain open.
+
+There are **13 new modules, 7 independent propositions and 103 fixed new audit
+targets**. Existing 2,077 targets remain unchanged; complete integration requires
+**2,180 targets**. No count is a paper-completion percentage. General actual
+Gaussian MS/QSI realization, premise-free output covariance, normalized
+measure-and-prepare (including rank one), general EB/clock equivalence and the
+original numerical certifications remain pending.
+
+See [the response and scope](paper/REVIEW_V31_RESPONSE.md),
+[the acceptance matrix](paper/REVIEW_V31_ACCEPTANCE.json), and
+[the local verification receipt](verification/review-v31-local/RESULT.json).
+A targeted local result is not a new full-library build or a hosted CI result.
+The remote branch has not been updated by these local artifacts.
+
+Fresh targeted verification in an existing pinned environment:
+
+```sh
+python3 scripts/verify_v31_targeted.py --output verification/review-v31-recheck
+```
+
+Full integration, in a new output directory (never overwrite frozen v29/v30 receipts):
+
+```sh
+python3 scripts/verify_release.py --output verification/review-v31-full
+```
+
+The production Actions workflow is unchanged: no heavy ordinary-push or
+synchronize trigger, exact-head checkout, one Ubuntu job, project-only cache,
+all guards/all fixed targets, and a 30-minute cap. No new Actions request or
+billing claim is made by this local update.
+
+---
+
+## Historical status retained below
+
+# Formalization status — review v30
+
+**Full-paper formalization is not complete.** This revision responds to review
+v20 and starts from mathematical v29 `5cbef6ae61209396f69f9f2268769b09916494ec`.
+The full new response is `paper/REVIEW_V30_RESPONSE.md`, with explicit
+acceptance boundaries in `paper/REVIEW_V30_ACCEPTANCE.json`.
+
+## New operator-level connection
+
+Actual exponential vectors with the original Fock coefficients, Hilbert
+series convergence, exponential inner product and totality are constructed.
+Gram preservation gives an actual bounded displacement operator; its inverse,
+unitary equivalence, composition law and strong continuity are proved. The
+Weyl convention uses Euclidean coordinates, negative symplectic phase and
+vacuum factor exp(-||xi||^2/4). No operator-norm continuity is asserted.
+The unbounded-quadrature generator identification remains pending.
+
+The unchanged pure-loss Kraus family acts on arbitrary off-diagonal
+exponential dyads, including eta=0,1 and arbitrary reference factors.
+Absolute trace-norm Kraus summability and trace-norm density of exponential
+dyads are proved. For the SAME original pureLossLocal, the literal trace
+formula holds for every T in S1, without any Gaussian/state/energy premise.
+No replacement channel is defined by prescribing that formula.
+
+Actual CP divisibility on an arbitrary physical time set gives AntitoneOn
+of the SAME source TMSV logarithmic PT norm, zero persistence and a strict-
+growth obstruction. The finite-turn corollary starts at the preparation
+surface. The nonnegative semigroup corollary is conditional on the ACTUAL
+map composition law; it does not construct the general QSI semigroup.
+
+## Verification and audit boundary
+
+Twelve new modules, 106 added named targets and eleven independent
+specifications supplement the unchanged 1,971-target legacy audit. The
+combined fixed-target total is 2,077. Counts include definitions and contracts
+and are not percentages or counts of independent paper theorems. The
+canonical equation and claim registries remain 179 and 222.
+
+All old guards are retained. An additional 23 audit and 21 scope/preservation
+mutation tests are mandatory. The legacy validator functions remain exact;
+373 old source inputs are hash-protected, including old mathematics, the
+original paper/versions, pins and production workflow. The new independent
+propositions cannot silently add an input-state premise or exclude endpoints.
+
+Local targeted compilation, its old dependency closure, new kernel audit,
+source hashes and dependency checks are in `verification/review-v30-local/`.
+They are not a fresh full lake build. Exact-head full integration status is
+recorded separately in PR #3; previous v29 success is not v30 evidence.
+
+## Pending original-paper obligations
+
+General actual MS/QSI Gaussian realization with the SAME retained environment;
+characteristic uniqueness; output finite-moment domain and covariance as
+conclusions rather than premises; normalized measurement-and-preparation
+including det X=0 nonzero rank-one response; equality with the SAME channel
+and general all-reference EB sufficiency; exact-zero/EB/time-set/clock
+equivalence including empty sets and infinity; quantitative Williamson
+negativity; general positive h_S coordinates; integer Hankel continuation;
+full finite-turn action/geometry/Hessian/jets; original ODE enclosures,
+root counts, whole-interval purity, quoted values and figure certifications.
+
+The general output-covariance identification hypothesis is STILL present.
+Pure loss is a completed connection unit, not a replacement for the paper's
+generality. Initializations, preparations, retained entropy and energy
+conventions are unchanged.
+
+## Preserved earlier mathematics
+
+The complete historical v29 status and evidence remain in Git history and
+`paper/REVIEW_V29_RESPONSE.md` and its release receipt. The v29 canonical
+bounded Hilbert–Schmidt PT, local PT transport, same-TMSV PT domain, Jordan
+zero test and logarithmic post-processing monotonicity are unchanged. No
+global bounded S1-to-S1 PT or non-Gaussian PPT-to-EB converse is introduced.
+All previous MS L1/absolute-continuity, exact BD/retained-environment, uniform
+sharp-tail results and QSI probability/Wasserstein/Bures/multitime results
+are retained byte for byte.

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T20:36:55.492112+00:00",
+  "finished_at_utc": "2026-10-05T20:38:11.360538+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.RankOneGaussian-p8b3gdav.olean",
+    "Mukanov/Bosonic/RankOneGaussian.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/RankOneGaussian.lean",
+  "source_sha256_before": "966c9c4a1905e515755e9bfc53f52c6db5822f0b678ea9e5a80166581ea4bf94",
+  "source_sha256_after": "966c9c4a1905e515755e9bfc53f52c6db5822f0b678ea9e5a80166581ea4bf94",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 75.865,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-development/RankOneGaussian-fresh-recovery03.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/RankOneGaussian.olean",
+  "previous_output_sha256": "b9f099eef6dfbe850f09d3bc0e3457c470d32a11310209ac7a8c779d383cd21a",
+  "output_sha256_after": "b9f099eef6dfbe850f09d3bc0e3457c470d32a11310209ac7a8c779d383cd21a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

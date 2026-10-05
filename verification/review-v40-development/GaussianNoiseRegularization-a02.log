@@ -1,0 +1,19 @@
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:86:15: error: don't know how to synthesize implicit argument `x`
+  @ContinuousAt.continuousWithinAt ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun eps => √(Matrix.det (inflatedGaussianNoise Y eps)))
+    (Set.Ioi 0) ?m.188 (Continuous.continuousAt hc)
+context:
+X Y : Mat2
+h : ∀ (eps : ℝ), 0 < eps → (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det (inflatedGaussianNoise Y eps))
+hc : Continuous fun eps => √(Matrix.det (inflatedGaussianNoise Y eps))
+⊢ ℝ
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:86:15: error: don't know how to synthesize implicit argument `x`
+  @Continuous.continuousAt ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun eps => √(Matrix.det (inflatedGaussianNoise Y eps))) ?m.188
+    hc
+context:
+X Y : Mat2
+h : ∀ (eps : ℝ), 0 < eps → (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det (inflatedGaussianNoise Y eps))
+hc : Continuous fun eps => √(Matrix.det (inflatedGaussianNoise Y eps))
+⊢ ℝ
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:86:9: error: failed to infer `have` declaration type

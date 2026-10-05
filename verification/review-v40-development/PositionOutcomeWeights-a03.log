@@ -1,0 +1,32 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/PositionOutcomeWeights.lean:58:73: error: unsolved goals
+case a
+x : ↥(FockSpace ℕ)
+q : ℝ
+⊢ (↑↑(positionAnalysis x) q).re ^ 2 + (↑↑(positionAnalysis x) q).im ^ 2 = ‖↑↑(positionAnalysis x) q‖ ^ 2
+Mukanov/Bosonic/PositionOutcomeWeights.lean:59:51: warning: This simp argument is unused:
+  Complex.sq_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positionDyadWeight, Complex.normSq_apply, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionOutcomeWeights.lean:59:67: warning: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positionDyadWeight, Complex.sq_norm, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionOutcomeWeights.lean:60:6: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positionDyadWeight, Complex.sq_norm, Complex.normSq_apply, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

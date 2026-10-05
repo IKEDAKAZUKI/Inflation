@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T23:08:24.008631+00:00",
+  "finished_at_utc": "2026-10-05T23:08:48.209164+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.SpectralTraceMap-ft7pqmfb.olean",
+    "Mukanov/Bosonic/SpectralTraceMap.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/SpectralTraceMap.lean",
+  "source_sha256_before": "631a59a97009ff2b0269f9ce88dc39b6f3e17145e90409c67e270f6a2ce09cfa",
+  "source_sha256_after": "631a59a97009ff2b0269f9ce88dc39b6f3e17145e90409c67e270f6a2ce09cfa",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 24.2,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local-r3/SpectralTraceMap.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/SpectralTraceMap.olean",
+  "previous_output_sha256": "9c593a0129001405285ec12e81d405568c871c598e2d957b586b4637c54da16c",
+  "output_sha256_after": "9c593a0129001405285ec12e81d405568c871c598e2d957b586b4637c54da16c",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

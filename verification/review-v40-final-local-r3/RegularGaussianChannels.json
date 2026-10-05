@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T23:04:19.953132+00:00",
+  "finished_at_utc": "2026-10-05T23:04:30.195079+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.RegularGaussianChannels-djfhcf6j.olean",
+    "Mukanov/Bosonic/RegularGaussianChannels.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/RegularGaussianChannels.lean",
+  "source_sha256_before": "0e21ccb91052b2ef5228be048b133f746a8a0b373778577289ec70dea1ae7945",
+  "source_sha256_after": "0e21ccb91052b2ef5228be048b133f746a8a0b373778577289ec70dea1ae7945",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 10.242,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local-r3/RegularGaussianChannels.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/RegularGaussianChannels.olean",
+  "previous_output_sha256": "6e6d18acca4131be79eafad9a4b937d79fe5eb2c529e9614bfc04e375e513aed",
+  "output_sha256_after": "6e6d18acca4131be79eafad9a4b937d79fe5eb2c529e9614bfc04e375e513aed",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

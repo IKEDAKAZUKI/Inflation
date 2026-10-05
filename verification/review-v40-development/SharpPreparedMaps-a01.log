@@ -1,0 +1,16 @@
+Mukanov/Bosonic/SharpPreparedMaps.lean:33:65: error(lean.unknownIdentifier): Unknown identifier `hout`
+Mukanov/Bosonic/SharpPreparedMaps.lean:33:70: error(lean.unknownIdentifier): Unknown identifier `hn`
+Mukanov/Bosonic/SharpPreparedMaps.lean:34:36: error(lean.unknownIdentifier): Unknown identifier `hout`
+Mukanov/Bosonic/SharpPreparedMaps.lean:34:41: error(lean.unknownIdentifier): Unknown identifier `hn`
+Mukanov/Bosonic/SharpPreparedMaps.lean:35:82: error(lean.unknownIdentifier): Unknown identifier `hout`
+Mukanov/Bosonic/SharpPreparedMaps.lean:35:87: error(lean.unknownIdentifier): Unknown identifier `hn`
+Mukanov/Bosonic/SharpPreparedMaps.lean:35:45: error(lean.unknownIdentifier): Unknown identifier `hout`
+Mukanov/Bosonic/SharpPreparedMaps.lean:35:50: error(lean.unknownIdentifier): Unknown identifier `hn`
+Mukanov/Bosonic/SharpPreparedMaps.lean:61:83: error: Application type mismatch: The argument
+  hout
+has type
+  Continuous out
+of sort `Prop` but is expected to have type
+  ↥(FockSpace ι)
+of sort `Type u_1` in the application
+  prepared_spectral_dyad_integrable J out hout
