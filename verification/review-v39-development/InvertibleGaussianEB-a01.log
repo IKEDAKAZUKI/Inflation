@@ -1,0 +1,14 @@
+Mukanov/Bosonic/InvertibleGaussianEB.lean:42:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ActualGaussianWeylLaw
+    ((implementedOneChannel (symplecticOneUnitary (positiveNoiseLeft Y) ⋯)).comp
+      ((thermalMeasurePrepareCore (orientedCoreResponse X) |Matrix.det X| √(Matrix.det Y) ⋯ hy).comp
+        (implementedOneChannel (symplecticOneUnitary (orientedInputResponse X Y) ⋯))))
+    X (positiveNoiseLeft Y * √(Matrix.det Y) • 1 * Matrix.transpose (positiveNoiseLeft Y))
+but is expected to have type
+  ActualGaussianWeylLaw
+    ((implementedOneChannel (symplecticOneUnitary (positiveNoiseLeft Y) ⋯)).comp
+      ((thermalMeasurePrepareCore (orientedCoreResponse X) |Matrix.det X| √(Matrix.det Y) ⋯ hy).comp
+        (implementedOneChannel (symplecticOneUnitary (orientedInputResponse X Y) ⋯))))
+    X Y

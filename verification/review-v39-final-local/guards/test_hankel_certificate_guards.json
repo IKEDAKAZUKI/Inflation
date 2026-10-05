@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_hankel_certificate_guards.py",
+  "source_sha256": "45c5b7e7407a6aa1f7181fc3f150eb257799a39a99bae2097a13efc59a58193c",
+  "started_at_utc": "2026-10-05T03:43:37.534627+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_hankel_certificate_guards.py"
+  ],
+  "elapsed_seconds": 0.207,
+  "exit_code": 0,
+  "execution_count": 6,
+  "count_source": "unittest_summary",
+  "log": "test_hankel_certificate_guards.log",
+  "log_sha256": "676568be0902219f7369f4c2eee57e53b280ca0cca74872b9b64061832644dd1",
+  "passed": true,
+  "failure": null
+}

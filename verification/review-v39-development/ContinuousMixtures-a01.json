@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:05:09.507037+00:00",
+  "finished_at_utc": "2026-10-05T02:05:17.193580+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.ContinuousMixtures-z_yxlszp.olean",
+    "Mukanov/Bosonic/ContinuousMixtures.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/ContinuousMixtures.lean",
+  "source_sha256_before": "e78427778a6ab6a539e3c6d3279aa26b6d24c1b203a641422ec47c3654a14f0a",
+  "source_sha256_after": "e78427778a6ab6a539e3c6d3279aa26b6d24c1b203a641422ec47c3654a14f0a",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 7.686,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/ContinuousMixtures-a01.log",
+  "log_sha256": "8985ec7faa3f3ef80b49755028fc071444dfc456b6aff6491a922d5bc383be9b",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/ContinuousMixtures.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

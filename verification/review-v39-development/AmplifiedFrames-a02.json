@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T01:57:48.807802+00:00",
+  "finished_at_utc": "2026-10-05T01:59:59.475213+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.AmplifiedFrames-iq_8yyxn.olean",
+    "Mukanov/Bosonic/AmplifiedFrames.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/AmplifiedFrames.lean",
+  "source_sha256_before": "a49f7af7d42fed1aac4d5cafbb476e425aa05d8eb2315d5cc4f8a4d61e51ce91",
+  "source_sha256_after": "a49f7af7d42fed1aac4d5cafbb476e425aa05d8eb2315d5cc4f8a4d61e51ce91",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 130.669,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/AmplifiedFrames-a02.log",
+  "log_sha256": "9d40a75f9d0d5a2a61a1b2cb73343af715a5553a903eba54cd9a61e79c1ddd4b",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/AmplifiedFrames.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,78 @@
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:49:2: error: Type mismatch: After simplification, term
+  actual_gaussian_weyl_comp
+    (gainAmplifier (ebPreparationGain |Matrix.det X| √(Matrix.det Y))
+      (eb_preparation_gain_lower |Matrix.det X| (√(Matrix.det Y)) (abs_nonneg (Matrix.det X)) hy))
+    (implementedOneChannel
+      (symplecticOneUnitary (positiveNoiseLeft Y)
+        (positive_noise_left_det Y hY (eb_threshold_noise_det_positive X Y hy))))
+    (√(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1)
+    (((ebPreparationGain |Matrix.det X| √(Matrix.det Y) - 1) / 2) • 1) (positiveNoiseLeft Y) 0 hA hL
+ has type
+  ActualGaussianWeylLaw
+    ((implementedOneChannel (symplecticOneUnitary (positiveNoiseLeft Y) ⋯)).comp
+      (gainAmplifier (ebPreparationGain |Matrix.det X| √(Matrix.det Y)) ⋯))
+    (positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1)
+    (positiveNoiseLeft Y * ((ebPreparationGain |Matrix.det X| √(Matrix.det Y) - 1) / 2) • 1 *
+      Matrix.transpose (positiveNoiseLeft Y))
+but is expected to have type
+  ActualGaussianWeylLaw
+    ((implementedOneChannel (symplecticOneUnitary (positiveNoiseLeft Y) ⋯)).comp
+      (gainAmplifier (ebPreparationGain |Matrix.det X| √(Matrix.det Y)) ⋯))
+    (positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1)
+    (positiveNoiseLeft Y * ((ebPreparationGain |Matrix.det X| √(Matrix.det Y) - 1) / 2) • 1 *
+      (positiveNoiseLeft Y).transpose)
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?L * ?Q * Matrix.transpose ?L + ?L * ?P * (1 / 2) • 1 * (?L * ?P).transpose
+in the target expression
+  positiveNoiseLeft Y * ((ebPreparationGain |Matrix.det X| √(Matrix.det Y) - 1) / 2) • 1 *
+        (positiveNoiseLeft Y).transpose +
+      positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1 * (1 / 2) • 1 *
+        Mat2.transpose (positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1) =
+    originalPreparedNoise X Y
+
+X Y : Mat2
+hY : Matrix.PosSemidef Y
+hy : (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det Y)
+⊢ positiveNoiseLeft Y * ((ebPreparationGain |Matrix.det X| √(Matrix.det Y) - 1) / 2) • 1 *
+        (positiveNoiseLeft Y).transpose +
+      positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1 * (1 / 2) • 1 *
+        Mat2.transpose (positiveNoiseLeft Y * √(ebPreparationGain |Matrix.det X| √(Matrix.det Y)) • 1) =
+    originalPreparedNoise X Y
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:76:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  originalSplitPostNoise X Y + originalSplitPostResponse X Y * (1 / 2) • 1 * (originalSplitPostResponse X Y).transpose
+in the target expression
+  fockTrace
+      (↑((originalSplitPost X Y hY hy).map
+            (rankOneOp (linearCoherentOutput (orientedCoreResponse X) p)
+              (linearCoherentOutput (orientedCoreResponse X) p))) *
+        weyl xi) =
+    Complex.exp
+        ↑(-oneCovarianceForm
+                (originalSplitPostNoise X Y +
+                  originalSplitPostResponse X Y * (1 / 2) • 1 * Matrix.transpose (originalSplitPostResponse X Y))
+                xi /
+            2) *
+      coherentPhase (weylAmplitude (oneWeylPullback (originalSplitPostResponse X Y * orientedCoreResponse X) xi)) p
+
+X Y : Mat2
+hY : Matrix.PosSemidef Y
+hy : (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det Y)
+p : ℝ × ℝ
+xi : WeylSpace
+h :
+  fockTrace
+      (↑((originalSplitPost X Y hY hy).map
+            (rankOneOp (linearCoherentOutput (orientedCoreResponse X) p)
+              (linearCoherentOutput (orientedCoreResponse X) p))) *
+        weyl xi) =
+    Complex.exp
+        ↑(-oneCovarianceForm
+                (originalSplitPostNoise X Y +
+                  originalSplitPostResponse X Y * (1 / 2) • 1 * Matrix.transpose (originalSplitPostResponse X Y))
+                xi /
+            2) *
+      coherentPhase (weylAmplitude (oneWeylPullback (originalSplitPostResponse X Y * orientedCoreResponse X) xi)) p
+⊢ fockTrace (↑(originalSplitPrepared X Y hY hy p) * weyl xi) =
+    Complex.exp ↑(-oneCovarianceForm (originalPreparedNoise X Y) xi / 2) *
+      coherentPhase (weylAmplitude (oneWeylPullback (originalSplitOutcomeResponse X Y) xi)) p
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:88:2: error: `simp` made no progress

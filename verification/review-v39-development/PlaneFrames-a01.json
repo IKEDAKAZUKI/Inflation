@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T01:53:31.423194+00:00",
+  "finished_at_utc": "2026-10-05T01:54:04.048543+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.PlaneFrames-oak04act.olean",
+    "Mukanov/Bosonic/PlaneFrames.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/PlaneFrames.lean",
+  "source_sha256_before": "ec83e4825af9ddcd9f792abf20bb1d03b2e97d361b2ce89578922a09ff96391d",
+  "source_sha256_after": "ec83e4825af9ddcd9f792abf20bb1d03b2e97d361b2ce89578922a09ff96391d",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 32.625,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/PlaneFrames-a01.log",
+  "log_sha256": "85758322b0c1db67dc17e8f445ffcfbf1c0c82a64e95a45dc6f9610ecfd1d808",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/PlaneFrames.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

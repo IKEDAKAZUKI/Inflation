@@ -1,0 +1,19 @@
+Mukanov/Bosonic/OrientedCanonicalization.lean:85:2: error: unsolved goals
+case neg
+X : Mat2
+hp : ¬0 < Matrix.det X
+⊢ -Matrix.det X • (responseReflection * Matrix.transpose responseReflection) = -Matrix.det X • 1
+Mukanov/Bosonic/OrientedCanonicalization.lean:86:37: warning: This simp argument is unused:
+  response_reflection_transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, response_reflection_square, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OrientedCanonicalization.lean:87:22: warning: This simp argument is unused:
+  response_reflection_square
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, response_reflection_transpose, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:29:37.669158+00:00",
+  "finished_at_utc": "2026-10-05T03:29:45.241108+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.HankelEBFirst-fpzv_ytg.olean",
+    "Mukanov/Bosonic/HankelEBFirst.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/HankelEBFirst.lean",
+  "source_sha256_before": "462dd140b49cf18280f88c999707fe985d4d2def79267cbbee43230f513927b5",
+  "source_sha256_after": "462dd140b49cf18280f88c999707fe985d4d2def79267cbbee43230f513927b5",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.572,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-final-local/HankelEBFirst.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/HankelEBFirst.olean",
+  "previous_output_sha256": "452fe196267bc74300ed38932ec01902c4677e0508d9ea6b176630cc093bbbcc",
+  "output_sha256_after": "452fe196267bc74300ed38932ec01902c4677e0508d9ea6b176630cc093bbbcc",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

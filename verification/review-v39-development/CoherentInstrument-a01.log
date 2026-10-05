@@ -1,0 +1,17 @@
+Mukanov/Bosonic/CoherentInstrument.lean:25:57: error(lean.unknownIdentifier): Unknown identifier `trace_pairing_rank_one_image`
+Mukanov/Bosonic/CoherentInstrument.lean:26:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?x, (coherentEffect ?B ?hB) ?y⟫_ℂ
+in the target expression
+  ∫ (x : ℝ × ℝ) in B, ⟪(A.op x) (ket j), (A.op x) (ket i)⟫_ℂ =
+    (boundedPairing (coherentEffect B hB)) (rankOneOp (ket i) (ket j))
+
+out : ℝ × ℝ → ↥(FockSpace ℕ)
+hout : Continuous out
+hn : ∀ (p : ℝ × ℝ), ‖out p‖ = 1
+B : Set (ℝ × ℝ)
+hB : MeasurableSet B
+T : FockTraceClass ℕ
+A : PlaneFrame ℕ ℕ := coherentPlaneFrame out hout hn
+i j : ℕ
+⊢ ∫ (x : ℝ × ℝ) in B, ⟪(A.op x) (ket j), (A.op x) (ket i)⟫_ℂ =
+    (boundedPairing (coherentEffect B hB)) (rankOneOp (ket i) (ket j))

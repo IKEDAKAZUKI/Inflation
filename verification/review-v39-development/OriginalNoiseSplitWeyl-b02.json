@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:17:25.436861+00:00",
+  "finished_at_utc": "2026-10-05T03:17:32.935722+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.OriginalNoiseSplitWeyl-ganxo3rs.olean",
+    "Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean",
+  "source_sha256_before": "39b54a0cc84da8355baa94665a9fa8d4e8334626197b8c55400539595c58ab7b",
+  "source_sha256_after": "39b54a0cc84da8355baa94665a9fa8d4e8334626197b8c55400539595c58ab7b",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 7.499,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/OriginalNoiseSplitWeyl-b02.log",
+  "log_sha256": "e9de85449fc70732ff45b535a88ce78f2270f7d4a37b4c2a759ec2f49ce953df",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/OriginalNoiseSplitWeyl.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

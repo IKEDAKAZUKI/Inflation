@@ -1,0 +1,538 @@
+{
+  "parent_head": "32b164fed1d7c9bb64958a05674247f8af1cd5e1",
+  "original_worktree": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "snapshot_time_utc": "2026-10-05T03:04:07.889730+00:00",
+  "files": [
+    {
+      "path": "Mukanov/Bosonic/AmplifiedFrames.lean",
+      "bytes": 3249,
+      "sha256": "282b9f43423ae9afc236d7992be0321792debd0a3b6f55d39dc310d0f24e000e"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentGaussianChannel.lean",
+      "bytes": 4217,
+      "sha256": "f6ddb3154532089cce5c348ef90a292cd00141a5ea81a3779f73cb11dae25c49"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentGaussianOutput.lean",
+      "bytes": 4199,
+      "sha256": "14e5fca6d2bf39faab252bfb444b187bb9543fbcd2553062b1db22dd2f2a94ab"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentInstrument.lean",
+      "bytes": 2688,
+      "sha256": "bed3495703023ec81674bc8377d61999301ec7f100ac9b8c75ab2143f785e447"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentMeasurePrepare.lean",
+      "bytes": 3751,
+      "sha256": "ec857c51a94c099b741b0c81f9ef36a9faaacdcb8ef830d799c99b5219d8438f"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentPointwise.lean",
+      "bytes": 4987,
+      "sha256": "d52e63276c0162845e046b67adf2975cdaa806a10fdb0b973ec360ac282602d1"
+    },
+    {
+      "path": "Mukanov/Bosonic/CoherentWeights.lean",
+      "bytes": 3810,
+      "sha256": "5c4df21310d7604182f421794ad71d4b758953a62fa6c54d32a51b98a630ea61"
+    },
+    {
+      "path": "Mukanov/Bosonic/ContinuousMixtures.lean",
+      "bytes": 3629,
+      "sha256": "8faa62c0748ad7c2a5cc8689ffc478e323d97911a5db30edab836eb1209c3305"
+    },
+    {
+      "path": "Mukanov/Bosonic/FrameAnalysis.lean",
+      "bytes": 3122,
+      "sha256": "48af8f4950860638eeb9f99b56178fbfdd13eb2b78bc243dddc0da7d45577adb"
+    },
+    {
+      "path": "Mukanov/Bosonic/HankelEBFirst.lean",
+      "bytes": 5174,
+      "sha256": "462dd140b49cf18280f88c999707fe985d4d2def79267cbbee43230f513927b5"
+    },
+    {
+      "path": "Mukanov/Bosonic/InvertibleGaussianEB.lean",
+      "bytes": 5160,
+      "sha256": "7c6e6329ef11712d491acea5b326acaff6b5cbcbc3ad295670e58961af6070a9"
+    },
+    {
+      "path": "Mukanov/Bosonic/MeasurePrepareParameters.lean",
+      "bytes": 2485,
+      "sha256": "c9287672d2bc476d9270c1e2887eb180c1e8098d7143bea6225357659a87c83b"
+    },
+    {
+      "path": "Mukanov/Bosonic/OrientedCanonicalization.lean",
+      "bytes": 4521,
+      "sha256": "2b071eb8317c96fd2d1cc6af3d335f21646a4ab1473fa9a8b596d675bccc8495"
+    },
+    {
+      "path": "Mukanov/Bosonic/PlaneFrameChannel.lean",
+      "bytes": 4477,
+      "sha256": "d696314bc33150acd3542a889ed93239eb2b65899dc9bd50a07eb6aa010b4099"
+    },
+    {
+      "path": "Mukanov/Bosonic/PlaneFrames.lean",
+      "bytes": 4622,
+      "sha256": "dcca973d5098f38273b5a79214d140b6054074062c13b50a37230e1524feb51c"
+    },
+    {
+      "path": "Mukanov/Bosonic/PlaneInstrument.lean",
+      "bytes": 2994,
+      "sha256": "df437bc22be2eea8855e45f86f2820d260ffe0df570870a4eb225fdec87f08fc"
+    },
+    {
+      "path": "Mukanov/Bosonic/PlaneTraceIntegral.lean",
+      "bytes": 5574,
+      "sha256": "d106cd4ea88bf2e6c03172bc1adbf6315169bf5d22e2282b2d456de65bda5d6a"
+    },
+    {
+      "path": "Mukanov/Bosonic/QSIClockRoot.lean",
+      "bytes": 2149,
+      "sha256": "26912fc89857ab8994d88c0a57fba7606efc174ceb6972519a369f0023cacb9b"
+    },
+    {
+      "path": "Mukanov/Bosonic/QSIEntanglementBreaking.lean",
+      "bytes": 4280,
+      "sha256": "14674380c7b671c775370e6b6f36ff84b29abc763cd58fbb9288879dbcd2c3df"
+    },
+    {
+      "path": "Mukanov/Bosonic/QSIExactClocks.lean",
+      "bytes": 4546,
+      "sha256": "e6739d8a2727773c9f5b6589088d502cf989099e3a30e66e67c4b72c831f7ef8"
+    },
+    {
+      "path": "Mukanov/Bosonic/ThermalGaussianPrimitives.lean",
+      "bytes": 1464,
+      "sha256": "39f6dc97559a91eb98d534f13c9a4ff0cddae7796da280cba855656ffb74299e"
+    },
+    {
+      "path": "Mukanov/Bosonic/ThermalMeasurePrepare.lean",
+      "bytes": 5183,
+      "sha256": "f052a4bacec027f34c2651c935d1bfa92797a1853e79f2efd94cc7b7002701da"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a01.json",
+      "bytes": 1397,
+      "sha256": "ec10ac76492eca4379cdb8633e955d995fd2fd3a2f7cea92d2af0c125aac326f"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a01.log",
+      "bytes": 2427,
+      "sha256": "07ee468e81f77d9f18c537a495fdec9155afa60429bb5e85ec67af088d5015e1"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a02.json",
+      "bytes": 1398,
+      "sha256": "78fb71a1c5e5e60adefd9b9d06a5629e6660fac5ed0217a6d0d3300b0a39deb7"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a02.log",
+      "bytes": 2386,
+      "sha256": "9d40a75f9d0d5a2a61a1b2cb73343af715a5553a903eba54cd9a61e79c1ddd4b"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a03.json",
+      "bytes": 1455,
+      "sha256": "721f442e4432d26d3c7728ae446579d1d58b73ed844c77dfa0f4ac576b7ee662"
+    },
+    {
+      "path": "verification/review-v39-development/AmplifiedFrames-a03.log",
+      "bytes": 537,
+      "sha256": "138a861f965304ebc5d3e65a86245e1db4fb5a173b2148cdfc8cebe434096b43"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a01.json",
+      "bytes": 1436,
+      "sha256": "28bd06d1f57c550feeeacb0e2796c777a83444e713ae85bebbe334c00d1fee94"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a01.log",
+      "bytes": 713,
+      "sha256": "1e63beb9040688d3d8107e115881ffba20d25c2d31e9634cf39bead9535f459e"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a02.json",
+      "bytes": 1436,
+      "sha256": "bb06979ecb7712c16f03384c77cc91ec024caccdd1e74d6e2d2b3d60f2aa1bbf"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a02.log",
+      "bytes": 890,
+      "sha256": "f6682666019e1f9728261afea5c9ff54e985d66631bd9127cf4aa4f7bafd08c3"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a03.json",
+      "bytes": 1496,
+      "sha256": "45c955cd4497f51068f3978c9667ef92a2d27052a91babb365380dc95bd7128a"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianChannel-a03.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianOutput-a01.json",
+      "bytes": 1431,
+      "sha256": "dcd9ac2d6f77be38eec17eef7127038cbf5f8ac7d508240d9909d0b6565253e5"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianOutput-a01.log",
+      "bytes": 418,
+      "sha256": "82485e9e19aac6c962b13bb7728c98d9cd7fd47a0f2f19ae761186a536be72fd"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianOutput-a02.json",
+      "bytes": 1490,
+      "sha256": "cba62e018d864c17ee8d74cf20b596aadfd1dd478d39e90f7b88a90201a2fd4f"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentGaussianOutput-a02.log",
+      "bytes": 202,
+      "sha256": "b84bc3f2cbc2b68d0e9905cec9bfa1265ea272c7d09acc95e734f702fd9cf68e"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentInstrument-a01.json",
+      "bytes": 1411,
+      "sha256": "3391f2865bb46e55e46b7f7b12b7854e44d7439681dcdd3e561e53c766fad879"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentInstrument-a01.log",
+      "bytes": 850,
+      "sha256": "0fb9d9b2b47a08d67bcbd0069fd0339c4d03e26d4d9578dfaca15908e14520ee"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentInstrument-a02.json",
+      "bytes": 1411,
+      "sha256": "31f54aa3a23ed33f44446e1a2c7cea546a829f4777b813af42eb63882040c728"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentInstrument-a02.log",
+      "bytes": 686,
+      "sha256": "6a3c41f934702b70ee2aad8e5d5d8205d633763600f8615afab2690410291b12"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentMeasurePrepare-a01.json",
+      "bytes": 1431,
+      "sha256": "50fce999cce88282ae648d325fc1b37fd9bcd97a0e9a762a3572642a7765caff"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentMeasurePrepare-a01.log",
+      "bytes": 2507,
+      "sha256": "8b654f54c4411bf872788a5f5b2f8fc64c88261e8eb8dcf24252a6d18245f2cc"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentMeasurePrepare-a02.json",
+      "bytes": 1488,
+      "sha256": "79823a7bec97b3186a8c0c6dccc05acd931c9c1cca09b57b48a0670f78db5385"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentMeasurePrepare-a02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentPointwise-a01.json",
+      "bytes": 1528,
+      "sha256": "c150b8624d54aec8a7d47b927c926d8163ec6dedbce841c2369f6905411c5248"
+    },
+    {
+      "path": "verification/review-v39-development/CoherentPointwise-a01.log",
+      "bytes": 782,
+      "sha256": "1999bdd119eaea0064e55dc2208ef50debb01ada395d56b96aed64691532661b"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a01.json",
+      "bytes": 1411,
+      "sha256": "972ca6c327c3f0cb9aa90ff37244496b71e191841f9429d8bd401098ae25712f"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a01.log",
+      "bytes": 2006,
+      "sha256": "8985ec7faa3f3ef80b49755028fc071444dfc456b6aff6491a922d5bc383be9b"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a02.json",
+      "bytes": 1411,
+      "sha256": "1f061a42af1c727c54725a08bbd8f3b74ebdaa3d64eaf916548bde230cfc5fa8"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a02.log",
+      "bytes": 1462,
+      "sha256": "aa43c1541d47d73534c029a129113ca0ad5b61db2ce5bfab923f8a97f1066a2f"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a03.json",
+      "bytes": 1411,
+      "sha256": "98858030d139605ef7c8cd9c84365c5d0fc2ff2e14f838665b9d782b91538400"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a03.log",
+      "bytes": 474,
+      "sha256": "4b7fc36aebcad75679cba23d78f7f380230e686c0204e32298c025f4dd626441"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a04.json",
+      "bytes": 1409,
+      "sha256": "36458c0a19dbe2db06a6adc23b959b6660122ea9e4350bea98de1bddde297014"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a04.log",
+      "bytes": 735,
+      "sha256": "4e40e3cea2b0c7a22b368267954890fbfb710374a8622447072a353b99c1671f"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a05.json",
+      "bytes": 1470,
+      "sha256": "ecea503f505fb01b2f71b0018c4bf270da3f5c12545443564dc7bdedab790136"
+    },
+    {
+      "path": "verification/review-v39-development/ContinuousMixtures-a05.log",
+      "bytes": 360,
+      "sha256": "5e8fa45a1676007603b7243d2d97fbd7847a65c81034b1d8eb0b28776d8d63ee"
+    },
+    {
+      "path": "verification/review-v39-development/FrameAnalysis-b01.json",
+      "bytes": 1387,
+      "sha256": "bc30a2c1c1e400c1f4d9c10ad04ceac85a507b7fa91f39e2cd75ed856ae54336"
+    },
+    {
+      "path": "verification/review-v39-development/FrameAnalysis-b01.log",
+      "bytes": 1870,
+      "sha256": "303615a9e8b702ee5a7faf3bd2c30b3409c887efddd950eb5d0d2055a8943418"
+    },
+    {
+      "path": "verification/review-v39-development/FrameAnalysis-b02.json",
+      "bytes": 1445,
+      "sha256": "f60d0f41359cf215b82a343170c5af433e92df7f7093da9225613219a9f7fe49"
+    },
+    {
+      "path": "verification/review-v39-development/FrameAnalysis-b02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/HankelEBFirst-a01.json",
+      "bytes": 1385,
+      "sha256": "d7855dedcc0944a124a8623d47a709dcf26312d0b945c60b201abd99951e69fc"
+    },
+    {
+      "path": "verification/review-v39-development/HankelEBFirst-a01.log",
+      "bytes": 3179,
+      "sha256": "0f72938bc91f6ffc09bd6ba83806da0c40df8290a3ad872fe8adf8771a1609e3"
+    },
+    {
+      "path": "verification/review-v39-development/HankelEBFirst-a02.json",
+      "bytes": 1445,
+      "sha256": "73348d1bef831f6fca52f35d72e8391ff2fa3ab4fd8b90fea8ab8cbf522e2fc8"
+    },
+    {
+      "path": "verification/review-v39-development/HankelEBFirst-a02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/InvertibleGaussianEB-a01.json",
+      "bytes": 1421,
+      "sha256": "4b8eeb4de461a210916babe81c78f843a2dcb09333394d0e1de7173cf064afaf"
+    },
+    {
+      "path": "verification/review-v39-development/InvertibleGaussianEB-a01.log",
+      "bytes": 845,
+      "sha256": "625ffa40e37dda272d72212318cf21046f75ba3688251f9b6bf5841cda48be84"
+    },
+    {
+      "path": "verification/review-v39-development/InvertibleGaussianEB-a02.json",
+      "bytes": 1480,
+      "sha256": "674bbf8f74a88aa7d9727a9b43d19e50e181a8d98f36f135eed7ef9ac2f4133b"
+    },
+    {
+      "path": "verification/review-v39-development/InvertibleGaussianEB-a02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/MeasurePrepareParameters-a01.json",
+      "bytes": 1500,
+      "sha256": "853d0e68b22a6cade2925fb9c3604a36f338788443eef23485b130a250e16724"
+    },
+    {
+      "path": "verification/review-v39-development/MeasurePrepareParameters-a01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a01.json",
+      "bytes": 1442,
+      "sha256": "a9e435219959e97d5b5a4d81e632270e9c7b8fb6d5d83bc6b2a500e032c6e86c"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a01.log",
+      "bytes": 3005,
+      "sha256": "e2f80986d885434679358239c4ae7d44628cbd595471353faca0eeb59f4881b4"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a02.json",
+      "bytes": 1441,
+      "sha256": "359f96836a0e780edd83d396df9864fc21715c4f6f19f37dfcfe5e26b5d1dd7d"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a02.log",
+      "bytes": 951,
+      "sha256": "8f4640a673e5b1aa5cad40ca150dff4bd36fbac8acb2ed1958b0e07d4ddde5c6"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a03.json",
+      "bytes": 1500,
+      "sha256": "c5c62e0c01fe1bfafce704a0c66d38df272628bff44d8a00b3d6092445622237"
+    },
+    {
+      "path": "verification/review-v39-development/OrientedCanonicalization-a03.log",
+      "bytes": 270,
+      "sha256": "41ee21459b57cd60d30c056d8f09df546196232e60d16b934320d47f62f3be9b"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrameChannel-a01.json",
+      "bytes": 1465,
+      "sha256": "374109fed7c3d969f157ca587ba4140cb257ba5c45906647a7fc470e3bd4a50b"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrameChannel-a01.log",
+      "bytes": 346,
+      "sha256": "85ab7e38b1a20b2c8d5fe79e99f804a953ee47f23c974e25da28025741d17626"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrames-a01.json",
+      "bytes": 1377,
+      "sha256": "30702a920198d5c6cca855bb1c4a684436472b47cfe7df77ef5bda0045833d79"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrames-a01.log",
+      "bytes": 1522,
+      "sha256": "85758322b0c1db67dc17e8f445ffcfbf1c0c82a64e95a45dc6f9610ecfd1d808"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrames-a02.json",
+      "bytes": 1436,
+      "sha256": "b014282575e9f55759e088e69a548f15341e8be3f13817a46ca169f104ece9c0"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneFrames-a02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneInstrument-a01.json",
+      "bytes": 1396,
+      "sha256": "78912f6a2de53789d3591d53a55fd39d3e242c532fcc2336f1b75622f2cddb66"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneInstrument-a01.log",
+      "bytes": 524,
+      "sha256": "8b40253de4ab8298f2b27e98213d7deb7f843c9be8ed36d26bf1cba3584265ee"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneInstrument-a02.json",
+      "bytes": 1455,
+      "sha256": "307e3af2d0632b16b686b996325e193c78fe78421d5daecaa87a46506173f1f3"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneInstrument-a02.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneTraceIntegral-b01.json",
+      "bytes": 1411,
+      "sha256": "56e1cfb9013e30581f6ce3f0f91714c17e5a182c333e14b3ae0456a99f66afda"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneTraceIntegral-b01.log",
+      "bytes": 1807,
+      "sha256": "a78f890a2437e5f51858d072218565d16fca4adcfcf0417ea524f501de91f8b1"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneTraceIntegral-b02.json",
+      "bytes": 1470,
+      "sha256": "72eac2002ea92c3a7ca878281672b59559c38eabd05804e75fe135ad993f929b"
+    },
+    {
+      "path": "verification/review-v39-development/PlaneTraceIntegral-b02.log",
+      "bytes": 361,
+      "sha256": "0bdedf9e9b434dff9c70a50951e460c1a7e3388533c041b0f38f239d4411be19"
+    },
+    {
+      "path": "verification/review-v39-development/QSIClockRoot-a01.json",
+      "bytes": 1439,
+      "sha256": "976488e239a75d6c4eb904b8cea382702ba0d419a4f28358ad768c1f0e78b72e"
+    },
+    {
+      "path": "verification/review-v39-development/QSIClockRoot-a01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/QSIEntanglementBreaking-a01.json",
+      "bytes": 1495,
+      "sha256": "2841d057e7fb0bca17608a1ea6610a0a71f8110d171749e915dd5c0f3ac533f4"
+    },
+    {
+      "path": "verification/review-v39-development/QSIEntanglementBreaking-a01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/QSIExactClocks-a01.json",
+      "bytes": 1449,
+      "sha256": "96e5df9a4933c94a666cd1027a9488e6fbc08b0415aa94e7464cf902f8e83289"
+    },
+    {
+      "path": "verification/review-v39-development/QSIExactClocks-a01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalGaussianPrimitives-a01.json",
+      "bytes": 1505,
+      "sha256": "1475bd8e20074b31a7ba0928af335a242009f99fd0be210c42a243a7ce4d0dee"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalGaussianPrimitives-a01.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalMeasurePrepare-a01.json",
+      "bytes": 1426,
+      "sha256": "0ec949b493e2f6b793c9d1a2f189555cf0167edd548d07d07e317fa7a2be5a8b"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalMeasurePrepare-a01.log",
+      "bytes": 3334,
+      "sha256": "b34b09e3ef214841b327870d8c37b29912e5632a1e5fced3e6ec9b3c8b8ee784"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalMeasurePrepare-a02.json",
+      "bytes": 1485,
+      "sha256": "8845471ee32a88e5ba27b902768f70a53ae655db90234c3a85ef21e4ec957404"
+    },
+    {
+      "path": "verification/review-v39-development/ThermalMeasurePrepare-a02.log",
+      "bytes": 380,
+      "sha256": "6bbef50e0e05167a440a3eb412cee4de88bfc03ad101fea3294dd0fa35f7d4d7"
+    },
+    {
+      "path": "verification/review-v39-development/base-v38-build.json",
+      "bytes": 77,
+      "sha256": "692cec29222a08e9390dc5140c4abed74fb8d18946edfa46adfaa23d3cd02ad5"
+    },
+    {
+      "path": "verification/review-v39-development/base-v38-build.log",
+      "bytes": 369189,
+      "sha256": "8b6f0db98f7537844a80b51e149409a1536f0eca26df5a676068ed6cc28d7fbd"
+    }
+  ],
+  "original_unchanged": true
+}

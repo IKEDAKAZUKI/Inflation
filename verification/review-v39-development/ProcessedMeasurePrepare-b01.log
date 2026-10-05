@@ -1,0 +1,7 @@
+Mukanov/Bosonic/ProcessedMeasurePrepare.lean:24:54: warning: This simp argument is unused:
+  fock_inner_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rankOneOp_trace, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

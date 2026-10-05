@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:28:58.009159+00:00",
+  "finished_at_utc": "2026-10-05T03:29:05.783081+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.QSIEntanglementBreaking-pnr7226g.olean",
+    "Mukanov/Bosonic/QSIEntanglementBreaking.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/QSIEntanglementBreaking.lean",
+  "source_sha256_before": "14674380c7b671c775370e6b6f36ff84b29abc763cd58fbb9288879dbcd2c3df",
+  "source_sha256_after": "14674380c7b671c775370e6b6f36ff84b29abc763cd58fbb9288879dbcd2c3df",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.774,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-final-local/QSIEntanglementBreaking.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/QSIEntanglementBreaking.olean",
+  "previous_output_sha256": "6e71ca7d611e688ba0ee427944d1bdfd8ebdc6ca497306301743895eeab933f6",
+  "output_sha256_after": "6e71ca7d611e688ba0ee427944d1bdfd8ebdc6ca497306301743895eeab933f6",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

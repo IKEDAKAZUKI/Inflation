@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:30:47.392404+00:00",
+  "finished_at_utc": "2026-10-05T02:30:51.557158+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.PlaneInstrument-4523ov_o.olean",
+    "Mukanov/Bosonic/PlaneInstrument.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/PlaneInstrument.lean",
+  "source_sha256_before": "64c2ba3ecc99cb37cce2d725b4bc12e574a37b9439c8e288ddf2548bfa8c96f1",
+  "source_sha256_after": "64c2ba3ecc99cb37cce2d725b4bc12e574a37b9439c8e288ddf2548bfa8c96f1",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.165,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/PlaneInstrument-a01.log",
+  "log_sha256": "8b40253de4ab8298f2b27e98213d7deb7f843c9be8ed36d26bf1cba3584265ee",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/PlaneInstrument.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,3 +1,17 @@
+# Review v39 — actual Gaussian measurement/preparation and QSI exact clocks
+
+The original invertible one-mode Gaussian channel now has a normalized state-weighted measurement-and-preparation integral for every complex trace-class input and every reference extension. Both determinant signs and the equality boundary are included. The actual prepared density and measurement outcome distribution have precisely the original Y_P and Y_M characteristic laws. The rank-zero response is separately an actual EB reset.
+
+The original anisotropic QSI threshold is equivalent to operator-level EB and to the same finite-energy raw or Hamiltonian-prepared source output's exact-zero logarithmic PT norm. Physical event sets are equal before taking extended infima. The original Hankel benchmark proves both energy-aligned operational nonimplications and the corresponding actual clock orderings.
+
+This proof unit adds 28 modules, 21 independent source propositions and 233 selected audit targets. All 2,873 earlier targets are retained, for 3106 targets across eleven generations. All 36 earlier guard suites and two new suites are mandatory. Counts include definitions and helper lemmas and are not paper-completion percentages. Existing workflows and dependency pins are unchanged.
+
+See `paper/REVIEW_V39_RESPONSE.md`, `paper/REVIEW_V39_ACCEPTANCE.json` and `paper/NEXT_AFTER_V39.md`. Fresh immutable local receipts are under `verification/review-v39-*`; publication and matching-head hosted CI are recorded in PR #3. Read their actual completion and source-hash fields rather than treating a development log as release verification.
+
+Full-paper formalization remains incomplete. The nonzero rank-one sharp quadrature case, general all-rank equivalence and quantitative Williamson, general MS/BD/finite-surface construction, general h_S, remaining maximal domains, integer Hankel, finite-turn geometry and remaining original numerical certificates remain explicit obligations.
+
+## Historical records
+
 # Review v37
 
 The original anisotropic QSI map is constructed from actual one-mode Fock unitaries and the existing loss-amplifier channel. Its unrestricted Weyl law, zero-time identity and all-reference semigroup are proved from the original matrix functions. General finite-energy mixed-input moment laws derive the same source output's energy, covariance and actual NPT witness.

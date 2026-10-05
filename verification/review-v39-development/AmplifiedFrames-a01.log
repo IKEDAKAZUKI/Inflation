@@ -1,0 +1,44 @@
+Mukanov/Bosonic/AmplifiedFrames.lean:15:61: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `StarAlgHom.continuous`, so it is not possible to project the field `continuous` from an expression
+  fockAmplify
+of type
+  FockOperator ι →⋆ₐ[ℂ] FockOperator (ι × κ)
+Mukanov/Bosonic/AmplifiedFrames.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Bosonic/AmplifiedFrames.lean:38:4: warning: Try `simp at hr` instead of `simpa using hr`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Mukanov/Bosonic/AmplifiedFrames.lean:42:47: error: Application type mismatch: The argument
+  sq_nonneg ?m.429
+has type
+  @OfNat.ofNat ?m.423 0 (@Zero.toOfNat0 ?m.423 instMulZeroClassOfSemiring.toZero) ≤ ?m.429 ^ 2
+but is expected to have type
+  @OfNat.ofNat ?m.418 0 (@Zero.toOfNat0 ?m.418 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.421
+in the application
+  abs_of_nonneg (sq_nonneg ?m.429)
+Mukanov/Bosonic/AmplifiedFrames.lean:42:4: error: Type mismatch: After simplification, term
+  HasSum.summable hsrc
+ has type
+  Summable fun r => ‖(fockSlice ↑r) x‖ ^ 2
+but is expected to have type
+  Summable fun r => ∫ (p : ℝ × ℝ), |‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2|
+Mukanov/Bosonic/AmplifiedFrames.lean:21:65: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+A : PlaneFrame ι ι
+x : ↥(FockSpace (ι × κ))
+S : Set κ := Function.support fun r => ‖(fockSlice r) x‖ ^ 2
+hcount : S.Countable
+this : Countable ↑S := Set.Countable.to_subtype hcount
+hsrc : HasSum (fun r => ‖(fockSlice ↑r) x‖ ^ 2) (‖x‖ ^ 2)
+hz : ∀ r ∉ S, (fockSlice r) x = 0
+hsum : ∀ (p : ℝ × ℝ), HasSum (fun r => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) (‖(fockAmplifyOperator (A.op p)) x‖ ^ 2)
+hint : ∀ (r : ↑S), Integrable (fun p => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) volume
+hnorm : Summable fun r => ∫ (p : ℝ × ℝ), ‖‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2‖
+⊢ Integrable (fun p => ‖(fockAmplifyOperator (A.op p)) x‖ ^ 2) volume ∧
+    ∫ (p : ℝ × ℝ), ‖(fockAmplifyOperator (A.op p)) x‖ ^ 2 = ‖x‖ ^ 2

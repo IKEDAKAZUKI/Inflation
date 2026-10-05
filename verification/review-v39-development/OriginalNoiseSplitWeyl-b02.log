@@ -1,0 +1,21 @@
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:64:2: error: Type mismatch: After simplification, term
+  original_prepared_noise_split X Y hY hy
+ has type
+  @Eq (Matrix Quad Quad ℝ)
+    (positiveNoiseLeft Y * ebThermalVariance |Matrix.det X| √(Matrix.det Y) • 1 *
+      Matrix.transpose (positiveNoiseLeft Y))
+    ((1 + |Matrix.det X|)⁻¹ • Y)
+but is expected to have type
+  @Eq Mat2
+    (positiveNoiseLeft Y * ebThermalVariance |Matrix.det X| √(Matrix.det Y) • 1 *
+      Matrix.transpose (positiveNoiseLeft Y))
+    (originalPreparedNoise X Y)
+Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean:88:2: error: Type mismatch: After simplification, term
+  le_refl ‖(originalSplitWeight X Y hY ht hy p) T‖
+ has type
+  ‖(originalSplitWeight X Y hY ht hy p) T‖ ≤ ‖(originalSplitWeight X Y hY ht hy p) T‖
+but is expected to have type
+  ‖(coherentPhase (weylAmplitude (oneWeylPullback (originalSplitOutcomeResponse X Y) xi)) * fun p =>
+          (originalSplitWeight X Y hY ht hy p) T)
+        p‖ ≤
+    ‖(originalSplitWeight X Y hY ht hy p) T‖

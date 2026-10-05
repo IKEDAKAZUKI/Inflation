@@ -1,0 +1,78 @@
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(ebPreparationGain t y) * ?b
+in the target expression
+  (√(ebMeasurementTransmission t y) * √(ebPreparationGain t y)) • F = F
+
+F : OnePhaseMatrix
+t y : ℝ
+ht : 0 ≤ t
+hy : (1 + t) / 2 ≤ y
+h : √(ebMeasurementTransmission t y) * √(ebPreparationGain t y) = 1
+⊢ (√(ebMeasurementTransmission t y) * √(ebPreparationGain t y)) • F = F
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:52:2: error: linarith failed to find a contradiction
+case e_a.h1
+F : OnePhaseMatrix
+t y : ℝ
+ht : 0 ≤ t
+hy : (1 + t) / 2 ≤ y
+hF : F * Matrix.transpose F = t • 1
+hs : √(ebPreparationGain t y) ^ 2 = ebPreparationGain t y
+a✝ :
+  (ebPreparationGain t y - 1) / 2 +
+      √(ebPreparationGain t y) *
+        (((1 + t) / 2 + (1 - ebMeasurementTransmission t y) / 2 * t) * √(ebPreparationGain t y)) <
+    y
+⊢ False
+failed
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:48:25: warning: This simp argument is unused:
+  Matrix.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hF, Matrix.transpose_smul, Matrix.transpose_one,
+    smul_smul, ← add_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:78:34: error: unsolved goals
+t : ℝ
+ht : 0 ≤ t
+⊢ (√t • 1) ^ 2 = t • 1
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:79:56: warning: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.mul_smul, Matrix.one_mul, smul_smul, ← pow_two,
+    Real.sq_sqrt ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:79:72: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.one_mul, smul_smul, ← pow_two,
+    Real.sq_sqrt ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:80:4: warning: This simp argument is unused:
+  Matrix.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    ← pow_two, Real.sq_sqrt ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:80:19: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+    ← pow_two, Real.sq_sqrt ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:80:39: warning: This simp argument is unused:
+  Real.sq_sqrt ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+    smul_smul, ← pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
