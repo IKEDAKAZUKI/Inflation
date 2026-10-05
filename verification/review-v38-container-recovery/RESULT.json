@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-10-05T00:16:07.381297+00:00",
+  "kind": "container_python_recovery_checks",
+  "passed": true,
+  "checks": [
+    {
+      "name": "test_v38_audit_guards",
+      "exit_code": 0,
+      "executions": 26,
+      "log": "test_v38_audit_guards.log",
+      "log_sha256": "1bdefdd928b8e7365d8aae40791acfe542c28ed6e9f684cede822c670ee39484"
+    },
+    {
+      "name": "test_v38_contract_guards",
+      "exit_code": 0,
+      "executions": 29,
+      "log": "test_v38_contract_guards.log",
+      "log_sha256": "9f72e0e2902bf2b296c61baa756a4b70bb860c7570f12111c06b5c7562b804b1"
+    }
+  ],
+  "new_guard_suites": 2,
+  "new_guard_executions": 55,
+  "full_local_Lean_build_performed": false,
+  "raw_remote_receipts_recovered": false,
+  "hosted_ci_started_at_record_time": false,
+  "github_ref_updated_at_record_time": false,
+  "full_paper_complete": false
+}
