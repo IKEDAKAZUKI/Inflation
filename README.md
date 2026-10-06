@@ -1,3 +1,27 @@
+# Current additive unit: review v41
+
+General positive-definite `h_S` now has an actually constructed Fock-unitary
+preparation, derived mixed-input energy transport, the original ground-form
+bound and prepared-vacuum attainment, exact finite excitation `n sqrt(det h_S)`,
+and a same-actual-output all-rank EB/NPT test inside every positive finite budget.
+Exact-zero event sets and extended clocks equal those of the original channel.
+The non-diagonal `[[2,1],[1,2]]` regression retains actual NPT at unit budget.
+
+See `paper/REVIEW_V41_RESPONSE.md`, `paper/REVIEW_V41_ACCEPTANCE.json`,
+`paper/REVIEW_V41_SOURCE_MAP.json`, and `Mukanov/Paper/ReviewV41Spec.lean`.
+There are 8 new modules, 18 independent propositions, and 102 new audit declarations
+(3,620 total fixed targets). All 41 previous guard suites and 3 new suites are
+mandatory. Completed exact-source local receipts and matching-head CI are the
+release evidence; audit counts are not completion percentages.
+
+**The entire paper is not yet fully formalized.** Remaining original obligations
+are listed in `paper/NEXT_AFTER_V41.md`. In particular, a quantitative Williamson
+formula, general MS Fock dynamics, and full singular-output moment identification
+are separate from the exact-zero result. Ground/form claims use the stated finite
+two-mode Fock-energy domain. Positive-budget probe tests retain `E > 0` and `n > 0`.
+
+---
+
 # Review v40: sharp rank-one Gaussian channels and all-rank exact zero tests
 
 The original nonzero rank-one response now has an onto Fock-to-real-L2 realization, a genuine sharp PVM with weak and strong countable additivity, the original Weyl Fourier law, and an actual normalized measurement-and-preparation integral on every complex trace-class input and every reference. The pure noise boundary and a nonreset rank-one example are retained. Literal Theorem 1 includes det X=0.

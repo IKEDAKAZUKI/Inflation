@@ -1,0 +1,10 @@
+[
+  "Mukanov/Gaussian/PositiveHamiltonian.lean",
+  "Mukanov/Bosonic/QuadraticInputEnergy.lean",
+  "Mukanov/Bosonic/HamiltonianPreparation.lean",
+  "Mukanov/Bosonic/HamiltonianGroundState.lean",
+  "Mukanov/Bosonic/HamiltonianGaussianOutput.lean",
+  "Mukanov/Bosonic/HamiltonianExactClocks.lean",
+  "Mukanov/Bosonic/HamiltonianRegression.lean",
+  "Mukanov/Paper/ReviewV41Spec.lean"
+]

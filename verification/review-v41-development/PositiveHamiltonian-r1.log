@@ -1,0 +1,32 @@
+Mukanov/Gaussian/PositiveHamiltonian.lean:24:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1⁻¹
+in the target expression
+  Ring.inverse 1 = 1
+
+h : Mat2
+hh : Matrix.PosDef h
+⊢ Ring.inverse 1 = 1
+Mukanov/Gaussian/PositiveHamiltonian.lean:32:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?A⁻¹.transpose
+in the target expression
+  (positiveNoiseLeft h)⁻¹.transpose = (positiveNoiseLeft h)⁻¹
+
+h : Mat2
+⊢ (positiveNoiseLeft h)⁻¹.transpose = (positiveNoiseLeft h)⁻¹
+Mukanov/Gaussian/PositiveHamiltonian.lean:51:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inputHamiltonianPreparationMatrix h * positiveNoiseLeft h
+in the target expression
+  inputHamiltonianPreparationMatrix (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) *
+          (positiveNoiseLeft h * √(Matrix.det h) • 1) *
+        positiveNoiseLeft h *
+      inputHamiltonianPreparationMatrix (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) =
+    inputHamiltonianFrequency (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) • 1
+
+h : Mat2
+hh : Matrix.PosDef h
+hr : positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h = h
+⊢ inputHamiltonianPreparationMatrix (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) *
+          (positiveNoiseLeft h * √(Matrix.det h) • 1) *
+        positiveNoiseLeft h *
+      inputHamiltonianPreparationMatrix (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) =
+    inputHamiltonianFrequency (positiveNoiseLeft h * √(Matrix.det h) • 1 * positiveNoiseLeft h) • 1

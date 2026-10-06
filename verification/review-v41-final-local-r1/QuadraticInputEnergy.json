@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T00:32:10.564574+00:00",
+  "finished_at_utc": "2026-10-06T00:32:17.969217+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Bosonic/.QuadraticInputEnergy-mjk_n_h2.olean",
+    "Mukanov/Bosonic/QuadraticInputEnergy.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v41-zcs88mp6/source",
+  "source": "/private/tmp/inflation-v41-zcs88mp6/source/Mukanov/Bosonic/QuadraticInputEnergy.lean",
+  "source_sha256_before": "2558b1b1fdea4b6eeb2c8247e5f545c6a267070908985b5284f51b33610b6f62",
+  "source_sha256_after": "2558b1b1fdea4b6eeb2c8247e5f545c6a267070908985b5284f51b33610b6f62",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.404,
+  "log": "/private/tmp/inflation-v41-zcs88mp6/source/verification/review-v41-final-local-r1/QuadraticInputEnergy.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Bosonic/QuadraticInputEnergy.olean",
+  "previous_output_sha256": "1a77c8e95d4bef710e4e4a3b6bcfced14af1d651b536711d1e30fde9014443ef",
+  "output_sha256_after": "1a77c8e95d4bef710e4e4a3b6bcfced14af1d651b536711d1e30fde9014443ef",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

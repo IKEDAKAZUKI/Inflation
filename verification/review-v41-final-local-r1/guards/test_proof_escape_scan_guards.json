@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_proof_escape_scan_guards.py",
+  "source_sha256": "55feacbaec9ac024cfa2a7583b12df3dea756eb6b6dd957d1a9029fdad9d081a",
+  "started_at_utc": "2026-10-06T00:41:55.489441+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_proof_escape_scan_guards.py"
+  ],
+  "elapsed_seconds": 2.447,
+  "exit_code": 0,
+  "execution_count": 29,
+  "count_source": "unittest_summary",
+  "log": "test_proof_escape_scan_guards.log",
+  "log_sha256": "f966b4945919ec1e2e5d29a9e767a58415168795070f2b6f792a646191d1d7da",
+  "passed": true,
+  "failure": null
+}

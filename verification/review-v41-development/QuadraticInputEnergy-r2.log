@@ -1,0 +1,22 @@
+Mukanov/Bosonic/QuadraticInputEnergy.lean:91:2: error: No goals to be solved
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:55: warning: This simp argument is unused:
+  tmsvC
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadraticInputEnergyValue, tmsvCovariance, tmsvV, tmsvZ, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:61: warning: This simp argument is unused:
+  tmsvZ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadraticInputEnergyValue, tmsvCovariance, tmsvV, tmsvC, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:67: warning: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadraticInputEnergyValue, tmsvCovariance, tmsvV, tmsvC, tmsvZ, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

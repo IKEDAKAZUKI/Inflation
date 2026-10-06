@@ -92,3 +92,11 @@ import Mukanov.Bosonic.SharpBoundaryParameters
 import Mukanov.Bosonic.AllRankGaussianClocks
 import Mukanov.Paper.ReviewV40Spec
 import Mukanov.Paper.ReviewV40OperationalSpec
+import Mukanov.Gaussian.PositiveHamiltonian
+import Mukanov.Bosonic.QuadraticInputEnergy
+import Mukanov.Bosonic.HamiltonianPreparation
+import Mukanov.Bosonic.HamiltonianGroundState
+import Mukanov.Bosonic.HamiltonianGaussianOutput
+import Mukanov.Bosonic.HamiltonianExactClocks
+import Mukanov.Bosonic.HamiltonianRegression
+import Mukanov.Paper.ReviewV41Spec

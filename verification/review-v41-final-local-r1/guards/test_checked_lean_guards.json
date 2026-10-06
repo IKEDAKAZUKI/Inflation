@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_checked_lean_guards.py",
+  "source_sha256": "43d8c86205a62355b9ddd3e352b75cfce4b1c6a5d4f4fdbe3cb41ddd70ca7312",
+  "started_at_utc": "2026-10-06T00:41:49.230749+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_checked_lean_guards.py"
+  ],
+  "elapsed_seconds": 3.091,
+  "exit_code": 0,
+  "execution_count": 12,
+  "count_source": "unittest_summary",
+  "log": "test_checked_lean_guards.log",
+  "log_sha256": "55e747b256054b4a4bd2078186df4e48cbed16c0a845895edc768a16385f169a",
+  "passed": true,
+  "failure": null
+}

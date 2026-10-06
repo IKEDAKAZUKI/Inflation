@@ -1,0 +1,93 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/QuadraticInputEnergy.lean:41:57: error: unsolved goals
+h S : Mat2
+d : TwoModeQuadratureIndex → ℝ
+V : JointPhaseMatrix
+⊢ h 0 0 * S 0 0 * S 0 1 * V (0, 1) (0, 0) + h 0 0 * S 0 0 * S 0 1 * V (0, 0) (0, 1) +
+                                                            h 0 0 * S 0 0 * S 0 1 * d (0, 0) * d (0, 1) * 2 +
+                                                          h 0 0 * S 0 0 ^ 2 * V (0, 0) (0, 0) +
+                                                        h 0 0 * S 0 0 ^ 2 * d (0, 0) ^ 2 +
+                                                      h 0 0 * S 0 1 ^ 2 * V (0, 1) (0, 1) +
+                                                    h 0 0 * S 0 1 ^ 2 * d (0, 1) ^ 2 +
+                                                  S 0 0 * V (0, 0) (0, 0) * h 0 1 * S 1 0 +
+                                                S 0 0 * V (0, 0) (0, 0) * S 1 0 * h 1 0 +
+                                              S 0 0 * V (0, 1) (0, 0) * S 1 1 * h 1 0 +
+                                            S 0 0 * V (0, 0) (0, 1) * h 0 1 * S 1 1 +
+                                          S 0 0 * d (0, 0) * d (0, 1) * h 0 1 * S 1 1 +
+                                        S 0 0 * d (0, 0) * d (0, 1) * S 1 1 * h 1 0 +
+                                      S 0 0 * d (0, 0) ^ 2 * h 0 1 * S 1 0 +
+                                    S 0 0 * d (0, 0) ^ 2 * S 1 0 * h 1 0 +
+                                  V (0, 0) (0, 0) * S 1 0 ^ 2 * h 1 1 +
+                                S 0 1 * V (0, 1) (0, 0) * h 0 1 * S 1 0 +
+                              S 0 1 * V (0, 0) (0, 1) * S 1 0 * h 1 0 +
+                            S 0 1 * V (0, 1) (0, 1) * h 0 1 * S 1 1 +
+                          S 0 1 * V (0, 1) (0, 1) * S 1 1 * h 1 0 +
+                        S 0 1 * d (0, 0) * d (0, 1) * h 0 1 * S 1 0 +
+                      S 0 1 * d (0, 0) * d (0, 1) * S 1 0 * h 1 0 +
+                    S 0 1 * d (0, 1) ^ 2 * h 0 1 * S 1 1 +
+                  S 0 1 * d (0, 1) ^ 2 * S 1 1 * h 1 0 +
+                V (0, 1) (0, 0) * S 1 0 * S 1 1 * h 1 1 +
+              V (0, 0) (0, 1) * S 1 0 * S 1 1 * h 1 1 +
+            V (0, 1) (0, 1) * S 1 1 ^ 2 * h 1 1 +
+          d (0, 0) * d (0, 1) * S 1 0 * S 1 1 * h 1 1 * 2 +
+        d (0, 0) ^ 2 * S 1 0 ^ 2 * h 1 1 +
+      d (0, 1) ^ 2 * S 1 1 ^ 2 * h 1 1 =
+    h 0 0 * S 0 0 * V (0, 0) (0, 0) * S.transpose 0 0 + h 0 0 * S 0 0 * V (0, 1) (0, 0) * S.transpose 1 0 +
+                                                                h 0 0 * S 0 0 * d (0, 0) * d (0, 1) * S.transpose 1 0 +
+                                                              h 0 0 * S 0 0 * d (0, 0) ^ 2 * S.transpose 0 0 +
+                                                            h 0 0 * S 0 1 * V (0, 0) (0, 1) * S.transpose 0 0 +
+                                                          h 0 0 * S 0 1 * V (0, 1) (0, 1) * S.transpose 1 0 +
+                                                        h 0 0 * S 0 1 * d (0, 0) * d (0, 1) * S.transpose 0 0 +
+                                                      h 0 0 * S 0 1 * d (0, 1) ^ 2 * S.transpose 1 0 +
+                                                    S 0 0 * V (0, 0) (0, 0) * h 1 0 * S.transpose 0 1 +
+                                                  S 0 0 * V (0, 1) (0, 0) * h 1 0 * S.transpose 1 1 +
+                                                S 0 0 * d (0, 0) * d (0, 1) * h 1 0 * S.transpose 1 1 +
+                                              S 0 0 * d (0, 0) ^ 2 * h 1 0 * S.transpose 0 1 +
+                                            V (0, 0) (0, 0) * h 0 1 * S 1 0 * S.transpose 0 0 +
+                                          V (0, 0) (0, 0) * S 1 0 * h 1 1 * S.transpose 0 1 +
+                                        S 0 1 * V (0, 0) (0, 1) * h 1 0 * S.transpose 0 1 +
+                                      S 0 1 * V (0, 1) (0, 1) * h 1 0 * S.transpose 1 1 +
+                                    S 0 1 * d (0, 0) * d (0, 1) * h 1 0 * S.transpose 0 1 +
+                                  S 0 1 * d (0, 1) ^ 2 * h 1 0 * S.transpose 1 1 +
+                                V (0, 1) (0, 0) * h 0 1 * S 1 0 * S.transpose 1 0 +
+                              V (0, 1) (0, 0) * S 1 0 * h 1 1 * S.transpose 1 1 +
+                            V (0, 0) (0, 1) * h 0 1 * S 1 1 * S.transpose 0 0 +
+                          V (0, 0) (0, 1) * S 1 1 * h 1 1 * S.transpose 0 1 +
+                        V (0, 1) (0, 1) * h 0 1 * S 1 1 * S.transpose 1 0 +
+                      V (0, 1) (0, 1) * S 1 1 * h 1 1 * S.transpose 1 1 +
+                    d (0, 0) * d (0, 1) * h 0 1 * S 1 0 * S.transpose 1 0 +
+                  d (0, 0) * d (0, 1) * h 0 1 * S 1 1 * S.transpose 0 0 +
+                d (0, 0) * d (0, 1) * S 1 0 * h 1 1 * S.transpose 1 1 +
+              d (0, 0) * d (0, 1) * S 1 1 * h 1 1 * S.transpose 0 1 +
+            d (0, 0) ^ 2 * h 0 1 * S 1 0 * S.transpose 0 0 +
+          d (0, 0) ^ 2 * S 1 0 * h 1 1 * S.transpose 0 1 +
+        d (0, 1) ^ 2 * h 0 1 * S 1 1 * S.transpose 1 0 +
+      d (0, 1) ^ 2 * S 1 1 * h 1 1 * S.transpose 1 1
+Mukanov/Bosonic/QuadraticInputEnergy.lean:89:44: error(lean.unknownIdentifier): Unknown identifier `tmsvCovariance`
+
+Note: It is not possible to treat `tmsvCovariance` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:34: error(lean.unknownIdentifier): Unknown identifier `tmsvCovariance`
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:49: error(lean.unknownIdentifier): Unknown identifier `tmsvV`
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:55: error(lean.unknownIdentifier): Unknown identifier `tmsvC`
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:61: error(lean.unknownIdentifier): Unknown identifier `tmsvZ`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/QuadraticInputEnergy.lean:89:73: error: unsolved goals
+n : ℝ
+⊢ sorry () (0, 0) (0, 0) * (1 / 2) + sorry () (0, 1) (0, 1) * (1 / 2) = 1 / 2 + n
+Mukanov/Bosonic/QuadraticInputEnergy.lean:90:67: warning: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadraticInputEnergyValue, tmsvCovariance, tmsvV, tmsvC, tmsvZ, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
