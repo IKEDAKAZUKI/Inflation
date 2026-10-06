@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T16:29:39.665333+00:00",
+  "finished_at_utc": "2026-10-06T16:29:58.660828+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.IntrinsicWeylMoments-3j0n1v7a.olean",
+    "Mukanov/Bosonic/IntrinsicWeylMoments.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/IntrinsicWeylMoments.lean",
+  "source_sha256_before": "e1fd6280c77f2aba0c60d227e1487be2cf742191747dab783cb097ae5017da6e",
+  "source_sha256_after": "e1fd6280c77f2aba0c60d227e1487be2cf742191747dab783cb097ae5017da6e",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 18.995,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-development/IntrinsicWeylMoments-r4.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/IntrinsicWeylMoments.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "e9ed35308a3fda8532a5e90c109351d62a65c810a6a72252176c208a5770f7b4",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

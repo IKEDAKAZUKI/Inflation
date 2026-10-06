@@ -1,0 +1,6 @@
+Mukanov/Bosonic/SignedGaussianCharacteristic.lean:52:4: error: Type mismatch
+  h
+has type
+  1 / 2 + ↑(signedGaussianRatio nu) / (1 - ↑(signedGaussianRatio nu)) = ↑nu
+but is expected to have type
+  1 / 2 + ↑(signedGaussianRatio nu) / ↑(1 - signedGaussianRatio nu) = ↑nu

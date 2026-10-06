@@ -1,0 +1,30 @@
+Mukanov/Bosonic/WeylTranspose.lean:38:6: error: `simp` made no progress
+Mukanov/Bosonic/WeylTranspose.lean:56:52: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_conjugate_apply, exponentialCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylTranspose.lean:59:69: error: unsolved goals
+case e_a
+a z : ℂ
+⊢ Complex.exp (-(a * (starRingEnd ℂ) a) / (starRingEnd ℂ) 2 - a * z) =
+    Complex.exp (-(a * (starRingEnd ℂ) a) / 2 - a * z)
+Mukanov/Bosonic/WeylTranspose.lean:65:50: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [displacementMultiplier, ← Complex.exp_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylTranspose.lean:77:72: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylAmplitude, referenceTransposeParameter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylTranspose.lean:77:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

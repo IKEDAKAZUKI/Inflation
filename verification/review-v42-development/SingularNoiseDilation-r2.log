@@ -1,0 +1,98 @@
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:46: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, dotProduct, Mat2.transpose, Matrix.transpose_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:60: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, Mat2.transpose, Matrix.transpose_apply,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:71: warning: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, dotProduct, Matrix.transpose_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:57:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (LinearIsometryEquiv.symm (crossShearUnitary r)) ((crossShearUnitary r) ?x)
+in the target expression
+  ↑↑(LinearIsometryEquiv.symm (crossShearUnitary r))
+      ((crossShearUnitary r) ((jointWeyl (jointWeylPullback (crossShearMatrix r) (systemWeylDirection xi))) x)) =
+    (fockTensorOperator (weyl xi) (weyl (weylPullback (crossShearEnvironmentBlock r) xi))) x
+
+r : ℝ
+xi : WeylSpace
+hs : jointWeyl (systemWeylDirection xi) = fockTensorOperator (weyl xi) 1
+x : ↥(FockSpace (ℕ × ℕ))
+⊢ ↑↑(LinearIsometryEquiv.symm (crossShearUnitary r))
+      ((crossShearUnitary r) ((jointWeyl (jointWeylPullback (crossShearMatrix r) (systemWeylDirection xi))) x)) =
+    (fockTensorOperator (weyl xi) (weyl (weylPullback (crossShearEnvironmentBlock r) xi))) x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    crossShearMatrix r
+  has type
+    JointPhaseMatrix
+  but is expected to have type
+    TwoModeQuadratureIndex → TwoModeQuadratureIndex → ℝ
+  in the application
+    jointWeylPullback (crossShearMatrix r)
+Mukanov/Bosonic/SingularNoiseDilation.lean:62:48: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, dotProduct, Mat2.transpose, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:62:62: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, Mat2.transpose, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:62:73: warning: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:112:2: error: linarith failed to find a contradiction
+r : ℝ
+hr : r ≠ 0
+h : singularMomentumNoise r = 0
+he : !![0, 0; 0, r ^ 2 / 2] 1 1 = 0
+hp : 0 < r ^ 2
+⊢ False
+failed
+Mukanov/Bosonic/SingularNoiseDilation.lean:111:35: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singularMomentumNoise, Matrix.cons_val_zero, Matrix.zero_apply] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:111:55: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singularMomentumNoise, Matrix.cons_val_one, Matrix.zero_apply] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

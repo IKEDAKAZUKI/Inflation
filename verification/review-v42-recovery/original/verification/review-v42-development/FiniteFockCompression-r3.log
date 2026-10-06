@@ -1,0 +1,115 @@
+Mukanov/Bosonic/FiniteFockCompression.lean:20:34: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:18:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.fock_finite_projection_apply`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Mukanov/Bosonic/FiniteFockCompression.lean:25:8: warning: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.coeFn_smul, ket_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:39:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.fock_finite_projection_adjoint`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Mukanov/Bosonic/FiniteFockCompression.lean:46:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto (Finset ι) (↥(FockSpace ι)) (fun s => ∑ x_1 ∈ s, ↑x x_1 • ket x_1) (SummationFilter.unconditional ι).filter
+    (𝓝 x)
+but is expected to have type
+  @Tendsto (Finset ι) (↥(FockSpace ι)) (fun s => ∑ x_1 ∈ s, ↑x x_1 • ket x_1) atTop (𝓝 x)
+Mukanov/Bosonic/FiniteFockCompression.lean:95:10: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:70: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:10: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:70: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:10: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:70: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:10: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:70: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:95:10: warning: This simp argument is unused:
+  ContinuousLinearMap.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, fock_finite_projection_coordinate,
+    fock_finite_projection_apply, rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul, hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:95:40: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.mul_apply, ContinuousLinearMap.smul_apply, fock_finite_projection_coordinate,
+    fock_finite_projection_apply, rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul, hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:95:70: warning: This simp argument is unused:
+  ContinuousLinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sum_apply, fock_finite_projection_coordinate,
+    fock_finite_projection_apply, rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul, hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:96:6: warning: This simp argument is unused:
+  fock_finite_projection_coordinate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+    fock_finite_projection_apply, rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul, hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:96:83: warning: This simp argument is unused:
+  ket_inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+    fock_finite_projection_coordinate, fock_finite_projection_apply, rankOne_apply, ket_apply, lp.coeFn_sum,
+    lp.coeFn_smul, hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:97:6: warning: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.mul_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+    fock_finite_projection_coordinate, fock_finite_projection_apply, rankOne_apply, ket_inner, ket_apply, lp.coeFn_smul,
+    hl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

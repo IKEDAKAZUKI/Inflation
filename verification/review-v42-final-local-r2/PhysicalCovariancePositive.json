@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T18:07:03.419754+00:00",
+  "finished_at_utc": "2026-10-06T18:08:30.987867+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.PhysicalCovariancePositive-39ksu29a.olean",
+    "Mukanov/Bosonic/PhysicalCovariancePositive.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/PhysicalCovariancePositive.lean",
+  "source_sha256_before": "df7d3ac75db1c62d0b2c364c2b59ae8127aacfabdffb873e99c5388bebdeaca2",
+  "source_sha256_after": "df7d3ac75db1c62d0b2c364c2b59ae8127aacfabdffb873e99c5388bebdeaca2",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 87.567,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-final-local-r2/PhysicalCovariancePositive.lean.log",
+  "log_sha256": "43d885ab14c31c1dc0e5894179126269cdb147051029ce072b5baa0da212b39f",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/PhysicalCovariancePositive.olean",
+  "previous_output_sha256": "0620a38b18a3893b15431ebdc515e913e797ee8ffbb7b48e5a5d3b6515e0415c",
+  "output_sha256_after": "685dc274a04b094edbae5a429ce2bb44d577dfb2aa752d18958ab6be7bdb745c",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T17:16:44.623560+00:00",
+  "finished_at_utc": "2026-10-06T17:16:49.810465+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.SignedGaussianKernel-5a6o894q.olean",
+    "Mukanov/Bosonic/SignedGaussianKernel.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/SignedGaussianKernel.lean",
+  "source_sha256_before": "43eefc19b62dff17589d19bb096d521c3dfb91bef9bdc6d409a96beaecd00078",
+  "source_sha256_after": "43eefc19b62dff17589d19bb096d521c3dfb91bef9bdc6d409a96beaecd00078",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 5.187,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-final-local-r1/SignedGaussianKernel.lean.log",
+  "log_sha256": "921214226cf33f34514feceed2789af90a1136fdd43b36250615b40b58752dc5",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/SignedGaussianKernel.olean",
+  "previous_output_sha256": "3321f93c5cfe99efac0dc94a38aa04b383a3bcf1e228d04e819eb53c995b52a8",
+  "output_sha256_after": "3321f93c5cfe99efac0dc94a38aa04b383a3bcf1e228d04e819eb53c995b52a8",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

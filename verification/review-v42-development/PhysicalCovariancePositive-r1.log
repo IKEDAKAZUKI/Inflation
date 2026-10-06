@@ -1,0 +1,48 @@
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:21:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:24:2: error: Type mismatch: After simplification, term
+  hp
+ has type
+  @LE.le ℝ Real.instLE (‖⟪x, y⟫_ℂ‖ * ‖⟪x, y⟫_ℂ‖) (RCLike.re ⟪x, x⟫_ℂ * RCLike.re ⟪y, y⟫_ℂ)
+but is expected to have type
+  @LE.le ℝ Real.instLE (‖H.mulVec y ⬝ᵥ star x‖ * ‖H.mulVec y ⬝ᵥ star x‖)
+    ((H.mulVec x ⬝ᵥ star x).re * (H.mulVec y ⬝ᵥ star y).re)
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:78:4: error: linarith failed to find a contradiction
+case h1
+V : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ
+hV : V.PosSemidef
+hU : (fockUncertaintyMatrix V).PosSemidef
+x : Fin 2 × Fin 2 → ℝ
+hx : x ≠ 0
+hp : 0 ≤ star x ⬝ᵥ V.mulVec x
+hnot : star x ⬝ᵥ V.mulVec x ≤ 0
+hz : star x ⬝ᵥ V.mulVec x = 0
+hc : (((fockUncertaintyMatrix V).mulVec fun i => ↑(x i)) ⬝ᵥ star fun i => ↑(x i)).re = 0
+hk : ((fockUncertaintyMatrix V).mulVec fun i => ↑(x i)) = 0
+i : Phase
+hi : Matrix.mulVec omega4 x i / 2 = 0
+a✝ : Matrix.mulVec omega4 x i < 0 i
+⊢ False
+failed
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:109:36: error(lean.unknownIdentifier): Unknown constant `Matrix.conjTranspose_diagonal`
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:109:66: error(lean.unknownIdentifier): Unknown constant `Matrix.transpose_diagonal`
+Mukanov/Bosonic/PhysicalCovariancePositive.lean:109:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ((Matrix.diagonal referenceMomentumSign).conjTranspose * V * Matrix.diagonal referenceMomentumSign).PosDef
+but is expected to have type
+  (Matrix.diagonal referenceMomentumSign * V * (Matrix.diagonal referenceMomentumSign).transpose).PosDef

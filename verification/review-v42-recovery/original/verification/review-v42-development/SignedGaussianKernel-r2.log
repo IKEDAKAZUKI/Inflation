@@ -1,0 +1,41 @@
+Mukanov/Bosonic/SignedGaussianKernel.lean:44:67: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sq_norm, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:44:85: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:68:4: error: 'change' tactic failed, pattern
+  (↑√Real.pi)⁻¹ * ⟪c, ket i⟫_ℂ * star ((↑√Real.pi)⁻¹ * ⟪c, ket j⟫_ℂ) = (↑Real.pi)⁻¹ * (⟪ket j, c⟫_ℂ * ⟪c, ket i⟫_ℂ)
+is not definitionally equal to target
+  (coherentCoefficient p) (ket i) * star ((coherentCoefficient p) (ket j)) =
+    (↑Real.pi)⁻¹ * ⟪c, (((rankOne ℂ) (ket i)) (ket j)) c⟫_ℂ
+Mukanov/Bosonic/SignedGaussianKernel.lean:97:37: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/SignedGaussianKernel.lean:102:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(‖?z‖ ^ 2)
+in the target expression
+  Complex.exp (-↑‖z‖ ^ 2 / 2) *
+      (Complex.exp (-star a * a / 2 - star a * z) *
+        ((1 - ↑(signedGaussianRatio nu)) *
+          (Complex.exp (-↑‖z‖ ^ 2 / 2) * Complex.exp (star z * (↑(signedGaussianRatio nu) * (z + a)))))) =
+    (1 - ↑(signedGaussianRatio nu)) *
+      Complex.exp
+        (-(1 - ↑(signedGaussianRatio nu)) * star z * z - star a * a / 2 + ↑(signedGaussianRatio nu) * a * star z -
+          star a * z)
+
+nu : ℝ
+hn : 0 < nu
+a z : ℂ
+⊢ Complex.exp (-↑‖z‖ ^ 2 / 2) *
+      (Complex.exp (-star a * a / 2 - star a * z) *
+        ((1 - ↑(signedGaussianRatio nu)) *
+          (Complex.exp (-↑‖z‖ ^ 2 / 2) * Complex.exp (star z * (↑(signedGaussianRatio nu) * (z + a)))))) =
+    (1 - ↑(signedGaussianRatio nu)) *
+      Complex.exp
+        (-(1 - ↑(signedGaussianRatio nu)) * star z * z - star a * a / 2 + ↑(signedGaussianRatio nu) * a * star z -
+          star a * z)

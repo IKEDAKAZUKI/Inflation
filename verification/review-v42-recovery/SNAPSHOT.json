@@ -1,0 +1,299 @@
+{
+  "original_worktree": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "parent_commit": "3d5b5782606b019e7c29561924447e884dee36fa",
+  "recovered_files": [
+    {
+      "path": "Mukanov/Bosonic/FiniteFockCompression.lean",
+      "sha256": "1cbf04b1d89038837bd01e251b2152b69dda67aa5a20a6f221df688527139165"
+    },
+    {
+      "path": "Mukanov/Bosonic/PartialTransposeCharacteristic.lean",
+      "sha256": "09b36b0f24bf9a6c5b70f3503fe406d7537d8179ede6bfa5666527f890559466"
+    },
+    {
+      "path": "Mukanov/Bosonic/SignedGaussianCharacteristic.lean",
+      "sha256": "74665d1f81174f9f8acf162e8b0eb929ca15592d64afcacb0678d8a87bb0c9f7"
+    },
+    {
+      "path": "Mukanov/Bosonic/SignedGaussianKernel.lean",
+      "sha256": "43eefc19b62dff17589d19bb096d521c3dfb91bef9bdc6d409a96beaecd00078"
+    },
+    {
+      "path": "Mukanov/Bosonic/SignedGaussianPairCharacteristic.lean",
+      "sha256": "64fb72f25f3ba7c42d2b7491c289ecf8399a9a8511c169b61ce04788a36782a8"
+    },
+    {
+      "path": "Mukanov/Bosonic/WeylDomainFromBounds.lean",
+      "sha256": "0281855290e399bb7cac545e7cf48ea5e4c6df26a268e7cdfca0cd66e1e9f3dc"
+    },
+    {
+      "path": "Mukanov/Bosonic/WeylHilbertSchmidt.lean",
+      "sha256": "d24e04b4cc766383389c0f744460a9489befbe5f641a644b3deb91a8c28002e1"
+    },
+    {
+      "path": "Mukanov/Bosonic/WeylMomentSlopes.lean",
+      "sha256": "26441e18f331d38664481fc2c132234936857efefc91efc64a6372eb40d6b3aa"
+    },
+    {
+      "path": "Mukanov/Bosonic/WeylTranspose.lean",
+      "sha256": "5e202301b07a2f874107ed78e728537d898d48b48cd2e9fc44eaf9d1c5442d09"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r1.json",
+      "sha256": "57fd95a163286cf9fcd32dffcce2d58bae1c4f7ccff914d7457e12acb6ee1801"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r1.log",
+      "sha256": "ee271a63c8049edc2fde19daec81e763afa4fd7cdd93c6075ca96ec016974e6e"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r2.json",
+      "sha256": "84bece61e9cf4be6d2011c9cb8cac47f959843944292cf43b282e627831e97e4"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r2.log",
+      "sha256": "af06c701a56a0e6b0badc0523d394e506ec46bd0f2050f606b32ddfec05f74d9"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r3.json",
+      "sha256": "1e4f02daabf9f991f0cc04c1491acb08f08224b2ddc2897cbe8106d40909f2fc"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r3.log",
+      "sha256": "df13ca5436da9da4d821abfa83e51cf6d1afa2db120848d4ffb7ebf97d661e45"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r4.json",
+      "sha256": "29849c438da42d72d8e25618c1a4fe261d9bc00b35e3b9cd034532897ddb62e5"
+    },
+    {
+      "path": "verification/review-v42-development/FiniteFockCompression-r4.log",
+      "sha256": "16024576e62382e136d25c50312e28b609e1ce42cad08bb824a4beb18ef4746c"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r1.json",
+      "sha256": "e1854864015eaf666e63cce44a4cdb01d0edbe7448d0142624c942166c17eda9"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r1.log",
+      "sha256": "82d55f86df5f1445aa19c45802beefded47892bf1b46c0bc030a162084af42fd"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r2.json",
+      "sha256": "413c045b205046ae310cc9a2bcb784e6d2a6f3b98beee5d297d852e31014ff56"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r2.log",
+      "sha256": "82d55f86df5f1445aa19c45802beefded47892bf1b46c0bc030a162084af42fd"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r3.json",
+      "sha256": "bc481d38dddadcc745c9dadc498027204cee859bbcdc397c7eb8ae43de0cb703"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r3.log",
+      "sha256": "b7ef04467a6717601bdf3a5fe961449c47deccadeba96d696763d48f8a81729d"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r4.json",
+      "sha256": "4a5517d93e196b00ac025dc3e8de39360fc21e438bc82fb433ec3778eeebe889"
+    },
+    {
+      "path": "verification/review-v42-development/PartialTransposeCharacteristic-r4.log",
+      "sha256": "5195acbf66cb0c6b3bf00aeae5e60e0f2107ed64a7457a00c5e671439bcf3daa"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r1.json",
+      "sha256": "9f980384f78d3c4c6c9889c8bd0feca843730679efb88e6e95d29a7afbfbc05b"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r1.log",
+      "sha256": "f437ec2af395f0fa173e3c146e2b1755722191d64eb54362a9b8a319e013a9a1"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r2.json",
+      "sha256": "9eca16e95d1210a7b0399060fdb6e3e73c76ad098b8f32b98447e0da207fd91b"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r2.log",
+      "sha256": "bacaa3979bfd8a4b79780109064339ab58f4759fdf19f8b2f91d6b7ba8574827"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r3.json",
+      "sha256": "eba6718381932c60ac0db43ee479c83d92d493b35193e84c5653148c4fd6a390"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r3.log",
+      "sha256": "0f5df4e4d97170975b55ddd86f354492ee71137e44d4ad75b5d52a8b7c0e1a45"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r4.json",
+      "sha256": "842aa3ed0bc8b3e6dbdebd40f55502775fdca8ca2726f3a178b84b76f5d635db"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianCharacteristic-r4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r1.json",
+      "sha256": "3abe0ee2df255824f21c4a458ceafa30ee7bee0f6af155754ef53ffa7db936ac"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r1.log",
+      "sha256": "15cb54397973ef28ea20c580014affcf1a17c60dd4bd10034d70677fb529413f"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r2.json",
+      "sha256": "464f59360cb2d1b144a1e538de261a9543f879eeabd007fe7d121288a2b408fc"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r2.log",
+      "sha256": "735ba521184afdd0463dd4881639bb4a3a11eeb5860f656c21fcf994557b81e8"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r3.json",
+      "sha256": "3d9248459ecf5c0afe1afa49533476b57b0723014145267cebe4a568f1b48a8b"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r3.log",
+      "sha256": "02bc2739c53a92a2d44ff9248200e267e857f04c9fe1b6e1e109d26ef9ca3154"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r4.json",
+      "sha256": "33fa8330bdac35f12655439c7c016feb4ccdc560a4063e8cc68a8bc7d6c3b96d"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r4.log",
+      "sha256": "186a37b04819ab5e964a2dd71dd44921cd0dc48352c8e093b358753aa4e96f12"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r5.json",
+      "sha256": "57350c809b9f0270f102791b74e50655ba46c331ad20339f9133c316fc864c7f"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianKernel-r5.log",
+      "sha256": "921214226cf33f34514feceed2789af90a1136fdd43b36250615b40b58752dc5"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianPairCharacteristic-r1.json",
+      "sha256": "fbdea61f57df1b1e81a15c1bf1f98f5ded381cb47a8eb3d8f8a452387b626aab"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianPairCharacteristic-r1.log",
+      "sha256": "15a463ea093f42218af2d8ee9bc1a4ff108728bbbf2dffa458b66d94c5c2a48d"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianPairCharacteristic-r2.json",
+      "sha256": "89fca11949419ea7dc741f897bb31a4d95c2d9f03ed8692f689f04afd2c8b06c"
+    },
+    {
+      "path": "verification/review-v42-development/SignedGaussianPairCharacteristic-r2.log",
+      "sha256": "91771237272f6a3b79c9e53b3b1d50e748fc7e9128dad597199829fd673597ac"
+    },
+    {
+      "path": "verification/review-v42-development/WeylDomainFromBounds-r1.json",
+      "sha256": "007d36aef065f02f97a25c2050884de73869a0d84a98438df1b3ffab347ddbb2"
+    },
+    {
+      "path": "verification/review-v42-development/WeylDomainFromBounds-r1.log",
+      "sha256": "000af0d53f3e8d31ee48084733e37aa0c46805d2e23eba72fe0d57a626aa3a58"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r1.json",
+      "sha256": "85f9fc6823a8afe8491804427c83d8bc3e42cd66fe1f36146738a99202a70c94"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r1.log",
+      "sha256": "7f40804f9d941d1b4ad875b5d3865c2048b6e7a20f0841338963e2754c8777ee"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r2.json",
+      "sha256": "02478d16db636b91d61172cef92d306f274b13d5d39a06410a2515e4ea053599"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r2.log",
+      "sha256": "c0fa19acee95ff826555e9a69dfa88353c2f115cca50c1758191065f05747496"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r3.json",
+      "sha256": "51fa65d2d6eb85824d13e74afc75e974053a1cd81282f70ff992d7d02a7c4b9e"
+    },
+    {
+      "path": "verification/review-v42-development/WeylHilbertSchmidt-r3.log",
+      "sha256": "d1f19081457dde9c277f289701562ff3dd18ecdfb9ea8a32e40f9d741e1d3020"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r1.json",
+      "sha256": "34f52cdca6f6f8cd08a210a552293e9312bc4c9f680a2658a6e846b19dc7201a"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r1.log",
+      "sha256": "5e94d14bc2a08b9fc877c31ca62365a2fe7a8f8b565b716f6a74853395e9a9b1"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r2.json",
+      "sha256": "ff3e4bcde5e82c4d736f9ece081d59c61de11f23be394ec19027f9905ef372c6"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r2.log",
+      "sha256": "6ce7672eb10a2266325b8b636fc22589cfe4519cf6ad6a6172f83794ae169b52"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r3.json",
+      "sha256": "5238887d5d76f8ff0df290cfab07857cd5118ad1ca6f3e8a9ec48bbe19d9bfa6"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r3.log",
+      "sha256": "99605c0c0330dcd27e6b22c5651081bab46ce4e16bf1ca35af5bc1ac85c758fb"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r4.json",
+      "sha256": "b017c63db3519e1443c7b23bee31357153b2aaa67254d9a7a19e9509138d30f4"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r4.log",
+      "sha256": "d6bf434304ec2fb6b6f20d6457868436384c910168c811c5d1ac2018c8f0bee8"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r5.json",
+      "sha256": "3aa4c0237922fa61ab243fcf22b0e62cb7153fc494d2a03b37d1f138699d6ba5"
+    },
+    {
+      "path": "verification/review-v42-development/WeylMomentSlopes-r5.log",
+      "sha256": "a0c45607c342b09b765bbca1d8e46012868ad80cc3c76e88a089923cc1f4e33e"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r1.json",
+      "sha256": "c3ae4ccd7f43e4652f00e1a7c2150f464877a66cce5d45658edea1c4f09845e4"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r1.log",
+      "sha256": "b27392392e0ab6ba59aaea387e596a7da48ffadfd20ac209144c90140d3ce459"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r2.json",
+      "sha256": "6754a49ba46157cfb589941ad920e830daab41597151341dae5a3c37d2a706f4"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r2.log",
+      "sha256": "681af9e3c1e4c7940800e23aa8fd4e66d4e15f521d1855b26f9840a6bfdf5e16"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r3.json",
+      "sha256": "1e7d7a46489937f2c8fbf0f6d538f4dbafe689c450ee7e484ad6d3915ae71f46"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r3.log",
+      "sha256": "e174cc92146723fe96ad9a4120b6f8301a1cebbb66d3a82b14cbaa1021a84625"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r4.json",
+      "sha256": "a5c9740e67e0dc69c29e2b6d501d891bc447e8c0eb6013c683dabe4eb7340523"
+    },
+    {
+      "path": "verification/review-v42-development/WeylTranspose-r4.log",
+      "sha256": "240fc11ba947650aebf4d0da4cd4e9464522488bd4b4f54fa0250d55b8533ee7"
+    }
+  ],
+  "created_at_utc": "2026-10-06T16:11:43.099180+00:00"
+}

@@ -1,0 +1,34 @@
+Mukanov/Bosonic/WeylMomentSlopes.lean:51:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:51:37: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:52:6: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:66:42: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:67:4: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:67:65: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:64:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Tendsto (fun t => ↑t⁻¹ • ((jointWeyl (t • a)) ((CFC.sqrt rho.operator) (ket k)) - (CFC.sqrt rho.operator) (ket k)))
+    (𝓝[≠] 0) (𝓝 (Complex.I • ∑ i, ↑(a i) • (quadratureOnSqrt rho.operator ⋯ he i) (ket k)))
+but is expected to have type
+  Tendsto (fun t => (↑t)⁻¹ • ((jointWeyl (t • a)) ((CFC.sqrt rho.operator) (ket k)) - (CFC.sqrt rho.operator) (ket k)))
+    (𝓝[≠] 0) (𝓝 (Complex.I • ∑ x, ↑(a x) • (quadratureOnSqrt rho.operator ⋯ he x) (ket k)))
+Mukanov/Bosonic/WeylMomentSlopes.lean:122:2: error: Type mismatch: After simplification, term
+  hl
+ has type
+  Tendsto (fun t => (↑t)⁻¹ * (densityWeylCharacteristic rho (t • a) - 1)) (𝓝[≠] 0)
+    (𝓝 (Complex.I * fockHSInner (CFC.sqrt rho.operator) (densityRawDirection rho he a)))
+but is expected to have type
+  Tendsto (fun t => ↑t⁻¹ * (densityWeylCharacteristic rho (t • a) - 1)) (𝓝[≠] 0)
+    (𝓝 (Complex.I * fockHSInner (CFC.sqrt rho.operator) (densityRawDirection rho he a)))

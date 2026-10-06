@@ -1,0 +1,54 @@
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:46: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, dotProduct, Mat2.transpose, Matrix.transpose_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:60: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, Mat2.transpose, Matrix.transpose_apply,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:36:71: warning: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointWeylAmplitude, jointWeylPullback, crossShearMatrix, systemWeylDirection, weylAmplitude,
+    weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, dotProduct, Matrix.transpose_apply, Fintype.sum_prod_type,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:57:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Mukanov/Bosonic/SingularNoiseDilation.lean:64:48: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, dotProduct, Mat2.transpose, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:64:62: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, Mat2.transpose, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SingularNoiseDilation.lean:64:73: warning: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, crossShearEnvironmentBlock, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

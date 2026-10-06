@@ -1,0 +1,97 @@
+Mukanov/Bosonic/SignedGaussianKernel.lean:44:67: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sq_norm, Complex.normSq_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:44:85: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:68:37: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/SignedGaussianKernel.lean:77:4: error: ring failed, ring expressions not equal
+p : ℝ × ℝ
+T : FockTraceClass ℕ
+c : ↥(FockSpace ℕ) := ⋯
+R : FockTraceClass ℕ →L[ℂ] ℂ := ⋯
+i j : ℕ
+hs : ↑√Real.pi ^ 2 = ↑Real.pi
+hp : ↑√Real.pi ≠ 0
+hpi : ↑Real.pi ≠ 0
+⊢ (starRingEnd ℂ) ⟪ket i, normalizedCoherent (planeAmplitude p)⟫_ℂ *
+              star (⟪normalizedCoherent (planeAmplitude p), ket j⟫_ℂ / ↑√Real.pi) *
+            ↑Real.pi -
+          (starRingEnd ℂ) ⟪ket i, normalizedCoherent (planeAmplitude p)⟫_ℂ * ⟪ket j, c⟫_ℂ * ↑√Real.pi +
+        ↑Real.pi * ⟪c, ket i⟫_ℂ * ⟪ket j, c⟫_ℂ -
+      ⟪c, ket i⟫_ℂ * ⟪ket j, c⟫_ℂ * ↑√Real.pi ^ 2 =
+    0
+Mukanov/Bosonic/SignedGaussianKernel.lean:69:49: warning: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherentCoefficient, c, ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul,
+    rankOne_apply, inner_smul_right, star_inv, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:69:57: warning: This simp argument is unused:
+  star_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherentCoefficient, c, ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul,
+    rankOne_apply, inner_smul_right, map_mul, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:69:66: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coherentCoefficient, c, ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul,
+    rankOne_apply, inner_smul_right, map_mul, star_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:92:37: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/SignedGaussianKernel.lean:96:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(‖?z‖ ^ 2)
+in the target expression
+  Complex.exp ↑(-‖z‖ ^ 2 / 2) *
+      (Complex.exp (-star a * a / 2 - star a * z) *
+        (Complex.exp ↑(-‖z‖ ^ 2 / 2) *
+          ⟪exponentialVector z, (signedGaussianOperator nu) (exponentialVector (z + a))⟫_ℂ)) =
+    ↑(1 - signedGaussianRatio nu) *
+      Complex.exp
+        (-↑(1 - signedGaussianRatio nu) * star z * z - star a * a / 2 + ↑(signedGaussianRatio nu) * a * star z -
+          star a * z)
+
+nu : ℝ
+hn : 0 < nu
+a z : ℂ
+⊢ Complex.exp ↑(-‖z‖ ^ 2 / 2) *
+      (Complex.exp (-star a * a / 2 - star a * z) *
+        (Complex.exp ↑(-‖z‖ ^ 2 / 2) *
+          ⟪exponentialVector z, (signedGaussianOperator nu) (exponentialVector (z + a))⟫_ℂ)) =
+    ↑(1 - signedGaussianRatio nu) *
+      Complex.exp
+        (-↑(1 - signedGaussianRatio nu) * star z * z - star a * a / 2 + ↑(signedGaussianRatio nu) * a * star z -
+          star a * z)
+Mukanov/Bosonic/SignedGaussianKernel.lean:93:59: warning: This simp argument is unused:
+  signed_gaussian_exponential_action
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedGaussianDisplaced, ContinuousLinearMap.mul_apply, normalized_coherent_exponential, map_smul,
+    displacement_exponential, displacedExponential, inner_smul_left, inner_smul_right, exponential_vector_inner,
+    displacementMultiplier, ← Complex.exp_conj, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SignedGaussianKernel.lean:94:37: warning: This simp argument is unused:
+  exponential_vector_inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedGaussianDisplaced, ContinuousLinearMap.mul_apply, normalized_coherent_exponential, map_smul,
+    displacement_exponential, displacedExponential, signed_gaussian_exponential_action, inner_smul_left,
+    inner_smul_right, displacementMultiplier, ← Complex.exp_conj, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

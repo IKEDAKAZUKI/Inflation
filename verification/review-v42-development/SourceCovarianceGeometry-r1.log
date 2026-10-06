@@ -1,0 +1,16 @@
+Mukanov/Bosonic/SourceCovarianceGeometry.lean:13:88: error: unsolved goals
+case pos
+i j : Fin 2 × Fin 2
+h✝¹ : j.1 = 1 ∧ j.2 = 1
+h✝ : i = j
+⊢ 1 = 1 i j
+
+case neg
+i j : Fin 2 × Fin 2
+h✝¹ : j.1 = 1 → ¬j.2 = 1
+h✝ : i = j
+⊢ 1 = 1 i j
+Mukanov/Bosonic/SourceCovarianceGeometry.lean:61:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PartialOrder ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

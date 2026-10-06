@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_boundary_certificate_guards.py",
+  "source_sha256": "589bfb44bebfee43ad0b65814a8d5ca97fc7b30536f4121652d3280b7d16e34d",
+  "started_at_utc": "2026-10-06T18:37:23.093482+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_boundary_certificate_guards.py"
+  ],
+  "elapsed_seconds": 0.136,
+  "exit_code": 0,
+  "execution_count": 5,
+  "count_source": "unittest_summary",
+  "log": "test_boundary_certificate_guards.log",
+  "log_sha256": "f9ac9d11ca408a88041b7ef3abfad4d4836dfed259a75dd305e3314381f0199e",
+  "passed": true,
+  "failure": null
+}

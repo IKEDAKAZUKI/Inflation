@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T03:35:26.677679+00:00",
+  "finished_at_utc": "2026-10-06T03:35:27.068318+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/.WeylDomainFromBounds-tb88wifb.olean",
+    "Mukanov/Bosonic/WeylDomainFromBounds.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "source": "/private/tmp/inflation-v42-p9v_i45r/source/Mukanov/Bosonic/WeylDomainFromBounds.lean",
+  "source_sha256_before": "0281855290e399bb7cac545e7cf48ea5e4c6df26a268e7cdfca0cd66e1e9f3dc",
+  "source_sha256_after": "0281855290e399bb7cac545e7cf48ea5e4c6df26a268e7cdfca0cd66e1e9f3dc",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 0.391,
+  "log": "/private/tmp/inflation-v42-p9v_i45r/source/verification/review-v42-development/WeylDomainFromBounds-r1.log",
+  "log_sha256": "000af0d53f3e8d31ee48084733e37aa0c46805d2e23eba72fe0d57a626aa3a58",
+  "output": "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/WeylDomainFromBounds.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

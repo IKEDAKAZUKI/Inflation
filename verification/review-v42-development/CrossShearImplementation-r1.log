@@ -1,0 +1,90 @@
+Mukanov/Bosonic/CrossShearImplementation.lean:86:23: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:86:69: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:27: error(lean.unknownIdentifier): Unknown identifier `Mukanov.omega4`
+Mukanov/Bosonic/CrossShearImplementation.lean:89:42: error(lean.unknownIdentifier): Unknown identifier `Mat2.omega`
+Mukanov/Bosonic/CrossShearImplementation.lean:86:87: error: unsolved goals
+case «0».«0».«0».«1»
+r : ℝ
+⊢ sorry () (0, 0) (1, 0) = 0 ∨ r = 0
+
+case «0».«0».«1».«1»
+r : ℝ
+⊢ sorry () (0, 0) (0, 0) = 0 ∨ r = 0
+
+case «0».«1».«0».«0»
+r : ℝ
+⊢ r = 0 ∨ sorry () (1, 0) (0, 0) = 0
+
+case «0».«1».«0».«1»
+r : ℝ
+⊢ sorry () (0, 1) (0, 1) + -(r * sorry () (1, 0) (0, 1)) +
+      -((sorry () (0, 1) (1, 0) + -(r * sorry () (1, 0) (1, 0))) * r) =
+    sorry () (0, 1) (0, 1)
+
+case «0».«1».«1».«0»
+r : ℝ
+⊢ r = 0 ∨ sorry () (1, 0) (1, 0) = 0
+
+case «0».«1».«1».«1»
+r : ℝ
+⊢ -((sorry () (0, 1) (0, 0) + -(r * sorry () (1, 0) (0, 0))) * r) +
+      (sorry () (0, 1) (1, 1) + -(r * sorry () (1, 0) (1, 1))) =
+    sorry () (0, 1) (1, 1)
+
+case «1».«0».«0».«1»
+r : ℝ
+⊢ sorry () (1, 0) (1, 0) = 0 ∨ r = 0
+
+case «1».«0».«1».«1»
+r : ℝ
+⊢ sorry () (1, 0) (0, 0) = 0 ∨ r = 0
+
+case «1».«1».«0».«0»
+r : ℝ
+⊢ r = 0 ∨ sorry () (0, 0) (0, 0) = 0
+
+case «1».«1».«0».«1»
+r : ℝ
+⊢ -(r * sorry () (0, 0) (0, 1)) + sorry () (1, 1) (0, 1) +
+      -((-(r * sorry () (0, 0) (1, 0)) + sorry () (1, 1) (1, 0)) * r) =
+    sorry () (1, 1) (0, 1)
+
+case «1».«1».«1».«0»
+r : ℝ
+⊢ r = 0 ∨ sorry () (0, 0) (1, 0) = 0
+
+case «1».«1».«1».«1»
+r : ℝ
+⊢ -((-(r * sorry () (0, 0) (0, 0)) + sorry () (1, 1) (0, 0)) * r) +
+      (-(r * sorry () (0, 0) (1, 1)) + sorry () (1, 1) (1, 1)) =
+    sorry () (1, 1) (1, 1)

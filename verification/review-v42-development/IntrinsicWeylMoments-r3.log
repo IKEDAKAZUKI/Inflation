@@ -1,0 +1,11 @@
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:74:38: error(lean.unknownIdentifier): Unknown constant `Matrix.mul`
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:74:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) JointPhaseMatrix ?m.22
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:77:22: error(lean.unknownIdentifier): Unknown constant `Matrix.mul`
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:101:9: error(lean.unknownIdentifier): Unknown constant `Matrix.mul`
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:101:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) JointPhaseMatrix ?m.28
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

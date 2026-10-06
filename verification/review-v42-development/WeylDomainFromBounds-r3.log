@@ -1,0 +1,28 @@
+Mukanov/Bosonic/WeylDomainFromBounds.lean:27:30: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:27:61: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:29:19: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [densityWeylSlope, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.comp_apply, inner_smul_right, inner_sub_right, inner_smul_left, inner_sub_left, map_inv₀,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:4: warning: This simp argument is unused:
+  Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, Pi.neg_apply, zero_add, neg_zero, zero_smul, joint_weyl_zero,
+    ContinuousLinearMap.id_apply, id_eq, RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, map_one, map_neg,
+    map_smul, neg_smul, one_smul, density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:112: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:62:10: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead

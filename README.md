@@ -1,3 +1,36 @@
+# Current additive unit — review v42
+
+The original actual Gaussian channel now has an all-rank mixed-input moment law.
+Output finite energy, original square-root quadrature graphs, intrinsic means,
+full covariance and spectral energy are derived from its bounded Weyl law.
+The same raw and positive-h_S-prepared source outputs are retained. The original
+signed Gaussian operators now have their all-positive-parameter Weyl laws,
+including subvacuum signed branches. The actual PT characteristic follows from
+two separate trace-class cutoff limits. The same real output covariance and its
+reference-momentum reversal are positive definite, including singular noise.
+
+An explicit actual QND shear/vacuum dilation gives nonzero rank-one added noise.
+Five constructed boundary types have the new mixed-output law. Its singular-noise
+NPT regression also has a positive-definite real reversed covariance.
+
+See `paper/REVIEW_V42_RESPONSE.md`, `paper/REVIEW_V42_ACCEPTANCE.json`,
+`paper/REVIEW_V42_SOURCE_MAP.json`, `Mukanov/Paper/ReviewV42Spec.lean`, and
+`Mukanov/Paper/ReviewV42OperationalSpec.lean`. All 22 new modules are rooted.
+There are 33 independent source propositions and 276 new audit declarations,
+for 3,896 fixed targets. All 44 prior suites and three new suites are mandatory.
+Completed immutable local receipts and matching-head CI establish release status.
+
+**Full-paper formalization remains incomplete.** The general actual two-mode
+implementer, original MS reference dynamics, quantitative Williamson/PT norm
+identification, and remaining original domains/numerical certificates are listed
+in `paper/NEXT_AFTER_V42.md`. The all-rank original output moments are closed.
+Counts and dependency audits are distinct from completion percentages and
+independent alternative kernel replay.
+
+---
+
+## Historical v41 and earlier status
+
 # Current additive unit: review v41
 
 General positive-definite `h_S` now has an actually constructed Fock-unitary

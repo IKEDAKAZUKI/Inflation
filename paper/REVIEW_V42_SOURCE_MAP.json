@@ -1,0 +1,119 @@
+{
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "source_sections": [
+    {
+      "lines": [
+        305,
+        340
+      ],
+      "equations": [
+        "eq:ms_channel_characteristic",
+        "eq:gaussian_channel",
+        "eq:ms_channel_cp_factorization"
+      ],
+      "obligation": "same full-input/reference Weyl law, derived finite-energy domain and all intrinsic output moments",
+      "modules": [
+        "AllRankGaussianMoments",
+        "WeylDomainFromBounds",
+        "IntrinsicWeylMoments"
+      ]
+    },
+    {
+      "lines": [
+        391,
+        412
+      ],
+      "equations": [
+        "eq:hamiltonian_frequency",
+        "eq:finite_energy_eb_equivalence",
+        "eq:logarithmic_negativity"
+      ],
+      "obligation": "same general h_S-prepared actual output moments and direct exact-zero threshold; quantitative formula remains separate",
+      "modules": [
+        "AllRankPreparedMoments",
+        "SourceCovarianceGeometry"
+      ]
+    },
+    {
+      "lines": [
+        808,
+        878
+      ],
+      "equations": [
+        "eq:gaussian_measure_prepare_split",
+        "eq:tmsv_ppt_block",
+        "eq:tmsv_schur_complement",
+        "eq:tmsv_ppt_eb_threshold"
+      ],
+      "obligation": "rank-deficient original outputs, bounded actual PT characteristic, signed spectral characteristic and real positive covariance",
+      "modules": [
+        "SignedGaussianCharacteristic",
+        "SignedGaussianPairCharacteristic",
+        "PartialTransposeCharacteristic",
+        "AllRankBoundaryRegression"
+      ]
+    },
+    {
+      "lines": [
+        292,
+        303
+      ],
+      "equations": [
+        "eq:replacement_channel",
+        "eq:pure_channel"
+      ],
+      "obligation": "explicit QND vacuum-dilation regression only; general original MS/BD replacement construction remains open",
+      "modules": [
+        "CrossShearImplementation",
+        "SingularNoiseDilation"
+      ]
+    }
+  ],
+  "independent_specifications": {
+    "Mukanov/Paper/ReviewV42OperationalSpec.lean": [
+      "OriginalAllRankMixedMomentLaw",
+      "OriginalAllRankIntrinsicMoments",
+      "OriginalAllRankWholeRootGraph",
+      "OriginalAllRankMixedSpectralEnergy",
+      "OriginalAllRankSourceMoments",
+      "OriginalAllRankSourceSpectralEnergy",
+      "OriginalGeneralHamiltonianOutputMoments",
+      "OriginalGeneralHamiltonianOutputEnergy",
+      "OriginalDirectPTThreshold",
+      "OriginalPhysicalCovarianceAndRealReversal",
+      "OriginalAllRankSourceRealPositive",
+      "OriginalHamiltonianSourceRealPositive",
+      "OriginalSameSourcePhysicalGeometry",
+      "OriginalNonlocalCrossShearImplementer",
+      "OriginalConstructedSingularNoiseChannel",
+      "OriginalSingularNoiseSameVacuumDilation",
+      "OriginalConstructedBoundaryMixedMoments",
+      "OriginalNonzeroSingularNoiseNPTRegression"
+    ],
+    "Mukanov/Paper/ReviewV42Spec.lean": [
+      "OriginalSignedGaussianWeyl",
+      "OriginalSignedSubvacuum",
+      "OriginalSignedCharacteristicUniqueness",
+      "OriginalSignedPairTensor",
+      "OriginalSignedPairWeyl",
+      "OriginalDiagonalSignedPairIdentification",
+      "OriginalFiniteCutoffTraceNorm",
+      "OriginalSeparatePTTracePairing",
+      "OriginalSeparatePTWeyl",
+      "OriginalSameChannelSourcePTCharacteristic",
+      "OriginalAllRankGaussianSourcePTCharacteristic",
+      "OriginalBoundedWeylRootSquare",
+      "OriginalWeylQuadraticDomainRecovery",
+      "OriginalWeylRootGraphRecovery",
+      "OriginalBoundedGaussianDomainTransport"
+    ]
+  },
+  "preserved_closed_units": [
+    "v40 sharp rank-one PVM and every-reference same-channel integral",
+    "v40 Theorem 1 and all-rank exact operator zero test",
+    "v41 general h_S actual preparation, ground bound and exact finite-energy budget",
+    "all earlier original QSI and Hankel results"
+  ],
+  "remaining_scope_source": "paper/REVIEW_V42_ACCEPTANCE.json"
+}

@@ -1,0 +1,137 @@
+Mukanov/Bosonic/WeylDomainFromBounds.lean:27:30: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:27:61: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:29:19: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [densityWeylSlope, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.comp_apply, inner_smul_right, inner_sub_right, inner_smul_left, inner_sub_left, map_inv₀,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:90: error: Tactic `rfl` failed: [Error pretty printing: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+
+case e'_3
+rho : FockDensity (ℕ × ℕ)
+i : TwoModeQuadratureIndex
+k : ℕ × ℕ
+h : HasDerivAt (fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) (Complex.I • quadratureProbe i k) 0
+hn :
+  HasDerivAt ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (-1 • Complex.I • quadratureProbe i k)
+    0
+hl :
+  Tendsto
+    (fun t =>
+      t⁻¹ •
+        (((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (0 + t) -
+          ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) 0))
+    (𝓝[≠] 0) (𝓝 (-1 • Complex.I • quadratureProbe i k))
+hp :
+  Tendsto
+    (⇑(CFC.sqrt rho.operator) ∘ fun t =>
+      t⁻¹ •
+        (((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (0 + t) -
+          ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) 0))
+    (𝓝[≠] 0) (𝓝 ((CFC.sqrt rho.operator) (-1 • Complex.I • quadratureProbe i k)))
+⊢ (fun t => (↑t)⁻¹ • (CFC.sqrt rho.operator) ((jointWeyl (-(t • quadratureDirection i))) (ket k) - ket k)) = fun x =>
+    ↑x⁻¹ •
+      (CFC.sqrt rho.operator)
+        ((jointWeyl ((-id) x • quadratureDirection i)) (ket k) - (jointWeyl ((-id) 0 • quadratureDirection i)) (ket k))
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:90: error: Tactic `rfl` failed: The left-hand side
+  𝓝 (-(Complex.I • (CFC.sqrt rho.operator) (quadratureProbe i k)))
+is not definitionally equal to the right-hand side
+  𝓝 (-((algebraMap ℝ ℂ) 1 • Complex.I • (CFC.sqrt rho.operator) (quadratureProbe i k)))
+
+case e'_5
+rho : FockDensity (ℕ × ℕ)
+i : TwoModeQuadratureIndex
+k : ℕ × ℕ
+h : HasDerivAt (fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) (Complex.I • quadratureProbe i k) 0
+hn :
+  HasDerivAt ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (-1 • Complex.I • quadratureProbe i k)
+    0
+hl :
+  Tendsto
+    (fun t =>
+      t⁻¹ •
+        (((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (0 + t) -
+          ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) 0))
+    (𝓝[≠] 0) (𝓝 (-1 • Complex.I • quadratureProbe i k))
+hp :
+  Tendsto
+    (⇑(CFC.sqrt rho.operator) ∘ fun t =>
+      t⁻¹ •
+        (((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) (0 + t) -
+          ((fun t => (jointWeyl (t • quadratureDirection i)) (ket k)) ∘ (-id)) 0))
+    (𝓝[≠] 0) (𝓝 ((CFC.sqrt rho.operator) (-1 • Complex.I • quadratureProbe i k)))
+⊢ 𝓝 (-(Complex.I • (CFC.sqrt rho.operator) (quadratureProbe i k))) =
+    𝓝 (-((algebraMap ℝ ℂ) 1 • Complex.I • (CFC.sqrt rho.operator) (quadratureProbe i k)))
+Mukanov/Bosonic/WeylDomainFromBounds.lean:45:42: warning: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply, id_eq,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul, one_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:45:51: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, joint_weyl_zero, ContinuousLinearMap.id_apply, id_eq,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul, one_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:45:61: warning: This simp argument is unused:
+  joint_weyl_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, zero_smul, ContinuousLinearMap.id_apply, id_eq,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul, one_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:46:4: warning: This simp argument is unused:
+  ContinuousLinearMap.id_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, zero_smul, joint_weyl_zero, id_eq,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul, one_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:46:33: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul, one_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:4: warning: This simp argument is unused:
+  Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    id_eq, RCLike.real_smul_eq_coe_smul (K := ℂ), map_neg, map_smul, neg_smul, one_smul, density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:47:49: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, zero_add, neg_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    id_eq, RCLike.real_smul_eq_coe_smul (K := ℂ), Complex.ofReal_inv, map_neg, map_smul, neg_smul,
+    density_weyl_slope_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:62:10: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead

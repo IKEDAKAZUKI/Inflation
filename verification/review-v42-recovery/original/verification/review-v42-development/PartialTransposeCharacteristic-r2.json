@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T03:23:51.220306+00:00",
+  "finished_at_utc": "2026-10-06T03:23:54.130634+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/.PartialTransposeCharacteristic-1qdb5awk.olean",
+    "Mukanov/Bosonic/PartialTransposeCharacteristic.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "source": "/private/tmp/inflation-v42-p9v_i45r/source/Mukanov/Bosonic/PartialTransposeCharacteristic.lean",
+  "source_sha256_before": "14b6a3ad5e7237ff857a452f78c5826e0156b4d0ecb966d9c1c34de232c9656e",
+  "source_sha256_after": "14b6a3ad5e7237ff857a452f78c5826e0156b4d0ecb966d9c1c34de232c9656e",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 2.91,
+  "log": "/private/tmp/inflation-v42-p9v_i45r/source/verification/review-v42-development/PartialTransposeCharacteristic-r2.log",
+  "log_sha256": "82d55f86df5f1445aa19c45802beefded47892bf1b46c0bc030a162084af42fd",
+  "output": "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/PartialTransposeCharacteristic.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}
