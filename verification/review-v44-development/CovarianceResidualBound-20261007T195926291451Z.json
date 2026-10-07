@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T19:59:26.332401+00:00",
+  "finished_at_utc": "2026-10-07T20:03:39.446669+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/.CovarianceResidualBound-skuhkqo4.olean",
+    "Mukanov/Analysis/CovarianceResidualBound.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v44-0b_1v_8p/source",
+  "source": "/private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Analysis/CovarianceResidualBound.lean",
+  "source_sha256_before": "4a24cba51ed8916341b57649d4520d17d54fc4574d66dc88e46c93468a94104e",
+  "source_sha256_after": "4a24cba51ed8916341b57649d4520d17d54fc4574d66dc88e46c93468a94104e",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 253.112,
+  "log": "/private/tmp/inflation-v44-0b_1v_8p/source/verification/review-v44-development/CovarianceResidualBound-20261007T195926291451Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/CovarianceResidualBound.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "7cf8ca61e737519548a2e1c74956d6067da8fdbd9e450d626af46f9ac54329f9",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,34 @@
+⚠ [8708/8720] Replayed Mukanov.Symplectic.GroupedBlocks
+warning: Mukanov/Symplectic/GroupedBlocks.lean:51:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8712/8720] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8714/8720] Replayed Mukanov.Symplectic.SkewComplement
+warning: Mukanov/Symplectic/SkewComplement.lean:35:22: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_right, inner_smul_right, hee, hff, hef, hfe, mul_one, mul_zero, sub_self, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8715/8720] Replayed Mukanov.Symplectic.SkewNormalForm
+warning: Mukanov/Symplectic/SkewNormalForm.lean:86:23: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh, hfe, hge, hhe, hgf, hhf, hhg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8720/8720] Building Mukanov.Symplectic.StableFrequency (100s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Symplectic/StableFrequency.lean -o /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Symplectic/StableFrequency.olean -i /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Symplectic/StableFrequency.ilean -c /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Symplectic/StableFrequency.c --setup /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Symplectic/StableFrequency.setup.json --json
+error: Mukanov/Symplectic/StableFrequency.lean:42:55: No goals to be solved
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.Symplectic.StableFrequency
+error: build failed

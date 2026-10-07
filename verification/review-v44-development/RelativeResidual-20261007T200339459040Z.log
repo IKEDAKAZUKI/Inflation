@@ -1,0 +1,6 @@
+Mukanov/Analysis/RelativeResidual.lean:75:33: error: Type mismatch
+  add_le_add_right (norm_mul_le ?m.429 ?m.430) ?m.431
+has type
+  ?m.431 + ‖?m.429 * ?m.430‖ ≤ ?m.431 + ‖?m.429‖ * ‖?m.430‖
+but is expected to have type
+  ‖C x * D x‖ + ‖C x‖ ≤ ‖C x‖ * ‖D x‖ + ‖C x‖

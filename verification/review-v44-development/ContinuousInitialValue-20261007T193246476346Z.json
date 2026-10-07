@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Analysis/ContinuousInitialValue.lean",
+  "source_sha256_before": "6e593b4085c8610474fd622b2d31a1d513b6920fdeee1dc525e2e6dfd45eb01f",
+  "source_sha256_after": "6e593b4085c8610474fd622b2d31a1d513b6920fdeee1dc525e2e6dfd45eb01f",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.Analysis.ContinuousInitialValue"
+  ],
+  "exit_code": 1,
+  "passed": false,
+  "elapsed_seconds": 183.6535982908681,
+  "log": "verification/review-v44-development/ContinuousInitialValue-20261007T193246476346Z.log",
+  "log_sha256": "bcb81b310998146c43cd6d4391043566130bffd25ab0783b392bb5a3721868c9"
+}

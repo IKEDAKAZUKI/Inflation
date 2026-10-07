@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v28_contract_guards.py",
+  "source_sha256": "c8a81b1f1ab28392b35cdba13cfdf71dac0faed7f8e5b640ab0759ac5ed41394",
+  "started_at_utc": "2026-10-07T20:28:29.555941+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v28_contract_guards.py"
+  ],
+  "elapsed_seconds": 0.249,
+  "exit_code": 0,
+  "execution_count": 46,
+  "count_source": "unittest_summary",
+  "log": "test_v28_contract_guards.log",
+  "log_sha256": "3f7d6f2a891ab891f9ad6d4e5ff9f6e28e28c187fe02138f802f2e2a8365c00e",
+  "passed": true,
+  "failure": null
+}

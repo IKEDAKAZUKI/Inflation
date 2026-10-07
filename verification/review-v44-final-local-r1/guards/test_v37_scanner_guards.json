@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v37_scanner_guards.py",
+  "source_sha256": "85dfdbea5a513b3e5d7fd6ee848d4a85094eefd230994f86823b891cab230722",
+  "started_at_utc": "2026-10-07T20:30:37.374079+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v37_scanner_guards.py"
+  ],
+  "elapsed_seconds": 0.135,
+  "exit_code": 0,
+  "execution_count": 8,
+  "count_source": "unittest_summary",
+  "log": "test_v37_scanner_guards.log",
+  "log_sha256": "2e7e95d82618f1ea08b0a24d61f374c3b161fb04ee47113d6baab1ebd15ac0a2",
+  "passed": true,
+  "failure": null
+}

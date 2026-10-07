@@ -1,0 +1,5 @@
+Mukanov/Bosonic/FiniteTurnDynamics.lean:107:2: error: 'change' tactic failed, pattern
+  jointQuadraticForm (symplecticVacuumCovariance (finiteTurnFundamental p 250)) a = ?m.35
+is not definitionally equal to target
+  -jointQuadraticForm (finiteTurnReferenceCovariance p finiteTurnInitial) a / 2 =
+    -jointQuadraticForm ((1 / 2) • 1) a / 2

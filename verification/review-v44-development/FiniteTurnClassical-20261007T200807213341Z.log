@@ -1,0 +1,13 @@
+Mukanov/Bosonic/FiniteTurnClassical.lean:44:12: error: Application type mismatch: The argument
+  finite_turn_everywhere_ode p (finiteX_pos p.epsilon_lt_one)
+has type
+  HasDerivAt (finiteTurnFundamental p)
+    (finiteTurnRawGenerator p (finiteX p.epsilon N) * finiteTurnFundamental p (finiteX p.epsilon N))
+    (finiteX p.epsilon N)
+but is expected to have type
+  HasDerivAt ?m.22 ?m.24 (finiteX p.epsilon N)
+in the application
+  HasDerivAt.comp N (finite_turn_everywhere_ode p (finiteX_pos p.epsilon_lt_one))
+Mukanov/Bosonic/FiniteTurnClassical.lean:70:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

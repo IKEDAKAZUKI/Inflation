@@ -1,0 +1,35 @@
+⚠ [8708/8720] Replayed Mukanov.Symplectic.GroupedBlocks
+warning: Mukanov/Symplectic/GroupedBlocks.lean:51:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8712/8720] Replayed Mukanov.Symplectic.SkewComplement
+warning: Mukanov/Symplectic/SkewComplement.lean:35:22: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_right, inner_smul_right, hee, hff, hef, hfe, mul_one, mul_zero, sub_self, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8713/8720] Replayed Mukanov.Symplectic.SkewNormalForm
+warning: Mukanov/Symplectic/SkewNormalForm.lean:86:23: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh, hfe, hge, hhe, hgf, hhf, hhg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8714/8720] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8720/8720] Built Mukanov.Symplectic.StableFrequency (175s)
+warning: Mukanov/Symplectic/StableFrequency.lean:42:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Symplectic/StableFrequency.lean:42:58: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (8720 jobs).

@@ -1,0 +1,16 @@
+[
+  "Mukanov/Analysis/L1InitialValue.lean",
+  "Mukanov/Analysis/ContinuousInitialValue.lean",
+  "Mukanov/Analysis/CovarianceResidualBound.lean",
+  "Mukanov/Analysis/RelativeResidual.lean",
+  "Mukanov/FiniteTurn/InitialData.lean",
+  "Mukanov/Bosonic/FiniteTurnDynamics.lean",
+  "Mukanov/Bosonic/FiniteTurnClassical.lean",
+  "Mukanov/Bosonic/FiniteTurnChannels.lean",
+  "Mukanov/Symplectic/StableFrequency.lean",
+  "Mukanov/Bosonic/FiniteTurnCertificates.lean",
+  "Mukanov/Bosonic/PhaseGaugeRegression.lean",
+  "Mukanov/FiniteTurn/ZeroResonantTail.lean",
+  "Mukanov/Paper/ReviewV44AnalysisSpec.lean",
+  "Mukanov/Paper/ReviewV44OperationalSpec.lean"
+]

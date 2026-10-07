@@ -1,3 +1,34 @@
+# Current original-source formalization status, v44
+
+Full paper completion remains **false**.
+
+The original finite tanh turn now has a proved zero ultraviolet limit and a
+separate finite-surface Hamiltonian IVP. That construction starts at the
+original x_i=250 vacuum and retains the same reference entropy marginal at
+xLambda=20. The original all-input replacement Weyl law, finite-energy mixed
+moments, same-PT logarithmic negativity, EB criterion and actual reference
+purity are connected to that same constructed solution.
+
+The actual x(N) orientation and classical e-fold ODE are derived. Relative
+ODE residuals have a proved constant-cell Gronwall bound and covariance-error
+transfer. Stable same-PT frequency evaluation and the actual trace-purity
+derivative are available. Scalar-phase generator ambiguity has an exact
+Hilbert-space regression. Original numerical enclosures and a phase-fixed
+global metaplectic generator/domain remain separate obligations.
+
+There are 14 new rooted modules, 83 independent full-type propositions,
+279 new selected audit declarations and 4526 total declarations in sixteen
+fixed audit generations. All 50 prior suites and three new suites are
+required. These counts describe verification scope.
+
+See `paper/REVIEW_V44_RESPONSE.md`, `paper/REVIEW_V44_ACCEPTANCE.json`,
+`paper/REVIEW_V44_SOURCE_MAP.json` and `paper/NEXT_AFTER_V44.md`.
+The immutable final local receipt is
+`verification/review-v44-final-local-r1/RESULT.json`.
+Hosted evidence is recorded for the exact published head in PR 3.
+
+## Preserved historical status
+
 # Current original-source formalization status, v43
 
 Full paper completion remains **false**.

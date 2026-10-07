@@ -1,0 +1,69 @@
+Mukanov/Bosonic/FiniteTurnCertificates.lean:49:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  HasDerivAt
+    (((fun t => symplecticVacuumCovariance (finiteTurnNFundamental p t) (0, 0) (0, 0)) * fun t =>
+        symplecticVacuumCovariance (finiteTurnNFundamental p t) (0, 1) (0, 1)) -
+      (fun t => symplecticVacuumCovariance (finiteTurnNFundamental p t) (0, 0) (0, 1)) * fun t =>
+        symplecticVacuumCovariance (finiteTurnNFundamental p t) (0, 1) (0, 0))
+    (finiteTurnCovarianceSlope p N (0, 0) (0, 0) *
+          symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 1) (0, 1) +
+        symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 0) (0, 0) *
+          finiteTurnCovarianceSlope p N (0, 1) (0, 1) -
+      (finiteTurnCovarianceSlope p N (0, 0) (0, 1) *
+          symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 1) (0, 0) +
+        symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 0) (0, 1) *
+          finiteTurnCovarianceSlope p N (0, 1) (0, 0)))
+    N
+but is expected to have type
+  HasDerivAt (finiteTurnCurvatureDeterminant p)
+    (finiteTurnCovarianceSlope p N (0, 0) (0, 0) *
+          symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 1) (0, 1) +
+        symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 0) (0, 0) *
+          finiteTurnCovarianceSlope p N (0, 1) (0, 1) -
+      (finiteTurnCovarianceSlope p N (0, 0) (0, 1) *
+          symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 1) (0, 0) +
+        symplecticVacuumCovariance (finiteTurnNFundamental p N) (0, 0) (0, 1) *
+          finiteTurnCovarianceSlope p N (0, 1) (0, 0)))
+    N
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/FiniteTurnCertificates.lean:65:2: error: unsolved goals
+case e'_8
+d : ℝ → ℝ
+v x : ℝ
+hd : HasDerivAt d v x
+hp : 0 < d x
+hs : HasDerivAt (fun y => √(d y)) (v / (2 * √(d x))) x
+hz : √(d x) ≠ 0
+h : HasDerivAt (fun y => 1 / 2 * (fun y => √(d y))⁻¹ y) (1 / 2 * (-(v / (2 * √(d x))) / √(d x) ^ 2)) x
+t : ℝ
+⊢ (√(d t))⁻¹ * (1 / 2) = (fun y => √(d y))⁻¹ t * (1 / 2)
+Mukanov/Bosonic/FiniteTurnCertificates.lean:81:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fockTrace
+    ((partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator *
+      (partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator)
+in the target expression
+  (fun t =>
+        (fockTrace
+            ((partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator *
+              (partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator)).re)
+      t =
+    (fun t => 1 / (2 * √(finiteTurnCurvatureDeterminant p t))) t
+
+p : FiniteTurnParameters
+N : ℝ
+h :
+  HasDerivAt (fun t => 1 / (2 * √(finiteTurnCurvatureDeterminant p t)))
+    (-finiteTurnCurvatureDetSlope p N / (4 * √(finiteTurnCurvatureDeterminant p N) ^ 3)) N
+t : ℝ
+⊢ (fun t =>
+        (fockTrace
+            ((partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator *
+              (partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator)).re)
+      t =
+    (fun t => 1 / (2 * √(finiteTurnCurvatureDeterminant p t))) t

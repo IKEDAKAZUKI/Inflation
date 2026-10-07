@@ -1,0 +1,13 @@
+Mukanov/Bosonic/PhaseGaugeRegression.lean:25:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Mukanov/Bosonic/PhaseGaugeRegression.lean:33:8: error: (kernel) unknown constant 'Mukanov.Bosonic.scalar_phase_implements_identity'
+Mukanov/Bosonic/PhaseGaugeRegression.lean:60:8: warning: This simp argument is unused:
+  Complex.I_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

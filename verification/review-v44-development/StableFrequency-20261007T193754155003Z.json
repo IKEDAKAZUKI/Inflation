@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Symplectic/StableFrequency.lean",
+  "source_sha256_before": "da39fc6ba22d29293d7b89e94dc18da6325390ecda0bf030176495e12dff7f4e",
+  "source_sha256_after": "da39fc6ba22d29293d7b89e94dc18da6325390ecda0bf030176495e12dff7f4e",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.Symplectic.StableFrequency"
+  ],
+  "exit_code": 1,
+  "passed": false,
+  "elapsed_seconds": 227.70574729237705,
+  "log": "verification/review-v44-development/StableFrequency-20261007T193754155003Z.log",
+  "log_sha256": "7289caccc56c85381478432ea41950962d0814e399ac89e7dbf74a1fea316506"
+}

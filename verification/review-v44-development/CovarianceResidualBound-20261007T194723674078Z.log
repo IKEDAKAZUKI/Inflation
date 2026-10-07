@@ -1,0 +1,17 @@
+✖ [8710/8710] Building Mukanov.Analysis.CovarianceResidualBound (126s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Analysis/CovarianceResidualBound.lean -o /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/CovarianceResidualBound.olean -i /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/CovarianceResidualBound.ilean -c /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Analysis/CovarianceResidualBound.c --setup /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Analysis/CovarianceResidualBound.setup.json --json
+error: Mukanov/Analysis/CovarianceResidualBound.lean:20:15: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Mukanov/Analysis/CovarianceResidualBound.lean:11:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Mukanov/Analysis/CovarianceResidualBound.lean:37:8: (kernel) unknown constant 'Mukanov.original_covariance_error_bound'
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.Analysis.CovarianceResidualBound
+error: build failed
