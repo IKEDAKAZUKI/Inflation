@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:32:02.764748+00:00",
+  "finished_at_utc": "2026-10-07T05:33:59.449513+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/.TwoModeGaussianStates-i3dlvr9e.olean",
+    "Mukanov/Bosonic/TwoModeGaussianStates.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Bosonic/TwoModeGaussianStates.lean",
+  "source_sha256_before": "3f57bb23f2267a544d563fa2065608df58547f3e5a194114af2ba49c85268792",
+  "source_sha256_after": "3f57bb23f2267a544d563fa2065608df58547f3e5a194114af2ba49c85268792",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 116.683,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/TwoModeGaussianStates-20261007T053202718175Z.log",
+  "log_sha256": "6b2bf7d09908864a2109a2caa1a90a57d670df8e0c24672cae54041e0cecf68e",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/TwoModeGaussianStates.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "96f18358120ad8dddff2cd666418a4cbea01581c62282d1c3d2db6e62df38a90",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

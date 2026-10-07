@@ -1,0 +1,37 @@
+Mukanov/Bosonic/ActualGaussianPurity.lean:29:4: error: Type mismatch
+  Nat.mul_comm k 2
+has type
+  k * 2 = 2 * k
+but is expected to have type
+  signedGaussianRatio nu ^ (k * 2) = signedGaussianRatio nu ^ (2 * k)
+Mukanov/Bosonic/ActualGaussianPurity.lean:47:15: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/ActualGaussianPurity.lean:43:101: error: unsolved goals
+nu mu : ℝ
+hn : 0 < nu
+hm : 0 < mu
+a : ℕ × ℕ → ℝ := fun p => signedGaussianWeight nu p.1 * signedGaussianWeight mu p.2
+ha : Summable fun x => signedGaussianWeight nu x.1 * signedGaussianWeight mu x.2
+hs : HasSum (fun k => signedGaussianWeight nu k ^ 2) (1 / (2 * nu))
+ht : HasSum (fun k => signedGaussianWeight mu k ^ 2) (1 / (2 * mu))
+hp : Summable fun x => signedGaussianWeight nu x.1 ^ 2 * signedGaussianWeight mu x.2 ^ 2
+ha2 : Summable fun p => a p ^ 2
+j : ℕ × ℕ
+⊢ (↑(a j) * ↑(a j)) • ket j = (diagonalOperator fun p => a p * a p) (ket j)
+Mukanov/Bosonic/ActualGaussianPurity.lean:48:16: warning: This simp argument is unused:
+  signed_diagonal_ket _ ha2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.mul_apply, signed_diagonal_ket a ha, map_smul, smul_smul, Complex.ofReal_pow,
+    pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ActualGaussianPurity.lean:48:42: warning: This simp argument is unused:
+  Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.mul_apply, signed_diagonal_ket a ha, map_smul, smul_smul,
+    signed_diagonal_ket _ ha2, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

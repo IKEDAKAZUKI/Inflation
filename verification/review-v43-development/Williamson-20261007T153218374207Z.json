@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T15:32:18.550422+00:00",
+  "finished_at_utc": "2026-10-07T15:34:36.566859+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Symplectic/.Williamson-ayr6p6ns.olean",
+    "Mukanov/Symplectic/Williamson.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Symplectic/Williamson.lean",
+  "source_sha256_before": "e05da7616413a8332640e6e1d7199e8cc622a06d81c0b9295f816a566897bde2",
+  "source_sha256_after": "e05da7616413a8332640e6e1d7199e8cc622a06d81c0b9295f816a566897bde2",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 138.014,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-development/Williamson-20261007T153218374207Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Symplectic/Williamson.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "63858d8577f822318f50872311cd84578ced78aad26892c895669295930d7b75",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

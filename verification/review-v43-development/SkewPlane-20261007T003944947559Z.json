@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T00:39:45.005830+00:00",
+  "finished_at_utc": "2026-10-07T00:41:42.218858+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/.SkewPlane-dmc99gp8.olean",
+    "Mukanov/Symplectic/SkewPlane.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-6l9dybdj/source",
+  "source": "/private/tmp/inflation-v43-6l9dybdj/source/Mukanov/Symplectic/SkewPlane.lean",
+  "source_sha256_before": "9150b6beb1ee46e5af88c44941fe797fba1d92bac4ee0ce6d4699bf6358a5b62",
+  "source_sha256_after": "9150b6beb1ee46e5af88c44941fe797fba1d92bac4ee0ce6d4699bf6358a5b62",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 117.213,
+  "log": "/private/tmp/inflation-v43-6l9dybdj/source/verification/review-v43-development/SkewPlane-20261007T003944947559Z.log",
+  "log_sha256": "7dc03570075acf320c0b2aac6deed58549d390837064ffef989e95e2e37cb673",
+  "output": "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/SkewPlane.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

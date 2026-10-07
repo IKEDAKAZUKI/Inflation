@@ -1,0 +1,10 @@
+Mukanov/Bosonic/TwoModeGateWords.lean:48:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  localPhaseMatrix 1 ?M
+in the target expression
+  HasActualWord (localPhaseMatrix ((fun i => i) ⟨1, ⋯⟩) M)
+
+case «1»
+M : OnePhaseMatrix
+hM : Matrix.det M = 1
+hf : HasActualWord (firstModeMatrix M)
+⊢ HasActualWord (localPhaseMatrix ((fun i => i) ⟨1, ⋯⟩) M)

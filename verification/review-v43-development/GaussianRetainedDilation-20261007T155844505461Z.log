@@ -1,0 +1,83 @@
+Mukanov/Bosonic/GaussianRetainedDilation.lean:21:65: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+Mukanov/Bosonic/GaussianRetainedDilation.lean:37:57: error: unsolved goals
+rho : FockDensity (ℕ × ℕ)
+V : JointPhaseMatrix
+hW : ∀ (a : JointQuadratureDirection), densityWeylCharacteristic rho a = Complex.exp ↑(-jointQuadraticForm V a / 2)
+xi : WeylSpace
+ha : weylAmplitude 0 = 0
+⊢ ContinuousLinearMap.id ℂ ↥(FockSpace ℕ) = 1
+Mukanov/Bosonic/GaussianRetainedDilation.lean:47:53: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, oneWeylPullback, dotProduct, Fin.sum_univ_two, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/GaussianRetainedDilation.lean:47:67: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, oneWeylPullback, Matrix.mulVec, Fin.sum_univ_two, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/GaussianRetainedDilation.lean:63:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  oneCovarianceForm (?X * ?Y * Matrix.transpose ?X) ?xi
+in the target expression
+  T.actualWeylCharacteristic (oneWeylPullback (systemBlock S) xi) *
+      Complex.exp ↑(-oneCovarianceForm (block22 V) (oneWeylPullback (environmentBlock S) xi) / 2) =
+    Complex.exp ↑(-oneCovarianceForm (environmentBlock S * block22 V * (environmentBlock S).transpose) xi / 2) *
+      fockTrace (↑T * weyl (oneWeylPullback (systemBlock S) xi))
+
+U : JointFockUnitary
+S : JointPhaseMatrix
+hU : ImplementsJoint U S
+rho : FockDensity (ℕ × ℕ)
+V : JointPhaseMatrix
+hW : ∀ (a : JointQuadratureDirection), densityWeylCharacteristic rho a = Complex.exp ↑(-jointQuadraticForm V a / 2)
+T : FockTraceClass ℕ
+xi : WeylSpace
+⊢ T.actualWeylCharacteristic (oneWeylPullback (systemBlock S) xi) *
+      Complex.exp ↑(-oneCovarianceForm (block22 V) (oneWeylPullback (environmentBlock S) xi) / 2) =
+    Complex.exp ↑(-oneCovarianceForm (environmentBlock S * block22 V * (environmentBlock S).transpose) xi / 2) *
+      fockTrace (↑T * weyl (oneWeylPullback (systemBlock S) xi))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    T
+  has type
+    FockTraceClass ℕ
+  but is expected to have type
+    { T // IsFockTraceClass T }
+  in the application
+    ↑T
+Mukanov/Bosonic/GaussianRetainedDilation.lean:78:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  oneCovarianceForm (?X * ?Y * Matrix.transpose ?X) ?xi
+in the target expression
+  T.actualWeylCharacteristic (oneWeylPullback (systemBlock S) xi) *
+      Complex.exp ↑(-‖oneWeylPullback (environmentBlock S) xi‖ ^ 2 / 4) =
+    Complex.exp ↑(-oneCovarianceForm (environmentBlock S * (1 / 2) • 1 * (environmentBlock S).transpose) xi / 2) *
+      fockTrace (↑T * weyl (oneWeylPullback (systemBlock S) xi))
+
+U : JointFockUnitary
+S : JointPhaseMatrix
+hU : ImplementsJoint U S
+T : FockTraceClass ℕ
+xi : WeylSpace
+⊢ T.actualWeylCharacteristic (oneWeylPullback (systemBlock S) xi) *
+      Complex.exp ↑(-‖oneWeylPullback (environmentBlock S) xi‖ ^ 2 / 4) =
+    Complex.exp ↑(-oneCovarianceForm (environmentBlock S * (1 / 2) • 1 * (environmentBlock S).transpose) xi / 2) *
+      fockTrace (↑T * weyl (oneWeylPullback (systemBlock S) xi))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    T
+  has type
+    FockTraceClass ℕ
+  but is expected to have type
+    { T // IsFockTraceClass T }
+  in the application
+    ↑T

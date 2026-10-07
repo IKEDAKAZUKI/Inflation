@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T00:09:40.008727+00:00",
+  "finished_at_utc": "2026-10-07T00:12:18.672440+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/.GroupedBlocks-zp3xcoyp.olean",
+    "Mukanov/Symplectic/GroupedBlocks.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-6l9dybdj/source",
+  "source": "/private/tmp/inflation-v43-6l9dybdj/source/Mukanov/Symplectic/GroupedBlocks.lean",
+  "source_sha256_before": "1b949a5d832cc782aad63fe0c319eaad9d277fe3805257b1381eb812fb99e993",
+  "source_sha256_after": "1b949a5d832cc782aad63fe0c319eaad9d277fe3805257b1381eb812fb99e993",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 158.665,
+  "log": "/private/tmp/inflation-v43-6l9dybdj/source/verification/review-v43-development/GroupedBlocks-20261007T000939965184Z.log",
+  "log_sha256": "8c69447ad96c51ac566b669777fdc57d09c79ce0fbb94ab100e34d2eea951c91",
+  "output": "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/GroupedBlocks.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

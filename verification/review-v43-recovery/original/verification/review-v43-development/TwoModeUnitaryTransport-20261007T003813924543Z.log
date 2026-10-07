@@ -1,0 +1,23 @@
+Mukanov/Bosonic/TwoModeUnitaryTransport.lean:32:6: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.refl_apply`
+Mukanov/Bosonic/TwoModeUnitaryTransport.lean:28:108: error: unsolved goals
+T : FockTraceClass (ℕ × ℕ)
+i j : ℕ × ℕ
+⊢ rankOneOp ((LinearIsometryEquiv.refl ℂ ↥(FockSpace (ℕ × ℕ))) (ket i))
+      ((LinearIsometryEquiv.refl ℂ ↥(FockSpace (ℕ × ℕ))) (ket j)) =
+    rankOneOp (ket i) (ket j)
+Mukanov/Bosonic/TwoModeUnitaryTransport.lean:36:56: error: unsolved goals
+U : JointFockUnitary
+T : FockTraceClass (ℕ × ℕ)
+x : ↥(FockSpace (ℕ × ℕ))
+⊢ U (↑T (↑↑(LinearIsometryEquiv.symm U) x)) = U (↑T ((LinearIsometryEquiv.symm U) x))
+Mukanov/Bosonic/TwoModeUnitaryTransport.lean:69:2: error: Type mismatch: After simplification, term
+  h (pairedWeylDirection xi zeta)
+ has type
+  @Eq ℂ ((boundedPairing (fockTensorOperator (weyl xi) (weyl zeta))) T)
+    ((boundedPairing (fockTensorOperator (weyl xi) (weyl zeta))) R)
+but is expected to have type
+  @Eq ℂ (jointWeylCharacteristic T xi zeta) (jointWeylCharacteristic R xi zeta)
+Mukanov/Bosonic/TwoModeUnitaryTransport.lean:91:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul JointPhaseMatrix (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) ?m.46
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

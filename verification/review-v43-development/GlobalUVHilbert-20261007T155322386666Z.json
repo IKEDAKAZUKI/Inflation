@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T15:53:22.426905+00:00",
+  "finished_at_utc": "2026-10-07T15:54:29.435554+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.GlobalUVHilbert-angywznn.olean",
+    "Mukanov/Bosonic/GlobalUVHilbert.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/GlobalUVHilbert.lean",
+  "source_sha256_before": "bf1280a8447b87323a8663572efa80c41a4396ee4ee1c6fbc1a475496d29f2ae",
+  "source_sha256_after": "bf1280a8447b87323a8663572efa80c41a4396ee4ee1c6fbc1a475496d29f2ae",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 67.007,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-development/GlobalUVHilbert-20261007T155322386666Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/GlobalUVHilbert.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "26f8bef60f6e0a9f51abb131b120314f5faa97909eb1a42823bd77fb56fd5f32",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

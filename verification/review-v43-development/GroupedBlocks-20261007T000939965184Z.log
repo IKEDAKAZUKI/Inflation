@@ -1,0 +1,9 @@
+Mukanov/Symplectic/GroupedBlocks.lean:49:51: error: unsolved goals
+case «1».«0»
+i j : Fin 2
+⊢ (-if i = j then 1 else 0) = if i = j then -1 else 0
+Mukanov/Symplectic/GroupedBlocks.lean:88:14: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_eq_one_comm`
+Mukanov/Symplectic/GroupedBlocks.lean:87:35: error: unsolved goals
+S : Phase
+h : IsPaperSymplectic S
+⊢ Matrix.transpose S * omega4 * S = omega4

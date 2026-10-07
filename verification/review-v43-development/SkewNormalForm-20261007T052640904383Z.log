@@ -1,0 +1,61 @@
+Mukanov/Symplectic/SkewNormalForm.lean:77:58: error: Application type mismatch: The argument
+  hef
+has type
+  ⟪e, f⟫_ℝ = 0
+but is expected to have type
+  ⟪f, e⟫_ℝ = ?m.68
+in the application
+  Eq.trans (real_inner_comm f e) hef
+Mukanov/Symplectic/SkewNormalForm.lean:78:58: error: Application type mismatch: The argument
+  heg
+has type
+  ⟪e, g⟫_ℝ = 0
+but is expected to have type
+  ⟪g, e⟫_ℝ = ?m.82
+in the application
+  Eq.trans (real_inner_comm g e) heg
+Mukanov/Symplectic/SkewNormalForm.lean:79:58: error: Application type mismatch: The argument
+  heh
+has type
+  ⟪e, h⟫_ℝ = 0
+but is expected to have type
+  ⟪h, e⟫_ℝ = ?m.96
+in the application
+  Eq.trans (real_inner_comm h e) heh
+Mukanov/Symplectic/SkewNormalForm.lean:80:58: error: Application type mismatch: The argument
+  hfg
+has type
+  ⟪f, g⟫_ℝ = 0
+but is expected to have type
+  ⟪g, f⟫_ℝ = ?m.110
+in the application
+  Eq.trans (real_inner_comm g f) hfg
+Mukanov/Symplectic/SkewNormalForm.lean:81:58: error: Application type mismatch: The argument
+  hfh
+has type
+  ⟪f, h⟫_ℝ = 0
+but is expected to have type
+  ⟪h, f⟫_ℝ = ?m.124
+in the application
+  Eq.trans (real_inner_comm h f) hfh
+Mukanov/Symplectic/SkewNormalForm.lean:82:58: error: Application type mismatch: The argument
+  hgh
+has type
+  ⟪g, h⟫_ℝ = 0
+but is expected to have type
+  ⟪h, g⟫_ℝ = ?m.138
+in the application
+  Eq.trans (real_inner_comm h g) hgh
+Mukanov/Symplectic/SkewNormalForm.lean:86:23: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh, hfe, hge, hhe, hgf, hhf, hhg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:96:4: error: Type mismatch: After simplification, term
+  hi
+ has type
+  ‖planeColumns e f g h i‖ = 1 ∨ ‖planeColumns e f g h i‖ = -1
+but is expected to have type
+  ∑ j, (planeColumns e f g h i).ofLp j * (planeColumns e f g h i).ofLp j = 1

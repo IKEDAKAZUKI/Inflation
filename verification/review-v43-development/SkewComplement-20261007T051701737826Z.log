@@ -1,0 +1,21 @@
+Mukanov/Symplectic/SkewComplement.lean:22:4: error(lean.unknownIdentifier): Unknown constant `MulOpposite.op_smul_eq_smul`
+Mukanov/Symplectic/SkewComplement.lean:17:82: error: unsolved goals
+e f x : PhaseVec
+i : Fin 2 × Fin 2
+⊢ x.ofLp i - MulOpposite.op (e.ofLp ⬝ᵥ x.ofLp) • e.ofLp i - MulOpposite.op (f.ofLp ⬝ᵥ x.ofLp) • f.ofLp i =
+    x.ofLp i - e.ofLp ⬝ᵥ x.ofLp * e.ofLp i - f.ofLp ⬝ᵥ x.ofLp * f.ofLp i
+Mukanov/Symplectic/SkewComplement.lean:36:9: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.80 = ?m.80
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+Mukanov/Symplectic/SkewComplement.lean:35:22: warning: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_right, inner_smul_right, hee, hff, hef, hfe, mul_one, mul_zero, sub_self, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

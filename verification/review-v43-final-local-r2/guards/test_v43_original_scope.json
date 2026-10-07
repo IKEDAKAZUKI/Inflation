@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v43_original_scope.py",
+  "source_sha256": "74c4818fbd05f9dc7ed4f785bdbcd24df34d7affedb8527d97b3700ef5b1117b",
+  "started_at_utc": "2026-10-07T17:30:52.231763+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v43_original_scope.py"
+  ],
+  "elapsed_seconds": 4.44,
+  "exit_code": 0,
+  "execution_count": 96,
+  "count_source": "unittest_summary",
+  "log": "test_v43_original_scope.log",
+  "log_sha256": "19d59cdad02335bcf91b6df4df4bae40d1c1da438278438020bd81ea6b3c088a",
+  "passed": true,
+  "failure": null
+}

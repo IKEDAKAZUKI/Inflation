@@ -1,0 +1,13 @@
+Mukanov/Symplectic/FiniteFactorization.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.transpose C * A * A⁻¹
+in the target expression
+  Matrix.transpose A⁻¹ * Matrix.transpose C = Matrix.transpose A⁻¹ * (Matrix.transpose C * A) * A⁻¹
+
+A C : Block
+hA : Matrix.det A ≠ 0
+h : Matrix.transpose A * C = Matrix.transpose C * A
+h1 : A * A⁻¹ = 1
+h2 : A⁻¹ * A = 1
+h3 : Matrix.transpose A * Matrix.transpose A⁻¹ = 1
+h4 : Matrix.transpose A⁻¹ * Matrix.transpose A = 1
+⊢ Matrix.transpose A⁻¹ * Matrix.transpose C = Matrix.transpose A⁻¹ * (Matrix.transpose C * A) * A⁻¹

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:20:47.368787+00:00",
+  "finished_at_utc": "2026-10-07T05:22:26.523748+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/.SkewComplement-p2q30vcv.olean",
+    "Mukanov/Symplectic/SkewComplement.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Symplectic/SkewComplement.lean",
+  "source_sha256_before": "1140d33983be846d936ba3899cb13b81a717517abc0aa587638bcf370139e939",
+  "source_sha256_after": "1140d33983be846d936ba3899cb13b81a717517abc0aa587638bcf370139e939",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 99.153,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/SkewComplement-20261007T052047320600Z.log",
+  "log_sha256": "2661f8e7fb28ded0ea8df202b3aef82742014c43a5e6c49b02342388a7783beb",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/SkewComplement.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "9db26ac3cb85ad8552ce81cf9afcf9d7e90d181a3fcb63fe19803e80e4e693ca",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

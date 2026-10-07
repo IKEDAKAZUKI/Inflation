@@ -1,0 +1,121 @@
+{
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "sections": [
+    {
+      "lines": [
+        282,
+        340
+      ],
+      "scope": "Original replacement and pure environment channels, actual retained reference entropy marginal and all-input Weyl characteristic",
+      "modules": [
+        "MSHilbertEvolution",
+        "SymplecticDilation",
+        "GaussianRetainedDilation"
+      ]
+    },
+    {
+      "lines": [
+        391,
+        412
+      ],
+      "scope": "Original source-output PT logarithmic negativity, general positive h_S preparation, actual invariant square-root frequency",
+      "modules": [
+        "ActualWilliamson",
+        "SpectrumInvariants",
+        "ActualLogNegativity"
+      ]
+    },
+    {
+      "lines": [
+        808,
+        878
+      ],
+      "scope": "All-rank actual output, real reversed covariance, signed diagonal identification and physical determinant lower bound",
+      "modules": [
+        "GaussianPhysicalSpectrum",
+        "ActualGaussianPurity",
+        "WilliamsonRegression"
+      ]
+    },
+    {
+      "lines": [
+        880,
+        1232
+      ],
+      "scope": "Global locally-L1 normalized raw fundamental matrix, actual common Hilbert frame and unchanged covariance state limit",
+      "modules": [
+        "GlobalUVHilbert",
+        "TwoTimeFrame"
+      ]
+    },
+    {
+      "lines": [
+        690,
+        715
+      ],
+      "scope": "Actual one-mode curvature and retained entropy marginals, same BD and finite-surface density, operator-square trace purity",
+      "modules": [
+        "OneModePurity",
+        "ActualMarginalPurity",
+        "ReviewV43MarginalSpec"
+      ]
+    }
+  ],
+  "preserved_original_definitions": "Every tracked v42 input outside the five integration/documentation files is byte-preserved.",
+  "remaining_scope_source": "paper/REVIEW_V43_ACCEPTANCE.json",
+  "independent_specifications": {
+    "Mukanov/Paper/ReviewV43Spec.lean": [
+      "OriginalFiniteSymplecticWord",
+      "OriginalArbitrarySp4Implementation",
+      "OriginalArbitrarySp4Weyl",
+      "OriginalPositiveWilliamson",
+      "OriginalSameTraceClassWilliamson",
+      "OriginalSourcePTWilliamson",
+      "OriginalSourceLogNegativity",
+      "OriginalExplicitInvariantLogNegativity",
+      "OriginalHamiltonianLogNegativity",
+      "OriginalDensityPurity",
+      "OriginalSourcePurity",
+      "OriginalPositiveSymplecticRoots",
+      "OriginalPhysicalCovarianceDeterminant",
+      "OriginalIdentityChannel",
+      "OriginalRepeatedSymplecticRoots",
+      "OriginalVacuumEdge",
+      "OriginalSingularNoiseQuantitative",
+      "OriginalActualReferenceMoments",
+      "OriginalPointwisePhaseIndependentAction",
+      "OriginalSignedPairPositive"
+    ],
+    "Mukanov/Paper/ReviewV43DynamicsSpec.lean": [
+      "OriginalMSFrameImplementation",
+      "OriginalMSTwoTime",
+      "OriginalMSIdentity",
+      "OriginalMSComposition",
+      "OriginalMSBoundedWeyl",
+      "OriginalMSBDMoments",
+      "OriginalMSBDCharacteristic",
+      "OriginalMSPositiveFrequencyDensity",
+      "OriginalMSBDTransport",
+      "OriginalMSFiniteSurfaceMoments",
+      "OriginalMSFiniteSurfaceTransport",
+      "OriginalMSRetainedEnergy",
+      "OriginalMSReplacementMoments",
+      "OriginalMSReplacementAllInput",
+      "OriginalMSReplacementGaussianLaw",
+      "OriginalMSPureGaussianLaw",
+      "OriginalGlobalUVHilbert",
+      "OriginalRetainedMarginalGaussian",
+      "OriginalArbitraryRetainedGaussianDilation",
+      "OriginalArbitraryPureDilation"
+    ],
+    "Mukanov/Paper/ReviewV43MarginalSpec.lean": [
+      "OriginalOneModePurity",
+      "OriginalReferenceCurvaturePurity",
+      "OriginalReferenceEntropyPurity",
+      "OriginalMSReferenceCurvaturePurity",
+      "OriginalMSReferenceEntropyPurity",
+      "OriginalMSFiniteSurfaceCurvaturePurity"
+    ]
+  }
+}

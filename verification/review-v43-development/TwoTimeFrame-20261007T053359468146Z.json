@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:33:59.512557+00:00",
+  "finished_at_utc": "2026-10-07T05:35:52.069494+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/.TwoTimeFrame-qxdmbval.olean",
+    "Mukanov/Bosonic/TwoTimeFrame.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Bosonic/TwoTimeFrame.lean",
+  "source_sha256_before": "55d29ed87e0afc87055669109625d009ff02a26402d202d3d1fc4f60dd26ae54",
+  "source_sha256_after": "55d29ed87e0afc87055669109625d009ff02a26402d202d3d1fc4f60dd26ae54",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 112.555,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/TwoTimeFrame-20261007T053359468146Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/TwoTimeFrame.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "99518f0446525456279005598296ed60f78caa5f5a797347f11f54c469379c90",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

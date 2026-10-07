@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:35:05.295957+00:00",
+  "finished_at_utc": "2026-10-07T16:37:28.256256+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.SymplecticTwoMode-2es82xw6.olean",
+    "Mukanov/Bosonic/SymplecticTwoMode.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/SymplecticTwoMode.lean",
+  "source_sha256_before": "84beb8b7fbc85699b31f516fa94f7387fd250730345fe999a688cc9459de11da",
+  "source_sha256_after": "84beb8b7fbc85699b31f516fa94f7387fd250730345fe999a688cc9459de11da",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 142.959,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-final-local-r1/SymplecticTwoMode.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/SymplecticTwoMode.olean",
+  "previous_output_sha256": "770f2c4710b388fcec272aee06df2c9ef909ef2054cd9cd58dd1c1c274d29fc4",
+  "output_sha256_after": "770f2c4710b388fcec272aee06df2c9ef909ef2054cd9cd58dd1c1c274d29fc4",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

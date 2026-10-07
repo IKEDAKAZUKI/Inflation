@@ -1,0 +1,6 @@
+Mukanov/Symplectic/SpectrumInvariants.lean:34:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  Matrix.det S * (Matrix.det S * Matrix.det omega4) = Matrix.det omega4
+but is expected to have type
+  Matrix.det S * (Matrix.det S * Matrix.det omega4) = Matrix.det omega4 * 1

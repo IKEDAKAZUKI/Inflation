@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:10:29.727732+00:00",
+  "finished_at_utc": "2026-10-07T16:12:22.512957+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.WilliamsonRegression-houb68tm.olean",
+    "Mukanov/Bosonic/WilliamsonRegression.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/WilliamsonRegression.lean",
+  "source_sha256_before": "8376e86b14cf05874bf90c9b668893ced6d778b3a082e5fcedbd5dd951ddddf7",
+  "source_sha256_after": "8376e86b14cf05874bf90c9b668893ced6d778b3a082e5fcedbd5dd951ddddf7",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 112.784,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-development/WilliamsonRegression-20261007T161029683054Z.log",
+  "log_sha256": "68f46df6041974b3e6c3dfb7f2ff4fa0cd468294cc97e596c3cf3cc65c64f32a",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/WilliamsonRegression.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

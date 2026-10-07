@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T00:18:18.936111+00:00",
+  "finished_at_utc": "2026-10-07T00:19:45.355565+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/.ThreeChart-fvq7yy5h.olean",
+    "Mukanov/Symplectic/ThreeChart.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-6l9dybdj/source",
+  "source": "/private/tmp/inflation-v43-6l9dybdj/source/Mukanov/Symplectic/ThreeChart.lean",
+  "source_sha256_before": "02951799bf10616a03cfec66542b923d80e3389f2fca53c8262760ec994e9849",
+  "source_sha256_after": "02951799bf10616a03cfec66542b923d80e3389f2fca53c8262760ec994e9849",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 86.447,
+  "log": "/private/tmp/inflation-v43-6l9dybdj/source/verification/review-v43-development/ThreeChart-20261007T001818841769Z.log",
+  "log_sha256": "3610af417e18911033afc1507b414df7ddbc5dee93a420c44087c370b37b9a16",
+  "output": "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Symplectic/ThreeChart.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

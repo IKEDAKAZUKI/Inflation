@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T00:30:39.322393+00:00",
+  "finished_at_utc": "2026-10-07T00:33:17.179373+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Bosonic/.TwoModeGateWords-umh1l7pe.olean",
+    "Mukanov/Bosonic/TwoModeGateWords.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-6l9dybdj/source",
+  "source": "/private/tmp/inflation-v43-6l9dybdj/source/Mukanov/Bosonic/TwoModeGateWords.lean",
+  "source_sha256_before": "4a429a0a5172740401e7f9e7e0df14e4807ad6a0afeba67fa925ab5106a2503a",
+  "source_sha256_after": "4a429a0a5172740401e7f9e7e0df14e4807ad6a0afeba67fa925ab5106a2503a",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 157.884,
+  "log": "/private/tmp/inflation-v43-6l9dybdj/source/verification/review-v43-development/TwoModeGateWords-20261007T003039237926Z.log",
+  "log_sha256": "604eebbf3bbd4c8dddf0fba6126f93f4b1b0a11996a9206be37deec0f4b411e7",
+  "output": "/private/tmp/inflation-v43-6l9dybdj/source/.lake/build/lib/lean/Mukanov/Bosonic/TwoModeGateWords.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

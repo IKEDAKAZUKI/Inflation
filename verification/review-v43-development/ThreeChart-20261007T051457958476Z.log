@@ -1,0 +1,28 @@
+Mukanov/Symplectic/ThreeChart.lean:17:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, mul_one, mul_neg, zero_add, add_zero, one_mul] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:18:22: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, zero_mul, mul_one, mul_neg, zero_add, add_zero] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:30:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, mul_one, mul_neg, zero_add, add_zero, one_mul] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:31:22: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, zero_mul, mul_one, mul_neg, zero_add, add_zero] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,3 +1,37 @@
+# Current original-source formalization status, v43
+
+Full paper completion remains **false**.
+
+This revision adds an actual implementer for every original Sp(4,R) matrix,
+constructive Williamson diagonalization of the same trace-class operator,
+exact original-source PT logarithmic negativity, actual Gaussian operator purity,
+and original MS Hilbert frames, BD and finite-surface densities, retained entropy
+marginals and all-input replacement-channel Weyl laws. The global locally-L1
+construction retains the original covariance state-limit scope.
+
+The validation scope is 29 new rooted modules, 46 independent original-source
+propositions, 351 new selected audit declarations, 4247 total selected audit
+targets and 50 guard suites. These are validation counts.
+
+See `paper/REVIEW_V43_RESPONSE.md`, `paper/REVIEW_V43_ACCEPTANCE.json`,
+`paper/REVIEW_V43_SOURCE_MAP.json` and `paper/NEXT_AFTER_V43.md`.
+The immutable final local release record belongs under
+`verification/review-v43-final-local-r2/`. Hosted completion is recorded for the
+matching exact head in PR 3 after artifact validation.
+
+Strong continuity and generator domains, integer Hankel orders, finite-turn
+geometry and jets, and original numerical/figure certificates remain open in
+this repository. The original MS-specific pointwise construction is on its
+proved tail domain. The generic locally-L1 construction covers all positive
+scales. Their specific finite-turn background instantiation remains separate.
+
+The same original one-mode curvature and entropy marginal purities are proved in
+`OneModePurity.lean` and `ActualMarginalPurity.lean`, including BD and finite-surface
+MS references. Completed R1 evidence is retained with an exact source snapshot.
+R2 freshly builds the three additions and reruns the complete build, guards and audit.
+
+## Preserved historical status
+
 # Current additive unit — review v42
 
 The original actual Gaussian channel now has an all-rank mixed-input moment law.

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T17:08:56.090056+00:00",
+  "finished_at_utc": "2026-10-07T17:09:30.243601+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/.lake/build/lib/lean/Mukanov/Paper/.ReviewV43MarginalSpec-knd5d2_n.olean",
+    "Mukanov/Paper/ReviewV43MarginalSpec.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/Mukanov/Paper/ReviewV43MarginalSpec.lean",
+  "source_sha256_before": "35c9d0e047e47fac33d61d1c829acf2fd7ea312e1e9af02a3066c412903edc8f",
+  "source_sha256_after": "35c9d0e047e47fac33d61d1c829acf2fd7ea312e1e9af02a3066c412903edc8f",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 34.153,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/receipts/Paper-ReviewV43MarginalSpec-20261007T170856047239Z.log",
+  "log_sha256": "0d5d3ca63fe708057ee7831ae257bf5181fa8e202c22fa9a8f5287fae62bd8a6",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/.lake/build/lib/lean/Mukanov/Paper/ReviewV43MarginalSpec.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "73cf5105acf2bf42903a9b447a0ece2174c159ab22a23f1e57d6e60273512f50",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

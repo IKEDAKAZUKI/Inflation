@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:16:28.304425+00:00",
+  "finished_at_utc": "2026-10-07T05:18:01.968787+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/.FiniteFactorization-s48v3_gf.olean",
+    "Mukanov/Symplectic/FiniteFactorization.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Symplectic/FiniteFactorization.lean",
+  "source_sha256_before": "d1127cb179023c2566d4e7a3d3522d9daf1772636de718d734bdb85fd00d165c",
+  "source_sha256_after": "d1127cb179023c2566d4e7a3d3522d9daf1772636de718d734bdb85fd00d165c",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 93.663,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/FiniteFactorization-20261007T051628260929Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/FiniteFactorization.olean",
+  "previous_output_sha256": "129e0057266bfd42fb312464ff3b3e38cbd5a9ee4228f2e02a9ac328e69e8083",
+  "output_sha256_after": "129e0057266bfd42fb312464ff3b3e38cbd5a9ee4228f2e02a9ac328e69e8083",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

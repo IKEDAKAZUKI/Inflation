@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v37_audit_guards.py",
+  "source_sha256": "efb5bfb4cf5c3dae1014de14d4f5864b2c6d1c624523190bd81a118fca71f82a",
+  "started_at_utc": "2026-10-07T17:29:48.585612+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v37_audit_guards.py"
+  ],
+  "elapsed_seconds": 0.091,
+  "exit_code": 0,
+  "execution_count": 111,
+  "count_source": "unittest_summary",
+  "log": "test_v37_audit_guards.log",
+  "log_sha256": "eb5ac78f20940a87b7a04540dfefde579ab54a356968607785c04fca3ddffe14",
+  "passed": true,
+  "failure": null
+}
