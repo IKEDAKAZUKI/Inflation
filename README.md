@@ -1,3 +1,32 @@
+# Current formalization status, v45
+
+Full paper completion remains **false**.
+
+The original finite-turn construction is preserved. This revision adds an
+exact time-integrated residual-envelope bound, its application to the same
+reference initialized at x_i=250, covariance error transfer through N_f=6,
+and exact scalar composition of finite-cell error budgets.
+
+Four new Lean modules and ten complete source propositions contribute 36 named
+audit declarations. The full target set has 4,562 declarations and all 57
+mandatory guard suites. These counts describe verification scope.
+
+The original Lean workflow is byte-preserved. A separately activated disk-safe
+copy keeps all verification steps and prepares only the disposable hosted runner.
+Its explicit activation label is `lean-disk-safe`.
+
+See `paper/REVIEW_V45_RESPONSE.md`, `paper/REVIEW_V45_ACCEPTANCE.json`,
+`paper/REVIEW_V45_SOURCE_MAP.json` and `paper/NEXT_AFTER_V45.md`.
+The local release receipt is under `verification/review-v45-final-local-r1/`.
+PR #3 records the exact published head and matching-head hosted verification.
+
+The integral bound uses a continuous certificate envelope. Numerical roots,
+whole-interval purity signs and quoted figure values remain separate enclosure
+obligations. Regular metaplectic lifts and generator domains, integer Hankel
+continuation and complete covariant geometry also remain explicitly tracked.
+
+## Preserved historical status
+
 # Current original-source formalization status, v44
 
 Full paper completion remains **false**.

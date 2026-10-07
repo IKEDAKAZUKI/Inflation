@@ -1,0 +1,52 @@
+{
+  "OriginalNormAccumulatedEnvelope": {
+    "source": "Mukanov/Analysis/IntegralResidual.lean",
+    "theorem": "Mukanov.norm_le_integrated_envelope",
+    "statement": "∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f f' : ℝ → E) (theta q : ℝ → ℝ) (a b delta : ℝ)\n    (hf : ContinuousOn f (Icc a b))\n    (hdf : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x)\n    (htheta : ∀ x, HasDerivAt theta (q x) x) (htheta0 : theta a=0)\n    (hinit : ‖f a‖ ≤ delta)\n    (hbound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ q x*(‖f x‖+1)),\n    ∀ x ∈ Icc a b, ‖f x‖ ≤ (1+delta)*Real.exp (theta x)-1"
+  },
+  "OriginalNormIntegralEnvelope": {
+    "source": "Mukanov/Analysis/IntegralResidual.lean",
+    "theorem": "Mukanov.norm_le_integral_envelope",
+    "statement": "∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f f' : ℝ → E) (q : ℝ → ℝ) (a b delta : ℝ)\n    (hf : ContinuousOn f (Icc a b))\n    (hdf : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x)\n    (hq : Continuous q) (hinit : ‖f a‖ ≤ delta)\n    (hbound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ q x*(‖f x‖+1)),\n    ∀ x ∈ Icc a b, ‖f x‖ ≤ (1+delta)*Real.exp (∫ t in a..x,q t)-1"
+  },
+  "OriginalRelativeIntegralResidual": {
+    "source": "Mukanov/Analysis/IntegralResidual.lean",
+    "theorem": "Mukanov.original_relative_residual_integral_bound",
+    "statement": "∀ (F A K R : ℝ → Mat4)\n    (q : ℝ → ℝ) (a b delta : ℝ) (hq : Continuous q)\n    (hF : ∀ x ∈ Icc a b, HasDerivAt F (K x*F x) x)\n    (hA : ∀ x ∈ Icc a b, HasDerivAt A (K x*A x+R x) x)\n    (hinv : ∀ x ∈ Icc a b, Matrix.det (A x) ≠ 0)\n    (hres : ∀ x ∈ Icc a b, ‖(A x)⁻¹*R x‖ ≤ q x)\n    (hinit : ‖(A a)⁻¹*F a-1‖ ≤ delta),\n    ∀ x ∈ Icc a b,\n      ‖(A x)⁻¹*F x-1‖ ≤ (1+delta)*Real.exp (∫ t in a..x,q t)-1 ∧\n      ‖F x-A x‖ ≤ ‖A x‖*((1+delta)*Real.exp (∫ t in a..x,q t)-1)"
+  },
+  "OriginalIntegralCovarianceError": {
+    "source": "Mukanov/Analysis/IntegralResidual.lean",
+    "theorem": "Mukanov.original_integral_residual_covariance_bound",
+    "statement": "∀ (F A K R : ℝ → Mat4)\n    (Sigma SigmaHat : Mat4) (q : ℝ → ℝ) (a b delta eta : ℝ) (hq : Continuous q)\n    (hF : ∀ x ∈ Icc a b, HasDerivAt F (K x*F x) x)\n    (hA : ∀ x ∈ Icc a b, HasDerivAt A (K x*A x+R x) x)\n    (hinv : ∀ x ∈ Icc a b, Matrix.det (A x) ≠ 0)\n    (hres : ∀ x ∈ Icc a b, ‖(A x)⁻¹*R x‖ ≤ q x)\n    (hinit : ‖(A a)⁻¹*F a-1‖ ≤ delta) (hSigma : ‖Sigma-SigmaHat‖ ≤ eta),\n    ∀ x ∈ Icc a b,\n      let epsilon := ‖A x‖*((1+delta)*Real.exp (∫ t in a..x,q t)-1)\n      ‖F x*Sigma*(F x).transpose-A x*SigmaHat*(A x).transpose‖ ≤\n        ‖Sigma‖*epsilon*(2*‖A x‖+epsilon)+‖A x‖^2*eta"
+  },
+  "OriginalTwoCellBudget": {
+    "source": "Mukanov/Analysis/ResidualBudget.lean",
+    "theorem": "Mukanov.residual_budget_compose",
+    "statement": "∀ (delta theta1 theta2 : ℝ),\n    residualBudget (residualBudget delta theta1) theta2=residualBudget delta (theta1+theta2)"
+  },
+  "OriginalFiniteCellBudget": {
+    "source": "Mukanov/Analysis/ResidualBudget.lean",
+    "theorem": "Mukanov.residual_budget_list_compose",
+    "statement": "∀ (delta : ℝ) (cells : List ℝ),\n    cells.foldl residualBudget delta=residualBudget delta cells.sum"
+  },
+  "OriginalIntegralConstantComparison": {
+    "source": "Mukanov/Analysis/ResidualBudget.lean",
+    "theorem": "Mukanov.integrated_budget_le_constant",
+    "statement": "∀ (q : ℝ → ℝ) (a b delta Q : ℝ)\n    (hq : Continuous q) (hab : a ≤ b) (hd : 0 ≤ delta)\n    (hQ : ∀ t ∈ Icc a b, q t ≤ Q),\n    residualBudget delta (∫ t in a..b,q t) ≤ residualBudget delta (Q*(b-a))"
+  },
+  "OriginalFiniteTurnIntegralResidual": {
+    "source": "Mukanov/Bosonic/FiniteTurnIntegralCertificate.lean",
+    "theorem": "Mukanov.Bosonic.finite_turn_integral_residual_enclosure",
+    "statement": "∀ (p : FiniteTurnParameters)\n    (A R : ℝ → Mat4) (q : ℝ → ℝ) (b delta : ℝ) (hq : Continuous q)\n    (hA : ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      HasDerivAt A (finiteTurnNGenerator p t*A t+R t) t)\n    (hinv : ∀ t ∈ Icc (finiteN p.epsilon 250) b, Matrix.det (A t) ≠ 0)\n    (hres : ∀ t ∈ Icc (finiteN p.epsilon 250) b, ‖(A t)⁻¹*R t‖ ≤ q t)\n    (hinit : ‖(A (finiteN p.epsilon 250))⁻¹-1‖ ≤ delta),\n    ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      ‖(A t)⁻¹*finiteTurnNFundamental p t-1‖ ≤\n        (1+delta)*Real.exp (∫ s in (finiteN p.epsilon 250)..t,q s)-1 ∧\n      ‖finiteTurnNFundamental p t-A t‖ ≤\n        ‖A t‖*((1+delta)*Real.exp (∫ s in (finiteN p.epsilon 250)..t,q s)-1)"
+  },
+  "OriginalFiniteTurnIntegralCovariance": {
+    "source": "Mukanov/Bosonic/FiniteTurnIntegralCertificate.lean",
+    "theorem": "Mukanov.Bosonic.finite_turn_integral_covariance_enclosure",
+    "statement": "∀ (p : FiniteTurnParameters)\n    (A R : ℝ → Mat4) (q : ℝ → ℝ) (b delta : ℝ) (hq : Continuous q)\n    (hA : ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      HasDerivAt A (finiteTurnNGenerator p t*A t+R t) t)\n    (hinv : ∀ t ∈ Icc (finiteN p.epsilon 250) b, Matrix.det (A t) ≠ 0)\n    (hres : ∀ t ∈ Icc (finiteN p.epsilon 250) b, ‖(A t)⁻¹*R t‖ ≤ q t)\n    (hinit : ‖(A (finiteN p.epsilon 250))⁻¹-1‖ ≤ delta),\n    ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      let epsilon := ‖A t‖*((1+delta)*Real.exp (∫ s in (finiteN p.epsilon 250)..t,q s)-1)\n      ‖finiteTurnReferenceCovariance p (finiteTurnAtEfold p t)-\n        (1/2:ℝ) • (A t*(A t).transpose)‖ ≤ epsilon*(‖A t‖+epsilon/2)"
+  },
+  "OriginalFiniteTurnFinalSixEnclosure": {
+    "source": "Mukanov/Bosonic/FiniteTurnIntegralCertificate.lean",
+    "theorem": "Mukanov.Bosonic.original_finite_turn_endpoint_integral_enclosure",
+    "statement": "∀ (A R : ℝ → Mat4) (q : ℝ → ℝ) (delta : ℝ) (hq : Continuous q)\n    (hA : ∀ t ∈ Icc (finiteN originalFiniteTurn.epsilon 250) 6,\n      HasDerivAt A (finiteTurnNGenerator originalFiniteTurn t*A t+R t) t)\n    (hinv : ∀ t ∈ Icc (finiteN originalFiniteTurn.epsilon 250) 6, Matrix.det (A t) ≠ 0)\n    (hres : ∀ t ∈ Icc (finiteN originalFiniteTurn.epsilon 250) 6, ‖(A t)⁻¹*R t‖ ≤ q t)\n    (hinit : ‖(A (finiteN originalFiniteTurn.epsilon 250))⁻¹-1‖ ≤ delta),\n    let epsilon := ‖A 6‖*((1+delta)*Real.exp (∫ s in (finiteN originalFiniteTurn.epsilon 250)..6,q s)-1)\n    ‖finiteTurnReferenceCovariance originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn 6)-\n      (1/2:ℝ) • (A 6*(A 6).transpose)‖ ≤ epsilon*(‖A 6‖+epsilon/2)"
+  }
+}

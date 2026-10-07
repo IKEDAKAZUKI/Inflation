@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T22:39:17.977107+00:00",
+  "finished_at_utc": "2026-10-07T22:41:15.700133+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v45-nj56db0b/source/.lake/build/lib/lean/Mukanov/Analysis/.IntegralResidual-sf7bziss.olean",
+    "Mukanov/Analysis/IntegralResidual.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v45-nj56db0b/source",
+  "source": "/private/tmp/inflation-v45-nj56db0b/source/Mukanov/Analysis/IntegralResidual.lean",
+  "source_sha256_before": "f7dc6e65ed89399011db3ea951516dfc72f3ce283a9dc26c625d5df85d105543",
+  "source_sha256_after": "f7dc6e65ed89399011db3ea951516dfc72f3ce283a9dc26c625d5df85d105543",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 117.721,
+  "log": "/private/tmp/inflation-v45-nj56db0b/source/verification/review-v45-development/IntegralResidual-20261007T223917873457Z.log",
+  "log_sha256": "ed6f5c8e2221876ac3d028c2a4d0fd374330249b772ea36e62a35c75cf361108",
+  "output": "/private/tmp/inflation-v45-nj56db0b/source/.lake/build/lib/lean/Mukanov/Analysis/IntegralResidual.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,80 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Analysis/IntegralResidual.lean:27:60: error: unsolved goals
+case e'_9
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+f f' : ℝ → E
+theta q : ℝ → ℝ
+a b delta : ℝ
+hf : ContinuousOn f (Icc a b)
+hdf : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x
+htheta : ∀ (x : ℝ), HasDerivAt theta (q x) x
+htheta0 : theta a = 0
+hinit : ‖f a‖ ≤ delta
+hbound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ q x * (‖f x‖ + 1)
+hd : 0 ≤ delta
+B : ℝ → ℝ → ℝ := fun e x => (1 + delta) * Real.exp (theta x + e * (x - a)) - 1
+e x : ℝ
+h :
+  HasDerivAt (fun x => (1 + delta) * Real.exp ((theta + fun y => e * (id y - a)) x) - 1)
+    ((1 + delta) * (Real.exp ((theta + fun y => e * (id y - a)) x) * (q x + e * 1))) x
+⊢ q x * delta * Real.exp (e * x - e * a + theta x) + q x * Real.exp (e * x - e * a + theta x) +
+        e * delta * Real.exp (e * x - e * a + theta x) +
+      e * Real.exp (e * x - e * a + theta x) =
+    q x * delta * Real.exp ((theta + fun y => -(e * a) + e * id y) x) +
+          q x * Real.exp ((theta + fun y => -(e * a) + e * id y) x) +
+        e * delta * Real.exp ((theta + fun y => -(e * a) + e * id y) x) +
+      e * Real.exp ((theta + fun y => -(e * a) + e * id y) x)
+Mukanov/Analysis/IntegralResidual.lean:41:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((fun a => ‖a‖) ∘ f) t
+in the target expression
+  ‖f' t‖ ≤ q t * (‖f t‖ + 1)
+
+case bound
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+f f' : ℝ → E
+theta q : ℝ → ℝ
+a b delta : ℝ
+hf : ContinuousOn f (Icc a b)
+hdf : ∀ x ∈ Ico a b, HasDerivWithinAt f (f' x) (Ici x) x
+htheta : ∀ (x : ℝ), HasDerivAt theta (q x) x
+htheta0 : theta a = 0
+hinit : ‖f a‖ ≤ delta
+hbound : ∀ x ∈ Ico a b, ‖f' x‖ ≤ q x * (‖f x‖ + 1)
+hd : 0 ≤ delta
+B : ℝ → ℝ → ℝ := fun e x => (1 + delta) * Real.exp (theta x + e * (x - a)) - 1
+hB : ∀ (e x : ℝ), HasDerivAt (B e) ((q x + e) * ((1 + delta) * Real.exp (theta x + e * (x - a)))) x
+x : ℝ
+hx : x ∈ Icc a b
+e : ℝ
+he : e ∈ Ioi 0
+t : ℝ
+ht : t ∈ Ico a b
+heq : ((fun a => ‖a‖) ∘ f) t = B e t
+hg : 0 < (1 + delta) * Real.exp (theta t + e * (t - a))
+hb : ‖f' t‖ ≤ q t * (‖f t‖ + 1)
+⊢ ‖f' t‖ < (q t + e) * ((1 + delta) * Real.exp (theta t + e * (t - a)))
+Mukanov/Analysis/IntegralResidual.lean:50:68: error: Application type mismatch: The argument
+  hstrict x hx
+has type
+  ∀ e ∈ Ioi 0, ‖f x‖ ≤ B e x
+but is expected to have type
+  ContinuousWithinAt ?m.751 ?m.752 ?m.753
+in the application
+  ContinuousWithinAt.closure_le ?m.761 continuousWithinAt_const (hstrict x hx)
+Mukanov/Analysis/IntegralResidual.lean:50:46: error: Application type mismatch: The argument
+  Continuous.continuousWithinAt hc
+has type
+  ContinuousWithinAt (fun e => B e x) ?m.759 ?m.760
+but is expected to have type
+  x ∈ closure ?m.752
+in the application
+  ContinuousWithinAt.closure_le (Continuous.continuousWithinAt hc)

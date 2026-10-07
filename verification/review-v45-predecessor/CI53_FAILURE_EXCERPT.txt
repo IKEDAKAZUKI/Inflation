@@ -1,0 +1,8 @@
+2026-10-07T20:47:13.3992166Z ✔ [9209/9229] Built Mukanov.Bosonic.TwoTimeFrame (6.6s)
+2026-10-07T20:47:13.7768257Z ##[warning]You are running out of disk space. The runner will stop working when the machine runs out of disk space. Free space left: 93 MB
+2026-10-07T20:47:20.0288379Z ✔ [9210/9229] Built Mukanov.Bosonic.SourceGaussianCharacteristic (6.6s)
+2026-10-07T20:47:20.5250267Z ✔ [9211/9229] Built Mukanov.Bosonic.MSHilbertEvolution (7.1s)
+2026-10-07T20:48:04.1269980Z ✖ [9226/9229] Building Mukanov.Bosonic.FiniteTurnCertificates (194ms)
+2026-10-07T20:48:04.1272364Z error: resource exhausted (error code: 28, no space left on device)
+2026-10-07T20:48:04.8287041Z Some required targets logged failures:
+2026-10-07T20:48:04.8287579Z - Mukanov.Bosonic.FiniteTurnCertificates

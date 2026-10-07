@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v45_audit.py",
+  "source_sha256": "30ed22c575e7dfedaf0744083131197dbc5208880b20ccf3a4faedb3b5c016bb",
+  "started_at_utc": "2026-10-07T22:55:10.056335+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v45_audit.py"
+  ],
+  "elapsed_seconds": 0.27,
+  "exit_code": 0,
+  "execution_count": 26,
+  "count_source": "unittest_summary",
+  "log": "test_v45_audit.log",
+  "log_sha256": "1bdefdd928b8e7365d8aae40791acfe542c28ed6e9f684cede822c670ee39484",
+  "passed": true,
+  "failure": null
+}

@@ -165,3 +165,7 @@ import Mukanov.Bosonic.PhaseGaugeRegression
 import Mukanov.FiniteTurn.ZeroResonantTail
 import Mukanov.Paper.ReviewV44AnalysisSpec
 import Mukanov.Paper.ReviewV44OperationalSpec
+import Mukanov.Analysis.IntegralResidual
+import Mukanov.Analysis.ResidualBudget
+import Mukanov.Bosonic.FiniteTurnIntegralCertificate
+import Mukanov.Paper.ReviewV45Spec
