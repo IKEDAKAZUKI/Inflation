@@ -1,0 +1,15 @@
+Mukanov/FiniteTurn/CellTimeBudget.lean:42:74: error: unsolved goals
+case ha
+a t b : ℝ
+ha : -6 ≤ a
+hat : a ≤ t
+htb : t ≤ b
+hb : b ≤ 6
+hq : 0 ≤ ↑cellResidualTolerance
+ha6 : a ≤ 6
+hd : 0 ≤ cellTimeBudget a ∧ cellTimeBudget a ≤ 48 / 10 ^ 17 ∧ cellTimeBudget a ≤ 1
+hz0 : 0 ≤ ↑cellResidualTolerance * (t - a)
+hz1 : ↑cellResidualTolerance * (t - a) ≤ 1
+he : Real.exp (↑cellResidualTolerance * (t - a)) ≤ 1 + 2 * (↑cellResidualTolerance * (t - a))
+hm : cellTimeBudget a * (↑cellResidualTolerance * (t - a)) ≤ 1 * (↑cellResidualTolerance * (t - a))
+⊢ 0 ≤ 1 + cellTimeBudget a

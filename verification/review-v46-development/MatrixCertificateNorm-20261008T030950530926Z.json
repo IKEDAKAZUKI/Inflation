@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T03:09:50.568484+00:00",
+  "finished_at_utc": "2026-10-08T03:10:51.319890+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.MatrixCertificateNorm-upuxhyse.olean",
+    "Mukanov/Analysis/MatrixCertificateNorm.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/MatrixCertificateNorm.lean",
+  "source_sha256_before": "442b2c242f854203aa7b3ef31d761f7b60b2a50ff82045a70a6605b997284b0e",
+  "source_sha256_after": "442b2c242f854203aa7b3ef31d761f7b60b2a50ff82045a70a6605b997284b0e",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 60.75,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/MatrixCertificateNorm-20261008T030950530926Z.log",
+  "log_sha256": "00d256581a057713905478be19eeaa447e5ae205564102af25201d80ebe26381",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/MatrixCertificateNorm.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "87e6c689995b6d10d65911cb29622004bd6c0b1be8aab8f7ef330245c0282de6",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

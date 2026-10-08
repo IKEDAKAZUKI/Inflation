@@ -1,0 +1,40 @@
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:60:82: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integerMatrixEval, integerMatrixOne, integerPolynomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:83:44: error: unsolved goals
+M : Mat4
+i j : Phase
+⊢ (∑ x, ∑ x_1, if i = x ∧ j = x_1 then M x x_1 else 0) = M i j
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:42: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:44: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:31: warning: This simp argument is unused:
+  dyadicMatrixCell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixValue, smul_smul, one_div, mul_comm, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:93: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixCell, dyadicMatrixValue, smul_smul, one_div, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

@@ -1,0 +1,44 @@
+{
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "sections": [
+    {
+      "lines": [
+        685,
+        715
+      ],
+      "scope": "Original finite-turn initialization, unique roots in two rational brackets, actual finite-energy revival, endpoint trace purity and physical CP indivisibility"
+    }
+  ],
+  "review_acceptance": "CELL_CERTIFICATE_PIPELINE.md, PURITY_AND_ROOT_SIGNS.md, N1-N6 and partial N7",
+  "literal_specifications": [
+    "OriginalCellCount",
+    "OriginalCellValidity",
+    "OriginalExactCellJoins",
+    "OriginalClosedUniformODEError",
+    "OriginalCellResidualSoundness",
+    "OriginalCellInverseSoundness",
+    "OriginalPreparationTimeSoundness",
+    "OriginalInitialFrame",
+    "OriginalRetainedFrame",
+    "OriginalFirstBracketSigns",
+    "OriginalSecondBracketSigns",
+    "OriginalFirstBracketDerivative",
+    "OriginalSecondBracketDerivative",
+    "OriginalFirstBracketUniqueRoot",
+    "OriginalSecondBracketUniqueRoot",
+    "OriginalFinalResponse",
+    "OriginalRetainedEnvironmentDeterminant",
+    "OriginalFinalActualNonEB",
+    "OriginalFiniteEnergyLateWitness",
+    "OriginalFinalReferenceDeterminant",
+    "OriginalActualPurityRounding",
+    "OriginalEarlierActualEB",
+    "OriginalNoCPTPRecoveryMap",
+    "OriginalRecoveryTimeOrdering",
+    "OriginalPhysicalCPIndivisibility",
+    "OriginalFiniteEnergyLossRecovery"
+  ],
+  "closed_numeric_claims_have_no_certificate_arguments": true,
+  "remaining_scope": "paper/REVIEW_V46_ACCEPTANCE.json"
+}

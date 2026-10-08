@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-10-08T05:36:39.029134+00:00",
+  "old_serial_build_stopped": true,
+  "lean_pids_stopped": [
+    91886
+  ],
+  "new_link_lanes": 3,
+  "all_20_batches_required_before_any_link": true,
+  "reason": "Bound simultaneous heavy stages while avoiding 20 serial dependency startup costs. Numeric predicates are unchanged.",
+  "prior_log": "current-benchmarks-r2.log",
+  "prior_cell_verification_preserved": true
+}

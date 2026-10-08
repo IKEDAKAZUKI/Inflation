@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "source_inputs": {
+    "Mukanov.Analysis.CertificatePolynomial": "ffb6f49f697e23ed718d1e43bbdef896d681e619aedc045a32419d0e7c4d2b4e",
+    "Mukanov.Analysis.CovariancePerturbation": "d2462af0acedc2d5e49914de2d5055521181c0d19a118ab6120d0b01c2d2badb",
+    "Mukanov.Analysis.CovarianceResidualBound": "4a24cba51ed8916341b57649d4520d17d54fc4574d66dc88e46c93468a94104e",
+    "Mukanov.Analysis.DyadicInterval": "73207d0e4959fb2370ec90bae848f74d2f473c94aefa4b7d1bbd243c3e56bc4b",
+    "Mukanov.Analysis.ExponentialPolynomial": "352d29d154bff855ebb5d32cfa014fd96db8a2f1153cc0a8c8fb2086b25bc29b",
+    "Mukanov.Analysis.IntegerMatrixPolynomial": "3fd6d977fd15d56365aded74edb1b489cdcd9170acf7315e93e6554dedee921a",
+    "Mukanov.Analysis.IntegerPolynomial": "fa5da950cd9a2572a0f63f02584c0d71c62b7670a6c8a0047a9ffcc7a87d1db7",
+    "Mukanov.Analysis.MatrixCertificateNorm": "442b2c242f854203aa7b3ef31d761f7b60b2a50ff82045a70a6605b997284b0e",
+    "Mukanov.Analysis.PreconditionedResidual": "12f62b2ea77b20afa8e2281eb1d24515cd0c4eb36e3c171921d4c52f3b85c68e",
+    "Mukanov.Analysis.RelativeResidual": "7e3e15184a412a8727080d1a3e298eb5f9e01b656c4c65d1ce216410b909af7f",
+    "Mukanov.Basic.Indices": "f400c3a0c205257425885c424be45d1ddc062db772d4591d65181781dc03e055",
+    "Mukanov.FiniteTurn.Cells.Batch00": "03a33a2f80a78b77b92374bbd1f18d95ae98498351d40f96bd93108aa5f5af2b",
+    "Mukanov.FiniteTurn.Cells.Batch01": "c5f89f17b9116c875f85f7977f981a1a47aaf9d9cdc955689db3af32461f20a8",
+    "Mukanov.FiniteTurn.Cells.Batch02": "066a159faeaba95917a1bd83f81b75c229e191138283b403ed172e6977f51072",
+    "Mukanov.FiniteTurn.Cells.Batch03": "ece6d5b0d15fa82604484bb6bcc3882f0dd5b874f5e077be927854bdff48081c",
+    "Mukanov.FiniteTurn.Cells.Batch04": "f22a5fde05a645410092c11fd2cc54cf04d76ca2fefb1c451127396b28e64ab9",
+    "Mukanov.FiniteTurn.Cells.Batch05": "a1c73db5770a47a94a4484ace9f4128ade3c967e835391ec12bf1a237e7276c2",
+    "Mukanov.FiniteTurn.Cells.Batch06": "5bb497d186ea2b7564c9f6d70925fee6c70fc801c5771a5679fa2d6b9dbbfef2",
+    "Mukanov.FiniteTurn.Cells.Batch07": "18c21fd2c8bff80c123ac77a7b768a7e7f525c4b6e46773acba1827e71bb0816",
+    "Mukanov.FiniteTurn.Cells.Batch08": "80e5fc2e00af3a7270875c83fd6558a1a55fa2b83e3ee7fac6f2e34ed5b9e1b8",
+    "Mukanov.FiniteTurn.Cells.Batch09": "9e932bf4e9eba42270b54cdfbbcd8b0a4c7eb64b4622928cb923ff0779710d55",
+    "Mukanov.FiniteTurn.Cells.Batch10": "9186bc369e6ad7cd879c60b472e33bf62950e1b354b2120105e04c16c82aa4ad",
+    "Mukanov.FiniteTurn.Cells.Batch11": "154471e0a1cf1528614e854d3f93f84381f79283e405cc2d9dd936c51dbb54b2",
+    "Mukanov.FiniteTurn.Cells.Batch12": "bcbecd775982a7b006c16443334900735c1aaa3c0cc9faeea9fa42b02b463abc",
+    "Mukanov.FiniteTurn.Cells.Batch13": "9752e196c064608a9c44566d94e2606fc721a3009506f584cea6ef40152e376a",
+    "Mukanov.FiniteTurn.Cells.Batch14": "7ad6e775a6e8440659a7a6b29d547da7384a9e7b7d32055631ce6b6155d9547e",
+    "Mukanov.FiniteTurn.Cells.Batch15": "dc7c2511d87029c63cbf579bc6d3604bf8be921aa7da57845a5e50c4d9d84c39",
+    "Mukanov.FiniteTurn.Cells.Batch16": "6d1b1576a0445e117c92e6272975ab8d7c9c0151705b79e5ac755cd6741a9e2b",
+    "Mukanov.FiniteTurn.Cells.Batch17": "769b06dd110978ada7a9a71e47283c939ce09797eb3eb5e96c65d6c1ca706c46",
+    "Mukanov.FiniteTurn.Cells.Batch18": "268535129b43892a0cc5aba69f20376e7470afc818929745e8871b02a00e2f45",
+    "Mukanov.FiniteTurn.Cells.Batch19": "b23b255515f99cf5389dd5f3912c95b1592af4186d7b797b67a0f63c29924506",
+    "Mukanov.FiniteTurn.RationalCellData": "c514ee0f6406afece52a6e0b4a826ed76944c523663924d984582665335e0864",
+    "Mukanov.QSI.RationalBounds": "48e3e246c21422737d54bc9405a269eaf941fea59f207eeef101bc79c24c39ce",
+    "Mukanov.Symplectic.InverseBounds": "c0b5e41cceed57b8ddd38004d57e90f55f539742aca535d17e9ab3ec8f6d55e3",
+    "Mukanov.Symplectic.Omega": "cbb4dc21cbf2ae5ffe1c9659043ea534eaf17ef44e14a509a54b6a82bc0a2b00"
+  },
+  "source_unchanged": true,
+  "batches": [
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch00",
+      "source_sha256": "03a33a2f80a78b77b92374bbd1f18d95ae98498351d40f96bd93108aa5f5af2b",
+      "artifact_sha256": "206d076edf7afe01a65f862ec852c25d5615e69fb3192bda7d8bb235fee54ca5",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch01",
+      "source_sha256": "c5f89f17b9116c875f85f7977f981a1a47aaf9d9cdc955689db3af32461f20a8",
+      "artifact_sha256": "f4406a953b24eccd326f470a1d49a2ee3952875996ff9d2e769dce08a587b423",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch02",
+      "source_sha256": "066a159faeaba95917a1bd83f81b75c229e191138283b403ed172e6977f51072",
+      "artifact_sha256": "fa6662c637c73138f9a9f8efeb56ec8c970ac255f604576d99f007a8eda0e996",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch03",
+      "source_sha256": "ece6d5b0d15fa82604484bb6bcc3882f0dd5b874f5e077be927854bdff48081c",
+      "artifact_sha256": "ce21879803b2962e4596749e0000a3c8eed52485c73c506a94b812b6e79c138a",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch04",
+      "source_sha256": "f22a5fde05a645410092c11fd2cc54cf04d76ca2fefb1c451127396b28e64ab9",
+      "artifact_sha256": "9d63dbac0a9606a78fcd1c527c5efae1ce0b09081be7fd0d2f85c8b76016cd17",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch05",
+      "source_sha256": "a1c73db5770a47a94a4484ace9f4128ade3c967e835391ec12bf1a237e7276c2",
+      "artifact_sha256": "7aea25c6c449b66d6c7913f8098ce4b45fea2c21b4f686a742e27c1216a070df",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch06",
+      "source_sha256": "5bb497d186ea2b7564c9f6d70925fee6c70fc801c5771a5679fa2d6b9dbbfef2",
+      "artifact_sha256": "bbf3f39b151a69b5e39e7f696748aee87d5272281428b074a6c55794fd6f15ca",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch07",
+      "source_sha256": "18c21fd2c8bff80c123ac77a7b768a7e7f525c4b6e46773acba1827e71bb0816",
+      "artifact_sha256": "8afdf7cfd51f119e6f3403842b6a1d0205487b500ad88a33a573b58e5387b164",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch08",
+      "source_sha256": "80e5fc2e00af3a7270875c83fd6558a1a55fa2b83e3ee7fac6f2e34ed5b9e1b8",
+      "artifact_sha256": "ebfeb5918804ed213b12084e81ef41173d532769aa4fe8aa5a66f48b1bffe77f",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch09",
+      "source_sha256": "9e932bf4e9eba42270b54cdfbbcd8b0a4c7eb64b4622928cb923ff0779710d55",
+      "artifact_sha256": "adca777a57fc54e70339ade1001ffa49e60ed79064a9021c4d1ecb6de5422aa4",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch10",
+      "source_sha256": "9186bc369e6ad7cd879c60b472e33bf62950e1b354b2120105e04c16c82aa4ad",
+      "artifact_sha256": "b5b501ccbfd395a28642f9a1be93c6ad126e32d95f3be76902c018e0e00ca64e",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch11",
+      "source_sha256": "154471e0a1cf1528614e854d3f93f84381f79283e405cc2d9dd936c51dbb54b2",
+      "artifact_sha256": "926d4f100b92ba24bcfc0ef03a233db2ddacac2a782bbfeecb81dce43e9a1286",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch12",
+      "source_sha256": "bcbecd775982a7b006c16443334900735c1aaa3c0cc9faeea9fa42b02b463abc",
+      "artifact_sha256": "b6d8de2712735dc968ed8bb9c2b26d5913c4f0f3b099c49bfad5771e9e2558a9",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch13",
+      "source_sha256": "9752e196c064608a9c44566d94e2606fc721a3009506f584cea6ef40152e376a",
+      "artifact_sha256": "b963300af91655d733dd6cd065511c102afee4ab49b4c57a32f0f9409221f6aa",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch14",
+      "source_sha256": "7ad6e775a6e8440659a7a6b29d547da7384a9e7b7d32055631ce6b6155d9547e",
+      "artifact_sha256": "6638b442eb559baaaa76203233302f7f8e3236ba8c3d2d6a78d7617a0f6b7042",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch15",
+      "source_sha256": "dc7c2511d87029c63cbf579bc6d3604bf8be921aa7da57845a5e50c4d9d84c39",
+      "artifact_sha256": "1ba1488f50f11d4e2ae2be88460626d01e786b8828b4dc42d6686be2d020b213",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch16",
+      "source_sha256": "6d1b1576a0445e117c92e6272975ab8d7c9c0151705b79e5ac755cd6741a9e2b",
+      "artifact_sha256": "aadd33e5ce38bc4a21ca92ead3d0bf809aa3b17bfaa3385cad32fdebe50c5faf",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch17",
+      "source_sha256": "769b06dd110978ada7a9a71e47283c939ce09797eb3eb5e96c65d6c1ca706c46",
+      "artifact_sha256": "4493b56b96212f36c3ec9a05d43d1cd074b9e144ad04d65c0fd4ba86ecd844ce",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch18",
+      "source_sha256": "268535129b43892a0cc5aba69f20376e7470afc818929745e8871b02a00e2f45",
+      "artifact_sha256": "8bfe70f873d9dbfe27b65ff9bb33f4c60315d20f89e0192cafee61e57627bd2f",
+      "built_record_present": true
+    },
+    {
+      "module": "Mukanov.FiniteTurn.Cells.Batch19",
+      "source_sha256": "b23b255515f99cf5389dd5f3912c95b1592af4186d7b797b67a0f63c29924506",
+      "artifact_sha256": "b062a1e8c377d42a259edf598feaf3a00da7d938165b6fc2f8527325fb39957c",
+      "built_record_present": true
+    }
+  ],
+  "cells": 618,
+  "log_sha256": "6550809b9a0b73c762f5ddbc2f12216b6774ae9552a89fddbcd6d43703759d55",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.FiniteTurn.Cells.Batch17",
+    "Mukanov.FiniteTurn.Cells.Batch18",
+    "Mukanov.FiniteTurn.Cells.Batch19"
+  ],
+  "elapsed_seconds": 2066.9004732081667,
+  "github_writes": 0,
+  "kernel_arithmetic": "decide +kernel",
+  "exponential_enclosure_tolerance": "1/10^32"
+}

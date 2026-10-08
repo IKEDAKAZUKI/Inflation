@@ -1,0 +1,12 @@
+Mukanov/Analysis/PreconditionedResidual.lean:34:68: error: typeclass instance problem is stuck
+  NonUnitalSeminormedRing ?m.271
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `NonUnitalSeminormedRing` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Mukanov/Analysis/PreconditionedResidual.lean:35:15: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_right hdef (norm_nonneg ?m.255)) 1
+has type
+  ‖1 - C‖ * ‖?m.255‖ + 1 ≤ rho * ‖?m.255‖ + 1
+but is expected to have type
+  1 + ‖1 - C‖ * ‖C⁻¹‖ ≤ 1 + rho * ‖C⁻¹‖

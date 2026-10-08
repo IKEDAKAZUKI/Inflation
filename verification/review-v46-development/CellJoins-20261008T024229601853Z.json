@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T02:42:29.641240+00:00",
+  "finished_at_utc": "2026-10-08T02:43:43.409330+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.CellJoins-_337mz7r.olean",
+    "Mukanov/Analysis/CellJoins.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/CellJoins.lean",
+  "source_sha256_before": "9e12db4014d6f061e3e4e90938cc0f51f8ed608f7bd3bde96147d6a0734e55e7",
+  "source_sha256_after": "9e12db4014d6f061e3e4e90938cc0f51f8ed608f7bd3bde96147d6a0734e55e7",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 73.767,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/CellJoins-20261008T024229601853Z.log",
+  "log_sha256": "a7c4b6ae1f3874beaf5cc3bec4619cbc77ed3c37794b136106b35dbaf28baaa6",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/CellJoins.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

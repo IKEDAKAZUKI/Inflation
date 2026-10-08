@@ -1,0 +1,51 @@
+Mukanov/Analysis/MatrixCertificateNorm.lean:21:13: error: unsolved goals
+v : EuclideanSpace ℝ Phase
+h : v = ∑ i, PiLp.single 2 i (v.ofLp i)
+⊢ ∑ i, ‖PiLp.single 2 i ?m.87‖ = ∑ x, |v.ofLp x|
+Mukanov/Analysis/MatrixCertificateNorm.lean:20:47: error: Type mismatch
+  norm_sum_le ?m.97 ?m.98
+has type
+  ‖∑ i ∈ ?m.97, ?m.98 i‖ ≤ ∑ i ∈ ?m.97, ‖?m.98 i‖
+but is expected to have type
+  ‖∑ i, PiLp.single 2 i (v.ofLp i)‖ ≤ ∑ i, ‖PiLp.single 2 i ?m.87‖
+Mukanov/Analysis/MatrixCertificateNorm.lean:17:10: warning: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/MatrixCertificateNorm.lean:21:22: warning: This simp argument is unused:
+  PiLp.norm_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/MatrixCertificateNorm.lean:21:39: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [PiLp.norm_single]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/MatrixCertificateNorm.lean:32:22: error: unexpected token '|*'; expected '|' or '|ₘ'
+Mukanov/Analysis/MatrixCertificateNorm.lean:43:33: error: Function expected at
+  Matrix.toEuclideanCLM
+but this term has type
+  Matrix ?m.27 ?m.27 ?m.26 ≃⋆ₐ[?m.26] EuclideanSpace ?m.26 ?m.27 →L[?m.26] EuclideanSpace ?m.26 ?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  M
+Mukanov/Analysis/MatrixCertificateNorm.lean:44:6: error: Function expected at
+  Matrix.toEuclideanCLM
+but this term has type
+  Matrix ?m.41 ?m.41 ?m.40 ≃⋆ₐ[?m.40] EuclideanSpace ?m.40 ?m.41 →L[?m.40] EuclideanSpace ?m.40 ?m.41
+
+Note: Expected a function because this term is being applied to the argument
+  M
+Mukanov/Analysis/MatrixCertificateNorm.lean:41:77: error: unsolved goals
+M : Mat4
+i j : Phase
+v : EuclideanSpace ℝ Phase := PiLp.single 2 j 1
+⊢ |M i j| ≤ ‖M‖

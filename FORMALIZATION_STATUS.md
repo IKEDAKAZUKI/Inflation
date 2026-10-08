@@ -1,3 +1,34 @@
+# Current original-source formalization status, v46
+
+Full paper completion remains **false**.
+
+The original finite-turn model now has 618 kernel-checked rational ODE cells,
+exact joins, validated inverse/residual and elementary-function error bounds,
+two rational brackets with unique roots inside them, a strictly positive
+actual n=1/5 late entanglement witness at N=6, and the original endpoint
+operator-purity window 0.3995 < gamma_S(6) < 0.4005. The earlier actual channel
+is EB and the later one is not EB, proving physical-domain CP indivisibility.
+Original xi=250, xLambda=20, model parameters, reference and channel are retained.
+
+Root exclusion outside the two brackets and whole-interval purity monotonicity
+remain open. The explicit approximately 0.07 negativity rounding and full figures,
+metaplectic strong/domain/generator results, integer Hankel continuation and
+covariant action/geometry are also remaining obligations.
+
+The verification scope is 67 new modules, 26 independent propositions,
+1738 new named audit declarations and 6300 total targets in 18 generations.
+All 61 suites are mandatory. Counts describe verification scope.
+The successful current 618-cell compilation is preserved and checked by hashes.
+The final release verifier reruns the complete project, guards and audit.
+
+See `paper/REVIEW_V46_RESPONSE.md`, `paper/REVIEW_V46_ACCEPTANCE.json`,
+`paper/REVIEW_V46_SOURCE_MAP.json`, `paper/REVIEW_V46_CELL_DATA.json` and
+`paper/NEXT_AFTER_V46.md`. Final local evidence belongs under
+`verification/review-v46-final-local-r1/`. Matching-head hosted completion
+is recorded in PR#3 after artifact validation.
+
+## Preserved historical status
+
 # Current formalization status, v45
 
 Full paper completion remains **false**.

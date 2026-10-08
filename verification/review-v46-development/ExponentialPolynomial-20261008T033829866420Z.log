@@ -1,0 +1,21 @@
+Mukanov/Analysis/ExponentialPolynomial.lean:51:40: warning: This simp argument is unused:
+  List.map_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dyadicScalarCoefficients, certificatePolynomial, integerPolynomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/ExponentialPolynomial.lean:51:54: warning: This simp argument is unused:
+  certificatePolynomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dyadicScalarCoefficients, List.map_cons, integerPolynomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/ExponentialPolynomial.lean:109:46: warning: This simp argument is unused:
+  v
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expPolynomialError, e, Rat.cast_add, Rat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

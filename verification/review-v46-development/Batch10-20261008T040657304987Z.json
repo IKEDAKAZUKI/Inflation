@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T04:06:57.340358+00:00",
+  "finished_at_utc": "2026-10-08T04:09:53.877467+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/FiniteTurn/Cells/.Batch10-8fi8yfny.olean",
+    "Mukanov/FiniteTurn/Cells/Batch10.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/FiniteTurn/Cells/Batch10.lean",
+  "source_sha256_before": "e5d3b9ac573a957c171187bb2f77f83a5fda214022f74021b392c0f2d6f9c200",
+  "source_sha256_after": "e5d3b9ac573a957c171187bb2f77f83a5fda214022f74021b392c0f2d6f9c200",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 176.535,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/Batch10-20261008T040657304987Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/FiniteTurn/Cells/Batch10.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "5dbfd533b0dbfb4ec084f5a17a73ca4283adeca95333c0f4c9e50ef2097ab4f0",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

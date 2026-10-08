@@ -1,0 +1,631 @@
+{
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "parent": "cdc292ece18b3dd6aaba649eac96237e5d1651a3",
+  "imported_at_utc": "2026-10-08T04:38:44.557190+00:00",
+  "items": [
+    {
+      "path": "Mukanov/Analysis/CellJoins.lean",
+      "sha256": "95ef908446edbe715cfb65e6c5414f30b89e115fadaf99097b5e70365e7cbc55"
+    },
+    {
+      "path": "Mukanov/Analysis/CertificatePolynomial.lean",
+      "sha256": "ffb6f49f697e23ed718d1e43bbdef896d681e619aedc045a32419d0e7c4d2b4e"
+    },
+    {
+      "path": "Mukanov/Analysis/DyadicInterval.lean",
+      "sha256": "73207d0e4959fb2370ec90bae848f74d2f473c94aefa4b7d1bbd243c3e56bc4b"
+    },
+    {
+      "path": "Mukanov/Analysis/ExponentialPolynomial.lean",
+      "sha256": "352d29d154bff855ebb5d32cfa014fd96db8a2f1153cc0a8c8fb2086b25bc29b"
+    },
+    {
+      "path": "Mukanov/Analysis/IntegerMatrixPolynomial.lean",
+      "sha256": "3fd6d977fd15d56365aded74edb1b489cdcd9170acf7315e93e6554dedee921a"
+    },
+    {
+      "path": "Mukanov/Analysis/IntegerPolynomial.lean",
+      "sha256": "fa5da950cd9a2572a0f63f02584c0d71c62b7670a6c8a0047a9ffcc7a87d1db7"
+    },
+    {
+      "path": "Mukanov/Analysis/MatrixCertificateNorm.lean",
+      "sha256": "442b2c242f854203aa7b3ef31d761f7b60b2a50ff82045a70a6605b997284b0e"
+    },
+    {
+      "path": "Mukanov/Analysis/PreconditionedResidual.lean",
+      "sha256": "12f62b2ea77b20afa8e2281eb1d24515cd0c4eb36e3c171921d4c52f3b85c68e"
+    },
+    {
+      "path": "Mukanov/Bosonic/FiniteTurnRationalFrame.lean",
+      "sha256": "b26e7ef8964b9f8c3a2eb829152ca20704ee6040c1a265f266c73c9fc11ae69d"
+    },
+    {
+      "path": "Mukanov/Bosonic/FiniteTurnSigns.lean",
+      "sha256": "15887182de913af42c93a0f7fe0d34ef3443775c4e612ca437d6c1ffae04d6d6"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CellChainData.lean",
+      "sha256": "d8ddc97fd592267d8ed894b3d67d8f9a2fe4c69812971d3de2c107c5f8a45627"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CellGeneratorSoundness.lean",
+      "sha256": "e058efe9dc92ad6af2684e3037936cf32d37e965eedebb011a37065b852a62ce"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CellResidualSoundness.lean",
+      "sha256": "12e1cf26a313101f513ef426c3107e5f4d74c2d885fe1d5ce0f752ea78b22d5f"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CellScalarBounds.lean",
+      "sha256": "55749c60c49f843347e1bf8512ecfe42df02719559fb1f229fc5443210885ae4"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/CellTimeBudget.lean",
+      "sha256": "6f143a15be377228c13d268cb42b5ef96a14066a870062a54f6e47d3d1385596"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch00.lean",
+      "sha256": "03a33a2f80a78b77b92374bbd1f18d95ae98498351d40f96bd93108aa5f5af2b"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch01.lean",
+      "sha256": "c5f89f17b9116c875f85f7977f981a1a47aaf9d9cdc955689db3af32461f20a8"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch02.lean",
+      "sha256": "066a159faeaba95917a1bd83f81b75c229e191138283b403ed172e6977f51072"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch03.lean",
+      "sha256": "be90dffafca9db8b7e5eadee16599282501dae560d6b8dc0413687c8feeab27b"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch04.lean",
+      "sha256": "f14f5be7f4e2a8ea1e36f0a851826f65647bec3129eaa96c13df620ffc96461d"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch05.lean",
+      "sha256": "e13d91c2bda44c31ebf12c1d79b3ffd36982c813ea0c069abdd71cdb938bf24b"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch06.lean",
+      "sha256": "dab9ea147944fb763b013a5d8b7858407c81c8dbfd4774fbc4e4663b325f1b6e"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch07.lean",
+      "sha256": "7fe2a7beb77b8d79ed32d8dff8eee9ed09ef48b628a65fb9801991bb4b8a8a1a"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch08.lean",
+      "sha256": "85fd583bd76c26e9470c78ba991a8918950ab8d7934efc6296a01b4e177fcdbd"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch09.lean",
+      "sha256": "31e939f12769ba6c54085c2d2cc3f1a131aa9a5388342ccd2215ae6b5769574d"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch10.lean",
+      "sha256": "e5d3b9ac573a957c171187bb2f77f83a5fda214022f74021b392c0f2d6f9c200"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch11.lean",
+      "sha256": "045093552836002b55b1adb74afa589ee4187cc0b3335b31d8280218d8b411de"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch12.lean",
+      "sha256": "9a8a474becd788fc761423d5e5f99dce23d9cd63c50c35c5a770bd6cde3b3d74"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch13.lean",
+      "sha256": "b543f90eb60f263fc09d187e44469a9cf1c5ccdf0d0afc327ecbac0f8866435c"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch14.lean",
+      "sha256": "bd7d9fe358144342d6814ae373e10869665aeb95a8fd85cf7912b5acfbc1ace3"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch15.lean",
+      "sha256": "84d77bebc1e5c3bc39b2769ad0ecf07b2912c9aa3645ebd23427e404ca480203"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch16.lean",
+      "sha256": "f933c02651815c04ded7f96b9d594074fb86ab436ca5fc6c0c0e9b03a5282ad0"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch17.lean",
+      "sha256": "7fcae52dc993f81442bfe94d9607ad2c80a36a0bcfb35745e32db73c030ccaef"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch18.lean",
+      "sha256": "b24a25ceb78fe5b072c4dec69a39be599edd9a0c0b41d3ba82a1037fe7370d0a"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Cells/Batch19.lean",
+      "sha256": "a354544187733d262fcc177aeb1ad9cfb5ca94bfb2866c944e522edeb353a7d8"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/ElementaryError.lean",
+      "sha256": "1487df402095c584849c2732dc6d313e3aa8990004c530c0be72785744060be5"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/FirstOriginalCell.lean",
+      "sha256": "df16511477ad2d1a3c086ad89904f74cd9dda5d6f0ee3dda93bd7cd70ebc7207"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/ProfilePositive.lean",
+      "sha256": "dc33cc3a6279fe6d366ece3867d57e7e23ea49813d1e48b80c5d8fb2061a44f7"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/RationalCellData.lean",
+      "sha256": "ce69ba54a7ceb21d3975c8fb9470efea87236d811e1f73706312af4500f339d4"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/SignAlgebra.lean",
+      "sha256": "e892fb83490db9934f88005a54ff82e95fe3f21a77fb7a0ad3fd966777e936c2"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T033225780969Z.json",
+      "sha256": "b6bdb27f51e5670f85789b91eb877bc9a8e50c1bc241360d18b03c8e5243c7f2"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T033225780969Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T034340986232Z.json",
+      "sha256": "f724dbf624a69c3a007a25031fa5f8a1a69e2eea5cd5dd77fbe15b9361cadcaf"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T034340986232Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T035504904945Z.json",
+      "sha256": "cb64ca2a8a47b0a51ba15923a1af5035418666a8769f3f247d47bd85e1d9b64c"
+    },
+    {
+      "path": "verification/review-v46-development/Batch00-20261008T035504904945Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch01-20261008T034340986229Z.json",
+      "sha256": "34ef68db8bab5af18b6f2b62fdf6b5e893dde12dd251e33df6aa56f27aafb869"
+    },
+    {
+      "path": "verification/review-v46-development/Batch01-20261008T034340986229Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch01-20261008T035504904951Z.json",
+      "sha256": "6ac1d130f2b8cda481c0470c72006f964a3bca6cb268403860891113bfaf3f12"
+    },
+    {
+      "path": "verification/review-v46-development/Batch01-20261008T035504904951Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch02-20261008T034340986229Z.json",
+      "sha256": "dc54e955e731ff8a84135ecbbc1f18bf8285011a206cbcc23aad5d7c6093839e"
+    },
+    {
+      "path": "verification/review-v46-development/Batch02-20261008T034340986229Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch02-20261008T035504904951Z.json",
+      "sha256": "1600ef19e754a1df26bd50bff5c52cd30476f35324b5e4c4a4bac4c947a3c669"
+    },
+    {
+      "path": "verification/review-v46-development/Batch02-20261008T035504904951Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch03-20261008T035758034918Z.json",
+      "sha256": "1441bf6d6b361349c86f695859fae17781d48664030585adc8694a81ce56b0de"
+    },
+    {
+      "path": "verification/review-v46-development/Batch03-20261008T035758034918Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch04-20261008T035801734297Z.json",
+      "sha256": "b790b4a8fa48f7643e22e4cf0ef1e8607b05b31f1944b37a223016c57b3df83d"
+    },
+    {
+      "path": "verification/review-v46-development/Batch04-20261008T035801734297Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch05-20261008T035802801907Z.json",
+      "sha256": "85b6871f8fe499d66d68adee8a3a9762f49b07029d66294ad8f17e3cfc8849f5"
+    },
+    {
+      "path": "verification/review-v46-development/Batch05-20261008T035802801907Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch06-20261008T040357696117Z.json",
+      "sha256": "c86cf952a58c8afe652b03e52295751fc65876ef9595686c2ed2d31955d766ea"
+    },
+    {
+      "path": "verification/review-v46-development/Batch06-20261008T040357696117Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch07-20261008T040403211585Z.json",
+      "sha256": "db68cc28b56c2cd081964ed487b611879701e237870de417d33fa323a8a60fd2"
+    },
+    {
+      "path": "verification/review-v46-development/Batch07-20261008T040403211585Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch08-20261008T040408885610Z.json",
+      "sha256": "d10193e5061b1a0da50b6557cd34245a5bea3d8d90ecfc177664420aa266b9e8"
+    },
+    {
+      "path": "verification/review-v46-development/Batch08-20261008T040408885610Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch09-20261008T040652844431Z.json",
+      "sha256": "c56f4856e808b8430bfbbc855f465d1138033880eaf6daa769a299487bfe53b0"
+    },
+    {
+      "path": "verification/review-v46-development/Batch09-20261008T040652844431Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch10-20261008T040657304987Z.json",
+      "sha256": "e3533e5c9204fdd48ae01f9689d20d325e8f205e7dc6c247c4616e4e92084019"
+    },
+    {
+      "path": "verification/review-v46-development/Batch10-20261008T040657304987Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch11-20261008T040702503825Z.json",
+      "sha256": "855e296d9aa9da99670fc4166cb24137fd86358f0049958fa8215bcee9bcefac"
+    },
+    {
+      "path": "verification/review-v46-development/Batch11-20261008T040702503825Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch12-20261008T040946896040Z.json",
+      "sha256": "300e1a47a0f99a60c2fbe1783ff7c6346694c60b2b730a59565ea5dca85bed8a"
+    },
+    {
+      "path": "verification/review-v46-development/Batch12-20261008T040946896040Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch13-20261008T040953965191Z.json",
+      "sha256": "14b5947490d05b7392aa176f8c9e8aa98b5ca8c8320647e4a1b64a2d6b0b779f"
+    },
+    {
+      "path": "verification/review-v46-development/Batch13-20261008T040953965191Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch14-20261008T040958153104Z.json",
+      "sha256": "1171f27b6ae6a5c28516a022b497a85af14832731a54afab74d7172a9896ded6"
+    },
+    {
+      "path": "verification/review-v46-development/Batch14-20261008T040958153104Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch15-20261008T041244899627Z.json",
+      "sha256": "cdce16afb846dc0b686518dbe2b58b7fbe1a952a1325aace2dade45504c71f85"
+    },
+    {
+      "path": "verification/review-v46-development/Batch15-20261008T041244899627Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch16-20261008T041256283140Z.json",
+      "sha256": "a6deca891ddf8464a01c9b3f3831656d52c49e0e0df924ee76d5ed707cc34eb1"
+    },
+    {
+      "path": "verification/review-v46-development/Batch16-20261008T041256283140Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch17-20261008T041302290119Z.json",
+      "sha256": "93e8abca62930af75c5d3d27a2a56ea0d10f1a67fc077f9ddd80a23134dae096"
+    },
+    {
+      "path": "verification/review-v46-development/Batch17-20261008T041302290119Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch18-20261008T041831376576Z.json",
+      "sha256": "ba5ccb1ea2f1d2fd71f1370e3e4870e52ac2f8c322b6bd655415e2e22055a266"
+    },
+    {
+      "path": "verification/review-v46-development/Batch18-20261008T041831376576Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/Batch19-20261008T041831439489Z.json",
+      "sha256": "0b31291ef93698466498049478a511c92b2c55993c40c9c459b1501ff897d797"
+    },
+    {
+      "path": "verification/review-v46-development/Batch19-20261008T041831439489Z.log",
+      "sha256": "e15d9d917467db3815c78374bbb53f682c600cdae450d787337e44ed447a7af8"
+    },
+    {
+      "path": "verification/review-v46-development/CellChainData-20261008T034600403484Z.json",
+      "sha256": "2e6c7965c04e3df2f223bf996760da00c4b9425bdf0fe0c7a5112f235e79c1c2"
+    },
+    {
+      "path": "verification/review-v46-development/CellChainData-20261008T034600403484Z.log",
+      "sha256": "cffbb5cc6cbdd527676e478ba3c053579bfb723a93d3d24743135c97ad393ca6"
+    },
+    {
+      "path": "verification/review-v46-development/CellJoins-20261008T024229601853Z.json",
+      "sha256": "b074f50727e30105dcd59013991030e230305e09dc79ea298bc4dd34f2d9c570"
+    },
+    {
+      "path": "verification/review-v46-development/CellJoins-20261008T024229601853Z.log",
+      "sha256": "a7c4b6ae1f3874beaf5cc3bec4619cbc77ed3c37794b136106b35dbaf28baaa6"
+    },
+    {
+      "path": "verification/review-v46-development/CellJoins-20261008T024612810826Z.json",
+      "sha256": "975ba184095ae21570853daeb884acbf06bf24f4c6de03cb191acd1fe449fd70"
+    },
+    {
+      "path": "verification/review-v46-development/CellJoins-20261008T024612810826Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/CellScalarBounds-20261008T033730527700Z.json",
+      "sha256": "9644515ba7f4dc474ece110c9a165d17714ce67da52931a1deaaed221659f7e3"
+    },
+    {
+      "path": "verification/review-v46-development/CellScalarBounds-20261008T033730527700Z.log",
+      "sha256": "611909052225aa9a86c9f3669152a007ac761c8c1bc56175649664dd7e4e7abd"
+    },
+    {
+      "path": "verification/review-v46-development/CertificatePolynomial-20261008T023910514925Z.json",
+      "sha256": "60c32a866bb5a88437b9d8637b17e610338a3aebd48e5149ac323e971453ae5b"
+    },
+    {
+      "path": "verification/review-v46-development/CertificatePolynomial-20261008T023910514925Z.log",
+      "sha256": "742511ae69fafa80cfc67f7d72c0640be9ae0755a9b6338d1c545cc6a92ce9f9"
+    },
+    {
+      "path": "verification/review-v46-development/CertificatePolynomial-20261008T024908582737Z.json",
+      "sha256": "1c7b3d575ac0f978d7256859133c103755dea8f4d829211d1df3db2f1c485055"
+    },
+    {
+      "path": "verification/review-v46-development/CertificatePolynomial-20261008T024908582737Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/DyadicInterval-20261008T025344097355Z.json",
+      "sha256": "067165dadc41251a9e1de1d793ccddca1be27ce1fe34af724d8d47de5b9f511b"
+    },
+    {
+      "path": "verification/review-v46-development/DyadicInterval-20261008T025344097355Z.log",
+      "sha256": "bdb6a5cfe9686c631f1868203ac8210f3f91a17561fad54e0d4fc9cb9f86ccdb"
+    },
+    {
+      "path": "verification/review-v46-development/DyadicInterval-20261008T030750571031Z.json",
+      "sha256": "e43b7bf80eadf0d0c2b77d53f9c6230976545705e9c0313367bed7140aba94b8"
+    },
+    {
+      "path": "verification/review-v46-development/DyadicInterval-20261008T030750571031Z.log",
+      "sha256": "39c05da160b8e4f6d3729afd22b4adf215bd024538d565f1b38d3dde0da7ecc5"
+    },
+    {
+      "path": "verification/review-v46-development/ElementaryError-20261008T032710943386Z.json",
+      "sha256": "3b426c613634b34bb82d82f5aec5fa2f23fc3d83a3a00c7f32591ad9b7968fb4"
+    },
+    {
+      "path": "verification/review-v46-development/ElementaryError-20261008T032710943386Z.log",
+      "sha256": "7c1ff958360f5385f9d43df1dd1ca0e276b6b71f3fb4ce9d9ae92d2558b0be4b"
+    },
+    {
+      "path": "verification/review-v46-development/ElementaryError-20261008T033708693349Z.json",
+      "sha256": "a855cd97d5edac4714f664817bc4e4b3ae23614231f357305dd0acf0952c648d"
+    },
+    {
+      "path": "verification/review-v46-development/ElementaryError-20261008T033708693349Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/ExponentialPolynomial-20261008T030847897928Z.json",
+      "sha256": "6399abb1f0f35b11ad11679bfb96bbd3c0c58eee9a7fa5e53f58164b40f03c7f"
+    },
+    {
+      "path": "verification/review-v46-development/ExponentialPolynomial-20261008T030847897928Z.log",
+      "sha256": "385cc9afbe00bb4d82380e9e1dc84c9c11941a88b6e9abcbfd13e8cae5342955"
+    },
+    {
+      "path": "verification/review-v46-development/ExponentialPolynomial-20261008T033829866420Z.json",
+      "sha256": "8752d14bf9e61f2eebf2218b9a6f0d9c0dfbe713ac15417c626070442028bea7"
+    },
+    {
+      "path": "verification/review-v46-development/ExponentialPolynomial-20261008T033829866420Z.log",
+      "sha256": "564053b7d3895e5cf707c89721ec30bca2ca736ee1c477d72f32929ef16eb4fb"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnRationalFrame-20261008T033722471434Z.json",
+      "sha256": "360662a36c40f0631c6dce5b4a5a1e4de49e7fb8f0a723c401e0e93c2b177191"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnRationalFrame-20261008T033722471434Z.log",
+      "sha256": "371f78771be4064e0ee5da1e015ed1af4fd07886878d50d9c6a57e32e644d455"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T024107697987Z.json",
+      "sha256": "f89700ca30f633501145c941a830656f08b9f28eeb029791fffbaeb13699f451"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T024107697987Z.log",
+      "sha256": "a4127d5d25af05c5541aa0d592f61781c8882ec913b8c0ca0b0a5521475694c6"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T024624692411Z.json",
+      "sha256": "1244bfd78e682df373c84604f741f2749594f3bd1986b4b0ab3c74cc740a197e"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T024624692411Z.log",
+      "sha256": "144943f836e1285f3ca484ffe9821864519bc8893e9e693aef69ecda3583a993"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T025249564211Z.json",
+      "sha256": "24962dadd305ed38a9d9f670b994c70a3834b4e733ca37070d34b85faf6aa0c6"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T025249564211Z.log",
+      "sha256": "477c5734bf791d41355d7c82a6e57acf4de8ac859529c1f51867674f0ac659ad"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T030234223964Z.json",
+      "sha256": "64d03cffc8bc481eb97519b4a7b6583ce3dc0d8fc46728568c787f0d0b53aa2a"
+    },
+    {
+      "path": "verification/review-v46-development/FiniteTurnSigns-20261008T030234223964Z.log",
+      "sha256": "3d3cac6676dfa26711a86442b3e74fea2e7e3d2e272bc7c0f158cf134c418cc4"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T032652361564Z.json",
+      "sha256": "b4d471e1f6e7cca10e21b2db54e55e009bc2d3575aacdc25e735c5ea5a1ab546"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T032652361564Z.log",
+      "sha256": "83eddec69cd6694f75e5e648f65b1dd922be1f4779796ac2e6fe35a39726393b"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T032913819670Z.json",
+      "sha256": "214f7eb583d40cb7c7298fdefdc7f2c670d11522328b6ae31b969bc9a71fd811"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T032913819670Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T035229233731Z.json",
+      "sha256": "6661a7063c7bc5caa01e760fb2fceae1d1ed16c06744f26e789dc0173eca32ad"
+    },
+    {
+      "path": "verification/review-v46-development/FirstOriginalCell-20261008T035229233731Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T031051339745Z.json",
+      "sha256": "69775dccf988925c786e767a87221955b44376c34cbf2351bd74e01859a4c2eb"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T031051339745Z.log",
+      "sha256": "0dcc31815283c4a6a7aa8e1425edeff51e31b08c7104b52dcc812b3c71193fde"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T031706903098Z.json",
+      "sha256": "dc3cf7591632637eda4cff9f189996a8d4f3530d0bda8daebce37fdf39493f55"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T031706903098Z.log",
+      "sha256": "9b810cda6ab55002373d86017c503fc80f52810164886ac6a49d90e3d6f80132"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T032212588176Z.json",
+      "sha256": "27d9d57e007e2492a66d8aacdc22e043a7d2cdb7c81f4383bba6d9f9f921e05c"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerMatrixPolynomial-20261008T032212588176Z.log",
+      "sha256": "73a519a9dd471f2e9e67d23c3730e7dcd84233ff93d31901fd9f26b1a8cc0604"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerPolynomial-20261008T025406642606Z.json",
+      "sha256": "e8a0b19b5d9c5b6f8a75f02cd0db5ddfece729680f7a4d9eed1d4d5bcde64e67"
+    },
+    {
+      "path": "verification/review-v46-development/IntegerPolynomial-20261008T025406642606Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T025430348929Z.json",
+      "sha256": "9566405094946c51e9d0a36d562af12173e6aa3a17c033886514adb7c0ce217f"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T025430348929Z.log",
+      "sha256": "207d99576134e713acb1f081665ba716d3d2e753419247e8836fb5835dd40530"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030548660383Z.json",
+      "sha256": "6cd9c89aeff38f1b51bfbfe01338a2c50d04630f2c2fc19149f2defef593591e"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030548660383Z.log",
+      "sha256": "3cc30d5c2c17992cc2b69ecb837a3dae70b4517d0d89fc313f9bdd5abd62d4c3"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030739955974Z.json",
+      "sha256": "786ce7bcac63aab050ff64c4e1d4a96d1f2910e6284c012cda4422a8abafada6"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030739955974Z.log",
+      "sha256": "f013fc7b146067e1ba3271e1a6815deb96b02e114ec7f16bcbf381d1555fc8d7"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030950530926Z.json",
+      "sha256": "1169e5c2a2177636301eb8cebc2dc403bf32cb9e8efc12fa99dc8bcb7f59221a"
+    },
+    {
+      "path": "verification/review-v46-development/MatrixCertificateNorm-20261008T030950530926Z.log",
+      "sha256": "00d256581a057713905478be19eeaa447e5ae205564102af25201d80ebe26381"
+    },
+    {
+      "path": "verification/review-v46-development/PreconditionedResidual-20261008T023801324196Z.json",
+      "sha256": "cecbfacaa84d48760029f6fd3c7e463ecbb606ee86f8564e02d0833ed70b8c7b"
+    },
+    {
+      "path": "verification/review-v46-development/PreconditionedResidual-20261008T023801324196Z.log",
+      "sha256": "6fe0325f6ddf3c179e07535a9561a464aa7be16d171e1fe3aaceb6e6823dcbde"
+    },
+    {
+      "path": "verification/review-v46-development/PreconditionedResidual-20261008T024052727642Z.json",
+      "sha256": "39d4892b1f2e7e6d05dcea2fe08c2627da78c52944423130968b9bfa598e64d3"
+    },
+    {
+      "path": "verification/review-v46-development/PreconditionedResidual-20261008T024052727642Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/ProfilePositive-20261008T023652841755Z.json",
+      "sha256": "0c42f639c93ae22204e1279f973df967434c0e7100d32ace573ff965d01ac338"
+    },
+    {
+      "path": "verification/review-v46-development/ProfilePositive-20261008T023652841755Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/RationalCellData-20261008T032251599243Z.json",
+      "sha256": "bc6422b71ba709670a5282dba914fee0099d1efac4ab57b3673680f0fd224773"
+    },
+    {
+      "path": "verification/review-v46-development/RationalCellData-20261008T032251599243Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/RationalCellData-20261008T033905088022Z.json",
+      "sha256": "513f1f6a74a3aa14eebb43ccf165944ef6890ac821b06d4a8251265165c7083c"
+    },
+    {
+      "path": "verification/review-v46-development/RationalCellData-20261008T033905088022Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v46-development/SignAlgebra-20261008T023844306608Z.json",
+      "sha256": "a9e4834823de74bf7cbccdcabb5836d010f99c64dec1c3f432754b03de619f1f"
+    },
+    {
+      "path": "verification/review-v46-development/SignAlgebra-20261008T023844306608Z.log",
+      "sha256": "63e1b043f2dbefebb9020963c7a277f963235a7fb4eeaac64c04fd2ce7a831f4"
+    }
+  ]
+}

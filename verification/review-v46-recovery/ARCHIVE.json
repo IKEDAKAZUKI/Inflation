@@ -1,0 +1,8 @@
+{
+  "archive": "recovered-draft.zip",
+  "sha256": "79c783676a38fe60c83e66fd8b50547ace4f0436ddd1b0f0ebbb5569787a967e",
+  "snapshot_sha256": "4cee25c9f386e747b3c73bd2599d4ce37580e0f060dd7b01b5daa9285f2f82f1",
+  "all_source_fingerprints_match": true,
+  "accepted_release_proof": false,
+  "scope": "Recovered interrupted development, separate from current accepted proofs."
+}

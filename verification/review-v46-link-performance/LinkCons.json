@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T05:44:38.989871+00:00",
+  "finished_at_utc": "2026-10-08T05:44:50.003456+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-link-performance/.LinkCons-6080ff2t.olean",
+    "verification/review-v46-link-performance/LinkCons.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-current-drpkhqcr/source",
+  "source": "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-link-performance/LinkCons.lean",
+  "source_sha256_before": "78e71528dec18db149c947f22c19caf6fec68f8fe484f6878a2480fd308fe672",
+  "source_sha256_after": "78e71528dec18db149c947f22c19caf6fec68f8fe484f6878a2480fd308fe672",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 11.013,
+  "log": "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-link-performance/LinkCons.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-link-performance/LinkCons.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "a66f830405aee833335476b93b1903a289c37a0dd3152855b2dcf68b93059752",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

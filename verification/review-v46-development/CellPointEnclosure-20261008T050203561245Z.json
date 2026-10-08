@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T05:02:03.613097+00:00",
+  "finished_at_utc": "2026-10-08T05:02:13.842105+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-current-drpkhqcr/source/.lake/build/lib/lean/Mukanov/FiniteTurn/.CellPointEnclosure-2ewrnjap.olean",
+    "Mukanov/FiniteTurn/CellPointEnclosure.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-current-drpkhqcr/source",
+  "source": "/private/tmp/inflation-v46-current-drpkhqcr/source/Mukanov/FiniteTurn/CellPointEnclosure.lean",
+  "source_sha256_before": "d449f57e75d0a70de1365e11b6c55f5fb92206c206fb172b0f02611e54141391",
+  "source_sha256_after": "d449f57e75d0a70de1365e11b6c55f5fb92206c206fb172b0f02611e54141391",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 10.228,
+  "log": "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-development/CellPointEnclosure-20261008T050203561245Z.log",
+  "log_sha256": "a0ec8c32df0d6d9ce9e81067d9416943d3278c40c5ba66285278def38190e226",
+  "output": "/private/tmp/inflation-v46-current-drpkhqcr/source/.lake/build/lib/lean/Mukanov/FiniteTurn/CellPointEnclosure.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

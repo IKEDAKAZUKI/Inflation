@@ -1,0 +1,74 @@
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:15: warning: This simp argument is unused:
+  Matrix.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_eq_mul, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:33: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:51:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:90:77: error: unsolved goals
+case e'_4
+p : FiniteTurnParameters
+N : ℝ
+S : ℝ → Mat4 := fun t => finiteTurnFlow p (finiteTurnAtEfold p t)
+dS : Matrix Phase Phase ℝ := finiteTurnNGenerator p N * S N
+he : ∀ (i j : Fin 2), HasDerivAt (fun t => S t (0, i) (0, j)) (dS (0, i) (0, j)) N
+h :
+  HasDerivAt
+    (((fun t => S t (0, 0) (0, 0)) * fun t => S t (0, 1) (0, 1)) -
+      (fun t => S t (0, 0) (0, 1)) * fun t => S t (0, 1) (0, 0))
+    (finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)) N
+hid :
+  dS (0, 0) (0, 0) * S N (0, 1) (0, 1) + S N (0, 0) (0, 0) * dS (0, 1) (0, 1) -
+      (dS (0, 0) (0, 1) * S N (0, 1) (0, 0) + S N (0, 0) (0, 1) * dS (0, 1) (0, 0)) =
+    finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)
+⊢ Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+
+case e'_5
+p : FiniteTurnParameters
+N : ℝ
+S : ℝ → Mat4 := ⋯
+dS : Matrix Phase Phase ℝ := ⋯
+he : ∀ (i j : Fin 2), HasDerivAt (fun t => S t (0, i) (0, j)) (dS (0, i) (0, j)) N
+h :
+  HasDerivAt
+    (((fun t => S t (0, 0) (0, 0)) * fun t => S t (0, 1) (0, 1)) -
+      (fun t => S t (0, 0) (0, 1)) * fun t => S t (0, 1) (0, 0))
+    (finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)) N
+hid :
+  dS (0, 0) (0, 0) * S N (0, 1) (0, 1) + S N (0, 0) (0, 0) * dS (0, 1) (0, 1) -
+      (dS (0, 0) (0, 1) * S N (0, 1) (0, 0) + S N (0, 0) (0, 1) * dS (0, 1) (0, 0)) =
+    finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)
+e_4✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+⊢ Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+
+case e'_8
+p : FiniteTurnParameters
+N : ℝ
+S : ℝ → Mat4 := fun t => finiteTurnFlow p (finiteTurnAtEfold p t)
+dS : Matrix Phase Phase ℝ := finiteTurnNGenerator p N * S N
+he : ∀ (i j : Fin 2), HasDerivAt (fun t => S t (0, i) (0, j)) (dS (0, i) (0, j)) N
+h :
+  HasDerivAt
+    (((fun t => S t (0, 0) (0, 0)) * fun t => S t (0, 1) (0, 1)) -
+      (fun t => S t (0, 0) (0, 1)) * fun t => S t (0, 1) (0, 0))
+    (finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)) N
+hid :
+  dS (0, 0) (0, 0) * S N (0, 1) (0, 1) + S N (0, 0) (0, 0) * dS (0, 1) (0, 1) -
+      (dS (0, 0) (0, 1) * S N (0, 1) (0, 0) + S N (0, 0) (0, 1) * dS (0, 1) (0, 0)) =
+    finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (S N)
+⊢ (fun N =>
+      finiteTurnFlow p (finiteTurnAtEfold p N) (0, 0) (0, 0) * finiteTurnFlow p (finiteTurnAtEfold p N) (0, 1) (0, 1) -
+        finiteTurnFlow p (finiteTurnAtEfold p N) (0, 0) (0, 1) *
+          finiteTurnFlow p (finiteTurnAtEfold p N) (0, 1) (0, 0)) =
+    ((fun t => S t (0, 0) (0, 0)) * fun t => S t (0, 1) (0, 1)) -
+      (fun t => S t (0, 0) (0, 1)) * fun t => S t (0, 1) (0, 0)

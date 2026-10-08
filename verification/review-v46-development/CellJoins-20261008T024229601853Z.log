@@ -1,0 +1,6 @@
+Mukanov/Analysis/CellJoins.lean:28:27: error: Type mismatch
+  add_le_add_right (norm_mul_le ?m.274 ?m.275) ?m.276
+has type
+  ?m.276 + ‖?m.274 * ?m.275‖ ≤ ?m.276 + ‖?m.274‖ * ‖?m.275‖
+but is expected to have type
+  ‖J * (E - 1)‖ + ‖J - 1‖ ≤ ‖J‖ * ‖E - 1‖ + ‖J - 1‖

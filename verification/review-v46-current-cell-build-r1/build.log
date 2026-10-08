@@ -1,0 +1,114 @@
+✔ [8713/8740] Built Mukanov.Analysis.IntegerPolynomial (118s)
+✔ [8714/8740] Built Mukanov.Analysis.PreconditionedResidual (118s)
+✔ [8715/8740] Built Mukanov.Analysis.CertificatePolynomial (118s)
+⚠ [8716/8740] Built Mukanov.Analysis.DyadicInterval (120s)
+warning: Mukanov/Analysis/DyadicInterval.lean:50:29: This simp argument is unused:
+  min_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DyadicInterval.mul, le_max_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/DyadicInterval.lean:50:40: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DyadicInterval.mul, min_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8717/8740] Built Mukanov.Analysis.MatrixCertificateNorm (74s)
+warning: Mukanov/Analysis/MatrixCertificateNorm.lean:17:10: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8718/8740] Built Mukanov.Analysis.ExponentialPolynomial (72s)
+warning: Mukanov/Analysis/ExponentialPolynomial.lean:51:40: This simp argument is unused:
+  List.map_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dyadicScalarCoefficients, certificatePolynomial, integerPolynomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/ExponentialPolynomial.lean:51:54: This simp argument is unused:
+  certificatePolynomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dyadicScalarCoefficients, List.map_cons, integerPolynomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/ExponentialPolynomial.lean:109:46: This simp argument is unused:
+  v
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [expPolynomialError, e, Rat.cast_add, Rat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8719/8740] Built Mukanov.Analysis.IntegerMatrixPolynomial (69s)
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:60:82: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integerMatrixEval, integerMatrixOne, integerPolynomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:86:16: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ite_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:42: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:44: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:31: This simp argument is unused:
+  dyadicMatrixCell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixValue, smul_smul, one_div, mul_comm, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:93: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixCell, dyadicMatrixValue, smul_smul, one_div, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8720/8740] Built Mukanov.FiniteTurn.RationalCellData (75s)
+✔ [8721/8740] Built Mukanov.FiniteTurn.Cells.Batch02 (290s)
+✔ [8722/8740] Built Mukanov.FiniteTurn.Cells.Batch00 (296s)
+✔ [8723/8740] Built Mukanov.FiniteTurn.Cells.Batch01 (296s)
+✔ [8724/8740] Built Mukanov.FiniteTurn.Cells.Batch03 (174s)
+✔ [8725/8740] Built Mukanov.FiniteTurn.Cells.Batch04 (178s)
+✔ [8726/8740] Built Mukanov.FiniteTurn.Cells.Batch05 (185s)
+✔ [8727/8740] Built Mukanov.FiniteTurn.Cells.Batch06 (177s)
+✔ [8728/8740] Built Mukanov.FiniteTurn.Cells.Batch07 (173s)
+✔ [8729/8740] Built Mukanov.FiniteTurn.Cells.Batch08 (176s)
+✔ [8730/8740] Built Mukanov.FiniteTurn.Cells.Batch09 (179s)
+✔ [8731/8740] Built Mukanov.FiniteTurn.Cells.Batch10 (179s)
+✔ [8732/8740] Built Mukanov.FiniteTurn.Cells.Batch11 (181s)
+✔ [8733/8740] Built Mukanov.FiniteTurn.Cells.Batch12 (180s)
+✔ [8734/8740] Built Mukanov.FiniteTurn.Cells.Batch13 (185s)
+✔ [8735/8740] Built Mukanov.FiniteTurn.Cells.Batch14 (188s)
+✔ [8736/8740] Built Mukanov.FiniteTurn.Cells.Batch15 (341s)
+✔ [8737/8740] Built Mukanov.FiniteTurn.Cells.Batch16 (336s)
+✔ [8738/8740] Built Mukanov.FiniteTurn.Cells.Batch17 (328s)
+✔ [8739/8740] Built Mukanov.FiniteTurn.Cells.Batch19 (110s)
+✔ [8740/8740] Built Mukanov.FiniteTurn.Cells.Batch18 (229s)
+Build completed successfully (8740 jobs).
