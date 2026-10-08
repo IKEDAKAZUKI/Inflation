@@ -1,0 +1,29 @@
+--- paper/versions/drive-20260910-manuscript.tex
++++ paper/revisions/manuscript-v47-observation-domain.tex
+@@ -613,7 +613,7 @@
+ \section{Entanglement loss and recovery with a finite turn}
+ \label{sec:finite_turn}
+ 
+-For the benchmark below, the curvature purity decreases monotonically while the channel loses and later recovers entanglement transmission.
++For the benchmark below, the curvature purity decreases monotonically on the observation interval $N\in[N_\Lambda,6]$ while the channel loses and later recovers entanglement transmission.
+ 
+ \begin{figure*}[!t]
+  \centering
+@@ -687,7 +687,7 @@
+  x(N)=\frac{\exp[-(1-\epsilon)N]}{1-\epsilon}.
+  \label{eq:x_of_n_finite}
+ \end{equation}
+-The replacement surface is $x_\Lambda=20$.  The reference trajectory is initialized with joint covariance $\Id_4/2$ at $x_i=250$ and evolved without interruption.  Its entropy marginal is retained at $x_\Lambda$, and its curvature marginal gives the plotted purity.  The final time is $N_f=6$.
++The replacement surface is $x_\Lambda=20$.  The reference trajectory is initialized with joint covariance $\Id_4/2$ at $x_i=250$ and evolved without interruption.  Its entropy marginal is retained at $x_\Lambda$, and its curvature marginal gives the plotted purity.  The final time is $N_f=6$.  We assess the full response sign profile and purity monotonicity on $[N_\Lambda,N_f]$, with $N_\Lambda=-\ln[(1-\epsilon)20]/(1-\epsilon)$.  The original reference preparation precedes this observation interval.
+ 
+ For $r_0=1.2$, $m_{\rm bare}/H=0.5$, and $(N_{\rm on},N_{\rm off},w)=(-2.5,1.5,0.3)$, the response crosses $\tau=0$ at
+ \begin{equation}
+@@ -712,7 +712,7 @@
+  \gamma_S(N)=\frac{1}{2\sqrt{\det\sigma_S^{\rm ref}(N)}}.
+  \label{eq:curvature_purity}
+ \end{equation}
+-It decreases to $\gamma_S(N_f)\simeq0.4$ without a purity revival.  The replacement channel therefore recovers finite-energy entanglement transmission while the uninterrupted curvature state continues to lose purity, unlike reduced-state recoherence after an interaction is switched off \cite{Kranas:2025recoherence}.
++On $[N_\Lambda,N_f]$, it decreases to $\gamma_S(N_f)\simeq0.4$ without a purity revival.  This interval specification is essential.  The earlier initialization transient has a positive purity derivative at $N=-441/80$, before $N_\Lambda$, so the monotonicity statement begins at the observation surface.  The replacement channel therefore recovers finite-energy entanglement transmission while the uninterrupted curvature state continues to lose purity, unlike reduced-state recoherence after an interaction is switched off \cite{Kranas:2025recoherence}.
+ 
+ \section{Stochastic reduction versus entanglement breaking}
+ \label{sec:qsi}

@@ -1,0 +1,168 @@
+{
+  "original_manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "original_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "sections": [
+    {
+      "lines": [
+        616,
+        715
+      ],
+      "scope": "Exact observation interval, all response roots, EB on the closed root interval, actual operator-purity monotonicity and n=1/5 late negativity rounding"
+    },
+    {
+      "lines": [
+        685,
+        690
+      ],
+      "scope": "Original initial surface 250 and retained environment at 20, with a certified earlier transient"
+    }
+  ],
+  "main_theorem": "Mukanov.Bosonic.original_finite_turn_observation_separation",
+  "unmodified_theorem2_lines": [
+    511,
+    537
+  ],
+  "specifications": {
+    "IntegerProductRealSoundness": {
+      "source": "Mukanov/Analysis/IntegerInterval.lean",
+      "theorem": "Mukanov.IntegerInterval.mul_sound",
+      "statement": "∀ {I J : Mukanov.IntegerInterval.Interval} {x y : ℝ} (hx : I.Contains x) (hy : J.Contains y),\n    (Mukanov.IntegerInterval.mul I J).Contains (x*y)"
+    },
+    "IntegerDyadicConversionSoundness": {
+      "source": "Mukanov/Analysis/IntegerInterval.lean",
+      "theorem": "Mukanov.IntegerInterval.of_dyadic_sound",
+      "statement": "∀ {I : DyadicInterval} {x : ℝ} (hx : I.Contains x),\n    (Mukanov.IntegerInterval.ofDyadic I).Contains x"
+    },
+    "OriginalPointwiseErrorPolynomial": {
+      "source": "Mukanov/Analysis/IntegerIntervalPolynomial.lean",
+      "theorem": "Mukanov.IntegerIntervalPolynomial.error_contains",
+      "statement": "∀ (p : List ℤ) (e : ℚ) {u x : ℝ}\n    (he : |x-integerPolynomial p u/(2:ℝ)^128| ≤ (e:ℝ)),\n    Mukanov.IntegerIntervalPolynomial.ContainsAt (Mukanov.IntegerIntervalPolynomial.withError p e) u x"
+    },
+    "OriginalCorrelationPolynomialSoundness": {
+      "source": "Mukanov/Analysis/IntegerPolynomialMatrix.lean",
+      "theorem": "Mukanov.IntegerPolynomialMatrix.correlation_contains",
+      "statement": "∀ {P : Mukanov.IntegerPolynomialMatrix.PMatrix} {u : ℝ} {M : Mat4} (hP : Mukanov.IntegerPolynomialMatrix.ContainsAt P u M),\n    IntegerIntervalPolynomial.ContainsAt (Mukanov.IntegerPolynomialMatrix.correlation P) u (curvatureCorrelationFactor (symplecticVacuumCovariance M))"
+    },
+    "OriginalODEPolynomialSoundness": {
+      "source": "Mukanov/Bosonic/IntegerObservation.lean",
+      "theorem": "Mukanov.Bosonic.IntegerObservation.polynomial_contains",
+      "statement": "∀ (i : Fin 618) (he : observationErrorCheck (originalCellAt i))\n    {N : ℝ} (hN : N ∈ Icc ((originalCellAt i).left:ℝ) ((originalCellAt i).right:ℝ)),\n    IntegerPolynomialMatrix.ContainsAt (Mukanov.Bosonic.IntegerObservation.polynomial (originalCellAt i))\n      ((originalCellAt i).coordinate N) (finiteTurnCertificateFrame originalFiniteTurn N)"
+    },
+    "SameOriginalReferenceSoundness": {
+      "source": "Mukanov/Bosonic/IntegerObservation.lean",
+      "theorem": "Mukanov.Bosonic.IntegerObservation.reference_contains",
+      "statement": "∀ (i : Fin 618) (he : observationErrorCheck (originalCellAt i))\n    {N : ℝ} (hN : N ∈ Icc ((originalCellAt i).left:ℝ) ((originalCellAt i).right:ℝ)),\n    IntegerPolynomialMatrix.ContainsAt (Mukanov.Bosonic.IntegerObservation.referencePolynomial (originalCellAt i))\n      ((originalCellAt i).coordinate N) (finiteTurnNFundamental originalFiniteTurn N)"
+    },
+    "SameOriginalResponseSoundness": {
+      "source": "Mukanov/Bosonic/IntegerObservation.lean",
+      "theorem": "Mukanov.Bosonic.IntegerObservation.response_contains",
+      "statement": "∀ (i : Fin 618) (he : observationErrorCheck (originalCellAt i))\n    {N : ℝ} (hN : N ∈ Icc ((originalCellAt i).left:ℝ) ((originalCellAt i).right:ℝ)),\n    IntegerPolynomialMatrix.ContainsAt (Mukanov.Bosonic.IntegerObservation.responsePolynomial (originalCellAt i))\n      ((originalCellAt i).coordinate N) (finiteTurnFlow originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N))"
+    },
+    "EveryRealPointWindowSoundness": {
+      "source": "Mukanov/Bosonic/IntegerObservationWindows.lean",
+      "theorem": "Mukanov.Bosonic.IntegerObservation.window_sound",
+      "statement": "∀ (w : ObservationWindow) (hw : Mukanov.Bosonic.IntegerObservation.Valid w)\n    {N : ℝ} (hN : w.time.Contains N),\n    0<finiteTurnXi originalFiniteTurn N ∧ w.zone.Holds N"
+    },
+    "ClosedOriginalObservationCertificate": {
+      "source": "Mukanov/Bosonic/OriginalObservationCover.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_full_certificate",
+      "statement": "∀ N ∈ finiteTurnObservationInterval,\n      0<finiteTurnXi originalFiniteTurn N ∧\n      (finiteTurnResponseDet originalFiniteTurn N=0 ↔ N=observedRootOne ∨ N=observedRootTwo) ∧\n      (finiteTurnResponseDet originalFiniteTurn N<0 ↔ observedRootOne<N ∧ N<observedRootTwo)"
+    },
+    "OriginalObservationXiNonnegative": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_Xi_nonnegative",
+      "statement": "∀ N ∈ finiteTurnObservationInterval,0 ≤ finiteTurnXi originalFiniteTurn N"
+    },
+    "OriginalObservationPurityDerivative": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_purity_derivative_negative",
+      "statement": "∀ {N : ℝ}\n    (hN : N ∈ finiteTurnObservationInterval),\n    deriv (finiteTurnOperatorPurity originalFiniteTurn) N<0"
+    },
+    "OriginalObservationStrictPurity": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_purity_strict_antitone",
+      "statement": "StrictAntiOn (finiteTurnOperatorPurity originalFiniteTurn) finiteTurnObservationInterval"
+    },
+    "OriginalObservationPurityAntitone": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_purity_antitone",
+      "statement": "AntitoneOn (finiteTurnOperatorPurity originalFiniteTurn) finiteTurnObservationInterval"
+    },
+    "OriginalObservationAllRoots": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_root_exclusion",
+      "statement": "∀ N ∈ finiteTurnObservationInterval,\n      finiteTurnResponseDet originalFiniteTurn N=0 ↔ N=observedRootOne ∨ N=observedRootTwo"
+    },
+    "OriginalObservationNegativeRegion": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_negative_region",
+      "statement": "∀ N ∈ finiteTurnObservationInterval,\n      finiteTurnResponseDet originalFiniteTurn N<0 ↔ observedRootOne<N ∧ N<observedRootTwo"
+    },
+    "OriginalObservationPositiveRegions": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_positive_region",
+      "statement": "∀ N ∈ finiteTurnObservationInterval,\n      0<finiteTurnResponseDet originalFiniteTurn N ↔ N<observedRootOne ∨ observedRootTwo<N"
+    },
+    "OriginalRootsInPhysicalDomain": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_roots_in_domain",
+      "statement": "observedRootOne ∈ finiteTurnObservationInterval ∧ observedRootTwo ∈ finiteTurnObservationInterval"
+    },
+    "OriginalClosedIntervalEB": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_EB_between_roots",
+      "statement": "∀ N ∈ Icc observedRootOne observedRootTwo,\n      (finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N)).IsEntanglementBreaking"
+    },
+    "OriginalFiniteEnergyEBInterval": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_finite_source_zero_between_roots",
+      "statement": "∀ (n : ℝ) (hn : 0<n),\n    ∀ N ∈ Icc observedRootOne observedRootTwo,\n      Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N)).sourceTMSVOutputPT n hn‖=0"
+    },
+    "OriginalObservationCPIndivisibility": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_observation_not_CP_divisible",
+      "statement": "¬ FockChannel.IsCPDivisibleOn finiteTurnObservationInterval\n      (fun N => finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N))"
+    },
+    "OriginalFiniteTurnMainCertificate": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_finite_turn_observation_separation",
+      "statement": "∃ N1 N2 : ℝ,\n      N1 ∈ Icc (originalRootOneLower:ℝ) (originalRootOneUpper:ℝ) ∧\n      N2 ∈ Icc (originalRootTwoLower:ℝ) (originalRootTwoUpper:ℝ) ∧ N1<N2 ∧\n      (∀ N ∈ finiteTurnObservationInterval,\n        finiteTurnResponseDet originalFiniteTurn N=0 ↔ N=N1 ∨ N=N2) ∧\n      (∀ N ∈ finiteTurnObservationInterval,\n        finiteTurnResponseDet originalFiniteTurn N<0 ↔ N1<N ∧ N<N2) ∧\n      (∀ N ∈ finiteTurnObservationInterval,\n        0<finiteTurnResponseDet originalFiniteTurn N ↔ N<N1 ∨ N2<N) ∧\n      (∀ N ∈ Icc N1 N2,\n        (finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N)).IsEntanglementBreaking) ∧\n      AntitoneOn (finiteTurnOperatorPurity originalFiniteTurn) finiteTurnObservationInterval ∧\n      ((13/200:ℝ)<Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n        (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖ ∧\n        Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n        (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖<(3/40:ℝ)) ∧\n      ((799/2000:ℝ)<finiteTurnOperatorPurity originalFiniteTurn 6 ∧\n        finiteTurnOperatorPurity originalFiniteTurn 6<(801/2000:ℝ)) ∧\n      ¬ FockChannel.IsCPDivisibleOn finiteTurnObservationInterval\n        (fun N => finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N))"
+    },
+    "OriginalPurityDomainDistinction": {
+      "source": "Mukanov/Bosonic/OriginalObservationSeparation.lean",
+      "theorem": "Mukanov.Bosonic.original_purity_domain_separation",
+      "statement": "AntitoneOn (finiteTurnOperatorPurity originalFiniteTurn)\n      (Icc (finiteN originalFiniteTurn.epsilon 20) 6) ∧\n    ¬ AntitoneOn (finiteTurnOperatorPurity originalFiniteTurn)\n      (Icc (finiteN originalFiniteTurn.epsilon 250) 6)"
+    },
+    "OriginalFiniteSourceInvariants": {
+      "source": "Mukanov/Bosonic/FinalNegativityRounding.lean",
+      "theorem": "Mukanov.Bosonic.original_final_fifth_invariants",
+      "statement": "((28496/10000:ℝ) ≤ Sp4.symplecticDelta (fifthSourcePT Mukanov.Bosonic.finalFifthGaussian.toOneModeGaussianData) ∧\n      Sp4.symplecticDelta (fifthSourcePT Mukanov.Bosonic.finalFifthGaussian.toOneModeGaussianData) ≤ 28509/10000) ∧\n    ((5764/10000:ℝ) ≤ Matrix.det (fifthSourcePT Mukanov.Bosonic.finalFifthGaussian.toOneModeGaussianData) ∧\n      Matrix.det (fifthSourcePT Mukanov.Bosonic.finalFifthGaussian.toOneModeGaussianData) ≤ 5769/10000)"
+    },
+    "OriginalFiniteEnergyNegativityRounding": {
+      "source": "Mukanov/Bosonic/FinalNegativityRounding.lean",
+      "theorem": "Mukanov.Bosonic.original_final_negativity_rounding",
+      "statement": "(13/200:ℝ)<Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖ ∧\n    Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖<(3/40:ℝ)"
+    },
+    "OriginalInitialTransientXi": {
+      "source": "Mukanov/Bosonic/EarlyTransientRegression.lean",
+      "theorem": "Mukanov.Bosonic.original_early_transient_Xi_negative",
+      "statement": "finiteTurnXi originalFiniteTurn (Mukanov.Bosonic.earlyTransientTime:ℝ)<0"
+    },
+    "OriginalInitialTransientDerivative": {
+      "source": "Mukanov/Bosonic/EarlyTransientRegression.lean",
+      "theorem": "Mukanov.Bosonic.original_early_transient_purity_derivative_positive",
+      "statement": "0<deriv (finiteTurnOperatorPurity originalFiniteTurn) (Mukanov.Bosonic.earlyTransientTime:ℝ)"
+    },
+    "OriginalInitialTransientChronology": {
+      "source": "Mukanov/Bosonic/EarlyTransientRegression.lean",
+      "theorem": "Mukanov.Bosonic.original_early_transient_chronology",
+      "statement": "finiteN originalFiniteTurn.epsilon 250 < (Mukanov.Bosonic.earlyTransientTime:ℝ) ∧\n      (Mukanov.Bosonic.earlyTransientTime:ℝ) < finiteN originalFiniteTurn.epsilon 20 ∧ (Mukanov.Bosonic.earlyTransientTime:ℝ) < 6"
+    },
+    "OriginalInitialDomainCounterexample": {
+      "source": "Mukanov/Bosonic/EarlyTransientRegression.lean",
+      "theorem": "Mukanov.Bosonic.original_not_antitone_from_initial",
+      "statement": "¬ AntitoneOn (finiteTurnOperatorPurity originalFiniteTurn)\n      (Icc (finiteN originalFiniteTurn.epsilon 250) 6)"
+    }
+  },
+  "remaining_obligations": "paper/REVIEW_V47_ACCEPTANCE.json"
+}

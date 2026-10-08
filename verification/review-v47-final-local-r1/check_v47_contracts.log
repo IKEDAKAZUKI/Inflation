@@ -1,0 +1,10 @@
+{
+  "new_modules": 45,
+  "independent_propositions": 28,
+  "new_targets": 670,
+  "preserved_targets": 6300,
+  "total_targets": 6970,
+  "windows": 149,
+  "full_paper_complete": false,
+  "hosted_CI_success_claimed": false
+}

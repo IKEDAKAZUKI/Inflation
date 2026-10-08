@@ -1,0 +1,85 @@
+⚠ [8707/8720] Replayed Mukanov.Analysis.DyadicInterval
+warning: Mukanov/Analysis/DyadicInterval.lean:50:29: This simp argument is unused:
+  min_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DyadicInterval.mul, le_max_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/DyadicInterval.lean:50:40: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DyadicInterval.mul, min_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8717/8720] Replayed Mukanov.Analysis.MatrixCertificateNorm
+warning: Mukanov/Analysis/MatrixCertificateNorm.lean:17:10: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8718/8720] Replayed Mukanov.Analysis.IntegerMatrixPolynomial
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:60:82: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integerMatrixEval, integerMatrixOne, integerPolynomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:86:16: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ite_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:42: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:97:44: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:31: This simp argument is unused:
+  dyadicMatrixCell
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixValue, smul_smul, one_div, mul_comm, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:93: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dyadicMatrixCell, dyadicMatrixValue, smul_smul, one_div, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/IntegerMatrixPolynomial.lean:120:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [8720/8720] Building Mukanov.Analysis.IntervalPolynomial (126s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Analysis/IntervalPolynomial.lean -o /private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/IntervalPolynomial.olean -i /private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/IntervalPolynomial.ilean -c /private/tmp/inflation-v47-53c_5f5w/source/.lake/build/ir/Mukanov/Analysis/IntervalPolynomial.c --setup /private/tmp/inflation-v47-53c_5f5w/source/.lake/build/ir/Mukanov/Analysis/IntervalPolynomial.setup.json --json
+warning: Mukanov/Analysis/IntervalPolynomial.lean:66:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Mukanov/Analysis/IntervalPolynomial.lean:76:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: Mukanov/Analysis/IntervalPolynomial.lean:112:6: Type mismatch: After simplification, term
+  DyadicInterval.point_sound (↑a / 2 ^ 128)
+ has type
+  (DyadicInterval.point (↑a / 2 ^ 128)).Contains ↑(↑a / 2 ^ 128)
+but is expected to have type
+  (DyadicInterval.point (↑a / 2 ^ 128)).Contains (↑a / 2 ^ 128)
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.Analysis.IntervalPolynomial
+error: build failed

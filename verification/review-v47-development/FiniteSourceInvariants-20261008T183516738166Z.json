@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T18:35:16.988011+00:00",
+  "finished_at_utc": "2026-10-08T18:37:34.661058+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Gaussian/.FiniteSourceInvariants-ztp4d63j.olean",
+    "Mukanov/Gaussian/FiniteSourceInvariants.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Gaussian/FiniteSourceInvariants.lean",
+  "source_sha256_before": "19b38e61fec75005e718b93967dba856769db60cc27da093f01ebfd781485886",
+  "source_sha256_after": "19b38e61fec75005e718b93967dba856769db60cc27da093f01ebfd781485886",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 137.669,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/FiniteSourceInvariants-20261008T183516738166Z.log",
+  "log_sha256": "27fa7aef848915cd526481b56307c6211f6e1ba776719d9dc471a823126b26e7",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Gaussian/FiniteSourceInvariants.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "461d0250c8a1a3d9ccbc5ab9aab1240f5cf9282d07b25be7b26ac6a747b2fefd",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

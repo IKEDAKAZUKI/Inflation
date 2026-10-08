@@ -1,0 +1,32 @@
+Mukanov/Symplectic/FrequencyEnclosure.lean:68:4: error: Application type mismatch: The argument
+  13 / 200
+has type
+  ℝ
+but is expected to have type
+  Matroid ?m.21
+in the application
+  Matroid.IsStrictMinor (13 / 200)
+Mukanov/Symplectic/FrequencyEnclosure.lean:68:16: error(lean.unknownIdentifier): Unknown identifier `ax`
+
+Note: It is not possible to treat `ax` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Mukanov/Symplectic/FrequencyEnclosure.lean:73:88: error: mod_cast has type
+  (1171 : ℚ) / 1250 < (rationalExpInterval 160 12 (Rat.divInt (Int.negSucc 12) 200)).lo
+but is expected to have type
+  (1171 : ℝ) / 1250 < ↑(rationalExpInterval 160 12 (Rat.divInt (Int.negSucc 12) 200)).lo
+Mukanov/Symplectic/FrequencyEnclosure.lean:77:99: error: mod_cast has type
+  (rationalExpInterval 160 12 (Rat.divInt (Int.negSucc 2) 40)).hi < 4679 / 5000
+but is expected to have type
+  ↑(rationalExpInterval 160 12 (Rat.divInt (Int.negSucc 2) 40)).hi < 4679 / 5000
+Mukanov/Symplectic/FrequencyEnclosure.lean:85:18: error: linarith failed to find a contradiction
+case left
+s : ℝ
+hs : 4679 / 10000 < s ∧ s < 4684 / 10000
+hp : 0 < 2 * s
+hEL : ↑(rationalExpInterval 160 12 (-13 / 200)).lo ≤ Real.exp ↑(-13 / 200)
+hEU : Real.exp ↑(-3 / 40) ≤ ↑(rationalExpInterval 160 12 (-3 / 40)).hi
+hL : 1171 / 1250 < Real.exp (-(13 / 200))
+hU : Real.exp (-(3 / 40)) < 4679 / 5000
+hlogL : Real.log (2 * s) < -(13 / 200)
+hlogU : -(3 / 40) < Real.log (2 * s)
+⊢ False
+failed

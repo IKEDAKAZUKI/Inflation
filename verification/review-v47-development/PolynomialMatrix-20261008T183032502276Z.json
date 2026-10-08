@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T18:30:32.539845+00:00",
+  "finished_at_utc": "2026-10-08T18:32:05.282348+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/.PolynomialMatrix-5m4f8koh.olean",
+    "Mukanov/Analysis/PolynomialMatrix.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Analysis/PolynomialMatrix.lean",
+  "source_sha256_before": "eb25ee90507051dbd2d27dd1e748642bcd9a0de192bc5c67b6cdd867115a45df",
+  "source_sha256_after": "eb25ee90507051dbd2d27dd1e748642bcd9a0de192bc5c67b6cdd867115a45df",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 92.741,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/PolynomialMatrix-20261008T183032502276Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/PolynomialMatrix.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "694f61874ce005fcb227a087c309bb0da3e6aee16be5055fe2389cf66b13620c",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

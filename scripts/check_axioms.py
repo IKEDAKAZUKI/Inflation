@@ -82,6 +82,7 @@ def main() -> None:
     from v44_audit import V44_BEGIN, validate_sources as validate_v44_sources, validate_combined as validate_v44_combined
     from v45_audit import V45_BEGIN, validate_sources as validate_v45_sources, validate_combined as validate_v45_combined
     from v46_audit import V46_BEGIN, validate_sources as validate_v46_sources, validate_combined as validate_v46_combined
+    from v47_audit import V47_BEGIN, validate_sources as validate_v47_sources, validate_combined as validate_v47_combined
     try:
         old, v30, v31, new = validate_v32_sources(Path.cwd())
         text = args.log.read_text(encoding="utf-8")
@@ -114,10 +115,12 @@ def main() -> None:
         fixed = validate_v45_sources(Path.cwd())
         counts = validate_v45_combined(text.split(V46_BEGIN, 1)[0], *fixed)
         fixed = validate_v46_sources(Path.cwd())
-        counts = validate_v46_combined(text, *fixed)
+        counts = validate_v46_combined(text.split(V47_BEGIN, 1)[0], *fixed)
+        fixed = validate_v47_sources(Path.cwd())
+        counts = validate_v47_combined(text, *fixed)
     except ValueError as exc:
         raise SystemExit(str(exc)) from exc
     print(f"axiom dependency audit OK: {sum(counts)}/{sum(map(len,fixed))} targets; "
-          f"legacy={nold}; v30={nv30}; v31={nv31}; v32={nnew}; v33={counts[4]}; v34={counts[5]}; v35={counts[6]}; v36={counts[7]}; v37={counts[8]}; v38={counts[9]}; v39={counts[10]}; v40={counts[11]}; v41={counts[12]}; v42={counts[13]}; v43={counts[14]}; v44={counts[15]}; v45={counts[16]}; v46={counts[17]}; allowlist={sorted(ALLOWED)}")
+          f"legacy={nold}; v30={nv30}; v31={nv31}; v32={nnew}; v33={counts[4]}; v34={counts[5]}; v35={counts[6]}; v36={counts[7]}; v37={counts[8]}; v38={counts[9]}; v39={counts[10]}; v40={counts[11]}; v41={counts[12]}; v42={counts[13]}; v43={counts[14]}; v44={counts[15]}; v45={counts[16]}; v46={counts[17]}; v47={counts[18]}; allowlist={sorted(ALLOWED)}")
 
 if __name__ == "__main__": main()

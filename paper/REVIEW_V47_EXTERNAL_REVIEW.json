@@ -1,0 +1,16 @@
+{
+  "file": "Inflation_v46_Independent_Review_20261008(2).zip",
+  "sha256": "cb4a2f4ab997f7969e522de195517b056b7a08d92f307580c849cf978da8c007",
+  "manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "reviewed_head": "b4d9c967b7ec9c33d25ddd44ff5f3361438d4550",
+  "requested_observation_interval": "Icc (finiteN originalFiniteTurn.epsilon 20) 6",
+  "priority_units": [
+    "P0-domain",
+    "P0-Xi",
+    "P0-roots",
+    "P0-negativity",
+    "regression-initial-transient"
+  ],
+  "reviewer_floating_diagnostics_are_proofs": false,
+  "original_physical_preparation_changed": false
+}

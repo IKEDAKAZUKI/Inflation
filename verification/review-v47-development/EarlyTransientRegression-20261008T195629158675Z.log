@@ -1,0 +1,8 @@
+Mukanov/Bosonic/EarlyTransientRegression.lean:39:40: error: Application type mismatch: The argument
+  e
+has type
+  ℚ
+but is expected to have type
+  ℝ → Mat4
+in the application
+  @finite_cell_solution_interval c e

@@ -1,0 +1,49 @@
+Mukanov/Bosonic/FinalNegativityRounding.lean:70:86: error: unsolved goals
+case e'_1
+ha :
+  (IntervalTwo.det (IntervalTwo.add (IntervalTwo.scale (7 / 10) finalXXInterval) finalYInterval)).Contains
+    (Matrix.det (↑(7 / 10) • (finalFifthGaussian.X * finalFifthGaussian.X.transpose) + finalFifthGaussian.Y))
+hx :
+  (DyadicInterval.scale (12 / 25) (IntervalTwo.det finalXInterval)).Contains
+    (↑(12 / 25) * Matrix.det finalFifthGaussian.X)
+h :
+  (DyadicInterval.radd 128
+        (DyadicInterval.radd 128
+          (IntervalTwo.det (IntervalTwo.add (IntervalTwo.scale (7 / 10) finalXXInterval) finalYInterval))
+          (DyadicInterval.point (49 / 100)))
+        (DyadicInterval.scale (12 / 25) (IntervalTwo.det finalXInterval))).Contains
+    (Matrix.det (↑(7 / 10) • (finalFifthGaussian.X * finalFifthGaussian.X.transpose) + finalFifthGaussian.Y) +
+        ↑(49 / 100) +
+      ↑(12 / 25) * Matrix.det finalFifthGaussian.X)
+⊢ finalFifthDeltaInterval =
+    DyadicInterval.radd 128
+      (DyadicInterval.radd 128
+        (IntervalTwo.det (IntervalTwo.add (IntervalTwo.scale (7 / 10) finalXXInterval) finalYInterval))
+        (DyadicInterval.point (49 / 100)))
+      (DyadicInterval.scale (12 / 25) (IntervalTwo.det finalXInterval))
+Mukanov/Bosonic/FinalNegativityRounding.lean:80:77: error: unsolved goals
+case e'_1
+h :
+  (DyadicInterval.scale (49 / 100)
+        (IntervalTwo.det (IntervalTwo.add finalYInterval (IntervalTwo.scale (5 / 14) finalXXInterval)))).Contains
+    (↑(49 / 100) *
+      Matrix.det (finalFifthGaussian.Y + ↑(5 / 14) • (finalFifthGaussian.X * finalFifthGaussian.X.transpose)))
+⊢ finalFifthDetInterval =
+    DyadicInterval.scale (49 / 100)
+      (IntervalTwo.det (IntervalTwo.add finalYInterval (IntervalTwo.scale (5 / 14) finalXXInterval)))
+Mukanov/Bosonic/FinalNegativityRounding.lean:100:73: error: mod_cast has type
+  (28496 : ℚ) / 10000 ≤ finalFifthDeltaInterval.lo
+but is expected to have type
+  (28496 : ℝ) / 10000 ≤ ↑finalFifthDeltaInterval.lo
+Mukanov/Bosonic/FinalNegativityRounding.lean:101:84: error: mod_cast has type
+  finalFifthDeltaInterval.hi ≤ 28509 / 10000
+but is expected to have type
+  ↑finalFifthDeltaInterval.hi ≤ 28509 / 10000
+Mukanov/Bosonic/FinalNegativityRounding.lean:102:70: error: mod_cast has type
+  (5764 : ℚ) / 10000 ≤ finalFifthDetInterval.lo
+but is expected to have type
+  (5764 : ℝ) / 10000 ≤ ↑finalFifthDetInterval.lo
+Mukanov/Bosonic/FinalNegativityRounding.lean:103:81: error: mod_cast has type
+  finalFifthDetInterval.hi ≤ 5769 / 10000
+but is expected to have type
+  ↑finalFifthDetInterval.hi ≤ 5769 / 10000

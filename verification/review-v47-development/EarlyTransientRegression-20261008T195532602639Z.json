@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:55:32.653588+00:00",
+  "finished_at_utc": "2026-10-08T19:55:33.044355+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/.EarlyTransientRegression-uzkdybjq.olean",
+    "Mukanov/Bosonic/EarlyTransientRegression.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Bosonic/EarlyTransientRegression.lean",
+  "source_sha256_before": "afe4aad796beb6d6f678c19172cf435493b0213498ebf8aacbc60e1f46ce0939",
+  "source_sha256_after": "afe4aad796beb6d6f678c19172cf435493b0213498ebf8aacbc60e1f46ce0939",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 0.391,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/EarlyTransientRegression-20261008T195532602639Z.log",
+  "log_sha256": "25527f708d25e7338a29dff4b41d1bd2eb5935d8a491920d4286f083c93d4ef2",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/EarlyTransientRegression.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

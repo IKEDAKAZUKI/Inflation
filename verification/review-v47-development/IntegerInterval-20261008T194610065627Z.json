@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:46:10.108822+00:00",
+  "finished_at_utc": "2026-10-08T19:47:07.281815+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/.IntegerInterval-em6fogfp.olean",
+    "Mukanov/Analysis/IntegerInterval.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Analysis/IntegerInterval.lean",
+  "source_sha256_before": "daa07e7cd0bcad2a1ac0a7d580a40e655883437a830752aef801108c039540b9",
+  "source_sha256_after": "daa07e7cd0bcad2a1ac0a7d580a40e655883437a830752aef801108c039540b9",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 57.172,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/IntegerInterval-20261008T194610065627Z.log",
+  "log_sha256": "3c0240b4469ac29524a5911d51012ed80c8481551a4beb52ff3036a9ffc8c10a",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/IntegerInterval.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "292c5cfe4abd4c997c9e2af738a7fb50422dd00ddce1c6f756b0cf6350f42fac",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,3 +1,37 @@
+# Current original observation certificate, v47
+
+Full paper completion remains **false**.
+
+The same original finite-turn model now has a closed certificate on
+`Icc (finiteN originalFiniteTurn.epsilon 20) 6`. Its reference still starts at
+xi=250 and its entropy marginal is retained at xLambda=20. The exact observation
+interval has two response roots, a complete sign chart, EB on the closed
+between-root interval and strictly decreasing actual reference operator purity.
+At N=6 and n=1/5, the actual source-output PT logarithmic norm lies in
+(0.065,0.075). The preserved endpoint operator purity lies in (0.3995,0.4005).
+The original early transient at N=-441/80 has a positive purity derivative,
+so monotonicity from the initial surface is explicitly disproved.
+
+The main theorem is `Mukanov.Bosonic.original_finite_turn_observation_separation`.
+See `paper/REVIEW_V47_RESPONSE.md`, `paper/REVIEW_V47_ACCEPTANCE.json`,
+`paper/REVIEW_V47_SOURCE_MAP.json` and `paper/NEXT_AFTER_V47.md`.
+The derived manuscript and exact patch are under `paper/revisions/`.
+The original manuscript, Theorem 2 and all physical preparations are retained.
+
+The validation scope adds 45 rooted modules, 28 complete-type propositions,
+149 kernel-checked observation windows and 670 selected audit declarations.
+There are 6,970 selected audit targets and 65 mandatory guard suites. Counts
+are verification scope, not paper-completion percentages.
+The immutable final local result is recorded under
+`verification/review-v47-final-local-r1/RESULT.json` after all checks complete.
+
+The previous hosted run 37737389161 was cancelled before its audit.
+This revision requests zero new hosted jobs. Local verification and any
+matching-head hosted result are separately identified in PR 3.
+Lean/mathlib pins and existing workflows are preserved.
+
+## Preserved historical status
+
 # Current original-source formalization status, v46
 
 Full paper completion remains **false**.

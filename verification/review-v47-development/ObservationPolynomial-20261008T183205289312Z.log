@@ -1,0 +1,12 @@
+Mukanov/Bosonic/ObservationPolynomial.lean:52:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  |finiteTurnCertificateFrame originalFiniteTurn N j k -
+        1 * (2 ^ 128)⁻¹ * integerMatrixEval c.propagator ((N - ↑c.midpoint) * (↑c.radius)⁻¹) j k| ≤
+    ↑originalPointError
+but is expected to have type
+  |finiteTurnCertificateFrame originalFiniteTurn N j k -
+        (2 ^ 128)⁻¹ *
+          integerPolynomial ((originalCellAt i).propagator j k)
+            ((N - ↑(originalCellAt i).midpoint) * (↑(originalCellAt i).radius)⁻¹)| ≤
+    ↑originalPointError

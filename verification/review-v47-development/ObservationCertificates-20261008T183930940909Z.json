@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T18:39:30.984343+00:00",
+  "finished_at_utc": "2026-10-08T18:42:28.470598+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/.ObservationCertificates-ag9mpe34.olean",
+    "Mukanov/Bosonic/ObservationCertificates.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Bosonic/ObservationCertificates.lean",
+  "source_sha256_before": "cf23c42c5dc7bee8a86f33d2b06d554a527c4e4f2d9cd06d64ba80089fe54e57",
+  "source_sha256_after": "cf23c42c5dc7bee8a86f33d2b06d554a527c4e4f2d9cd06d64ba80089fe54e57",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 177.484,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/ObservationCertificates-20261008T183930940909Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/ObservationCertificates.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "94c4cdea2bc7874d96f2c49b1b8ef349cce57addd2c17672153af9e8cbd8433a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

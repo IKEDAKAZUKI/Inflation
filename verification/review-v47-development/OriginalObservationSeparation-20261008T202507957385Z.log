@@ -1,0 +1,9 @@
+Mukanov/Bosonic/OriginalObservationSeparation.lean:36:9: warning: Variable name `N` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Bosonic/OriginalObservationSeparation.lean:103:28: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  h1
+of type `N = observedRootOne → False`

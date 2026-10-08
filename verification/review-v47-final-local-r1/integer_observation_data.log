@@ -1,0 +1,10 @@
+{
+  "windows": 149,
+  "batches": 25,
+  "integer_bits": 128,
+  "all_real_times_covered_by_chain": true,
+  "original_initial_x": "250",
+  "observation_start": "finiteN originalFiniteTurn.epsilon 20",
+  "Python_check_is_Lean_proof": false,
+  "acceptance": "decide +kernel"
+}

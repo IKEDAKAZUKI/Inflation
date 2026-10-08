@@ -1,0 +1,10 @@
+{
+  "source": "Mukanov/Analysis/IntervalPolynomial.lean",
+  "source_sha256_before": "e14047ac017c57769e40b414f36c6efe22ce1992bbb9bb31c2f75b1fa9675166",
+  "source_sha256_after": "e14047ac017c57769e40b414f36c6efe22ce1992bbb9bb31c2f75b1fa9675166",
+  "exit_code": 1,
+  "passed": false,
+  "elapsed_seconds": 309.01124974992126,
+  "log": "verification/review-v47-development/IntervalPolynomial-20261008T182251646012Z.log",
+  "log_sha256": "54460cb709f390581cb65e4a8714abe5292253f586951c94a1bd95f786811e93"
+}

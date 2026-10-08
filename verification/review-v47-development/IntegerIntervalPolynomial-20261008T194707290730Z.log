@@ -1,0 +1,6 @@
+Mukanov/Analysis/IntegerIntervalPolynomial.lean:66:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Mukanov/Analysis/IntegerIntervalPolynomial.lean:76:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

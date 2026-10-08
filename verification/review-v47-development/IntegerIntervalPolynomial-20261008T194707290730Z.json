@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:47:07.337511+00:00",
+  "finished_at_utc": "2026-10-08T19:47:16.225106+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/.IntegerIntervalPolynomial-e94l124b.olean",
+    "Mukanov/Analysis/IntegerIntervalPolynomial.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Analysis/IntegerIntervalPolynomial.lean",
+  "source_sha256_before": "130ca31cad2c1f5d2e83684a5409c9b7d98467cada3cd9817b322d023ebed793",
+  "source_sha256_after": "130ca31cad2c1f5d2e83684a5409c9b7d98467cada3cd9817b322d023ebed793",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 8.887,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/IntegerIntervalPolynomial-20261008T194707290730Z.log",
+  "log_sha256": "0efc5b2e812493ab0baaabc19712ef66ca7ad5f065d42eec1f818c82d850e0ea",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/IntegerIntervalPolynomial.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "13005d968cd69d7dcefbab56d938758be16b31dc7c45382cab9d0ce341817e93",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

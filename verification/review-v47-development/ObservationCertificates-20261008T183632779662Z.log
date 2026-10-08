@@ -1,0 +1,6 @@
+Mukanov/Bosonic/ObservationCertificates.lean:92:11: error: Type mismatch: After simplification, term
+  hy
+ has type
+  ObservationChain b c ys
+but is expected to have type
+  ObservationChain a c ys

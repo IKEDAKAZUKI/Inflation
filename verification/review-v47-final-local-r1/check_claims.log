@@ -1,0 +1,12 @@
+rational boundary certificate source reproduced: SHA256=c7954829c1ad5f7c95202e71fee274fa0ae76b99e5131f62a693c4377965a5c2
+canonical Hankel certificate sources reproduced: 8 modules
+v21 source-scope guards OK: all 979 old targets retained; original L1 and varying BD contracts present
+v22 guards OK: 1054 old targets retained; literal signed tail and uniform same-W L1 contract
+v23 contracts OK: all 1090 old targets retained; concrete same-BD family and actual operator TMSV domain
+v24 contracts OK: 1200 old targets retained; typed trace domain, actual input/phase output, two limits and original MS sharp remainder
+v25 guards OK: all 1357 old targets; same CFC Banach norm; actual noisy loss, duality, Hermitian CP blocks and two PT limits
+v26 guards OK: all 1528 old targets; literal closed separability; bounded PT witness; actual loss all-reference EB and local tensor post-processing
+v27 guards OK: 1648 old targets; literal finite energy; whole-range HS quadratures; actual noisy mixed covariance; positive-PT domains
+v28 scope guards OK: 1741 retained targets; weak CCR, literal uncertainty, bounded PT, actual all-finite-energy loss, same source and conditional Schur bridge
+v29 scope guards OK: 1871 retained targets; 10 frozen independent propositions; HS/S1 domains and actual local PT/log transport
+claim registry OK: 222 claims, categories={'THEOREM': 3, 'PROSE_MATHEMATICAL': 191, 'NUMERICAL': 3, 'FIGURE': 4, 'PROPOSITION': 13, 'COROLLARY': 5, 'LEMMA': 3}, 190 targets
