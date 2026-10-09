@@ -1,0 +1,101 @@
+# Theorems and manuscript correspondence
+
+All declarations are available after `import Inflation`.
+The source is the unchanged manuscript identified in `paper/source.json`.
+Quadratures are ordered by mode. Vacuum covariance is $I/2$.
+
+## Main theorems
+
+| Manuscript result | Public declaration |
+| --- | --- |
+| Theorem 1, page 6 | `Inflation.theorem1` |
+| Theorem 2, page 8, equations (45)-(47) | `Inflation.theorem2` |
+| Equation (35), actual partial-transpose trace norm | `Inflation.Bosonic.actual_gaussian_source_log_negativity` |
+| Equations (35)-(36), spectral criterion for the same output | `Inflation.Bosonic.finite_energy_spectral_criterion` |
+| Positive input-Hamiltonian preparation | `Inflation.Bosonic.hamiltonian_energy_spectral_criterion` |
+| Equation (36), every fixed finite $n>0$ | `Inflation.Bosonic.finite_energy_eb_iff` |
+| Equation (48), exact BD transport | `Inflation.general_raw_vacuum_transport` |
+| Equations (49), (B39)-(B42), analytic separation | `Inflation.ms_state_channel_separation` |
+
+Theorem 1 quantifies over every reference index type and density input in the
+concrete trace-class model. The equality case $\det X=0$ includes both nonzero
+rank-one response and zero response. The partial transpose in the finite-energy
+criterion is the same number-basis operator used by the source-output
+construction. The parameter restriction $n>0$ is retained. The theorem gives
+no uniform positive detection margin as $n\to0$ or at the EB boundary.
+
+## Channel constructions
+
+`ActualGaussianWeylLaw` is the action on every complex trace-class input.
+`actual_gaussian_retained_dilation` constructs this action from the actual
+retained entropy marginal, with $X=A$ and $Y=B\sigma_E B^T$.
+`actual_gaussian_all_rank_moment_law` derives finite-energy moment transport.
+`ms_gaussian_cp_factorization` is the original factorization in equation (27).
+
+`actual_gaussian_original_split_integral` and
+`actual_rank_one_state_weighted_integral` identify the original output with
+normalized measurement-and-preparation integrals. Their positive measurement
+weights and prepared densities are proved separately. Rank zero is covered by
+`actual_zero_gaussian_replacer`.
+
+## Ultraviolet definitions and quantifiers
+
+`UltravioletData` contains the coefficient functions, the limiting coupling,
+the phase base point and the integrable multiplier envelope.
+`UltravioletHypotheses` states the conditions of equations (B5) and (B14),
+local integrability and the Hamiltonian identity. The more general
+`UVKernelData` supports reusable envelope estimates. `UltravioletData.toUV`
+instantiates that reusable interface with the exact tails, and
+`UltravioletHypotheses.toUVHypotheses` proves all its conditions.
+
+The oscillatory primitive is a limit of finite interval integrals.
+`exactOscillatoryTail` is its norm supremum on a half-line. The proof establishes
+nonemptiness and boundedness of that supremum set, together with
+nonnegativity and antitonicity. The remainder and turn tails are the original
+nonnegative integrals. Separate component convergence follows from convergence
+of their sum.
+
+`GeneralUVPositiveFrequencyBoundary` independently specifies local absolute
+continuity, the original a.e. mode equation, and the dressed positive-frequency
+limit. It contains no proposed covariance. Existence and uniqueness identify
+the modes with a single normalized fundamental solution and then prove the
+covariance formula. `RawPropagatorBoundary` independently specifies the raw
+initial-value problem and is identified with $W(x)W(t)^{-1}$.
+
+Theorem 2 uses the same $W$ for state convergence and channel periodicity.
+The joint preparation covariance family and fixed environment are independent.
+Constants and the preparation threshold precede the universal preparation-time
+quantifier. The theorem covers general $r(x)\to r_\infty\ne0$ and general
+vanishing initialization errors. The raw coefficient is locally integrable,
+solutions are locally absolutely continuous, and the ODE holds almost
+everywhere on $x>0$.
+
+The invariant period is $T=2\pi/|r_\infty|$. The conclusions concern
+one-period differences of $\tau$, $\det Y$, and $y=\sqrt{\det Y}$.
+The single-environment identity $y=\nu_E|1-\tau|$ also controls rank-changing
+points. Raw propagator entries need not be periodic. Background parameters and
+the final scale are fixed in this theorem. Uniform bounds over parameter
+families require separately uniform hypotheses.
+
+## Constant-coupling separation
+
+`ms_state_channel_separation` constructs a finite final scale from normalization
+of the dressed solution, then holds it fixed while the preparation scale tends
+to infinity. Two preparation-phase subsequences have distinct limiting response
+determinants and the same limiting covariance. A prescribed numerical final
+scale or oscillation amplitude is outside this analytic assertion.
+
+## Proof checking
+
+The proofs use the pinned Lean kernel and Mathlib dependency versions.
+`Tests/TheoremStatements.lean` independently states the complete types.
+`Tests/Axioms.lean` inspects transitive axiom dependencies of the main results
+and important supporting declarations. `Tests/Regression.lean` checks the
+boundary cases and defining identities. `scripts/verify.py` runs these checks
+and the package's structural safeguards.
+
+## Namespace convention
+
+Directories group mathematical topics. The finite-energy results in
+`Gaussian/FiniteEnergy.lean` concern concrete Fock channels and retain the
+`Inflation.Bosonic` namespace used by the operator library.

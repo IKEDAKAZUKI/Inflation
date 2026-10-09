@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using this formalization."
+title: "Inflation: Gaussian channels and ultraviolet covariance convergence"
+type: software
+authors:
+  - family-names: Ikeda
+    given-names: Kazuki
+preferred-citation:
+  type: generic
+  title: "No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels"
+  authors:
+    - family-names: Ikeda
+      given-names: Kazuki
+    - family-names: Oz
+      given-names: Yaron

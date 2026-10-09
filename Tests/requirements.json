@@ -1,0 +1,287 @@
+{
+  "pins": {
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
+    "lakefile.toml": "d4be0f767ae414fb3bbc805f3d0ecd228c6015efbcc9724ef90f86827f10489e"
+  },
+  "manuscript_sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+  "axiom_targets": [
+    "Inflation.Bosonic.ActualGaussianWeylLaw",
+    "Inflation.Bosonic.FockChannel.IsEntanglementBreaking",
+    "Inflation.Bosonic.FockTraceClass.IsSeparable",
+    "Inflation.Bosonic.HasReferencePartialTranspose",
+    "Inflation.Bosonic.actual_gaussian_all_rank_moment_law",
+    "Inflation.Bosonic.actual_gaussian_eb_iff_scalar",
+    "Inflation.Bosonic.actual_gaussian_original_split_integral",
+    "Inflation.Bosonic.actual_gaussian_retained_dilation",
+    "Inflation.Bosonic.actual_gaussian_source_log_negativity",
+    "Inflation.Bosonic.actual_gaussian_weyl_unique",
+    "Inflation.Bosonic.actual_hamiltonian_source_log_negativity",
+    "Inflation.Bosonic.actual_partial_transpose_log_norm",
+    "Inflation.Bosonic.actual_pure_environment_dilation",
+    "Inflation.Bosonic.actual_rank_one_state_weighted_integral",
+    "Inflation.Bosonic.actual_trace_class_williamson",
+    "Inflation.Bosonic.actual_zero_gaussian_replacer",
+    "Inflation.Bosonic.finite_energy_eb_iff",
+    "Inflation.Bosonic.finite_energy_spectral_criterion",
+    "Inflation.Bosonic.hamiltonian_energy_eb_iff",
+    "Inflation.Bosonic.hamiltonian_energy_spectral_criterion",
+    "Inflation.Bosonic.original_nonpositive_response_all_reference_separable",
+    "Inflation.Bosonic.original_positive_hamiltonian_budget_zero_test",
+    "Inflation.Bosonic.original_split_measurement_weyl",
+    "Inflation.Bosonic.original_split_prepared_density",
+    "Inflation.Bosonic.original_split_weights_normalized",
+    "Inflation.Bosonic.original_split_weights_positive",
+    "Inflation.Bosonic.rank_one_measurement_normalization",
+    "Inflation.Bosonic.rank_one_prepared_state_density",
+    "Inflation.GeneralUVPositiveFrequencyBoundary",
+    "Inflation.RawPropagatorBoundary",
+    "Inflation.StateChannelConclusion",
+    "Inflation.UltravioletData.toUV",
+    "Inflation.UltravioletHypotheses",
+    "Inflation.UltravioletHypotheses.exact_components_tendsto",
+    "Inflation.UltravioletHypotheses.toUVHypotheses",
+    "Inflation.exactOscillatoryTail_antitone",
+    "Inflation.exactOscillatoryTail_bound",
+    "Inflation.general_positiveFrequency_exact_transport",
+    "Inflation.general_positiveFrequency_exists",
+    "Inflation.general_positiveFrequency_unique",
+    "Inflation.general_positiveFrequency_unique_on_domain",
+    "Inflation.general_raw_flow_unique",
+    "Inflation.general_raw_vacuum_transport",
+    "Inflation.improper_primitive_norm_bddAbove",
+    "Inflation.improper_primitive_tends_zero",
+    "Inflation.ms_gaussian_cp_factorization",
+    "Inflation.ms_state_channel_separation",
+    "Inflation.positiveFrequency_transport_normalization",
+    "Inflation.raw_channel_periodic_of_tail",
+    "Inflation.raw_generator_of_interaction_identity",
+    "Inflation.theorem1",
+    "Inflation.theorem2",
+    "Inflation.ultraviolet_state_channel_periodicity",
+    "Inflation.uv_L1_global_state_channel",
+    "Inflation.uv_L1_normalized_global_unique"
+  ],
+  "interfaces": [
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "Theorem1Spec",
+      "sha256": "675ed39108bb7dead4c47a8411d8409090118fd6238288fd8b2dc012b751a04f"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "Theorem2Spec",
+      "sha256": "20bb80acc7a0226e30f78f7fcc043eb9a6b529e6502c6879b9ebe298ca0578be"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ExactSupremumBoundedSpec",
+      "sha256": "7ffbc046bef3b242c4cbb528309ba543a4283da993ff79b142b55f4c889fde24"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ExactSupremumAntitoneSpec",
+      "sha256": "f09bf98e74ae37133ee9f51e06e4d7415cea5b4ebb32f1af24346edb2532d98c"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "IndependentBDUniquenessSpec",
+      "sha256": "c1ca2721102baf09294dae62401533b58f2c33de167f0684dcb6f66b79ecdb15"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ExactModeTransportSpec",
+      "sha256": "4de1bb1ff8a9ebb74ff642e9970decab8d20020cb772cb20d8982b82213b8fc7"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "IndependentRawGeneratorSpec",
+      "sha256": "e3804c83cc65d831068ddfa7418e497310d6cf43e6797fab92c8594c748c3ded"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "RetainedChannelWeylSpec",
+      "sha256": "15fc93e7e29859ad380b57238693e9ead1332527c09e3456af5b9c7010764981"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "PureChannelWeylSpec",
+      "sha256": "68dc44ba493341db3335867ce884ac94fa8d7f5a0268f94adde54a863e8898f6"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "UniqueActualChannelSpec",
+      "sha256": "f2e113382ff445abda7823ff0aad2303563f4cf9e0b9917913c0b91caea012d3"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "AllRankMomentLawSpec",
+      "sha256": "921d3233f675e9a095b05b95b3bb78c7526c3b6f90969b1bf706d92f0f617351"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "OriginalCPFactorizationSpec",
+      "sha256": "76873780d4daf915cc311f86be827a00768e55bedef516ef85eb6b74a8bd7545"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ActualEBScalarEquivalenceSpec",
+      "sha256": "eeb60496c7761717566f329dfe0b43d7957bae181210487035d24334720c78ad"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "MeasurementNormalizationSpec",
+      "sha256": "0d48f715b1c243951df5535f1a62cae72ff38710e0773a55fb16538685bd6e0a"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "MeasurementPositivitySpec",
+      "sha256": "104edd3ac0aa23257b2a14c9cb8a02d27fbb8a441e0b95dda4d80defdfd73032"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "PreparedDensitySpec",
+      "sha256": "9476a0dde82fc78ba6e91ef9c446fb9b7952cab1b402702fa5a64605644bac3b"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ActualMeasurePrepareSpec",
+      "sha256": "dab513b00dda2e677a078899b729490996e253130559d7767269157eec61bee7"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "MeasurementCharacteristicSpec",
+      "sha256": "78b24f3677bbcbd34fd1ff8544d2f13b830f02e342a7993c7fdc7d1774598ced"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "SharpMeasurementNormalizationSpec",
+      "sha256": "30ebad9031005d28eb4b6c65cc533df67fa2abecc9dafd0f5c171a9c41be5093"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "SharpPreparedDensitySpec",
+      "sha256": "631aa09eba217bd34025f25c9a85a56d1c6f642fcc03ab8191a89503b692b119"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ActualSharpMeasurePrepareSpec",
+      "sha256": "b47ab70f9617d074473247587f6c8b6bff86badb66af8502c3fb35e58a6a2c2f"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ZeroResponseReplacerSpec",
+      "sha256": "95ee4e3fffd34033cda9469021a5c0aafbc122ca06481809c8d48ae4cf1cd8e3"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "FinitePositiveEnergyEquivalenceSpec",
+      "sha256": "42a5db64edf06f373288087dbdbc9149dd39381c38e3f44c033b220f6e8867e4"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "PositiveHamiltonianEquivalenceSpec",
+      "sha256": "4c1867450ad57719b7df4623a53598bb3d2c4f00832615996d2cc967ebebb3c5"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ExactEnergyBudgetSpec",
+      "sha256": "311cddd3c36806738f5a0a66d3f02108d459de2ab29b53a409e90bcd5c0f2d62"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "ConstantCouplingAnalyticSeparationSpec",
+      "sha256": "4eaf2eb8550586ed4b7b7124733f9581beb2da57f376e3f6683a7114f681eab1"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "spectral_negativity_specification",
+      "sha256": "44cd87b04fe3ecc6459c78f60c1d5d6471548b54310bf28db8089244d037d626"
+    },
+    {
+      "file": "Tests/TheoremStatements.lean",
+      "name": "hamiltonian_spectral_specification",
+      "sha256": "92939863a1b17eb16d9a46f997dfc845c87b61d642006577e4bef05754640859"
+    },
+    {
+      "file": "Tests/Regression.lean",
+      "name": "rank_one_boundary",
+      "sha256": "9fef3fcbdd7b4263495fdfee4d0f5ef86051644d70ed02a7f8089bf5e4edfa59"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData",
+      "sha256": "f1d2a227859eeccf5a0ade7d80355c4a870ecc4bbf281344a783a0a56204111e"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "exactOscillatoryTail",
+      "sha256": "afa2b9125afc6c19755c1e3c89b51ab8f472b72b1971d74ff9755a180f45a6ed"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData.epsOsc",
+      "sha256": "bcb6d5348edc68752202cd6088ce0fb6e6fc346ed6db110eb0a2f7dcadb3f419"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData.epsRem",
+      "sha256": "16bef17e9b8f59159db5b461dce541fe8667b0a5857cf682dfc686732dc682b4"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData.epsTurn",
+      "sha256": "1db323d59be539f95b3d33c434921db297151c877f5252a5b0e112ceede4fdc3"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData.epsUV",
+      "sha256": "13232a67ec3acb1776c6752f9d153a784425c1a732bfa9c0e599ec2538be1848"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletData.toUV",
+      "sha256": "89b1db0c50100c307d75aab50cff7afaeac902d7417b827953fe8006d8320639"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Tails.lean",
+      "name": "UltravioletHypotheses",
+      "sha256": "5abf98d0580d1a10d339b09056fbce7fb7b7c262f6f6bcc7c0235054d6a68de9"
+    },
+    {
+      "file": "Inflation/Ultraviolet/PositiveFrequency.lean",
+      "name": "GeneralUVPositiveFrequencyBoundary",
+      "sha256": "9feb7fb02454d9867f109e9515c9ea5226bd598fff0bb73ffcc4c209052f9464"
+    },
+    {
+      "file": "Inflation/Ultraviolet/Propagator.lean",
+      "name": "RawPropagatorBoundary",
+      "sha256": "a22af97a6fef59a59d032d7f028d54d37a05b4acc05a78b0681a784bc43a4a00"
+    },
+    {
+      "file": "Inflation/Ultraviolet/StateChannel.lean",
+      "name": "StateChannelConclusion",
+      "sha256": "dcc77e35e80a4486a2291b498cb5703f57dca84f8c37624db2d040ba063f1bfe"
+    },
+    {
+      "file": "Inflation/Bosonic/LocalChannels.lean",
+      "name": "IsEntanglementBreaking",
+      "sha256": "e5cb1a7ee17ea22b08e48110ad92e3f7d89934f0696cef980bbd77ffc06b449c"
+    },
+    {
+      "file": "Inflation/Bosonic/Separability.lean",
+      "name": "IsSeparable",
+      "sha256": "84e6a85343cc3eca2227d366b523dd4b36383a71f53823c967061d58a1ef63ea"
+    },
+    {
+      "file": "Inflation/Bosonic/FockTrace.lean",
+      "name": "HasReferencePartialTranspose",
+      "sha256": "284663d0ccee60fd12fc238b47906990581b7e642bad71bda039f6d4f0f9b6e7"
+    },
+    {
+      "file": "Inflation/Bosonic/GaussianWeylAction.lean",
+      "name": "ActualGaussianWeylLaw",
+      "sha256": "bc3d2bc2760e763278a052f93e6eb1e260b01ffb8f5575707d6dd60e0f9f2ae9"
+    }
+  ]
+}

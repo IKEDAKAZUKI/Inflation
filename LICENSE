@@ -1,0 +1,13 @@
+Licensing notice
+
+No project-wide license grant is included for the Inflation-specific source
+code or the accompanying manuscript. Redistribution requires the relevant
+rightsholders' permission. This notice does not grant a software or manuscript
+license.
+
+The mathematical manuscript is authored by Kazuki Ikeda and Yaron Oz.
+The formalization is associated with Kazuki Ikeda's Inflation project.
+
+Lean, Mathlib, and the other external dependencies referenced by
+lake-manifest.json remain subject to their own licenses and notices. Their
+source files and compiled artifacts are not included in this distribution.
