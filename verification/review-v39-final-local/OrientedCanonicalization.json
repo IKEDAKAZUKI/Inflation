@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:27:48.470177+00:00",
+  "finished_at_utc": "2026-10-05T03:28:36.856322+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.OrientedCanonicalization-o7eb0pld.olean",
+    "Mukanov/Bosonic/OrientedCanonicalization.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/OrientedCanonicalization.lean",
+  "source_sha256_before": "2b071eb8317c96fd2d1cc6af3d335f21646a4ab1473fa9a8b596d675bccc8495",
+  "source_sha256_after": "2b071eb8317c96fd2d1cc6af3d335f21646a4ab1473fa9a8b596d675bccc8495",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 48.386,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-final-local/OrientedCanonicalization.lean.log",
+  "log_sha256": "41ee21459b57cd60d30c056d8f09df546196232e60d16b934320d47f62f3be9b",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/OrientedCanonicalization.olean",
+  "previous_output_sha256": "3ca7f0730f97b2226c4f5d897f0a24689cfec6c7d1a5f836b6af494162bca0f1",
+  "output_sha256_after": "3ca7f0730f97b2226c4f5d897f0a24689cfec6c7d1a5f836b6af494162bca0f1",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

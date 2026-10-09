@@ -1,0 +1,8 @@
+Mukanov/Bosonic/WeylGraphRecovery.lean:103:34: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, neg_smul, one_smul, inner_zero_right, zero_add, inner_neg_left, inner_smul_left,
+    Complex.conj_I, neg_mul, neg_neg, quadrature_probe_pairing i p y] at hq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

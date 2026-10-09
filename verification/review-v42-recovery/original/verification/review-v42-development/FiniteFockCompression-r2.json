@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T03:16:30.014296+00:00",
+  "finished_at_utc": "2026-10-06T03:16:36.016811+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/.FiniteFockCompression-rd6wc4m9.olean",
+    "Mukanov/Bosonic/FiniteFockCompression.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "source": "/private/tmp/inflation-v42-p9v_i45r/source/Mukanov/Bosonic/FiniteFockCompression.lean",
+  "source_sha256_before": "8f15b8db15cea3ac5556d202401218ae0cf6e8271a476fdb7a893ad689a89496",
+  "source_sha256_after": "8f15b8db15cea3ac5556d202401218ae0cf6e8271a476fdb7a893ad689a89496",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 6.002,
+  "log": "/private/tmp/inflation-v42-p9v_i45r/source/verification/review-v42-development/FiniteFockCompression-r2.log",
+  "log_sha256": "af06c701a56a0e6b0badc0523d394e506ec46bd0f2050f606b32ddfec05f74d9",
+  "output": "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/FiniteFockCompression.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,45 @@
+{
+  "version": "v34",
+  "external_review": "v25",
+  "base_commit": "37dea7f756c5aedd61c29748e5953d3bad7f0909",
+  "full_paper_complete": false,
+  "scope": "actual_factor_and_affine_graph_bridges",
+  "completed": {
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "maximal_quadrature_generator_domain_identification": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false
+  },
+  "proved_bridges": {
+    "finite_energy_iff_intrinsic_covariance": true,
+    "actual_purification_finite_energy_and_moments": true,
+    "actual_affine_graph_unitary_moment_transport": true,
+    "same_source_tmsv_output_factor_bridge": true
+  },
+  "remaining_inputs": {
+    "purification": [
+      "actual_factor_T",
+      "rho_equals_T_T_adjoint",
+      "Hilbert_Schmidt_quadrature_images_on_original_coefficient_graph"
+    ],
+    "unitary": [
+      "actual_Hilbert_unitary",
+      "affine_quadrature_graph_identity",
+      "finite_energy_input"
+    ]
+  },
+  "original_labels": {
+    "eq:covariance_convention": "intrinsic domain and raw-Gram formula are proved",
+    "eq:ms_covariance_decomposition": "affine graph transport bridge only; original implementing dynamics and reduced-channel identification remain open",
+    "eq:finite_energy_eb_equivalence": "unfinished; no EB sufficiency is asserted"
+  },
+  "audited_declarations": 55,
+  "independent_propositions": 4
+}

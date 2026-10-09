@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/mnt/data/work_v34/env/toolchain/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/mnt/data/work_v34/Inflation/.lake/build/lib/lean/Mukanov.olean",
+    "Mukanov.lean"
+  ],
+  "exit_code": 124,
+  "elapsed_s": 360.28993797302246,
+  "sha256": "685548fff7525b0ad9ab8588e3f13f57d46187b04be4cf21dab23eaeb883fc2f",
+  "path": "Mukanov.lean"
+}

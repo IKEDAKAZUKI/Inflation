@@ -1,0 +1,19 @@
+Mukanov/Bosonic/PlaneFrames.lean:48:83: error: unsolved goals
+x : ↥(FockSpace ℕ)
+hg : ∫ (a : ℝ × ℝ), ⟪↑↑(coherentAnalysis x) a, ↑↑(coherentAnalysis x) a⟫_ℂ = ⟪x, x⟫_ℂ
+hr : ∫ (x_1 : ℝ × ℝ), Complex.reCLM ⟪↑↑(coherentAnalysis x) x_1, ↑↑(coherentAnalysis x) x_1⟫_ℂ = (⟪x, x⟫_ℂ).re
+p : ℝ × ℝ
+hp : ↑↑(coherentAnalysis x) p = (coherentCoefficient p) x
+⊢ ‖(coherentCoefficient p) x‖ ^ 2 = (↑‖(coherentCoefficient p) x‖ ^ 2).re
+Mukanov/Bosonic/PlaneFrames.lean:53:16: error: Type mismatch: After simplification, term
+  hr
+ has type
+  ∫ (x_1 : ℝ × ℝ), (↑‖↑↑(coherentAnalysis x) x_1‖ ^ 2).re = (↑‖x‖ ^ 2).re
+but is expected to have type
+  ∫ (p : ℝ × ℝ), (↑‖↑↑(coherentAnalysis x) p‖ ^ 2).re = ‖x‖ ^ 2
+Mukanov/Bosonic/PlaneFrames.lean:72:8: error: typeclass instance problem is stuck
+  ContinuousConstSMul ?m.77 (FockOperator ℕ)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and fourth type arguments to `ContinuousConstSMul` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.

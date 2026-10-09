@@ -1,0 +1,28 @@
+{
+  "source": "paper/versions/drive-20260910-manuscript.tex",
+  "source_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "revision": "paper/revisions/manuscript-v47-observation-domain.tex",
+  "revision_sha256": "36478976345f77fc2a843fdfdb21648b5a2cc514d10896f1cf10958cb80e1b98",
+  "replacements": [
+    {
+      "original": "For the benchmark below, the curvature purity decreases monotonically while the channel loses and later recovers entanglement transmission.",
+      "replacement": "For the benchmark below, the curvature purity decreases monotonically on the observation interval $N\\in[N_\\Lambda,6]$ while the channel loses and later recovers entanglement transmission."
+    },
+    {
+      "original": "The replacement surface is $x_\\Lambda=20$.  The reference trajectory is initialized with joint covariance $\\Id_4/2$ at $x_i=250$ and evolved without interruption.  Its entropy marginal is retained at $x_\\Lambda$, and its curvature marginal gives the plotted purity.  The final time is $N_f=6$.",
+      "replacement": "The replacement surface is $x_\\Lambda=20$.  The reference trajectory is initialized with joint covariance $\\Id_4/2$ at $x_i=250$ and evolved without interruption.  Its entropy marginal is retained at $x_\\Lambda$, and its curvature marginal gives the plotted purity.  The final time is $N_f=6$.  We assess the full response sign profile and purity monotonicity on $[N_\\Lambda,N_f]$, with $N_\\Lambda=-\\ln[(1-\\epsilon)20]/(1-\\epsilon)$.  The original reference preparation precedes this observation interval."
+    },
+    {
+      "original": "It decreases to $\\gamma_S(N_f)\\simeq0.4$ without a purity revival.",
+      "replacement": "On $[N_\\Lambda,N_f]$, it decreases to $\\gamma_S(N_f)\\simeq0.4$ without a purity revival.  This interval specification is essential.  The earlier initialization transient has a positive purity derivative at $N=-441/80$, before $N_\\Lambda$, so the monotonicity statement begins at the observation surface."
+    }
+  ],
+  "original_source_modified": false,
+  "physical_parameters_or_preparation_modified": false,
+  "Theorem2_modified": false,
+  "new_claims_proof_sources": [
+    "original_observation_purity_antitone",
+    "original_early_transient_purity_derivative_positive"
+  ],
+  "pdf_compiled": false
+}

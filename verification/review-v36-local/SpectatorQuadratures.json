@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-03T05:00:37.930771+00:00",
+  "finished_at_utc": "2026-10-03T05:00:44.764831+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v36-_xk7h0q7/source/.lake/build/lib/lean/Mukanov/Bosonic/.SpectatorQuadratures-xgwin5sp.olean",
+    "Mukanov/Bosonic/SpectatorQuadratures.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v36-_xk7h0q7/source",
+  "source": "/private/tmp/inflation-v36-_xk7h0q7/source/Mukanov/Bosonic/SpectatorQuadratures.lean",
+  "source_sha256_before": "01ae6d323f0e53db4cdcaaba5b2ed17fa10b8127114481cb702b126816f129f1",
+  "source_sha256_after": "01ae6d323f0e53db4cdcaaba5b2ed17fa10b8127114481cb702b126816f129f1",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 6.834,
+  "log": "/private/tmp/inflation-v36-_xk7h0q7/source/verification/review-v36-local/SpectatorQuadratures.lean.log",
+  "log_sha256": "969d4b05eea3d1760b4f253273d150de0b2a456b1b0b5ad19eefbd3786966956",
+  "output": "/private/tmp/inflation-v36-_xk7h0q7/source/.lake/build/lib/lean/Mukanov/Bosonic/SpectatorQuadratures.olean",
+  "previous_output_sha256": "66c8d48ee043835196038dfb3ae5b827951fd260118d485cb8e6fd872f74d415",
+  "output_sha256_after": "53370de48367a36e23f87a98225f82d21f563980cdb164aec0ee70bba894b1cd",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

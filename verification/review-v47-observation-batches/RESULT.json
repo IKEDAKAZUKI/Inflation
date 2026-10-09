@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "windows": 149,
+  "batches": 2,
+  "records": [
+    {
+      "path": "Mukanov/FiniteTurn/Observation/Batch00.lean",
+      "module": "Mukanov.FiniteTurn.Observation.Batch00",
+      "count": 6,
+      "sha256": "abf20439ea13cd7a790e1931edbea8817000c82bca69d040d859d4d2637e7d7b",
+      "exit_code": 124,
+      "elapsed_seconds": 900.4834707090631,
+      "log_sha256": "70f3bd7d7f9ac93f71e11c314aadc0a1a69f7468c4992407bb9bba63c734dc9e"
+    },
+    {
+      "path": "Mukanov/FiniteTurn/Observation/Batch01.lean",
+      "module": "Mukanov.FiniteTurn.Observation.Batch01",
+      "count": 6,
+      "sha256": "bd6ae8c422e58cff2189e5e8071332d1fa99df5731f805b9c0cd9957f66eaec8",
+      "exit_code": 124,
+      "elapsed_seconds": 900.411143457517,
+      "log_sha256": "5c8ba0f5fdb8ed323126a05e29b686a76e53be258d3987d03db914bcf7ac9d00"
+    }
+  ],
+  "hosted_ci_runs": 0,
+  "kernel_method": "decide +kernel"
+}

@@ -1,0 +1,42 @@
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:15: warning: This simp argument is unused:
+  Matrix.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_eq_mul, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:33: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:50:24: error: `ring_nf` made no progress on the goal
+Mukanov/Bosonic/FiniteTurnSigns.lean:59:6: error(lean.unknownIdentifier): Unknown identifier `div_nonpos_iff_of_pos`
+Mukanov/Bosonic/FiniteTurnSigns.lean:54:47: error: unsolved goals
+N : ℝ
+hr :
+  0 < finiteTurnProfile originalFiniteTurn.r0 originalFiniteTurn.Non originalFiniteTurn.Noff originalFiniteTurn.width N
+hd : 0 < √(finiteTurnCurvatureDeterminant originalFiniteTurn N)
+hden : 0 < 2 * √(finiteTurnCurvatureDeterminant originalFiniteTurn N) ^ 3
+⊢ -(finiteTurnProfile originalFiniteTurn.r0 originalFiniteTurn.Non originalFiniteTurn.Noff originalFiniteTurn.width N *
+            finiteTurnXi originalFiniteTurn N) /
+        (2 * √(finiteTurnCurvatureDeterminant originalFiniteTurn N) ^ 3) ≤
+      0 ↔
+    0 ≤ finiteTurnXi originalFiniteTurn N
+Mukanov/Bosonic/FiniteTurnSigns.lean:79:24: error: `simp` made no progress
+Mukanov/Bosonic/FiniteTurnSigns.lean:79:24: error: `simp` made no progress
+Mukanov/Bosonic/FiniteTurnSigns.lean:79:24: error: `simp` made no progress
+Mukanov/Bosonic/FiniteTurnSigns.lean:97:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  HasDerivAt
+    (((fun t => finiteTurnFlow p (finiteTurnAtEfold p t) (0, 0) (0, 0)) * fun t =>
+        finiteTurnFlow p (finiteTurnAtEfold p t) (0, 1) (0, 1)) -
+      (fun t => finiteTurnFlow p (finiteTurnAtEfold p t) (0, 0) (0, 1)) * fun t =>
+        finiteTurnFlow p (finiteTurnAtEfold p t) (0, 1) (0, 0))
+    (finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (finiteTurnFlow p (finiteTurnAtEfold p N))) N
+but is expected to have type
+  HasDerivAt (finiteTurnResponseDet p)
+    (finiteTurnProfile p.r0 p.Non p.Noff p.width N * responseSlopeFactor (finiteTurnFlow p (finiteTurnAtEfold p N))) N

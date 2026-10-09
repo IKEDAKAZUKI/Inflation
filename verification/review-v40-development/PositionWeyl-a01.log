@@ -1,0 +1,73 @@
+Mukanov/Bosonic/PositionWeyl.lean:48:91: error: unsolved goals
+t : ℝ
+z : ℂ
+q : ℝ
+⊢ -(↑t * Complex.I) / ↑√2 = -(↑t * Complex.I / ↑√2)
+Mukanov/Bosonic/PositionWeyl.lean:49:10: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionWeyl.lean:85:7: error: don't know how to synthesize implicit argument `g`
+  @Continuous.comp (↥(FockSpace ℕ)) (↥(RealL2 ℂ)) (↥(RealL2 ℂ)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑↑positionAnalysis) (⇑(realMultiplier (positionPhase t) ?m.138 ?m.139 ?m.140))
+    (ContinuousLinearMap.continuous (realMultiplier (positionPhase t) ?m.138 ?m.139 ?m.140))
+    (ContinuousLinearMap.continuous positionAnalysis)
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+⊢ ↥(RealL2 ℂ) → ↥(RealL2 ℂ)
+Mukanov/Bosonic/PositionWeyl.lean:85:29: error: don't know how to synthesize placeholder for argument `hK`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+⊢ ∀ (q : ℝ), ‖positionPhase t q‖ ≤ ?m.139
+Mukanov/Bosonic/PositionWeyl.lean:85:27: error: don't know how to synthesize placeholder for argument `K`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+⊢ ℝ
+Mukanov/Bosonic/PositionWeyl.lean:85:25: error: don't know how to synthesize placeholder for argument `hm`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+⊢ AEStronglyMeasurable (positionPhase t) volume
+Mukanov/Bosonic/PositionWeyl.lean:80:76: error: unsolved goals
+t : ℝ
+x : ↥(FockSpace ℕ)
+⊢ (positionAnalysis ∘SL weyl (positionWeylParameter t)) x =
+    (realMultiplier (positionPhase t) ⋯ 1 ⋯ ∘SL positionAnalysis) x
+Mukanov/Bosonic/PositionWeyl.lean:97:25: error: don't know how to synthesize placeholder for argument `hK`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+h :
+  (positionAnalysis ∘SL weyl (positionWeylParameter t)) x =
+    (realMultiplier (positionPhase t) ⋯ 1 ⋯ ∘SL positionAnalysis) x
+⊢ ∀ (q : ℝ), ‖positionPhase t q‖ ≤ ?m.64
+Mukanov/Bosonic/PositionWeyl.lean:97:23: error: don't know how to synthesize placeholder for argument `K`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+h :
+  (positionAnalysis ∘SL weyl (positionWeylParameter t)) x =
+    (realMultiplier (positionPhase t) ⋯ 1 ⋯ ∘SL positionAnalysis) x
+⊢ ℝ
+Mukanov/Bosonic/PositionWeyl.lean:97:21: error: don't know how to synthesize placeholder for argument `hm`
+context:
+t : ℝ
+x : ↥(FockSpace ℕ)
+h :
+  (positionAnalysis ∘SL weyl (positionWeylParameter t)) x =
+    (realMultiplier (positionPhase t) ⋯ 1 ⋯ ∘SL positionAnalysis) x
+⊢ AEStronglyMeasurable (positionPhase t) volume
+Mukanov/Bosonic/PositionWeyl.lean:92:84: error: unsolved goals
+t : ℝ
+x : ↥(FockSpace ℕ)
+h :
+  (positionAnalysis ∘SL weyl (positionWeylParameter t)) x =
+    (realMultiplier (positionPhase t) ⋯ 1 ⋯ ∘SL positionAnalysis) x
+⊢ (positionSpectralIntegral (positionPhase t) ⋯ 1 ⋯) x = (weyl (positionWeylParameter t)) x

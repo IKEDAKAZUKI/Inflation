@@ -1,0 +1,47 @@
+Mukanov/Bosonic/QuarterPhase.lean:16:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/QuarterPhase.lean:17:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/QuarterPhase.lean:22:19: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairHermitian, pairQuarterEquiv, LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Prod.snd,
+    star_mul, star_neg, Complex.star_def, Complex.conj_I, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/QuarterPhase.lean:22:29: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairHermitian, pairQuarterEquiv, LinearEquiv.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Prod.fst,
+    star_mul, star_neg, Complex.star_def, Complex.conj_I, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/QuarterPhase.lean:39:79: error: unsolved goals
+case snd
+a : JointQuadratureDirection
+⊢ -(↑(a (1, 0)) * (↑√2)⁻¹) - (↑√2)⁻¹ * ↑(a (1, 1)) * Complex.I =
+    ↑(a (1, 0)) * (↑√2)⁻¹ * Complex.I ^ 2 - (↑√2)⁻¹ * ↑(a (1, 1)) * Complex.I
+Mukanov/Bosonic/QuarterPhase.lean:53:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/QuarterPhase.lean:53:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

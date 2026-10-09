@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Bosonic/ActualMarginalPurity.lean",
+  "source_sha256_before": "57ed2836017e1f1225a1bc550ce3b10b09b9ad2dc3a29cc48014ce0d8bb7ae9c",
+  "source_sha256_after": "57ed2836017e1f1225a1bc550ce3b10b09b9ad2dc3a29cc48014ce0d8bb7ae9c",
+  "artifact": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/ActualMarginalPurity.olean",
+  "artifact_absent_before_invocation": true,
+  "artifact_sha256": "fe819b3fdbad2b383b657c752c1688b8e59bcd90a112b4903a34b58ebb35ad5a",
+  "compiler_command_in_verbose_lake_log": true,
+  "passed": true,
+  "output_verified_this_invocation": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "fresh_ActualMarginalPurity.log",
+  "log_sha256": "ba2ea25901d11a950091b420522e55bd7f39fc03ff7fa305a0612a3c71b052b9"
+}

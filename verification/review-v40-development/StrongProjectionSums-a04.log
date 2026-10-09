@@ -1,0 +1,7 @@
+Mukanov/Bosonic/StrongProjectionSums.lean:49:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto (Finset ι) ℝ (fun x => (⟪y, y⟫_ℂ).re - (Complex.re ∘ fun s => ∑ x ∈ s, ⟪y, f x⟫_ℂ) x)
+    (SummationFilter.unconditional ι).filter (𝓝 0)
+but is expected to have type
+  @Tendsto (Finset ι) ℝ (fun s => (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re) atTop (𝓝 0)

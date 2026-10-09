@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:34:57.296855+00:00",
+  "finished_at_utc": "2026-10-08T19:35:04.780773+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/.ObservationSignChart-m_ga4ctw.olean",
+    "Mukanov/Bosonic/ObservationSignChart.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Bosonic/ObservationSignChart.lean",
+  "source_sha256_before": "d874e3094668a87fe64ce09b59dadc13525dd395edd48dc439d241db887d04dd",
+  "source_sha256_after": "d874e3094668a87fe64ce09b59dadc13525dd395edd48dc439d241db887d04dd",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.484,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/ObservationSignChart-20261008T193457259163Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/ObservationSignChart.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "bf1e843ffae8741d83c63a9039d0fb5fac650d6c10af0d0e7608e3a897eea3bf",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

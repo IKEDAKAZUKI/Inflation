@@ -1,0 +1,18 @@
+Mukanov/Analysis/IntervalMatrix.lean:42:2: error: Type mismatch: After simplification, term
+  add_sound hx (neg_sound hy)
+ has type
+  (I.add J.neg).Contains (x + -y)
+but is expected to have type
+  (I.sub J).Contains (x + -y)
+Mukanov/Analysis/IntervalMatrix.lean:125:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (DyadicInterval.radd bits
+        (DyadicInterval.radd bits (DyadicInterval.rmul bits (P i (0, 0)) (Q (0, 0) j))
+          (DyadicInterval.rmul bits (P i (0, 1)) (Q (0, 1) j)))
+        (DyadicInterval.radd bits (DyadicInterval.rmul bits (P i (1, 0)) (Q (1, 0) j))
+          (DyadicInterval.rmul bits (P i (1, 1)) (Q (1, 1) j)))).Contains
+    (M i (0, 0) * N (0, 0) j + M i (0, 1) * N (0, 1) j + (M i (1, 0) * N (1, 0) j + M i (1, 1) * N (1, 1) j))
+but is expected to have type
+  (mul bits P Q i j).Contains
+    (M i (0, 0) * N (0, 0) j + M i (0, 1) * N (0, 1) j + (M i (1, 0) * N (1, 0) j + M i (1, 1) * N (1, 1) j))

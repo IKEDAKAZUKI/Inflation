@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T20:52:48.793899+00:00",
+  "finished_at_utc": "2026-10-05T20:54:05.927505+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.GaussianNoiseRegularization-h6hf21z7.olean",
+    "Mukanov/Bosonic/GaussianNoiseRegularization.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/GaussianNoiseRegularization.lean",
+  "source_sha256_before": "8ea1df116d5439428df113ab5e3178d64527c92b8c4d9817195a098647fbf298",
+  "source_sha256_after": "8ea1df116d5439428df113ab5e3178d64527c92b8c4d9817195a098647fbf298",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 77.133,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-development/GaussianNoiseRegularization-a02.log",
+  "log_sha256": "8aa26843c0ba6ed80b139e4ced5c6b5446a711cfc856bf4fa3039263bd80dec7",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/GaussianNoiseRegularization.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

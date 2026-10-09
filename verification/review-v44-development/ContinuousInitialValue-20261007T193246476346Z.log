@@ -1,0 +1,57 @@
+⚠ [8705/8721] Replayed Mukanov.Analysis.VolterraScalar
+warning: Mukanov/Analysis/VolterraScalar.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/VolterraScalar.lean:61:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8718/8721] Replayed Mukanov.Analysis.VolterraConstruction
+warning: Mukanov/Analysis/VolterraConstruction.lean:87:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8719/8721] Replayed Mukanov.Analysis.L1Hamiltonian
+warning: Mukanov/Analysis/L1Hamiltonian.lean:146:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:68: This simp argument is unused:
+  ← he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:358:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [8721/8721] Building Mukanov.Analysis.ContinuousInitialValue (118s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Analysis/ContinuousInitialValue.lean -o /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/ContinuousInitialValue.olean -i /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Analysis/ContinuousInitialValue.ilean -c /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Analysis/ContinuousInitialValue.c --setup /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/Analysis/ContinuousInitialValue.setup.json --json
+error: Mukanov/Analysis/ContinuousInitialValue.lean:29:4: Type mismatch: After simplification, term
+  HasDerivAt.sub (hx hxp) (hP x hxp)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Mat4 Matrix.instL2OpNormedAddCommGroup.toAddCommGroup
+    Matrix.instL2OpNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (F - fun y => ∫ (u : ℝ) in a..y, g u) 0 x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Mat4 Matrix.addCommGroup Matrix.module
+    instTopologicalSpaceMatrix ⋯ (fun y => F y - ∫ (u : ℝ) in a..y, g u) 0 x
+error: Mukanov/Analysis/ContinuousInitialValue.lean:47:4: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const x (F x)) hP
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Mat4 Matrix.instL2OpNormedAddCommGroup.toAddCommGroup
+    Matrix.instL2OpNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x_1 => F x) + fun u => ∫ (x : ℝ) in x..u, g x) (g x) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Mat4 Matrix.addCommGroup Matrix.module
+    instTopologicalSpaceMatrix ⋯ (fun y => F x + ∫ (u : ℝ) in x..y, g u) (g x) x
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.Analysis.ContinuousInitialValue
+error: build failed

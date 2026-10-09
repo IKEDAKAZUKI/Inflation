@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:06:59.926836+00:00",
+  "finished_at_utc": "2026-10-05T03:08:51.595657+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.CoherentInstrument-fs2kly1b.olean",
+    "Mukanov/Bosonic/CoherentInstrument.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/CoherentInstrument.lean",
+  "source_sha256_before": "2ca236bcfabdd2f02e107858f03bb367131f69633df296da60bfaafb101a252a",
+  "source_sha256_after": "2ca236bcfabdd2f02e107858f03bb367131f69633df296da60bfaafb101a252a",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 111.667,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/CoherentInstrument-b01.log",
+  "log_sha256": "4767113bafaca3993c2ab33e2b74e64ac8ffec68549efe6618d5b521b240c000",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/CoherentInstrument.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

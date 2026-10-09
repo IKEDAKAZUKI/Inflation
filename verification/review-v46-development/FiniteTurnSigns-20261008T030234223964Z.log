@@ -1,0 +1,17 @@
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:15: warning: This simp argument is unused:
+  Matrix.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_eq_mul, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:23:33: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteTurnSigns.lean:51:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

@@ -1,0 +1,6 @@
+Mukanov/FiniteTurn/ZeroResonantTail.lean:16:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Mukanov/FiniteTurn/ZeroResonantTail.lean:16:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

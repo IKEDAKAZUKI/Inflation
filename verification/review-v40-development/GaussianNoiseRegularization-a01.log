@@ -1,0 +1,34 @@
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:64:2: error: Type mismatch: After simplification, term
+  canonical_loss_amplifier_gaussian_law 1 eps
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))
+    (Eq.mpr
+      (id
+        (congrFun'
+          (congrArg LE.le
+            (Eq.trans (congrFun' (congrArg HDiv.hDiv (Eq.trans (congrArg abs (sub_self 1)) abs_zero)) 2) (zero_div 2)))
+          eps))
+      he)
+ has type
+  ActualGaussianWeylLaw (canonicalLossAmplifier 1 eps ⋯ ⋯) 1 (eps • 1)
+but is expected to have type
+  ActualGaussianWeylLaw (isotropicNoiseChannel eps he) 1 (eps • 1)
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:87:4: error: Type mismatch: After simplification, term
+  hz
+ has type
+  @Tendsto ℝ ℝ (fun eps => √(Matrix.det (Y + eps • 1))) (𝓝 0 ⊓ 𝓟 (Set.Ioi 0)) (𝓝 √(Matrix.det Y))
+but is expected to have type
+  @Tendsto ℝ ℝ (fun eps => √(Matrix.det (Y + eps • 1))) (𝓝[>] 0) (𝓝 √(Matrix.det Y))
+Mukanov/Bosonic/GaussianNoiseRegularization.lean:88:2: error: Tactic `apply` failed: could not unify the conclusion of `le_of_tendsto ht`
+  √(Matrix.det Y) ≤ ?m.221
+with the goal
+  (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det Y)
+
+Note: The full type of `le_of_tendsto ht` is
+  (∀ᶠ (c : ℝ) in 𝓝[>] 0, √(Matrix.det (inflatedGaussianNoise Y c)) ≤ ?m.221) → √(Matrix.det Y) ≤ ?m.221
+
+X Y : Mat2
+h : ∀ (eps : ℝ), 0 < eps → (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det (inflatedGaussianNoise Y eps))
+hc : Continuous fun eps => √(Matrix.det (inflatedGaussianNoise Y eps))
+ht : Tendsto (fun eps => √(Matrix.det (inflatedGaussianNoise Y eps))) (𝓝[>] 0) (𝓝 √(Matrix.det Y))
+⊢ (1 + |Matrix.det X|) / 2 ≤ √(Matrix.det Y)

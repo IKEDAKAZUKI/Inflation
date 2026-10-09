@@ -1,0 +1,118 @@
+Mukanov/Symplectic/ThreeChart.lean:22:4: error: Type mismatch: After simplification, term
+  h01
+ has type
+  -(B * Matrix.transpose C) + A * Matrix.transpose D = 1
+but is expected to have type
+  A * Matrix.transpose D + -(B * Matrix.transpose C) = 1
+Mukanov/Symplectic/ThreeChart.lean:17:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, mul_one, mul_neg, zero_add, add_zero, one_mul] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:18:22: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, zero_mul, mul_one, mul_neg, zero_add, add_zero] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:35:4: error: Type mismatch: After simplification, term
+  h01
+ has type
+  -(Matrix.transpose C * B) + Matrix.transpose A * D = 1
+but is expected to have type
+  Matrix.transpose A * D + -(Matrix.transpose C * B) = 1
+Mukanov/Symplectic/ThreeChart.lean:30:46: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, mul_one, mul_neg, zero_add, add_zero, one_mul] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:31:22: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block_qp_00, block_qp_01, mul_zero, zero_mul, mul_one, mul_neg, zero_add, add_zero] at h00 h01
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/ThreeChart.lean:60:6: error: linarith failed to find a contradiction
+case «0».h1
+A B C D : Block
+h : A * Matrix.transpose D - B * Matrix.transpose C = 1
+hp : (A * Matrix.transpose A + B * Matrix.transpose B).PosSemidef
+x : Fin 2 → ℝ
+hx : x ≠ 0
+ht : D * Matrix.transpose A - C * Matrix.transpose B = 1
+hf :
+  star x ⬝ᵥ (A * Matrix.transpose A + B * Matrix.transpose B).mulVec x =
+    (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2
+hh :
+  (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2 ≤
+    0
+a✝ : (Matrix.transpose A).mulVec x ((fun i => i) ⟨0, ⋯⟩) < 0
+⊢ False
+failed
+Mukanov/Symplectic/ThreeChart.lean:60:6: error: linarith failed to find a contradiction
+case «1».h1
+A B C D : Block
+h : A * Matrix.transpose D - B * Matrix.transpose C = 1
+hp : (A * Matrix.transpose A + B * Matrix.transpose B).PosSemidef
+x : Fin 2 → ℝ
+hx : x ≠ 0
+ht : D * Matrix.transpose A - C * Matrix.transpose B = 1
+hf :
+  star x ⬝ᵥ (A * Matrix.transpose A + B * Matrix.transpose B).mulVec x =
+    (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2
+hh :
+  (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2 ≤
+    0
+a✝ : (Matrix.transpose A).mulVec x ((fun i => i) ⟨1, ⋯⟩) < 0
+⊢ False
+failed
+Mukanov/Symplectic/ThreeChart.lean:65:6: error: linarith failed to find a contradiction
+case «0».h1
+A B C D : Block
+h : A * Matrix.transpose D - B * Matrix.transpose C = 1
+hp : (A * Matrix.transpose A + B * Matrix.transpose B).PosSemidef
+x : Fin 2 → ℝ
+hx : x ≠ 0
+ht : D * Matrix.transpose A - C * Matrix.transpose B = 1
+hf :
+  star x ⬝ᵥ (A * Matrix.transpose A + B * Matrix.transpose B).mulVec x =
+    (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2
+hh :
+  (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2 ≤
+    0
+ha : (Matrix.transpose A).mulVec x = 0
+a✝ : (Matrix.transpose B).mulVec x ((fun i => i) ⟨0, ⋯⟩) < 0
+⊢ False
+failed
+Mukanov/Symplectic/ThreeChart.lean:65:6: error: linarith failed to find a contradiction
+case «1».h1
+A B C D : Block
+h : A * Matrix.transpose D - B * Matrix.transpose C = 1
+hp : (A * Matrix.transpose A + B * Matrix.transpose B).PosSemidef
+x : Fin 2 → ℝ
+hx : x ≠ 0
+ht : D * Matrix.transpose A - C * Matrix.transpose B = 1
+hf :
+  star x ⬝ᵥ (A * Matrix.transpose A + B * Matrix.transpose B).mulVec x =
+    (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2
+hh :
+  (Matrix.transpose A).mulVec x 0 ^ 2 + (Matrix.transpose A).mulVec x 1 ^ 2 + (Matrix.transpose B).mulVec x 0 ^ 2 +
+      (Matrix.transpose B).mulVec x 1 ^ 2 ≤
+    0
+ha : (Matrix.transpose A).mulVec x = 0
+a✝ : (Matrix.transpose B).mulVec x ((fun i => i) ⟨1, ⋯⟩) < 0
+⊢ False
+failed

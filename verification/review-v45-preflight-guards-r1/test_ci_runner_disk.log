@@ -1,0 +1,14 @@
+.........F..
+======================================================================
+FAIL: test_protected_paths_rejected (__main__.DiskSafety.test_protected_paths_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/inflation-v45-nj56db0b/source/scripts/test_ci_runner_disk.py", line 40, in test_protected_paths_rejected
+    with self.assertRaises(RuntimeError):disk.validate_targets(workspace)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.020s
+
+FAILED (failures=1)

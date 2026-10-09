@@ -1,0 +1,128 @@
+{
+  "release": "review-v25",
+  "review_package": "Inflation_formalization_review_v17",
+  "base_commit": "3b3ca5ed6acf4e7fb344f0cddbb80640479e8d6a",
+  "full_paper_complete": false,
+  "preserved_audit_targets": 1357,
+  "new_named_audit_targets": 171,
+  "all_audit_targets": 1528,
+  "new_lean_modules": 20,
+  "independent_source_contracts": 6,
+  "project_modules": 219,
+  "proof_escape_source_files": 221,
+  "guard_tests": 115,
+  "guard_test_breakdown": {
+    "audit": 13,
+    "claims_and_source_contracts": 99,
+    "source_versions": 3
+  },
+  "canonical_equation_labels": 179,
+  "registered_claims": 190,
+  "workflow_changed": false,
+  "ordinary_push_triggers_ci": false,
+  "maximum_new_hosted_runs_requested": 1,
+  "general_CFC_trace_norm_Banach_core_proved": true,
+  "same_CFC_ideal_triangle_pairing_density_proved": true,
+  "mixed_covariance_definition_and_pure_inclusion_proved": true,
+  "mixed_pure_loss_covariance_matrix_proved": false,
+  "actual_pure_loss_isometry_all_reference_indices_proved": true,
+  "actual_partial_trace_all_trace_class_proved": true,
+  "actual_pure_loss_predual_duality_proved": true,
+  "pure_loss_CP_finite_Hermitian_operator_blocks_proved": true,
+  "pure_loss_normality_trace_pairing_ultraweak_proved": true,
+  "pure_loss_Heisenberg_operator_norm_contraction_proved": true,
+  "actual_noisy_TMSV_PT_domain_NPT_log_proved": true,
+  "genuinely_mixed_pure_loss_output_proved": true,
+  "pure_loss_density_PT_two_cutoff_limits_proved": true,
+  "pure_loss_reset_identity_endpoints_proved": true,
+  "actual_pure_loss_TMSV_log_zero_iff_reset_proved": true,
+  "all_reference_EB_semantics_proved": false,
+  "Gaussian_matrix_clock_equals_operator_EB_clock_proved": false,
+  "general_noisy_Gaussian_MS_QSI_realization_proved": false,
+  "arbitrary_Gaussian_output_negativity_spectral_formula_proved": false,
+  "sharp_actual_MS_matrix_tail_preserved": true,
+  "literal_six_frequency_coordinate_identity_proved": false,
+  "integer_order_Hankel_continuation_proved": false,
+  "finite_turn_geometry_jets_proved": false,
+  "all_ODE_numerical_figure_claims_certified": false,
+  "cp_formulation": "Hermitian finite matrices of bounded Hilbert operators, with nonnegative quadratic form on every tuple of Hilbert vectors, at every matrix size. Both Hermitian symmetry and positivity are preserved. Native mathlib fockAmplifyCP is also constructed; the pure-loss Heisenberg CP theorem uses this explicit block criterion.",
+  "normality_formulation": "Every net converging against all actual trace-class pairings remains convergent under the opposite-direction Heisenberg map; the actual bounded Schr\u00f6dinger predual is constructed and exact trace duality is proved.",
+  "new_operator_scope": "Canonical vacuum pure-loss Stinespring/Kraus channel for all eta in [0,1], arbitrary reference basis index types, actual mixed output and domain-specific PT. The Gaussian characteristic/moment identity X=sqrt(eta)I and Y=(1-eta)I/2 remains a separate target; not claimed from naming the map.",
+  "items": [
+    {
+      "id": "TC",
+      "status": "PROVED_CORE",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalTraceClassCore_checked"
+      ],
+      "scope": "Same CFC trace-class subtype with polar/HS norm triangle, complex normed vector space, ideal estimates, complete norm, trace pairing/cyclicity and actual finite-rank nuclear approximants. Preserved basis-independent norm and Jordan criteria are reused."
+    },
+    {
+      "id": "MIX",
+      "status": "PROVED_FOUNDATION_OUTPUT_MOMENTS_REMAIN",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalMixedCovarianceExtension_checked"
+      ],
+      "scope": "Intrinsic mixed covariance from actual (R-d)sqrt(rho) Hilbert-Schmidt images, pure inclusion and same-state uniqueness. These HS quadrature images and X,Y have not yet been constructed for the noisy loss output."
+    },
+    {
+      "id": "LOSS",
+      "status": "PROVED_OPERATOR_CHANNEL",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalPureLossChannel_checked"
+      ],
+      "scope": "Actual infinite binomial isometry, Kraus maps, trace-norm partial trace, all-input positive trace-preserving contraction, separate bounded Heisenberg observable map, trace duality, finite-block CP including Hermitian symmetry and trace-pairing normality. Not restricted to eta=1."
+    },
+    {
+      "id": "NPT",
+      "status": "PROVED_ACTUAL_NOISY_OUTPUT",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalNoisyTMSVWitness_checked"
+      ],
+      "scope": "Same original n>0 TMSV, full actual output/PT, self-adjoint trace-class trace-one PT, exact finite-ket negative expectation, and positive actual logarithmic trace norm for every eta>0. Output is not rank one for 0<eta<1."
+    },
+    {
+      "id": "CUT",
+      "status": "PROVED_TWO_LIMITS",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalLossTwoCutoffs_checked",
+        "Mukanov.Bosonic.FockTraceClass.tmsv_loss_two_cutoff_limits"
+      ],
+      "scope": "Separate density and PT cutoffs of the same input and same channel; original missing probability remains and both geometric trace-norm errors/limits are proved. No globally bounded partial transpose."
+    },
+    {
+      "id": "END",
+      "status": "PROVED_ENDPOINTS_AND_LOG_ZERO",
+      "targets": [
+        "Mukanov.PaperSpecV25.originalLossEndpoints_checked"
+      ],
+      "scope": "Eta=1 identity on every trace-class input/reference, eta=0 actual vacuum reset/reference-marginal coefficients, actual TMSV PT log norm zero iff eta=0. Not relabeled as all-reference EB."
+    },
+    {
+      "id": "EB",
+      "status": "REMAINING",
+      "scope": "Trace-norm-closed convex hull of actual product states, separability-to-existing-PT positivity by finite bounded witnesses, actual measure-and-prepare including rank-one singular response, general Gaussian zero/EB threshold and clock equality remain. The new bounded pairing API supports this next step."
+    },
+    {
+      "id": "GAUSSIAN_OUTPUT",
+      "status": "REMAINING",
+      "scope": "Intrinsic mixed-output quadrature images, Gaussian Weyl characteristic functions, actual noisy MS/QSI dilation, arbitrary physical X,Y and Williamson identification of output PT. Signed spectral operators and pure/unitary covariances remain completed and protected."
+    },
+    {
+      "id": "SOURCE_PROSE",
+      "status": "CORRECTION_DOCUMENTED_NOT_APPLIED",
+      "scope": "The accepted direct second matrix integration by parts and sharp scalar theorem are preserved. A two-IBP clarification is included in REVIEW_V25_RESPONSE.md; canonical source/provenance is not silently modified. Literal six-frequency expansion remains separately tracked."
+    },
+    {
+      "id": "OTHER_SOURCE",
+      "status": "REMAINING",
+      "scope": "General positive hS energy-coordinate unitary, integer Hankel orders1/0, finite-turn action/geometry/jets, actual ODE residual enclosures and all quoted roots/purity/negativity/figures, plus actual CP-indivisibility/EB post-processing."
+    }
+  ],
+  "verification_evidence": "verification/review-v25-release/RESULT.json",
+  "incremental_build": true,
+  "project_clean_build_claimed": false,
+  "dependency_cold_build_claimed": false,
+  "billing_records_accessed": false,
+  "main_merge_requested": false
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T15:48:40.523407+00:00",
+  "finished_at_utc": "2026-10-07T15:50:03.953490+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.SymplecticDilation-w7c8p9p7.olean",
+    "Mukanov/Bosonic/SymplecticDilation.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/SymplecticDilation.lean",
+  "source_sha256_before": "45b1ba773aea083633ef70391404d770ad2cde5cd687212dd30d8c6250a4a72d",
+  "source_sha256_after": "45b1ba773aea083633ef70391404d770ad2cde5cd687212dd30d8c6250a4a72d",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 83.429,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-development/SymplecticDilation-20261007T154840444341Z.log",
+  "log_sha256": "6f6e629507f51d525cd7aac0ee056864a3f0bd6555de9236a68a3be35f008906",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/SymplecticDilation.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

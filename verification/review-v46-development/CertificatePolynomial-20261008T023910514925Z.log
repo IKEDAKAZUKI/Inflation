@@ -1,0 +1,53 @@
+Mukanov/Analysis/CertificatePolynomial.lean:68:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => ↑a + (id * certificatePolynomial c) x)
+    (certificatePolynomial c x + id x * certificatePolynomial (certificatePolyDeriv c) x) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => ↑a + x * certificatePolynomial c x)
+    (certificatePolynomial c x + x * certificatePolynomial (certificatePolyDeriv c) x) x
+Mukanov/Analysis/CertificatePolynomial.lean:82:20: error: unexpected token '|*'; expected '|' or '|ₘ'
+Mukanov/Analysis/CertificatePolynomial.lean:78:16: error: unsolved goals
+case cons.calc.step
+x : ℝ
+hx : |x| ≤ 1
+a : ℚ
+c : List ℚ
+ih : |certificatePolynomial c x| ≤ ↑(certificatePolyBound c)
+hn : 0 ≤ ↑(certificatePolyBound c)
+⊢ |↑a| + |x| ≤ ↑(certificatePolyBound (a :: c))
+Mukanov/Analysis/CertificatePolynomial.lean:96:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ℕ
+
+Hint: Adding the command `deriving instance Fintype for Nat` may allow Lean to derive the missing instance.
+Mukanov/Analysis/CertificatePolynomial.lean:96:31: error: Application type mismatch: The argument
+  i
+has type
+  ℕ
+but is expected to have type
+  Fin (n + 1)
+in the application
+  c i
+Mukanov/Analysis/CertificatePolynomial.lean:96:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ℕ
+
+Hint: Adding the command `deriving instance Fintype for Nat` may allow Lean to derive the missing instance.
+Mukanov/Analysis/CertificatePolynomial.lean:96:57: error: Application type mismatch: The argument
+  i
+has type
+  ℕ
+but is expected to have type
+  Fin (n + 1)
+in the application
+  c i
+Mukanov/Analysis/CertificatePolynomial.lean:98:2: error: unsolved goals
+case left.calc.step
+n : ℕ
+c : Fin (n + 1) → ℝ
+lo hi : ℝ
+hc : ∀ (i : Fin (n + 1)), lo ≤ c i ∧ c i ≤ hi
+x : ↑unitInterval
+⊢ ∑ i, (bernstein n ↑i) x * c i ≤ ∑ i, (bernstein n i) x * c sorry

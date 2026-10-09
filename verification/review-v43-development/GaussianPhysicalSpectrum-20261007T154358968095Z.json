@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T15:43:59.435093+00:00",
+  "finished_at_utc": "2026-10-07T15:44:29.597825+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.GaussianPhysicalSpectrum-4_u6ts99.olean",
+    "Mukanov/Bosonic/GaussianPhysicalSpectrum.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/GaussianPhysicalSpectrum.lean",
+  "source_sha256_before": "6c96f1c6158d8d125c422870f670df38fd40b6aa7cf6f9a18e516f603be9051a",
+  "source_sha256_after": "6c96f1c6158d8d125c422870f670df38fd40b6aa7cf6f9a18e516f603be9051a",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 30.162,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-development/GaussianPhysicalSpectrum-20261007T154358968095Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/GaussianPhysicalSpectrum.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "8156567dde65e20e05722a74917e15e6bdf64d280c3d416d5910e59cc0ae8945",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

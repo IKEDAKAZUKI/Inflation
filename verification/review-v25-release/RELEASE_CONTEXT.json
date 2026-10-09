@@ -1,0 +1,187 @@
+{
+  "release": "review-v25",
+  "recorded_at_utc": "2026-09-22T18:17:04.600144+00:00",
+  "base_commit": "3b3ca5ed6acf4e7fb344f0cddbb80640479e8d6a",
+  "review_package": "Inflation_formalization_review_v17(2).zip",
+  "review_zip_sha256": "3cb63fc5f276ea026529158fd0a294febae478beb14aa953c94fde6b9ccf34a8",
+  "feedback_markdown_sha256": "dba3e5856fcb7dbeaa0f98edc39842319bc1a2e366bd82ec951f6504260f086a",
+  "review_readme_sha256": "aba6f2501c0405cbacca1ae173104b828b50b0bdbd4137ad0ededc6d844e4aae",
+  "review_noisy_milestone_sha256": "2aa5dd236b2e778aef795c258e79fa1839fd027fa5a928a281a10c0119248fc3",
+  "review_EB_route_sha256": "9fc37d23f62b243c794616a05f9000f965540f606cac798f79a20a34667c45f7",
+  "canonical_manuscript_sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+  "requested_drive_snapshot_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "preserved_v24_audit_manifest_sha256": "73a2b7c15ebfb997851beee0568e25bb7ed100b36d2f2f1364310d4088adf772",
+  "new_lean_source_sha256": {
+    "Mukanov/Bosonic/FockAmplification.lean": "2d5cb9ac028766153694192296b5f599a8ecdcee74c1cea098055ced01f35532",
+    "Mukanov/Bosonic/FockSlices.lean": "b8e12ef4456dfc11f88566bb2476810b5d3bbd5009ed93a61a9caf9dabf18c8a",
+    "Mukanov/Bosonic/HilbertSchmidt.lean": "737346c32593b51f13a131cc642499e326c5021b82aa959b77801f8d48b684ad",
+    "Mukanov/Bosonic/MixedCovariance.lean": "6271e7432ab68fe15294a848ceae2bed227b0299114de6b72c5ebef42c19eda3",
+    "Mukanov/Bosonic/NuclearSeries.lean": "8facc7abc475cf7855c647d9059b20f19e5d204e9d3dae71ed2495ac86ae13a1",
+    "Mukanov/Bosonic/PartialTrace.lean": "b2fd5d3f8aaae0ae4452287f918591495c9cc2aba88c5c4a4c79a5f73dd6d219",
+    "Mukanov/Bosonic/PartialTransposeDomain.lean": "49bf148de66b6a66b153c40c9df9f53545b832168933d518e4e75a1aed973b29",
+    "Mukanov/Bosonic/PolarFactor.lean": "e1b04dbba141c94066914d39dc2c035ef5d43978169c111b98c92a0cf990c2b8",
+    "Mukanov/Bosonic/PureLossChannel.lean": "3af34c66c82cc81db8bd81976ac3ad2eb10dbcbd85aae4d3eb7104ae6f3413cc",
+    "Mukanov/Bosonic/PureLossDual.lean": "c72d0f3d73faaffa1da77640fd94e2465c28fad5ed4c6774ad7db25ba278066e",
+    "Mukanov/Bosonic/PureLossIsometry.lean": "86acd3e591542ac7eccafa8fbc1d5a87bb7eaaaba88a972314b27e7c3204cc21",
+    "Mukanov/Bosonic/PureLossLimits.lean": "6d094d95abe1e83f3077d94cc0a402deec2b25efe068dff4c2b276439f798486",
+    "Mukanov/Bosonic/PureLossMixedOutput.lean": "93ae297dd7f16874f23df9e31ffeedecf257e4e81aac4f53c57e9825d60af6da",
+    "Mukanov/Bosonic/PureLossTMSV.lean": "02071c9c99e4e14abb52e5ddd61d67fbd0f9bf23367c2984fdca9d1eabd28bbb",
+    "Mukanov/Bosonic/TraceBanach.lean": "f2d0c03111d4511fdb24dff52a408a5b177078be5545cf557ddfd195403147b6",
+    "Mukanov/Bosonic/TraceIdeal.lean": "3199715cea8d4b2b9e3c6060590a309b6ca322b26db524b390c7cd2143dbe7a2",
+    "Mukanov/Bosonic/TraceMaps.lean": "c4e15a9ea26b3228067faecb3c5153d0e38daeebeea5c4691381e03d0f0741a3",
+    "Mukanov/Bosonic/TraceNorm.lean": "c65583418a90e77adab17e907d37e99f7c712c437b7afa505b9720e04a3ed4db",
+    "Mukanov/Bosonic/TracePairing.lean": "6d9bf859eabe9f1f5e4106d89cf9b96a9017410b21b5bd3122dc1bbd9783e3a3",
+    "Mukanov/Paper/ReviewV25Spec.lean": "18540915f730a13d720cca099c860b24285f52fcad889e77749439535dc88444"
+  },
+  "preserved_targets": 1357,
+  "new_named_targets": 171,
+  "all_targets": 1528,
+  "new_modules": 20,
+  "project_modules_including_root": 219,
+  "proof_escape_source_files": 221,
+  "guard_tests": 115,
+  "guard_test_breakdown": {
+    "audit": 13,
+    "claims_and_source_contracts": 99,
+    "source_versions": 3
+  },
+  "canonical_equation_labels": 179,
+  "registered_claims": 190,
+  "independent_source_contracts": 6,
+  "standalone_specification_build_exit": 0,
+  "standalone_specification_evidence": "standalone-specification-build.log",
+  "full_release_result": "RESULT.json",
+  "full_paper_complete": false,
+  "workflow_changed": false,
+  "ordinary_push_triggers_ci": false,
+  "maximum_new_hosted_integration_requests": 1,
+  "incremental_build": true,
+  "project_clean_build_claimed": false,
+  "dependency_cold_build_claimed": false,
+  "billing_records_accessed": false,
+  "main_merge_requested": false,
+  "trace_class_scope": "Same actual CFC trace-class subtype: Banach completeness, polar/HS triangle and ideal estimates, actual finite-rank nuclear density, bounded trace pairing/cyclicity. No false Loewner absolute-value triangle.",
+  "noisy_operator_scope": "Actual pure-loss binomial isometry, trace-norm partial trace, all-input/reference contraction and TP/positivity, separate bounded Heisenberg observable map, trace duality, Hermitian finite-block CP and all-net trace-pairing normality.",
+  "source_output_scope": "Same source TMSV: actual noisy mixed density and trace-class PT, exact finite-ket NPT expectation, actual positive log trace norm for eta>0, separate density/PT geometric cutoff limits, reset/identity endpoints and log-zero iff reset.",
+  "remaining_operator_scope": "Actual noisy Gaussian mixed-output HS quadrature images and X,Y/Weyl moment formula; general MS/QSI noisy realization, actual closed-convex all-reference EB/POVM/singular-rank-one response and T_G=N_EB, general quantitative output negativity remain.",
+  "review_diagnostics_scope": "The attachment reports 34 finite algebra checks and separate independent v24 checks; these are not counted as new v25 executions or part of the 115 repository guards.",
+  "source_preservation": "All previously tracked mathematical modules except AllResults are unchanged; canonical/Drive/bibliography/toolchain/workflow bytes are preserved.",
+  "hosted_verification": "Final actual exact-head outcome will be recorded on PR #3 after publication; v23 #34 is not reused as v25 evidence.",
+  "local_release_passed": true,
+  "source_unchanged": true,
+  "verified_source_inputs": 298,
+  "verified_at_utc": "2026-09-22T18:30:10.857637+00:00",
+  "local_release_checks": [
+    {
+      "name": "imports",
+      "command": [
+        "python3",
+        "scripts/check_imports.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.35
+    },
+    {
+      "name": "proof-escapes",
+      "command": [
+        "python3",
+        "scripts/check_proof_escapes.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "name": "audit-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.35
+    },
+    {
+      "name": "claim-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_claim_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "python3",
+        "scripts/check_coverage.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04
+    },
+    {
+      "name": "source-versions",
+      "command": [
+        "python3",
+        "scripts/check_source_versions.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04
+    },
+    {
+      "name": "source-version-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_source_version_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3
+    },
+    {
+      "name": "claims",
+      "command": [
+        "python3",
+        "scripts/check_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.13
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 546.25
+    },
+    {
+      "name": "prepare-audit",
+      "command": [
+        "python3",
+        "scripts/prepare_release_audit.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.21
+    },
+    {
+      "name": "lean-audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "GeneratedReleaseAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 297.95
+    },
+    {
+      "name": "axiom-check",
+      "command": [
+        "python3",
+        "scripts/check_axioms.py",
+        "verification/review-v25-release/lean-audit.log"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.15
+    }
+  ]
+}

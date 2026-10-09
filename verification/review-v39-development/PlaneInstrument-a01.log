@@ -1,0 +1,8 @@
+Mukanov/Bosonic/PlaneInstrument.lean:29:6: error: Type mismatch: After simplification, term
+  LE.le.trans (norm_integral_le_integral_norm fun a => (planeFrameTerm A a) T)
+    (LE.le.trans hb (plane_frame_integrable_bound A T).right)
+ has type
+  @LE.le ℝ Real.instPreorder.toLE ‖∫ (a : ℝ × ℝ) in B, (planeFrameTerm A a) T‖ ‖T‖
+but is expected to have type
+  @LE.le ℝ Real.instLE
+    ‖{ toFun := fun T => ∫ (p : ℝ × ℝ) in B, (planeFrameTerm A p) T, map_add' := ⋯, map_smul' := ⋯ } T‖ ‖T‖

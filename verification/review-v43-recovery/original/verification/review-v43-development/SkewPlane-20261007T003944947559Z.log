@@ -1,0 +1,6 @@
+Mukanov/Symplectic/SkewPlane.lean:22:2: error: Type mismatch
+  congrFun (Matrix.mulVec_mulVec x.ofLp L K) i
+has type
+  Matrix.mulVec L (Matrix.mulVec K x.ofLp) i = (L * K).mulVec x.ofLp i
+but is expected to have type
+  ((act K) ((act L) x)).ofLp i = ((act (K * L)) x).ofLp i

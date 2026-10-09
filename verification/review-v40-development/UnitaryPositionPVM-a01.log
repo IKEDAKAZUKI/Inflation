@@ -1,0 +1,71 @@
+Mukanov/Bosonic/UnitaryPositionPVM.lean:13:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℂ ↥(FockSpace ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/UnitaryPositionPVM.lean:17:13: warning: declaration uses `sorry`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:15:6: warning: declaration uses `sorry`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:17:39: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, LinearIsometryEquiv.adjoint_eq_symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:17:70: warning: This simp argument is unused:
+  LinearIsometryEquiv.adjoint_eq_symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:18:2: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:22:13: warning: declaration uses `sorry`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:20:6: warning: declaration uses `sorry`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:22:39: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.adjoint_inner_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:22:70: warning: This simp argument is unused:
+  ContinuousLinearMap.adjoint_inner_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:23:2: warning: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:33:85: error: unsolved goals
+U : OneFockUnitary
+A : FockOperator ℕ
+⊢ ContinuousLinearMap.adjoint sorry = sorry
+Mukanov/Bosonic/UnitaryPositionPVM.lean:34:13: warning: declaration uses `sorry`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:34:39: warning: This simp argument is unused:
+  ContinuousLinearMap.adjoint_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.adjoint_adjoint, ContinuousLinearMap.comp_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:35:4: warning: This simp argument is unused:
+  ContinuousLinearMap.adjoint_adjoint
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.comp_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:35:40: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitaryObservablePullback, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_adjoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/UnitaryPositionPVM.lean:42:56: error(lean.unknownIdentifier): Unknown identifier `Mat2`
+
+Note: It is not possible to treat `Mat2` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.

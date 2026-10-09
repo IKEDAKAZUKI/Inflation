@@ -1,0 +1,92 @@
+⚠ [2740/2740] Built Mukanov.Analysis.SharpOscillatory (159s)
+warning: Mukanov/Analysis/SharpOscillatory.lean:65:19: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:74:49: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.div_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:74:63: This simp argument is unused:
+  Pi.div_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:75:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:86:63: This simp argument is unused:
+  Pi.div_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscTerm, id_eq, Pi.pow_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:6: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:88:2: Unused tactic linter: `all_goals try (funext u; simp [uvOscTerm])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:88:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:86:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:87:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Mukanov/Analysis/SharpOscillatory.lean:110:24: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Mukanov/Analysis/SharpOscillatory.lean:144:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:145:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:145:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:193:22: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:222:31: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscSecondBoundary, norm_div, norm_pow, Complex.norm_real, Real.norm_eq_abs, hω,
+    uvOscTerm_norm ω β 2 hX]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:222:41: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uvOscSecondBoundary, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, hω,
+    uvOscTerm_norm ω β 2 hX]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/SharpOscillatory.lean:224:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (2740 jobs).

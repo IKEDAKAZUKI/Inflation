@@ -1,0 +1,86 @@
+⚠ [8713/8723] Replayed Mukanov.Analysis.VolterraScalar
+warning: Mukanov/Analysis/VolterraScalar.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/VolterraScalar.lean:61:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8717/8723] Replayed Mukanov.FiniteTurn.Model
+warning: Mukanov/FiniteTurn/Model.lean:54:22: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:54:22: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8721/8723] Replayed Mukanov.Analysis.VolterraConstruction
+warning: Mukanov/Analysis/VolterraConstruction.lean:87:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8722/8723] Replayed Mukanov.Analysis.L1Hamiltonian
+warning: Mukanov/Analysis/L1Hamiltonian.lean:146:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:68: This simp argument is unused:
+  ← he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:358:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [8723/8723] Building Mukanov.FiniteTurn.InitialData (67s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/FiniteTurn/InitialData.lean -o /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/FiniteTurn/InitialData.olean -i /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/FiniteTurn/InitialData.ilean -c /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/FiniteTurn/InitialData.c --setup /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/FiniteTurn/InitialData.setup.json --json
+warning: Mukanov/FiniteTurn/InitialData.lean:32:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:32:17: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:39:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:39:19: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:43:42: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/FiniteTurn/InitialData.lean:47:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/FiniteTurn/InitialData.lean:47:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Mukanov/FiniteTurn/InitialData.lean:57:13: `simp` made no progress
+warning: Mukanov/FiniteTurn/InitialData.lean:84:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:84:50: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:121:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.FiniteTurn.InitialData
+error: build failed

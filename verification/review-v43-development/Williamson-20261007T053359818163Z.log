@@ -1,0 +1,66 @@
+Mukanov/Symplectic/Williamson.lean:16:72: error: unsolved goals
+case pos
+a b c d : ℝ
+i j : Fin 2 × Fin 2
+hi : i.1 = 0
+⊢ (if j.1 = 0 then Matrix.diagonal (fun i => if i.1 = 0 then a else b) i j * c
+    else Matrix.diagonal (fun i => if i.1 = 0 then a else b) i j * d) =
+    Matrix.diagonal (fun i => if i.1 = 0 then a * c else b * d) i j
+
+case neg
+a b c d : ℝ
+i j : Fin 2 × Fin 2
+hi : ¬i.1 = 0
+⊢ (if j.1 = 0 then Matrix.diagonal (fun i => if i.1 = 0 then a else b) i j * c
+    else Matrix.diagonal (fun i => if i.1 = 0 then a else b) i j * d) =
+    Matrix.diagonal (fun i => if i.1 = 0 then a * c else b * d) i j
+Mukanov/Symplectic/Williamson.lean:18:47: warning: This simp argument is unused:
+  Matrix.diagonal_mul_diagonal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairedDiagonal, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/Williamson.lean:18:76: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairedDiagonal, Matrix.diagonal_mul_diagonal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/Williamson.lean:56:2: error: Type mismatch
+  LT.lt.ne' (Real.sqrt_pos.mpr (Matrix.PosDef.det_pos hV))
+has type
+  √(Matrix.det V) ≠ 0
+but is expected to have type
+  RCLike.sqrt (Matrix.det V) ≠ 0
+Mukanov/Symplectic/Williamson.lean:89:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E * pairedDiagonal nu mu * omega4
+in the target expression
+  E * (pairedDiagonal nu mu * omega4) * E = E * pairedDiagonal nu mu * E * omega4
+
+V : Phase
+hV : Matrix.PosDef V
+nu mu : ℝ
+hn : 0 < nu
+hm : 0 < mu
+O : Phase
+ho : Matrix.transpose O * O = 1
+hdiag : Matrix.transpose O * (CFC.sqrt V * omega4 * CFC.sqrt V) * O = pairedDiagonal nu mu * omega4
+R : Phase := CFC.sqrt V
+E : Phase := pairedDiagonal (√nu)⁻¹ (√mu)⁻¹
+S : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ := R * O * E
+hR : Matrix.transpose (CFC.sqrt V) = CFC.sqrt V
+hR2 : CFC.sqrt V * CFC.sqrt V = V
+right✝ : (CFC.sqrt V).det ≠ 0
+hE : Matrix.transpose E = E
+hEO : E * omega4 = omega4 * E
+hED : E * pairedDiagonal nu mu * E = 1
+hOO : O * Matrix.transpose O = 1
+⊢ E * (pairedDiagonal nu mu * omega4) * E = E * pairedDiagonal nu mu * E * omega4
+Mukanov/Symplectic/Williamson.lean:94:56: error: Type mismatch: After simplification, term
+  hleft
+ has type
+  S.transpose * omega4 * S = omega4
+but is expected to have type
+  IsPaperSymplectic S.transpose

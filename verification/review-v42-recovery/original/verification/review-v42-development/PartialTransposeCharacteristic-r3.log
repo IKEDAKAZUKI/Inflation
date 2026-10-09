@@ -1,0 +1,75 @@
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:17:36: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:49:79: error: Type mismatch
+  hPT i j k l
+has type
+  ⟪ket (i, k), ↑T (ket (j, l))⟫_ℂ = ⟪ket (i, l), ↑rho (ket (j, k))⟫_ℂ
+but is expected to have type
+  ↑(↑T (ket (j, l))) (i, k) = ↑(↑rho (ket (j, k))) (i, l)
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:52:2: error: Type mismatch
+  finite_quad_reference_swap s fun i j k l => ↑(↑rho (ket (j, k))) (i, l) * (↑(A (ket i)) j * ↑(B (ket k)) l)
+has type
+  ∑ i ∈ s, ∑ k ∈ s, ∑ j ∈ s, ∑ l ∈ s, ↑(↑rho (ket (j, k))) (i, l) * (↑(A (ket i)) j * ↑(B (ket k)) l) =
+    ∑ i ∈ s, ∑ k ∈ s, ∑ j ∈ s, ∑ l ∈ s, ↑(↑rho (ket (j, l))) (i, k) * (↑(A (ket i)) j * ↑(B (ket l)) k)
+but is expected to have type
+  ∑ x ∈ s,
+      ∑ x_1 ∈ s,
+        ∑ x_2 ∈ s,
+          ∑ x_3 ∈ s, ↑(↑rho (ket (x_2, x_1))) (x, x_3) * ↑((fockTensorOperator A B) (ket (x, x_1))) (x_2, x_3) =
+    ∑ x ∈ s,
+      ∑ y ∈ s,
+        ∑ x_1 ∈ s,
+          ∑ y_1 ∈ s,
+            ↑(↑rho (ket (x_1, y_1))) (x, y) * ↑((fockTensorOperator A (fockTranspose B)) (ket (x, y))) (x_1, y_1)
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:50:39: warning: This simp argument is unused:
+  finite_tensor_matrix_coefficient
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finite_compressed_pairing, Finset.sum_product, ket_inner, fock_transpose_coordinate, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:51:14: warning: This simp argument is unused:
+  fock_transpose_coordinate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finite_compressed_pairing, finite_tensor_matrix_coefficient, Finset.sum_product, ket_inner, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PartialTransposeCharacteristic.lean:99:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fockTrace ((sourceTMSV n hn).operator * fockTensorOperator (weyl ?xi) (weyl ?zeta))
+in the target expression
+  Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+      fockTrace
+        (↑(ofDensity (sourceTMSV n hn)) *
+          fockTensorOperator (weyl (oneWeylPullback X xi)) (weyl (referenceTransposeParameter zeta))) =
+    Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+      Complex.exp
+        (tmsvDisplacementExponent (tmsvParameter n) (weylAmplitude (oneWeylPullback X xi))
+          (weylAmplitude (referenceTransposeParameter zeta)))
+
+C : FockChannel ℕ ℕ
+X Y : OnePhaseMatrix
+hC : ActualGaussianWeylLaw C X Y
+n : ℝ
+hn : 0 < n
+xi zeta : WeylSpace
+⊢ Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+      fockTrace
+        (↑(ofDensity (sourceTMSV n hn)) *
+          fockTensorOperator (weyl (oneWeylPullback X xi)) (weyl (referenceTransposeParameter zeta))) =
+    Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+      Complex.exp
+        (tmsvDisplacementExponent (tmsvParameter n) (weylAmplitude (oneWeylPullback X xi))
+          (weylAmplitude (referenceTransposeParameter zeta)))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ofDensity (sourceTMSV n hn)
+  has type
+    FockTraceClass (ℕ × ℕ)
+  but is expected to have type
+    { T // IsFockTraceClass T }
+  in the application
+    ↑(ofDensity (sourceTMSV n hn))

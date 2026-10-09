@@ -1,0 +1,8 @@
+Mukanov/Bosonic/CoherentInstrument.lean:26:55: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+Mukanov/Bosonic/CoherentInstrument.lean:32:4: error: 'change' tactic failed, pattern
+  ⟪(coherentKraus out p) (ket j), (coherentKraus out p) (ket i)⟫_ℂ =
+    star ((coherentCoefficient p) (ket j)) * (coherentCoefficient p) (ket i)
+is not definitionally equal to target
+  ⟪(A.op p) (ket j), (A.op p) (ket i)⟫_ℂ = ⟪(coherentCoefficient p) (ket j), (coherentCoefficient p) (ket i)⟫_ℂ

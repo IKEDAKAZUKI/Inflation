@@ -1,0 +1,18 @@
+Mukanov/Bosonic/WeylAffineTransport.lean:58:74: warning: This simp argument is unused:
+  ContinuousLinearMap.coe_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars', zero_smul, joint_weyl_zero,
+    ContinuousLinearMap.id_apply, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero, one_smul, map_smul,
+    map_add, smul_add, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylAffineTransport.lean:60:42: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.coe_coe,
+    zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero,
+    map_smul, map_add, smul_add, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

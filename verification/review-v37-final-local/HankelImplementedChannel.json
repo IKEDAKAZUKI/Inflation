@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:59:04.369429+00:00",
+  "finished_at_utc": "2026-10-04T14:59:12.087737+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.HankelImplementedChannel-eh5owzi4.olean",
+    "Mukanov/Bosonic/HankelImplementedChannel.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/HankelImplementedChannel.lean",
+  "source_sha256_before": "5bd6b11fa05fc292171f597d0a5d5f6e25a1eb3234e669b7e8c7a183785c3fce",
+  "source_sha256_after": "5bd6b11fa05fc292171f597d0a5d5f6e25a1eb3234e669b7e8c7a183785c3fce",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.718,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/HankelImplementedChannel.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/HankelImplementedChannel.olean",
+  "previous_output_sha256": "be34c124c9d4d37ddfd9fee6a55d01a10b29b911707471e872e77835f2100f27",
+  "output_sha256_after": "be34c124c9d4d37ddfd9fee6a55d01a10b29b911707471e872e77835f2100f27",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-03T02:13:16.201133+00:00",
+  "finished_at_utc": "2026-10-03T02:13:20.467827+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v35-final-1oww_b13/source/.lake/build/lib/lean/Mukanov/Bosonic/.WeylGraphRecovery-hfrdav4b.olean",
+    "Mukanov/Bosonic/WeylGraphRecovery.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v35-final-1oww_b13/source",
+  "source": "/private/tmp/inflation-v35-final-1oww_b13/source/Mukanov/Bosonic/WeylGraphRecovery.lean",
+  "source_sha256_before": "3e61526f93157dc22603c9e5a7bcb69104258f56326b1c525d9eed661ece99a0",
+  "source_sha256_after": "3e61526f93157dc22603c9e5a7bcb69104258f56326b1c525d9eed661ece99a0",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.266,
+  "log": "/private/tmp/inflation-v35-final-1oww_b13/source/verification/review-v35-local/WeylGraphRecovery.lean.log",
+  "log_sha256": "83e37a3f45d9000679c652581429bbc04f885bd28dc0493dc6d2928c92a9d0e8",
+  "output": "/private/tmp/inflation-v35-final-1oww_b13/source/.lake/build/lib/lean/Mukanov/Bosonic/WeylGraphRecovery.olean",
+  "previous_output_sha256": "df61926abb854f9c3eafaaa071757ded4c81a68b141c40237ccb77592e25844f",
+  "output_sha256_after": "bd035577433978a3e1c5e307c954697e1c59df0464890160c7eae687b7517e0b",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

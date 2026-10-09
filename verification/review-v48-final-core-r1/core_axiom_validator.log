@@ -1,0 +1,9 @@
+{
+  "targets": 132,
+  "allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "passed": true
+}

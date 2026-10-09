@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:18:01.679464+00:00",
+  "finished_at_utc": "2026-10-05T02:18:05.476857+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.ThermalMeasurePrepare-6r901fud.olean",
+    "Mukanov/Bosonic/ThermalMeasurePrepare.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/ThermalMeasurePrepare.lean",
+  "source_sha256_before": "f052a4bacec027f34c2651c935d1bfa92797a1853e79f2efd94cc7b7002701da",
+  "source_sha256_after": "f052a4bacec027f34c2651c935d1bfa92797a1853e79f2efd94cc7b7002701da",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 3.797,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/ThermalMeasurePrepare-a02.log",
+  "log_sha256": "6bbef50e0e05167a440a3eb412cee4de88bfc03ad101fea3294dd0fa35f7d4d7",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/ThermalMeasurePrepare.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "81ebef8b0e47609f7a6eabf86e27e44fc4d2777e1d90af681c14c21443abbd5c",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

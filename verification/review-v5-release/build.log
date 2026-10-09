@@ -1,0 +1,159 @@
+⚠ [8715/8754] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8721/8754] Replayed Mukanov.MS.GeneratorDecomposition
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8722/8754] Replayed Mukanov.Persistent.BeamSplitter
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8726/8754] Replayed Mukanov.FiniteTurn.Model
+warning: Mukanov/FiniteTurn/Model.lean:54:22: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:54:22: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8728/8754] Replayed Mukanov.QSI.Drift
+warning: Mukanov/QSI/Drift.lean:21:48: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:6: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/QSI/Drift.lean:22:28: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8731/8754] Replayed Mukanov.QSI.StationaryCovariance
+warning: Mukanov/QSI/StationaryCovariance.lean:47:22: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/StationaryCovariance.lean:47:40: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8733/8754] Replayed Mukanov.QSI.SlowBound
+warning: Mukanov/QSI/SlowBound.lean:15:5: Variable name `hNM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hNM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8740/8754] Replayed Mukanov.MS.ChannelDictionary
+warning: Mukanov/MS/ChannelDictionary.lean:32:52: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.transpose_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:4: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:28: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:53:4: This simp argument is unused:
+  Matrix.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msJointCovariance, msInitialCrossContribution, Matrix.add_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:167:6: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8741/8754] Replayed Mukanov.Gaussian.PolynomialWitness
+warning: Mukanov/Gaussian/PolynomialWitness.lean:107:5: Variable name `helo` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _helo
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8742/8754] Replayed Mukanov.Gaussian.TMSVCovariance
+warning: Mukanov/Gaussian/TMSVCovariance.lean:194:21: This simp argument is unused:
+  complexify2_transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Mat2.mul, Mat2.transpose, complexify2_add, complexify2_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8744/8754] Replayed Mukanov.Gaussian.TMSVOutput
+warning: Mukanov/Gaussian/TMSVOutput.lean:36:48: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tmsvOutputPTUncertainty, sumQuadraturePhase, partialTransposeReference, referencePTSign,
+    tmsvOutputCovariance, tmsvCovariance, fromBlocks, tmsvPPTSystemBlock, tmsvPPTCrossBlock, tmsvReferenceBlock,
+    complexify2, omega4, Mat2.omega, tmsvZ, Mat2.ofEntries, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:44:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Mukanov/Gaussian/TMSVOutput.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (8754 jobs).

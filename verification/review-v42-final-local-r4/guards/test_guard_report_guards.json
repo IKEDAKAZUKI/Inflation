@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_guard_report_guards.py",
+  "source_sha256": "78eae325980e6a249bd20d16992825458cdcd53df923e01dee3ded537a3d3563",
+  "started_at_utc": "2026-10-06T18:37:27.382585+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_guard_report_guards.py"
+  ],
+  "elapsed_seconds": 0.36,
+  "exit_code": 0,
+  "execution_count": 9,
+  "count_source": "unittest_summary",
+  "log": "test_guard_report_guards.log",
+  "log_sha256": "d9d734ee1c2de67b748aeef1c4126433aa438ad8375ca953916f12b1df11414d",
+  "passed": true,
+  "failure": null
+}

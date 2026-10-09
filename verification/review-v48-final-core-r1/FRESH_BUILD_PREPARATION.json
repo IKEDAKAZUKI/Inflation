@@ -1,0 +1,63 @@
+{
+  "new_sources": [
+    "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "Mukanov/Paper/LatestPDFCore.lean",
+    "Mukanov/Paper/LatestPDFCoreSpec.lean",
+    "Mukanov/Persistent/GeneralUVFlow.lean",
+    "Mukanov/Persistent/GeneralUVPositiveFrequency.lean",
+    "Mukanov/Persistent/LatestPDFCorollaries.lean",
+    "Mukanov/Persistent/LatestPDFTailAdapter.lean",
+    "Mukanov/Persistent/LatestPDFTailDefinitions.lean",
+    "Mukanov/Persistent/LatestPDFTheorem2.lean"
+  ],
+  "absent_before": {
+    "Mukanov/Bosonic/LatestPDFTheorem1.lean": true,
+    "Mukanov/Paper/LatestPDFCore.lean": true,
+    "Mukanov/Paper/LatestPDFCoreSpec.lean": true,
+    "Mukanov/Persistent/GeneralUVFlow.lean": true,
+    "Mukanov/Persistent/GeneralUVPositiveFrequency.lean": true,
+    "Mukanov/Persistent/LatestPDFCorollaries.lean": true,
+    "Mukanov/Persistent/LatestPDFTailAdapter.lean": true,
+    "Mukanov/Persistent/LatestPDFTailDefinitions.lean": true,
+    "Mukanov/Persistent/LatestPDFTheorem2.lean": true
+  },
+  "warm_objects_moved": [
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Bosonic/LatestPDFTheorem1.olean",
+      "sha256": "b6bb6e5a4c1683b5a6dac7eb0d7d9c8cbdda75a27ad6c601314d4c6e824bc42a"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Paper/LatestPDFCore.olean",
+      "sha256": "026a5d32b97c3b85ebaaacae2692c76a605132dc471508cb3631589ab529b412"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Paper/LatestPDFCoreSpec.olean",
+      "sha256": "9b409afd1c558290d11a776e0b3b16435f4164dfd55deea3eee1cbfab034f712"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/GeneralUVFlow.olean",
+      "sha256": "9f667f8e842a56dc9825fe03f08d75f74cd18383c9dfc09df28b1622a2b80e73"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/GeneralUVPositiveFrequency.olean",
+      "sha256": "d9f368668ed0117da7972b99a00f98c58e35535fea2e45ddd23c0243d5145a57"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/LatestPDFCorollaries.olean",
+      "sha256": "1184838f5eb41348c80a2d87eceac98f5fdeee5af75ec7fe2e957d5aa683243b"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/LatestPDFTailAdapter.olean",
+      "sha256": "357e5a35c44ee8973693e5a79360a7896f07620b9887fefd0d6e856ea36ff3dc"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/LatestPDFTailDefinitions.olean",
+      "sha256": "48aa87ff1686daceeea249edeb1f3e4a9d3de981b7155fb1c9e89f11bed8b683"
+    },
+    {
+      "path": ".lake/build/lib/lean/Mukanov/Persistent/LatestPDFTheorem2.olean",
+      "sha256": "23d1a6463efea1df4fe5ed34cd6826405c1630753c0a34af80ff498e1667e09c"
+    }
+  ],
+  "old_source_or_dependency_object_removed": false
+}

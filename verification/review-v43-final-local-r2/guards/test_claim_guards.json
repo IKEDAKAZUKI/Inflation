@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_claim_guards.py",
+  "source_sha256": "51c8779bae530f00e694a434acea5791be50502413797508d2e3504c9197d8a2",
+  "started_at_utc": "2026-10-07T17:28:16.973166+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_claim_guards.py"
+  ],
+  "elapsed_seconds": 2.22,
+  "exit_code": 0,
+  "execution_count": 243,
+  "count_source": "unittest_summary",
+  "log": "test_claim_guards.log",
+  "log_sha256": "bf5d54aec584c60f4ede1725ca7adecce2cf853af09d347aab946e226f66dc18",
+  "passed": true,
+  "failure": null
+}

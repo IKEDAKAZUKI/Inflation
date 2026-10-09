@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "requested_suites": [
+    "scripts/test_v43_audit.py",
+    "scripts/test_v43_contracts.py",
+    "scripts/test_v43_original_scope.py"
+  ],
+  "completed_suites": 3,
+  "records": [
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v43_audit.py",
+      "source_sha256": "ad6d60a09424aae9b068edbfd4bf192696feb589c5eb8dada92fded8e10e4b1a",
+      "started_at_utc": "2026-10-07T17:12:20.083560+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v43_audit.py"
+      ],
+      "elapsed_seconds": 0.098,
+      "exit_code": 0,
+      "execution_count": 26,
+      "count_source": "unittest_summary",
+      "log": "test_v43_audit.log",
+      "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v43_contracts.py",
+      "source_sha256": "3b2b5bcc5ac9cee380766e73077aa1e209a51398ab865f4f1d9aa50bc1bef51a",
+      "started_at_utc": "2026-10-07T17:12:20.183003+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v43_contracts.py"
+      ],
+      "elapsed_seconds": 2.767,
+      "exit_code": 0,
+      "execution_count": 64,
+      "count_source": "unittest_summary",
+      "log": "test_v43_contracts.log",
+      "log_sha256": "ebb051d57a2650b2ae986b2ce164867cdd3471a5a6adb3bda4eb92a2508f443a",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v43_original_scope.py",
+      "source_sha256": "74c4818fbd05f9dc7ed4f785bdbcd24df34d7affedb8527d97b3700ef5b1117b",
+      "started_at_utc": "2026-10-07T17:12:22.950146+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v43_original_scope.py"
+      ],
+      "elapsed_seconds": 4.463,
+      "exit_code": 0,
+      "execution_count": 96,
+      "count_source": "unittest_summary",
+      "log": "test_v43_original_scope.log",
+      "log_sha256": "a47f3a5e2907fd5e65643c1b35202273f91890be81537a3b6fcf35b803e5efe1",
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "all_counts_known": true,
+  "total_executions": 186,
+  "count_semantics": "executions, including repetitions in aggregate suites; not distinct claims",
+  "passed": true
+}

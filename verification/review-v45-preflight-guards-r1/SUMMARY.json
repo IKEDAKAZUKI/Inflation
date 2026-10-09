@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "requested_suites": [
+    "scripts/test_v45_audit.py",
+    "scripts/test_v45_contracts.py",
+    "scripts/test_v45_original_scope.py",
+    "scripts/test_ci_runner_disk.py"
+  ],
+  "completed_suites": 4,
+  "records": [
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v45_audit.py",
+      "source_sha256": "30ed22c575e7dfedaf0744083131197dbc5208880b20ccf3a4faedb3b5c016bb",
+      "started_at_utc": "2026-10-07T22:55:10.056335+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v45_audit.py"
+      ],
+      "elapsed_seconds": 0.27,
+      "exit_code": 0,
+      "execution_count": 26,
+      "count_source": "unittest_summary",
+      "log": "test_v45_audit.log",
+      "log_sha256": "1bdefdd928b8e7365d8aae40791acfe542c28ed6e9f684cede822c670ee39484",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v45_contracts.py",
+      "source_sha256": "92acd22ce319661ddd43362b6c38b756d573a98eefcabb98154e68f676435913",
+      "started_at_utc": "2026-10-07T22:55:10.333853+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v45_contracts.py"
+      ],
+      "elapsed_seconds": 0.389,
+      "exit_code": 0,
+      "execution_count": 9,
+      "count_source": "unittest_summary",
+      "log": "test_v45_contracts.log",
+      "log_sha256": "4265b307c2173b3c87420a34ca67764d40d79eeafc7300dbe2538bae991a2ca0",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v45_original_scope.py",
+      "source_sha256": "e12dd9955d20a929a483b0a50e0cfb76e64ca8e3055a1f311ef2e6cf706e2ab8",
+      "started_at_utc": "2026-10-07T22:55:10.723260+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v45_original_scope.py"
+      ],
+      "elapsed_seconds": 0.787,
+      "exit_code": 0,
+      "execution_count": 31,
+      "count_source": "unittest_summary",
+      "log": "test_v45_original_scope.log",
+      "log_sha256": "c711585d666d9bf8be687e202da5be6197e2b2391064061af53fa8ec28087f16",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_ci_runner_disk.py",
+      "source_sha256": "7da1152637e5cb7bc0ed038035fbdf0db4f9bed4b8541d2d980aa3bea7329a40",
+      "started_at_utc": "2026-10-07T22:55:11.510838+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_ci_runner_disk.py"
+      ],
+      "elapsed_seconds": 0.386,
+      "exit_code": 1,
+      "execution_count": 12,
+      "count_source": "unittest_summary",
+      "log": "test_ci_runner_disk.log",
+      "log_sha256": "942fd1a59ff4d0782bf724d3d2ae27197ea0323e11a45af44f525d7a9f649aef",
+      "passed": false,
+      "failure": null
+    }
+  ],
+  "all_counts_known": true,
+  "total_executions": 78,
+  "count_semantics": "executions, including repetitions in aggregate suites; not distinct claims",
+  "passed": false
+}

@@ -1,0 +1,10 @@
+Mukanov/Persistent/LatestPDFTheorem2.lean:127:4: error: Type mismatch: After simplification, term
+  hs t htb
+ has type
+  @LE.le ℝ Real.instLE
+    ‖fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t) - symplecticVacuumCovariance (W x)‖
+    (Cs * (d.toUV.epsUV t + epsIn t))
+but is expected to have type
+  @LE.le ℝ Real.instLE
+    ‖fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t) - symplecticVacuumCovariance (W x)‖
+    (Cs * (d.epsUV t + epsIn t))

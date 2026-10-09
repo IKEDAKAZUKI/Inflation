@@ -1,0 +1,212 @@
+{
+  "verified_at_utc": "2026-09-15T04:00:11.163874+00:00",
+  "base_commit": "366ecebde7f705f918edb45d17c19a8e7dd82492",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "manuscript_sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+  "incremental_build": true,
+  "source_inputs": {
+    ".github/workflows/lean.yml": "40eeead19dfa7bab008c6c11a81e763226ef02342e1eaab327f3422dc0684617",
+    "AxiomAudit.lean": "b6c8c2dbaddc2434bb75043c7c018273b65ab59243c33ada4a4a64868727ae6e",
+    "CHANGELOG.md": "ad6cf9a35353fbd3566d610889327732629a12e545f097f1cc6eea152f276671",
+    "COVERAGE.md": "0d5b49bacdde909aa96b1c11629f59177414352cd2c9e887f6512de085289f78",
+    "FORMALIZATION_STATUS.md": "5a24e79b409cc7cb0f306652b7edcdb1e514f1f311b9cce16be04f525551e0be",
+    "Main.lean": "5cc3e56948749fdab9544c9766a65c0b9849dcac9697a6b499c08d0d0df20d20",
+    "Mukanov/Analysis/CovariancePerturbation.lean": "d2462af0acedc2d5e49914de2d5055521181c0d19a118ab6120d0b01c2d2badb",
+    "Mukanov/Analysis/DressedEstimates.lean": "d375d579909557af428cbf64cc27cc9879b43a7958e419f8f4f2efad47d293c4",
+    "Mukanov/Analysis/DressedFundamental.lean": "c1471a60f8c8eff88aac990b39807103ab4105b2ab346a697adfa4a22a99455d",
+    "Mukanov/Analysis/ImproperIntegralAtTop.lean": "2394d2d823747027d7f4f7a75bad64fee61471b2748f431e47a9f6df58a588d8",
+    "Mukanov/Analysis/ImproperIntegralHalfLine.lean": "feb987ee859d402ed581c896b5b8eb0cf6a369ac9bc06513b19fbcd8f34f3de9",
+    "Mukanov/Analysis/MatrixExponential.lean": "3bdc67a59c95c35cfbec88f2bab187549318076280a0a8189cf6bef5e401c0ab",
+    "Mukanov/Analysis/NearIdentityDressing.lean": "a026e4c1f76a6b5452a8c9f30e50df987ba4578c47db596b93c60515be1299bf",
+    "Mukanov/Analysis/VolterraConstruction.lean": "8a925864f15cb34e6c687307450db5d8f4418c96ed5b810dd40cd6d15dfb6fa8",
+    "Mukanov/Analysis/VolterraHalfLine.lean": "f04b026dd9cdf5067b3ff9af2e4888796052af435e447ff09796bb7e5a5bf8f7",
+    "Mukanov/Analysis/VolterraHalfLineUnique.lean": "475b888ffd6633402ef7a4cc926e58d41e39441d54186ac3590a7d1859855b0b",
+    "Mukanov/Analysis/VolterraInfinity.lean": "fc8c85b8b0aebad1b81bd9f1ee3c96bec78bd9e132a2adcf803329a344549905",
+    "Mukanov/Analysis/VolterraOperator.lean": "d218946358a42d836074eb6f4fb36161153f18598fba9e17905f7346628e9e01",
+    "Mukanov/Analysis/VolterraScalar.lean": "ef55be8c7e8f2d1db996c89bfc4395544c74404f234a125f8f7acf94db81cfd8",
+    "Mukanov/Analysis/VolterraSeries.lean": "d438ac4f004100e6f4dc601961ed4ca008437dffe184e3f2821ec4ed030e2821",
+    "Mukanov/Basic/Indices.lean": "f400c3a0c205257425885c424be45d1ddc062db772d4591d65181781dc03e055",
+    "Mukanov/Basic/RealLemmas.lean": "5fa62b7b8948bca250c0d019b4a4dc9bb15b8638255313b9b4027f7c1f830a6d",
+    "Mukanov/FiniteTurn/CPDivisibility.lean": "2fee9edb6c783cc564c36dde7bf9534ae75f9d071312b996771c47b814fe9f00",
+    "Mukanov/FiniteTurn/GlobalCompletion.lean": "b97853715b68f77920bb828aae105bd1469efdcc9e4b463cbe49b358da8833c8",
+    "Mukanov/FiniteTurn/Model.lean": "4b8aae77dc30a4c8a8c2941b30502f225537251c7e2da7e4a7427561bfe71b38",
+    "Mukanov/Gaussian/Channel.lean": "40954b1109e48d3bf3365ce559152e01c02ddfab3623369453f96dbf4815f519",
+    "Mukanov/Gaussian/CompletePositivity.lean": "7ac1514e9ae6cbc7092a4aee0b44716957028d0fd613b32444ed8aae8f343f90",
+    "Mukanov/Gaussian/ConstructedCovariance.lean": "daf30b74ac2c7ace23353941f7f433684292b3a91b8653dfd789e5625afdacfe",
+    "Mukanov/Gaussian/Covariance.lean": "eff96aecb91a32fe61b8818d1ada50467fae1aa66dbd9df58f39d3dc4330b7b6",
+    "Mukanov/Gaussian/EntanglementBreaking.lean": "e7ea050fbbbff8f036f15ada7434ae833d1ff04d46499e1744d310baa7e8623f",
+    "Mukanov/Gaussian/EnvironmentMargin.lean": "8fb39d80d9de2a13d2dcd8b59360245ce38a5b49d600f6e1256310dd3d135f83",
+    "Mukanov/Gaussian/Invariants.lean": "3cd5a722cc633cc113b9c5370e29345053951984153255bfe0faabfaa22c5c68",
+    "Mukanov/Gaussian/MeasurePrepare.lean": "d17930fc1112749a384227909dbe7e3145b12cee05f68fb10fc98c70515e0ef2",
+    "Mukanov/Gaussian/MeasurePrepareMatrices.lean": "e91cda17a2b71d84f0fdd7c7ae10f223b2c459fb449a7577b2ffe26593c025ca",
+    "Mukanov/Gaussian/OneEnvironmentContinuity.lean": "d457d12ecb26ff3fc084ae423c4838060d09300b24b6f6365c667fed4717e86c",
+    "Mukanov/Gaussian/PolynomialWitness.lean": "3112248becd9cb65c5fdef1709f29799e7bc94214c52dbe7c606e447095d36c6",
+    "Mukanov/Gaussian/PureEnvironment.lean": "a60033d25b99ac6a010e48456ded1b2f378890a4576624064e4a7e391c2ee283",
+    "Mukanov/Gaussian/PureEnvironmentTail.lean": "726e0f6fd2dfb834edbac4198e7d6743266592654ace06aab36d73fb083608b1",
+    "Mukanov/Gaussian/Regression.lean": "19ae1255a0b13a255efb935652d0da39152ab3eb2c286226ced68205e13cde6e",
+    "Mukanov/Gaussian/TMSV.lean": "d9147e536bb3b2a24e8c0d5b647a368e91fe04575398eb36c110edcd1735c218",
+    "Mukanov/Gaussian/TMSVCovariance.lean": "47ec15116576196b80d29f6efa4f93fba49b1dea8e689c4d166aa4abdf6b6db2",
+    "Mukanov/Gaussian/TMSVOutput.lean": "b18bed0ee12f5648587c3db76638e5e1532e80ab2de4844189220ac66dfda3b7",
+    "Mukanov/Gaussian/TwoByTwoPSD.lean": "771b3e5f186170de375f05d455b1cccacaadb053a3ce4504bb0003cd8393fbae",
+    "Mukanov/MS/ChannelDictionary.lean": "cb8b7b6e63b1e7f73384666365d5e41e7573e99f596a81742d5b79e8ae2c9c85",
+    "Mukanov/MS/Generator.lean": "1d946321fe8235dc3f088dc99e8050fb08e3ad63fc7d18f9ce293307829276f2",
+    "Mukanov/MS/GeneratorDecomposition.lean": "0ad7e4098974a6ccae6d29264dfc11d0af21196fb562dfc4aed491f2e8aa9aa4",
+    "Mukanov/MS/QuadraticHamiltonian.lean": "d04d4874f5e2cdb974a6df432603ef03e7da0781044b139e038b3b99e16f977a",
+    "Mukanov/Paper/AllResults.lean": "82afabea3407e4123dde15e3b129b29b1d739b5f5b83164e510405b1f59dbd21",
+    "Mukanov/Paper/ConstructionSpec.lean": "1aeff6fa85a81610b9966ed9f23e0823703393138c038ba647c943058b65601f",
+    "Mukanov/Paper/ResponseMemory.lean": "a882d28327a02fd4761f73d8cb1e0f84462d8f60c062dee8b2a92639856f2926",
+    "Mukanov/Paper/ReviewV7Spec.lean": "0261a23873af1b4a74f9f9c675b85bfdd50161a042c2d42f62ff96fde6db44d0",
+    "Mukanov/Paper/ReviewV8Spec.lean": "35910bac2821d920352cc75e69b40f5ef781e05a6bc918a622118221ef8346bf",
+    "Mukanov/Paper/ReviewV9Spec.lean": "ffdfd6a5036c17da287493b3bebebc7b880c6e03843f720635ee1a5c4df796d6",
+    "Mukanov/Paper/Spec.lean": "0948720ae4057c3d960e97cde013cd4f85bbe4068f8a83c8fcb5354852d9d1c1",
+    "Mukanov/Persistent/BeamSplitter.lean": "cbf3d9f74ae59bff5c7bc3d03a1672597e166b67e14eff408a00d5752d8bc7a4",
+    "Mukanov/Persistent/ChannelPeriodicity.lean": "1c9a22aa2a4fae7c6d04beddc2579062a056547a910b84afc63a6894c11975a2",
+    "Mukanov/Persistent/PreparationSubsequences.lean": "eebf63f59bda745f26ab6e2aa1e3dd99da88b1b0b5102e438315aad15df96285",
+    "Mukanov/Persistent/RegularStratum.lean": "e0de56c316f546327daa1b542cfbf4dcb99742122027c3a7154eef8f05b83230",
+    "Mukanov/Persistent/SlowRoll.lean": "e61850df38d9cff65dd447ea25861109f4004e3896ba9924a1e81c3bdffab3fb",
+    "Mukanov/Persistent/Subsequences.lean": "855190887cb2958efc5f811d754c5a8e34e011cadaf3eb8909ca2f165778c5bb",
+    "Mukanov/Persistent/UVCompletion.lean": "c8e4e86fa1c2701f5f6e6348a73f734ce6f6385351a04db717b865be405cf751",
+    "Mukanov/Persistent/UVConstruction.lean": "3d5ea0708b8db2e6ead74a6abc12ddd4389dc0df4a672b2d8733770280f2bfa8",
+    "Mukanov/Persistent/UVPhysicalConstruction.lean": "9053ad63d570d200106f4068fb2f304638afacd26ba5d978cdbc210fd264a566",
+    "Mukanov/Persistent/UVPositiveScale.lean": "f13dcdac53733f7eb96b46e55edd8e89c4ea78ef41e8590504f3f92eac2c3562",
+    "Mukanov/Persistent/UVStateChannel.lean": "8c86a73fc88305a7af11a6941936d7d777b03ad4db0b207c2eb005ef92311db2",
+    "Mukanov/Persistent/UVStateChannelCompletion.lean": "fe0fee33dca971734ec01c31346c76f9701100e05572d6932af7607ccef1ba51",
+    "Mukanov/QSI/Drift.lean": "615c90578b195ab1b3a63e9cb3cfd11a989c3df012ee72310cbfb35af6f61f73",
+    "Mukanov/QSI/ElementaryBounds.lean": "d54ec6776edf6bd16c0c0cc030614d0d723fab39b668b2145c1e363862670403",
+    "Mukanov/QSI/MatrixSemigroup.lean": "780661f906a857214f922f6b0f970828c36b239606475dd7e306929fc54e5eb5",
+    "Mukanov/QSI/Noise.lean": "4694c112b5c7cc1fbc3cd343212d30607b56ee55c275230da6b4c05bf64cef33",
+    "Mukanov/QSI/NoiseCP.lean": "20d5a074a65c1d8bba0b081520e37c35f1139fcbd8fd85de3ce63c0f7ec549cf",
+    "Mukanov/QSI/NoiseComposition.lean": "50baef475863616f67694056aad1f550719c9487f31e66d1c370e57e3c4e75bb",
+    "Mukanov/QSI/Ordering.lean": "12ef5d65d8b72551b77be1380c8a47ce3c1ca1ddf51f26a28e7d83cb46414db1",
+    "Mukanov/QSI/OrderingTopology.lean": "cf1f966534878ebbb2f42f6d5a359182f10115844963def3f480e52355df16fc",
+    "Mukanov/QSI/ResponseDeterminant.lean": "7839b8b57c4bb12fc8fecf9a477080deb671fa35b536e3b90ef1cc1255fb7a4b",
+    "Mukanov/QSI/Semigroup.lean": "07a04acb37aa2dbbb4ca2b6cb28bb318bfd647eb56e95c5c1a5b51b1b5c71923",
+    "Mukanov/QSI/SlowBound.lean": "4f85f7ed083a40986149f92021e3fbc6777d263dee35ef6656c36520b7d4f050",
+    "Mukanov/QSI/StationaryCovariance.lean": "044685be2426c1d08c5902be8a174981ba0dc2973238f431610bed39ce00e408",
+    "Mukanov/Symplectic/Blocks.lean": "137f59cdee9cef41053ddf86b8cb54ab0c34dcc62778adf6079dd4cddfa2534a",
+    "Mukanov/Symplectic/FundamentalEvolution.lean": "4443036f21caec69f82bcaa906a771ff60d3bb1745ab733ecc498eac46d52574",
+    "Mukanov/Symplectic/InverseBounds.lean": "c0b5e41cceed57b8ddd38004d57e90f55f539742aca535d17e9ab3ec8f6d55e3",
+    "Mukanov/Symplectic/NormalizedFlow.lean": "1be873c89e0144b5c2d2fdb508b6305f0fecdb087fc2b776345335172f3a9af9",
+    "Mukanov/Symplectic/Omega.lean": "cbb4dc21cbf2ae5ffe1c9659043ea534eaf17ef44e14a509a54b6a82bc0a2b00",
+    "Mukanov/Symplectic/RawGauge.lean": "3e52eb1b750eeec03e0a1e0e00a1c96154a9b1ab18ddb7f4a28db373c6cd79fb",
+    "Mukanov.lean": "c4f257e42e61abfbebbbfe73a9c3e401954af46bc4d38ef955cf4d320e7ee04a",
+    "README.md": "f63db5360bec5a94aba6c364e3bc4f76a03a4a1d2164863d8f223ac4d76a1410",
+    "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
+    "lakefile.toml": "ef31d0682b6c44c931939613b39d7351f676130f35d4d6eb845062d6b1d2e06e",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "paper/AXIOM_TARGETS.json": "989b698297ea4f0fb9aea53957e489480e6a9f0acadf3c926dd2bb70859b4d61",
+    "paper/CLAIMS.yaml": "fa4221e729fcc04f5dd17681adace2d2053b54df412bc2f934da13ad2fa5949f",
+    "paper/MANUSCRIPT_SHA256": "c1915a3d230560e3718cdb08c1f5a52c751bce8c5668661a94d4e8106da14c8b",
+    "paper/REFERENCES_SHA256": "8fbeafc4e1bf5911ff496128dbacd02087859edca21ed6841446f15ecb02e5ac",
+    "paper/manuscript/main.tex": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+    "paper/manuscript/references.bib": "dda8bbc6f4cbc3b037c8cd569f4446570f1490336bc50babee326b69dcd5cf97",
+    "scripts/audit_common.py": "7e6c590ac178d2d62493c1d7004efdd6926836521c6749e9fb28c85cbbba0841",
+    "scripts/check_axioms.py": "bf825edb7e46e74a2375d4a72e207bd269d82c02fcedc5edeb28c0b7c4bac990",
+    "scripts/check_claims.py": "268c3d912e915e6ac84273c6c074691da9eaea3ecad0648711e482e911664308",
+    "scripts/check_coverage.py": "15ad60277279d86c38a6b168e662f80491578ee546615da5ea320660d492cae7",
+    "scripts/check_imports.py": "70f0901a2e1a1edff428f16a681dcd9c442699968eac871abf8b14e18f3dd505",
+    "scripts/check_proof_escapes.py": "c81196787f5160ea10014af1e80f8b7850b945dd608817b84e5941076b0de0fb",
+    "scripts/prepare_release_audit.py": "d3e46321d59899b79dd6b9a7a6c592715f03e7541dd4d4e3b375ecb7c322131a",
+    "scripts/test_audit_guards.py": "5bb28860e03dd909379f8c0a89bcee8342b9d900fdeb61a754ec660d7b2be6d4",
+    "scripts/test_claim_guards.py": "0e4f45304c441baec2dc5c65f902f87bed6730578f45c9eecef00112259fa792",
+    "scripts/verify_release.py": "446c8df51f61e5a6da96f93e857a3fa4be3ebbba2a02e5cb2ff050d313ec7506"
+  },
+  "source_unchanged": true,
+  "checks": [
+    {
+      "name": "imports",
+      "command": [
+        "python3",
+        "scripts/check_imports.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.15
+    },
+    {
+      "name": "proof-escapes",
+      "command": [
+        "python3",
+        "scripts/check_proof_escapes.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.09
+    },
+    {
+      "name": "audit-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_audit_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.21
+    },
+    {
+      "name": "claim-guard-tests",
+      "command": [
+        "python3",
+        "scripts/test_claim_guards.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.09
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "python3",
+        "scripts/check_coverage.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.05
+    },
+    {
+      "name": "claims",
+      "command": [
+        "python3",
+        "scripts/check_claims.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.05
+    },
+    {
+      "name": "build",
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1316.63
+    },
+    {
+      "name": "prepare-audit",
+      "command": [
+        "python3",
+        "scripts/prepare_release_audit.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.14
+    },
+    {
+      "name": "lean-audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "GeneratedReleaseAudit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 226.22
+    },
+    {
+      "name": "axiom-check",
+      "command": [
+        "python3",
+        "scripts/check_axioms.py",
+        "verification/review-v9-release/lean-audit.log"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.09
+    }
+  ],
+  "passed": true
+}

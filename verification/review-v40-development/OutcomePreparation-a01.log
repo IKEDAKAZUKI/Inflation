@@ -1,0 +1,100 @@
+Mukanov/Bosonic/OutcomePreparation.lean:32:7: error(lean.unknownIdentifier): Unknown identifier `hout.aestronglyMeasurable.prodMk`
+Mukanov/Bosonic/OutcomePreparation.lean:30:2: error: Tactic `apply` failed: could not unify the conclusion of `MemLp.of_le_mul (Lp.memLp f)
+  (Continuous.comp_aestronglyMeasurable fock_product_continuous sorry)`
+  MemLp (fun x => fockProduct (?m.58 x).1 (?m.58 x).2) 2 volume
+with the goal
+  MemLp (fun q => fockProduct (out q) (↑↑f q)) 2 volume
+
+Note: The full type of `MemLp.of_le_mul (Lp.memLp f)
+  (Continuous.comp_aestronglyMeasurable fock_product_continuous sorry)` is
+  (∀ᵐ (x : ℝ), ‖fockProduct (?m.58 x).1 (?m.58 x).2‖ ≤ 1 * ‖↑↑f x‖) →
+    MemLp (fun x => fockProduct (?m.58 x).1 (?m.58 x).2) 2 volume
+
+ι : Type u_1
+κ : Type u_2
+out : ℝ → ↥(FockSpace ι)
+f : ↥(RealL2 ↥(FockSpace κ))
+⊢ MemLp (fun q => fockProduct (out q) (↑↑f q)) 2 volume
+Mukanov/Bosonic/OutcomePreparation.lean:37:33: error: Application type mismatch: The argument
+  hout
+has type
+  Continuous out
+of sort `Prop` but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.18))
+of sort `Type ?u.31` in the application
+  outcome_preparation_memLp out hout
+Mukanov/Bosonic/OutcomePreparation.lean:40:29: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.24))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:45:28: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.17))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:46:30: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.24))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:46:68: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.31))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:57:28: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.15))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:57:76: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.22))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:66:29: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.17))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:75:35: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.35))
+in the application
+  outcomePreparationValue out
+Mukanov/Bosonic/OutcomePreparation.lean:76:14: error(lean.unknownIdentifier): Unknown identifier `outcome_preparation_value_add`
+Mukanov/Bosonic/OutcomePreparation.lean:77:15: error(lean.unknownIdentifier): Unknown identifier `outcome_preparation_value_smul`
+Mukanov/Bosonic/OutcomePreparation.lean:78:15: error(lean.unknownIdentifier): Unknown identifier `outcome_preparation_value_norm`
+Mukanov/Bosonic/OutcomePreparation.lean:81:32: error: Application type mismatch: The argument
+  out
+has type
+  ℝ → ↥(FockSpace ι)
+but is expected to have type
+  ↥(RealL2 ↥(FockSpace ?m.24))
+in the application
+  outcomePreparationIsometry out

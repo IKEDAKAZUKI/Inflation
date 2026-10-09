@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:56:10.150258+00:00",
+  "finished_at_utc": "2026-10-04T14:56:14.083203+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.MixedPreparedCovariance-79e48v9v.olean",
+    "Mukanov/Bosonic/MixedPreparedCovariance.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/MixedPreparedCovariance.lean",
+  "source_sha256_before": "72a9b474feb9e7060076009fa6b29ea9e97bd28051bd559af12c303ae6ad7d40",
+  "source_sha256_after": "72a9b474feb9e7060076009fa6b29ea9e97bd28051bd559af12c303ae6ad7d40",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 3.933,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/MixedPreparedCovariance.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/MixedPreparedCovariance.olean",
+  "previous_output_sha256": "d21198c5485a7f30db6ebc522e6e88ec5b8920fd175e57dde0e2f6557b5400b7",
+  "output_sha256_after": "d21198c5485a7f30db6ebc522e6e88ec5b8920fd175e57dde0e2f6557b5400b7",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

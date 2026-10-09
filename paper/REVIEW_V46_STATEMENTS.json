@@ -1,0 +1,132 @@
+{
+  "OriginalCellCount": {
+    "source": "Mukanov/FiniteTurn/OriginalCellChain.lean",
+    "theorem": "Mukanov.original_cells_count",
+    "statement": "originalCells.length=618"
+  },
+  "OriginalCellValidity": {
+    "source": "Mukanov/FiniteTurn/OriginalCellChain.lean",
+    "theorem": "Mukanov.original_cells_all_valid",
+    "statement": "∀ c ∈ originalCells,c.Valid"
+  },
+  "OriginalExactCellJoins": {
+    "source": "Mukanov/FiniteTurn/OriginalCellChain.lean",
+    "theorem": "Mukanov.original_cells_exact_chain",
+    "statement": "AnchoredCellChain (-6) initialCellAnchor 6 originalCell0617.rightAnchor originalCells"
+  },
+  "OriginalClosedUniformODEError": {
+    "source": "Mukanov/FiniteTurn/OriginalCellChain.lean",
+    "theorem": "Mukanov.original_cells_uniform_error",
+    "statement": "∀ c ∈ originalCells,∀ N ∈ Icc (c.left:ℝ) (c.right:ℝ),\n      ‖(c.approximation N)⁻¹*Bosonic.finiteTurnCertificateFrame originalFiniteTurn N-1‖ ≤\n        cellTimeBudget (c.right:ℝ) ∧\n      ‖Bosonic.finiteTurnCertificateFrame originalFiniteTurn N-c.approximation N‖ ≤\n        (finiteCellPropagatorBound c:ℝ)*cellTimeBudget (c.right:ℝ)"
+  },
+  "OriginalCellResidualSoundness": {
+    "source": "Mukanov/FiniteTurn/CellResidualSoundness.lean",
+    "theorem": "Mukanov.finite_cell_original_residual_bound",
+    "statement": "∀ (c : FiniteTurnCellData) (hc : c.Valid) {N : ℝ}\n    (hN : N ∈ Icc (c.left:ℝ) (c.right:ℝ)),\n    ‖(c.approximation N)⁻¹*(deriv c.approximation N-\n      Bosonic.finiteTurnNGenerator originalFiniteTurn N*c.approximation N)‖ ≤\n        (cellResidualTolerance:ℝ)"
+  },
+  "OriginalCellInverseSoundness": {
+    "source": "Mukanov/FiniteTurn/CellResidualSoundness.lean",
+    "theorem": "Mukanov.finite_cell_invertible",
+    "statement": "∀ (c : FiniteTurnCellData) (hc : c.Valid) {N : ℝ}\n    (hN : N ∈ Icc (c.left:ℝ) (c.right:ℝ)),\n    Matrix.det (c.approximation N) ≠ 0"
+  },
+  "OriginalPreparationTimeSoundness": {
+    "source": "Mukanov/FiniteTurn/CellPointEnclosure.lean",
+    "theorem": "Mukanov.original_preparation_time_enclosure",
+    "statement": "∀ (x : ℚ) (hx : 0<x) (T : DyadicInterval)\n    (h : OriginalPreparationTimeCheck x T),\n    T.Contains (finiteN originalFiniteTurn.epsilon (x:ℝ))"
+  },
+  "OriginalInitialFrame": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_initial_frame_enclosure",
+    "statement": "initialFrameInterval.Contains\n    (finiteTurnCertificateFrame originalFiniteTurn (finiteN originalFiniteTurn.epsilon 250))"
+  },
+  "OriginalRetainedFrame": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_replacement_frame_enclosure",
+    "statement": "replacementFrameInterval.Contains\n    (finiteTurnCertificateFrame originalFiniteTurn (finiteN originalFiniteTurn.epsilon 20))"
+  },
+  "OriginalFirstBracketSigns": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_one_endpoint_signs",
+    "statement": "0<finiteTurnResponseDet originalFiniteTurn (originalRootOneLower:ℝ) ∧\n    finiteTurnResponseDet originalFiniteTurn (originalRootOneUpper:ℝ)<0"
+  },
+  "OriginalSecondBracketSigns": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_two_endpoint_signs",
+    "statement": "finiteTurnResponseDet originalFiniteTurn (originalRootTwoLower:ℝ)<0 ∧\n    0<finiteTurnResponseDet originalFiniteTurn (originalRootTwoUpper:ℝ)"
+  },
+  "OriginalFirstBracketDerivative": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_one_derivative_negative",
+    "statement": "∀ {N : ℝ}\n    (hN : N ∈ Icc (originalRootOneLower:ℝ) (originalRootOneUpper:ℝ)),\n    deriv (finiteTurnResponseDet originalFiniteTurn) N<0"
+  },
+  "OriginalSecondBracketDerivative": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_two_derivative_positive",
+    "statement": "∀ {N : ℝ}\n    (hN : N ∈ Icc (originalRootTwoLower:ℝ) (originalRootTwoUpper:ℝ)),\n    0<deriv (finiteTurnResponseDet originalFiniteTurn) N"
+  },
+  "OriginalFirstBracketUniqueRoot": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_one_bracket_unique",
+    "statement": "∃! N : ℝ,N ∈ Icc (originalRootOneLower:ℝ) (originalRootOneUpper:ℝ) ∧ finiteTurnResponseDet originalFiniteTurn N=0"
+  },
+  "OriginalSecondBracketUniqueRoot": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_root_two_bracket_unique",
+    "statement": "∃! N : ℝ,N ∈ Icc (originalRootTwoLower:ℝ) (originalRootTwoUpper:ℝ) ∧ finiteTurnResponseDet originalFiniteTurn N=0"
+  },
+  "OriginalFinalResponse": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_final_response_enclosure",
+    "statement": "(3/10:ℝ) ≤ finiteTurnResponseDet originalFiniteTurn 6 ∧\n      finiteTurnResponseDet originalFiniteTurn 6 ≤ 31/100"
+  },
+  "OriginalRetainedEnvironmentDeterminant": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_retained_environment_determinant_bound",
+    "statement": "Matrix.det (finiteTurnEnvironmentCovariance originalFiniteTurn) ≤ 9/25"
+  },
+  "OriginalFinalActualNonEB": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_final_replacement_not_EB",
+    "statement": "¬ (finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn 6)).IsEntanglementBreaking"
+  },
+  "OriginalFiniteEnergyLateWitness": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_late_negativity_positive",
+    "statement": "0<Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖"
+  },
+  "OriginalFinalReferenceDeterminant": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_final_curvature_determinant_enclosure",
+    "statement": "(1564/1000:ℝ) ≤ finiteTurnCurvatureDeterminant originalFiniteTurn 6 ∧\n      finiteTurnCurvatureDeterminant originalFiniteTurn 6 ≤ 1565/1000"
+  },
+  "OriginalActualPurityRounding": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_final_operator_purity_enclosure",
+    "statement": "(799/2000:ℝ)<finiteTurnOperatorPurity originalFiniteTurn 6 ∧\n      finiteTurnOperatorPurity originalFiniteTurn 6<801/2000"
+  },
+  "OriginalEarlierActualEB": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_earlier_replacement_EB",
+    "statement": "(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn (originalRootOneUpper:ℝ))).IsEntanglementBreaking"
+  },
+  "OriginalNoCPTPRecoveryMap": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_recovery_has_no_CPTP_postprocessing",
+    "statement": "∀ (D : FockChannel ℕ ℕ),\n    D.comp (finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn (originalRootOneUpper:ℝ))) ≠\n      finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn 6)"
+  },
+  "OriginalRecoveryTimeOrdering": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_certified_recovery_chronology",
+    "statement": "finiteN originalFiniteTurn.epsilon 20 ≤ (originalRootOneUpper:ℝ) ∧\n      (originalRootOneUpper:ℝ) ≤ 6"
+  },
+  "OriginalPhysicalCPIndivisibility": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_finite_turn_not_CP_divisible",
+    "statement": "¬ FockChannel.IsCPDivisibleOn (Ici (finiteN originalFiniteTurn.epsilon 20))\n      (fun N => finiteTurnReplacementChannel originalFiniteTurn (finiteTurnAtEfold originalFiniteTurn N))"
+  },
+  "OriginalFiniteEnergyLossRecovery": {
+    "source": "Mukanov/Bosonic/OriginalFiniteTurnBenchmarks.lean",
+    "theorem": "Mukanov.Bosonic.original_finite_energy_loss_and_recovery",
+    "statement": "Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn (originalRootOneUpper:ℝ))).sourceTMSVOutputPT (1/5) (by norm_num)‖=0 ∧\n    0<Real.log ‖(finiteTurnReplacementChannel originalFiniteTurn\n      (finiteTurnAtEfold originalFiniteTurn 6)).sourceTMSVOutputPT (1/5) (by norm_num)‖"
+  }
+}

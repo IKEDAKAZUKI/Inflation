@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Analysis/CovarianceResidualBound.lean",
+  "source_sha256_before": "b358fc5845022a355b664857539848ce89e28487d968051180f314f8e97578fa",
+  "source_sha256_after": "b358fc5845022a355b664857539848ce89e28487d968051180f314f8e97578fa",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.Analysis.CovarianceResidualBound"
+  ],
+  "exit_code": 1,
+  "passed": false,
+  "elapsed_seconds": 192.07996687479317,
+  "log": "verification/review-v44-development/CovarianceResidualBound-20261007T194723674078Z.log",
+  "log_sha256": "15b705f1dfcd379de5b786fe2cc313970e587f864a54c7a7758b2516a1c92dde"
+}

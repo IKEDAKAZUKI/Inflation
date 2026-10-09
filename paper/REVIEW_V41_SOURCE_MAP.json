@@ -1,0 +1,41 @@
+{
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "source_sections": [
+    {
+      "lines": [
+        391,
+        410
+      ],
+      "obligation": "arbitrary positive h_S, omega=sqrt(det h_S), original input excitation E, positive n=E/omega, actual zero iff EB",
+      "lean": [
+        "Mukanov/Gaussian/PositiveHamiltonian.lean",
+        "Mukanov/Bosonic/QuadraticInputEnergy.lean",
+        "Mukanov/Bosonic/HamiltonianPreparation.lean",
+        "Mukanov/Bosonic/HamiltonianGroundState.lean",
+        "Mukanov/Bosonic/HamiltonianGaussianOutput.lean",
+        "Mukanov/Bosonic/HamiltonianExactClocks.lean"
+      ]
+    },
+    {
+      "lines": [
+        847,
+        878
+      ],
+      "obligation": "fixed finite-energy TMSV input in original Hamiltonian canonical coordinates; n>0, actual same output and exact-zero witness",
+      "lean": [
+        "Mukanov/Bosonic/HamiltonianPreparation.lean",
+        "Mukanov/Bosonic/HamiltonianGaussianOutput.lean",
+        "Mukanov/Bosonic/HamiltonianExactClocks.lean",
+        "Mukanov/Paper/ReviewV41Spec.lean"
+      ]
+    }
+  ],
+  "preserved_closed_units": [
+    "v40 original sharp PVM and all-reference rank-one channel",
+    "v40 literal Theorem 1 det X <= 0",
+    "v40 all-rank same-source operator zero test",
+    "all earlier QSI and original Hankel results"
+  ],
+  "remaining_scope_source": "paper/REVIEW_V41_ACCEPTANCE.json"
+}

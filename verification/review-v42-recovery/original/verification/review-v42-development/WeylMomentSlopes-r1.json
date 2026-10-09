@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T03:30:08.903369+00:00",
+  "finished_at_utc": "2026-10-06T03:30:29.855397+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/.WeylMomentSlopes-bkxnuqm3.olean",
+    "Mukanov/Bosonic/WeylMomentSlopes.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "source": "/private/tmp/inflation-v42-p9v_i45r/source/Mukanov/Bosonic/WeylMomentSlopes.lean",
+  "source_sha256_before": "920a454b0a241e65e4f496af58bbfcfa81e6610ff623f935fd8d2918deae9849",
+  "source_sha256_after": "920a454b0a241e65e4f496af58bbfcfa81e6610ff623f935fd8d2918deae9849",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 20.952,
+  "log": "/private/tmp/inflation-v42-p9v_i45r/source/verification/review-v42-development/WeylMomentSlopes-r1.log",
+  "log_sha256": "5e94d14bc2a08b9fc877c31ca62365a2fe7a8f8b565b716f6a74853395e9a9b1",
+  "output": "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/WeylMomentSlopes.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,11 @@
+Mukanov/Bosonic/OneModePurity.lean:46:15: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/OneModePurity.lean:47:16: warning: This simp argument is unused:
+  Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.mul_apply, signed_diagonal_ket _ ha, map_smul, smul_smul, pow_two,
+    Complex.ofReal_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,11 @@
+Mukanov/Symplectic/SkewPlane.lean:21:8: error(lean.unknownIdentifier): Unknown constant `WithLp.ext`
+Mukanov/Symplectic/SkewPlane.lean:22:2: error: No goals to be solved
+Mukanov/Symplectic/SkewPlane.lean:25:8: error(lean.unknownIdentifier): Unknown constant `WithLp.ext`
+Mukanov/Symplectic/SkewPlane.lean:26:2: error: No goals to be solved
+Mukanov/Symplectic/SkewPlane.lean:31:2: error: 'change' tactic failed, pattern
+  Matrix.mulVec K x.ofLp ⬝ᵥ y.ofLp = x.ofLp ⬝ᵥ (Matrix.transpose K).mulVec y.ofLp
+is not definitionally equal to target
+  y.ofLp ⬝ᵥ ((act K) x).ofLp = ((act (Matrix.transpose K)) y).ofLp ⬝ᵥ x.ofLp
+Mukanov/Symplectic/SkewPlane.lean:74:10: error(lean.unknownIdentifier): Unknown constant `WithLp.ext`
+Mukanov/Symplectic/SkewPlane.lean:75:4: error: No goals to be solved
+Mukanov/Symplectic/SkewPlane.lean:99:62: error: No goals to be solved

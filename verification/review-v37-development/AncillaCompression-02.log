@@ -1,0 +1,12 @@
+Mukanov/Bosonic/AncillaCompression.lean:73:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (↥(FockSpace (ℕ × ℕ))) lp.normedAddCommGroup.toAddCommGroup
+    lp.instNormedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => ↑↑U ((jointWeyl (x • quadratureDirection (1, j))) (exponentialProduct z 0)))
+    (Complex.I • ↑↑U (exponentialProductQuadrature (1, j) z 0)) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (↥(FockSpace (ℕ × ℕ))) (FockSpace (ℕ × ℕ)).toAddCommGroup
+    lp.instModuleSubtypePreLpMemAddSubgroup PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => U ((jointWeyl (t • quadratureDirection (1, j))) (exponentialProduct z 0)))
+    (Complex.I • U (exponentialProductQuadrature (1, j) z 0)) 0

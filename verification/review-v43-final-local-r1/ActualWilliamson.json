@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:39:28.550538+00:00",
+  "finished_at_utc": "2026-10-07T16:41:43.433893+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.ActualWilliamson-wpms42n3.olean",
+    "Mukanov/Bosonic/ActualWilliamson.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/ActualWilliamson.lean",
+  "source_sha256_before": "c0e0e21c118415c3d42aab36f5a671b3cea0ba42f5290eae31f7b5e4605fea30",
+  "source_sha256_after": "c0e0e21c118415c3d42aab36f5a671b3cea0ba42f5290eae31f7b5e4605fea30",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 134.882,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-final-local-r1/ActualWilliamson.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/ActualWilliamson.olean",
+  "previous_output_sha256": "28868b7660e6f7e68987729d069187ea1e794526ebdea094cfc8210007e461dd",
+  "output_sha256_after": "28868b7660e6f7e68987729d069187ea1e794526ebdea094cfc8210007e461dd",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

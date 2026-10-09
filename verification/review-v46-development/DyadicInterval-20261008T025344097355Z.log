@@ -1,0 +1,50 @@
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑(I.mul J).lo ≤ ↑I.lo * ↑J.lo
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑(I.mul J).lo ≤ ↑I.lo * ↑J.hi
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑(I.mul J).lo ≤ ↑I.hi * ↑J.lo
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑(I.mul J).lo ≤ ↑I.hi * ↑J.hi
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑I.lo * ↑J.lo ≤ ↑(I.mul J).hi
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑I.lo * ↑J.hi ≤ ↑(I.mul J).hi
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑I.hi * ↑J.lo ≤ ↑(I.mul J).hi
+Mukanov/Analysis/DyadicInterval.lean:48:12: error: 'change' tactic failed, pattern
+  ↑?m.22 ≤ ↑?m.23
+is not definitionally equal to target
+  ↑I.hi * ↑J.hi ≤ ↑(I.mul J).hi
+Mukanov/Analysis/DyadicInterval.lean:56:33: error(lean.invalidField): Invalid field `round_sound`: The environment does not contain `And.round_sound`, so it is not possible to project the field `round_sound` from an expression
+  mul_sound h h
+of type
+  ↑(I.mul I).lo ≤ x * x ∧ x * x ≤ ↑(I.mul I).hi
+Mukanov/Analysis/DyadicInterval.lean:68:18: error(lean.invalidField): Invalid field `square_sound`: The environment does not contain `And.square_sound`, so it is not possible to project the field `square_sound` from an expression
+  ih
+of type
+  ↑(squareIter bits n I).lo ≤ Real.exp (2 ^ n * x) ∧ Real.exp (2 ^ n * x) ≤ ↑(squareIter bits n I).hi
+Mukanov/Analysis/DyadicInterval.lean:101:59: error(lean.invalidField): Invalid field `squareIter_exp_sound`: The environment does not contain `And.squareIter_exp_sound`, so it is not possible to project the field `squareIter_exp_sound` from an expression
+  small_exp_interval_sound bits (x / 2 ^ steps) hx
+of type
+  ↑(smallExpInterval bits (x / 2 ^ steps)).lo ≤ Real.exp ↑(x / 2 ^ steps) ∧
+    Real.exp ↑(x / 2 ^ steps) ≤ ↑(smallExpInterval bits (x / 2 ^ steps)).hi
+Mukanov/Analysis/DyadicInterval.lean:100:68: error: unsolved goals
+bits steps : ℕ
+x : ℚ
+hx : |x / 2 ^ steps| ≤ 1
+⊢ (rationalExpInterval bits steps x).Contains (Real.exp ↑x)

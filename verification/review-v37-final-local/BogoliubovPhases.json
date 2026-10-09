@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:50:06.785418+00:00",
+  "finished_at_utc": "2026-10-04T14:50:10.984175+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.BogoliubovPhases-5kllc9j1.olean",
+    "Mukanov/Bosonic/BogoliubovPhases.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/BogoliubovPhases.lean",
+  "source_sha256_before": "8498de17d0860ac7cec45ff0db8478004e66598ec695038d4510bee445fb2f3c",
+  "source_sha256_after": "8498de17d0860ac7cec45ff0db8478004e66598ec695038d4510bee445fb2f3c",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.199,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/BogoliubovPhases.lean.log",
+  "log_sha256": "d2197337c1d6dad5f05fc4e9319e24136f1856f27f95fbfd8aa39ea02d068c8f",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/BogoliubovPhases.olean",
+  "previous_output_sha256": "a3489a5811a067593ac5d7a9b614fe852b64c2445efa5ed24d62ab9a29ecab4f",
+  "output_sha256_after": "a3489a5811a067593ac5d7a9b614fe852b64c2445efa5ed24d62ab9a29ecab4f",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

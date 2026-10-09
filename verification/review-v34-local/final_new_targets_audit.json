@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/mnt/data/work_v34/env/toolchain/bin/lean",
+    "-j",
+    "1",
+    "/mnt/data/work_v34/development_checks/NewTargetsAudit.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 56.225301027297974,
+  "sha256": "47d3f60ecce58d06b478102ef453d6ae075750102c867fe9f3b408971692ebd9",
+  "path": "/mnt/data/work_v34/development_checks/NewTargetsAudit.lean"
+}

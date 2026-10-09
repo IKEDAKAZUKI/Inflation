@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T18:39:14.995421+00:00",
+  "finished_at_utc": "2026-10-08T18:42:26.882634+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/.RootSigns-dlisy_zv.olean",
+    "Mukanov/Analysis/RootSigns.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Analysis/RootSigns.lean",
+  "source_sha256_before": "a2ba6e98904f807f1364c0433893bb5abf22e6603b907081bba887054dbe1bb3",
+  "source_sha256_after": "a2ba6e98904f807f1364c0433893bb5abf22e6603b907081bba887054dbe1bb3",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 191.884,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/RootSigns-20261008T183914736821Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Analysis/RootSigns.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "35f9eaf3f7db6d879a35938ed2be669ee918e6f67d25ac23957aa401267f6ce9",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

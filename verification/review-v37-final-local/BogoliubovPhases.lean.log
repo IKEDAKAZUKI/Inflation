@@ -1,0 +1,35 @@
+Mukanov/Bosonic/BogoliubovPhases.lean:35:10: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_mul, hc.ne', hs.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/BogoliubovPhases.lean:35:20: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_div, hc.ne', hs.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/BogoliubovPhases.lean:43:31: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bogoliubovSecondPhase, norm_mul, bogoliubov_first_norm u v h hv, hc.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/BogoliubovPhases.lean:43:41: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bogoliubovSecondPhase, norm_div, bogoliubov_first_norm u v h hv, hc.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/BogoliubovPhases.lean:59:46: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RCLike.conj_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

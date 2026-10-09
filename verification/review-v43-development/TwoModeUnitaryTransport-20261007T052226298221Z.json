@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:22:26.640531+00:00",
+  "finished_at_utc": "2026-10-07T05:25:15.687246+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/.TwoModeUnitaryTransport-n6ppks0a.olean",
+    "Mukanov/Bosonic/TwoModeUnitaryTransport.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Bosonic/TwoModeUnitaryTransport.lean",
+  "source_sha256_before": "6cb1132b8ceda2f10ccc6a6a926e0d3a94750a768fc9a867b0d4fb41feb53e91",
+  "source_sha256_after": "6cb1132b8ceda2f10ccc6a6a926e0d3a94750a768fc9a867b0d4fb41feb53e91",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 169.056,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/TwoModeUnitaryTransport-20261007T052226298221Z.log",
+  "log_sha256": "2ea5b73a38ab2aff7cc670d24671f067b73133973f6ef8efbf0f49f56e9d9e6b",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Bosonic/TwoModeUnitaryTransport.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:13:11.816815+00:00",
+  "finished_at_utc": "2026-10-05T03:13:25.282039+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.GaussianPreparedOutcomes-hsktrdrd.olean",
+    "Mukanov/Bosonic/GaussianPreparedOutcomes.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/GaussianPreparedOutcomes.lean",
+  "source_sha256_before": "55c16891a82b63ad8515fadd26c0a81a8507fdd850d641319edce74a528c4ca8",
+  "source_sha256_after": "55c16891a82b63ad8515fadd26c0a81a8507fdd850d641319edce74a528c4ca8",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 13.465,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/GaussianPreparedOutcomes-b01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/GaussianPreparedOutcomes.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "f77d3f74267a9756afa10c00c48cb47839ad1dc62cfc57283a525ec71e72093a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

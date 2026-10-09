@@ -1,0 +1,16 @@
+Mukanov/FiniteTurn/CellScalarBounds.lean:39:73: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finiteCellTanhResidual, integer_polynomial_add, integer_polynomial_mul, integer_polynomial_scale,
+    integerPolynomial, Int.cast_neg, Int.cast_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/FiniteTurn/CellScalarBounds.lean:39:82: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [finiteCellTanhResidual, integer_polynomial_add, integer_polynomial_mul, integer_polynomial_scale,
+    integerPolynomial, Int.cast_neg, Int.cast_mul, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

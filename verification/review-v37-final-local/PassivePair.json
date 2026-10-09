@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:48:36.500796+00:00",
+  "finished_at_utc": "2026-10-04T14:49:08.420107+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.PassivePair-5nct8_vl.olean",
+    "Mukanov/Bosonic/PassivePair.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/PassivePair.lean",
+  "source_sha256_before": "1effcd87d6dd3420ac4f2fffbe6fe143ffabbdb777ec6c5c1668e3116042a863",
+  "source_sha256_after": "1effcd87d6dd3420ac4f2fffbe6fe143ffabbdb777ec6c5c1668e3116042a863",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 31.91,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/PassivePair.lean.log",
+  "log_sha256": "71590473c2987343ba8d7b70dc83a00b53b186dcca9e80e2a626576ee6ccb5a3",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/PassivePair.olean",
+  "previous_output_sha256": "ac13621f56d1ebb0c74228fa5b5f93c05176c12d4097b855d64984d93e180137",
+  "output_sha256_after": "ac13621f56d1ebb0c74228fa5b5f93c05176c12d4097b855d64984d93e180137",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

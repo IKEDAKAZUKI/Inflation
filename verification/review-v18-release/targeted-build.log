@@ -1,0 +1,375 @@
+⚠ [3164/3190] Replayed Mukanov.QSI.WassersteinCoupling
+warning: Mukanov/QSI/WassersteinCoupling.lean:30:0: automatically included section variable(s) unused in theorem `Mukanov.wasserstein2Sq_le_cost`:
+  [NormedSpace ℝ E]
+  [CompleteSpace E]
+  [BorelSpace E]
+  [SecondCountableTopology E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [CompleteSpace E] [BorelSpace E] [SecondCountableTopology E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/WassersteinCoupling.lean:42:0: automatically included section variable(s) unused in theorem `Mukanov.coupling_memLp`:
+  [NormedSpace ℝ E]
+  [CompleteSpace E]
+  [BorelSpace E]
+  [SecondCountableTopology E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [CompleteSpace E] [BorelSpace E] [SecondCountableTopology E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/WassersteinCoupling.lean:67:0: automatically included section variable(s) unused in theorem `Mukanov.norm_integral_sq_le_integral_norm_sq`:
+  [CompleteSpace E]
+  [MeasurableSpace E]
+  [BorelSpace E]
+  [SecondCountableTopology E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/WassersteinCoupling.lean:84:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3165/3190] Replayed Mukanov.QSI.SynchronousCoupling
+warning: Mukanov/QSI/SynchronousCoupling.lean:21:0: automatically included section variable(s) unused in theorem `Mukanov.synchronousCoupling_cost`:
+  [NormedSpace ℝ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8711/8737] Replayed Mukanov.QSI.Drift
+warning: Mukanov/QSI/Drift.lean:21:48: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:6: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, Mat2.omega, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/Drift.lean:22:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/QSI/Drift.lean:22:28: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8716/8737] Replayed Mukanov.QSI.NoiseComposition
+warning: Mukanov/QSI/NoiseComposition.lean:28:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8717/8737] Replayed Mukanov.QSI.ResponseDeterminant
+warning: Mukanov/QSI/ResponseDeterminant.lean:35:22: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace, Matrix.vecMul, dotProduct,
+    Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/ResponseDeterminant.lean:35:139: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8718/8737] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8721/8737] Replayed Mukanov.QSI.StationaryCovariance
+warning: Mukanov/QSI/StationaryCovariance.lean:47:22: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/StationaryCovariance.lean:47:40: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiDrift, qsiStationaryCovariance, qsiDiffusionMatrix, Mat2.ofEntries, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8723/8737] Replayed Mukanov.QSI.SlowBound
+warning: Mukanov/QSI/SlowBound.lean:15:5: Variable name `hNM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hNM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8725/8737] Replayed Mukanov.QSI.StationaryDynamics
+warning: Mukanov/QSI/StationaryDynamics.lean:63:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/QSI/StationaryDynamics.lean:70:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8726/8737] Replayed Mukanov.QSI.Relaxation
+warning: Mukanov/QSI/Relaxation.lean:87:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8727/8737] Replayed Mukanov.QSI.SlowResponse
+warning: Mukanov/QSI/SlowResponse.lean:57:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/QSI/SlowResponse.lean:57:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/QSI/SlowResponse.lean:71:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/QSI/SlowResponse.lean:72:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8728/8737] Replayed Mukanov.QSI.NoiseDeterminant
+warning: Mukanov/QSI/NoiseDeterminant.lean:53:35: This simp argument is unused:
+  Matrix.transpose_transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_mul] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/NoiseDeterminant.lean:62:6: This simp argument is unused:
+  Real.exp_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mat2.transpose, Matrix.transpose_apply, Matrix.mul_apply, Fin.sum_univ_two, qsiEigenDiffusion, add_mul,
+    mul_add, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/NoiseDeterminant.lean:132:20: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiEigenDiffusion, qsiEigenPInv, qsiDiffusionMatrix, Mat2.ofEntries, Mat2.transpose, dotProduct,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/NoiseDeterminant.lean:132:35: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiEigenDiffusion, qsiEigenPInv, qsiDiffusionMatrix, Mat2.ofEntries, Mat2.transpose, Matrix.vecMul,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8729/8737] Replayed Mukanov.QSI.CoherentProbe
+warning: Mukanov/QSI/CoherentProbe.lean:26:40: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [vacuumCovariance, Matrix.trace]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/CoherentProbe.lean:34:37: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Matrix.IsHermitian, Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/CoherentProbe.lean:34:53: This simp argument is unused:
+  Matrix.IsHermitian
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Mat2.ofEntries, Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/CoherentProbe.lean:36:49: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.trace, complexify2, Mat2.omega, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/CoherentProbe.lean:37:55: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_fin_two, complexify2, Mat2.omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/CoherentProbe.lean:152:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8730/8737] Replayed Mukanov.QSI.SlowNoise
+warning: Mukanov/QSI/SlowNoise.lean:43:32: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiEigenDiffusion, Matrix.mul_apply, Mat2.transpose, Matrix.transpose_apply, dotProduct,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/SlowNoise.lean:43:47: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qsiEigenDiffusion, Matrix.mul_apply, Mat2.transpose, Matrix.transpose_apply, Matrix.vecMul,
+    Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8731/8737] Replayed Mukanov.QSI.JointGaussian
+warning: Mukanov/QSI/JointGaussian.lean:14:4: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+warning: Mukanov/QSI/JointGaussian.lean:14:19: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+warning: Mukanov/QSI/JointGaussian.lean:11:8: automatically included section variable(s) unused in theorem `_private.Mukanov.QSI.JointGaussian.0.Mukanov.realMatrix_isClosed_posSemidef`:
+  [DecidableEq ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/JointGaussian.lean:21:0: Definition `_private.Mukanov.QSI.JointGaussian.0.Mukanov.realMatrixClosedIci` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: Mukanov/QSI/JointGaussian.lean:21:0: Definition `realMatrixClosedIci` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: Mukanov/QSI/JointGaussian.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Mukanov/QSI/JointGaussian.lean:61:0: automatically included section variable(s) unused in theorem `Mukanov.gaussian_coordinate_memLp`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/JointGaussian.lean:66:0: automatically included section variable(s) unused in theorem `Mukanov.gaussian_coordinate_mean`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8732/8737] Replayed Mukanov.QSI.InputEnergy
+warning: Mukanov/QSI/InputEnergy.lean:16:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Mukanov/QSI/InputEnergy.lean:16:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Mukanov/QSI/InputEnergy.lean:34:24: This simp argument is unused:
+  Mat2.ofEntries
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mat2.omega, Matrix.mul_apply, Matrix.trace, Matrix.conjTranspose_apply, Matrix.vecMul, dotProduct,
+    Fin.sum_univ_two, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/InputEnergy.lean:35:8: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mat2.omega, Mat2.ofEntries, Matrix.mul_apply, Matrix.trace, Matrix.vecMul, dotProduct, Fin.sum_univ_two,
+    hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/InputEnergy.lean:35:89: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/QSI/InputEnergy.lean:35:89: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8734/8737] Replayed Mukanov.QSI.GaussianProjections
+warning: Mukanov/QSI/GaussianProjections.lean:18:0: automatically included section variable(s) unused in theorem `Mukanov.gaussianSelect_mean`:
+  [Nonempty ι]
+  [DecidableEq κ]
+  [Nonempty κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] [DecidableEq κ] [Nonempty κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/GaussianProjections.lean:25:0: automatically included section variable(s) unused in theorem `Mukanov.gaussianSelect_covariance`:
+  [DecidableEq κ]
+  [Nonempty κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [Nonempty κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/GaussianProjections.lean:71:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+warning: Mukanov/QSI/GaussianProjections.lean:56:0: automatically included section variable(s) unused in theorem `Mukanov.gaussianSelect_cost`:
+  [DecidableEq κ]
+  [Nonempty κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [Nonempty κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8735/8737] Replayed Mukanov.QSI.FiniteNoiseGram
+warning: Mukanov/QSI/FiniteNoiseGram.lean:16:0: automatically included section variable(s) unused in theorem `Mukanov.finiteMatrix_integral_entry`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/FiniteNoiseGram.lean:27:8: automatically included section variable(s) unused in theorem `Mukanov.finiteMatrixSubmatrixCLM_apply`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [Nonempty ι]
+  [Fintype κ]
+  [DecidableEq κ]
+  [Nonempty κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype κ] [DecidableEq κ] [Nonempty κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/FiniteNoiseGram.lean:30:0: automatically included section variable(s) unused in theorem `Mukanov.covariance_congruence_submatrix`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [Nonempty ι]
+  [Fintype κ]
+  [DecidableEq κ]
+  [Nonempty κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [Nonempty ι] [Fintype κ] [DecidableEq κ] [Nonempty κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/FiniteNoiseGram.lean:36:0: automatically included section variable(s) unused in theorem `Mukanov.finiteNoiseGram_kernel_continuous`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Mukanov/QSI/FiniteNoiseGram.lean:57:8: automatically included section variable(s) unused in theorem `Mukanov.finiteNoiseGram_zero_kernel`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8736/8737] Built Mukanov.QSI.TwoTimeGaussian (401s)
+⚠ [8737/8737] Built Mukanov.QSI.JointLawCovariances (792s)
+warning: Mukanov/QSI/JointLawCovariances.lean:60:28: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/QSI/JointLawCovariances.lean:78:17: This simp argument is unused:
+  Mat2.transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (8737 jobs).

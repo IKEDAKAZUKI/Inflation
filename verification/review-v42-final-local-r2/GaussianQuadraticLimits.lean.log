@@ -1,0 +1,6 @@
+Mukanov/Analysis/GaussianQuadraticLimits.lean:19:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Analysis/GaussianQuadraticLimits.lean:32:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

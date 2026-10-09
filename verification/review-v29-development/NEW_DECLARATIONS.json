@@ -1,0 +1,179 @@
+[
+  {
+    "path": "Mukanov/Bosonic/CanonicalPPTWitness.lean",
+    "declarations": [
+      "Mukanov.actual_not_separable_of_pt_uncertainty_violation",
+      "Mukanov.actual_not_separable_of_gaussian_witness",
+      "Mukanov.actual_separable_implies_gaussian_threshold"
+    ],
+    "all_audited": true,
+    "sha256": "3045a676e124f860d90b3426063af641d806c7ccd351c70e292ae0dd37135f93"
+  },
+  {
+    "path": "Mukanov/Bosonic/CanonicalPartialTranspose.lean",
+    "declarations": [
+      "Mukanov.Bosonic.hs_partial_transpose_add",
+      "Mukanov.Bosonic.hs_partial_transpose_smul",
+      "Mukanov.Bosonic.canonicalReferencePT",
+      "Mukanov.Bosonic.canonical_reference_pt_correct",
+      "Mukanov.Bosonic.canonical_reference_pt_hs",
+      "Mukanov.Bosonic.canonical_reference_pt_norm_bounds",
+      "Mukanov.Bosonic.referencePTToOperator",
+      "Mukanov.Bosonic.reference_pt_to_operator_apply",
+      "Mukanov.Bosonic.canonical_reference_pt_unique",
+      "Mukanov.Bosonic.canonical_reference_pt_selfadjoint",
+      "Mukanov.Bosonic.canonical_reference_pt_trace",
+      "Mukanov.Bosonic.separable_canonical_reference_pt_nonneg",
+      "Mukanov.Bosonic.canonical_reference_pt_lipschitz"
+    ],
+    "all_audited": true,
+    "sha256": "5d4f0fb3b050de54069f0b75ffa3d5e272831121a5b50a6ef1642bcf62503efc"
+  },
+  {
+    "path": "Mukanov/Bosonic/HSNormBounds.lean",
+    "declarations": [
+      "Mukanov.Bosonic.hs_row_reconstruction",
+      "Mukanov.Bosonic.hs_operator_norm_le",
+      "Mukanov.Bosonic.trace_class_is_hs"
+    ],
+    "all_audited": true,
+    "sha256": "da5e30b95933c32a6cde56d0e778cf8e8a50cdc2909b5f4fc65f49841e999a1b"
+  },
+  {
+    "path": "Mukanov/Bosonic/HSPartialTranspose.lean",
+    "declarations": [
+      "Mukanov.Bosonic.hs_matrix_extended_sum",
+      "Mukanov.Bosonic.hs_matrix_summable",
+      "Mukanov.Bosonic.hs_matrix_sum",
+      "Mukanov.Bosonic.referencePTIndex",
+      "Mukanov.Bosonic.hs_pt_matrix_summable",
+      "Mukanov.Bosonic.hsPTRow",
+      "Mukanov.Bosonic.hs_pt_row_norm_sq",
+      "Mukanov.Bosonic.hs_pt_rows_summable",
+      "Mukanov.Bosonic.hsPartialTranspose",
+      "Mukanov.Bosonic.hs_partial_transpose_correct",
+      "Mukanov.Bosonic.hs_partial_transpose_isometry",
+      "Mukanov.Bosonic.hs_partial_transpose_involution",
+      "Mukanov.Bosonic.hs_partial_transpose_adjoint"
+    ],
+    "all_audited": true,
+    "sha256": "fb09b9d3ec7485e8eb4c0737971bf25c651b02169970d2717338f6bec8ee433a"
+  },
+  {
+    "path": "Mukanov/Bosonic/LocalChannelPartialTranspose.lean",
+    "declarations": [
+      "Mukanov.Bosonic.FockChannel.tensor_cross_product",
+      "Mukanov.Bosonic.FockChannel.tensor_reference_block_map",
+      "Mukanov.Bosonic.FockChannel.tensor_reference_block",
+      "Mukanov.Bosonic.FockChannel.tensor_partial_transpose",
+      "Mukanov.Bosonic.FockChannel.tensor_canonical_pt_of_trace_class_pair"
+    ],
+    "all_audited": true,
+    "sha256": "863c22fa818b16219fd4891602d1c661707aec670f7a851ad4a40b7f46979c78"
+  },
+  {
+    "path": "Mukanov/Bosonic/LocalChannelTMSV.lean",
+    "declarations": [
+      "Mukanov.Bosonic.sourceTMSVTracePT",
+      "Mukanov.Bosonic.source_tmsv_trace_pt_correct",
+      "Mukanov.Bosonic.source_tmsv_trace_pt_norm",
+      "Mukanov.Bosonic.FockChannel.sourceTMSVOutput",
+      "Mukanov.Bosonic.FockChannel.sourceTMSVOutputPT",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_output_pt_domain",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_output_pt_norm_bounds",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_output_canonical_pt",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_output_log_zero_iff",
+      "Mukanov.Bosonic.FockChannel.eb_source_tmsv_log_zero"
+    ],
+    "all_audited": true,
+    "sha256": "d71845dbd09713f2ae091b263ccf3f5be95dc1755906c020fd33bf91d9f09200"
+  },
+  {
+    "path": "Mukanov/Bosonic/LocalNegativity.lean",
+    "declarations": [
+      "Mukanov.Bosonic.FockChannel.tensor_trace_one_log_contraction",
+      "Mukanov.Bosonic.FockChannel.tensor_pt_log_monotone",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_output_pt_comp",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_log_postprocessing",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_log_zero_postprocessing",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_log_antitone_of_cpDivisible",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_log_growth_not_cpDivisible",
+      "Mukanov.Bosonic.FockChannel.source_tmsv_log_upper_bound"
+    ],
+    "all_audited": true,
+    "sha256": "7744eb1799eae3fca9fd6550da78acc4b84b3d8c93b9d25a84350ba1d450c218"
+  },
+  {
+    "path": "Mukanov/Bosonic/PositiveMapTraceNorm.lean",
+    "declarations": [
+      "Mukanov.Bosonic.positive_map_norm_eq",
+      "Mukanov.Bosonic.positive_map_selfadjoint_contraction",
+      "Mukanov.Bosonic.FockChannel.tensor_selfadjoint_contraction",
+      "Mukanov.Bosonic.FockChannel.map_selfadjoint_contraction"
+    ],
+    "all_audited": true,
+    "sha256": "f8267ba8a3fd8767c3b2ca3067abb5179314870c6fc7989836ddec17083f440f"
+  },
+  {
+    "path": "Mukanov/Bosonic/ReferenceBlocks.lean",
+    "declarations": [
+      "Mukanov.Bosonic.FockTraceClass.rightCrossProduct",
+      "Mukanov.Bosonic.FockTraceClass.right_cross_product_rankOne",
+      "Mukanov.Bosonic.FockTraceClass.right_cross_product_coefficient",
+      "Mukanov.Bosonic.FockTraceClass.right_cross_product_polarization",
+      "Mukanov.Bosonic.FockTraceClass.referenceBlock",
+      "Mukanov.Bosonic.FockTraceClass.reference_block_coefficient",
+      "Mukanov.Bosonic.FockTraceClass.reference_block_cross_product",
+      "Mukanov.Bosonic.FockTraceClass.reference_block_pt"
+    ],
+    "all_audited": true,
+    "sha256": "9fdef910418ca7be4428933766e2f5d259a70bcaaa3ad846b4438282011c9ca6"
+  },
+  {
+    "path": "Mukanov/Bosonic/TraceMatrixUnits.lean",
+    "declarations": [
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_add_left",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_add_right",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_smul_left",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_smul_right",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_zero_left",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_zero_right",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_sum_left",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_sum_right",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_finiteKet",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_sub_decomposition",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_difference_bound",
+      "Mukanov.Bosonic.FockTraceClass.rankOneOp_tendsto",
+      "Mukanov.Bosonic.FockTraceClass.trace_map_ext_matrix_units"
+    ],
+    "all_audited": true,
+    "sha256": "1446a463738ef742fb86795d5d7b1e907fba76d105c0ddc38e0f3be158e9545f"
+  },
+  {
+    "path": "Mukanov/Paper/ReviewV29Spec.lean",
+    "declarations": [
+      "Mukanov.PaperSpecV29.OriginalHSReferencePT",
+      "Mukanov.PaperSpecV29.originalHSReferencePT_checked",
+      "Mukanov.PaperSpecV29.OriginalCanonicalReferencePT",
+      "Mukanov.PaperSpecV29.originalCanonicalReferencePT_checked",
+      "Mukanov.PaperSpecV29.OriginalClosedSeparablePT",
+      "Mukanov.PaperSpecV29.originalClosedSeparablePT_checked",
+      "Mukanov.PaperSpecV29.OriginalActualWitness",
+      "Mukanov.PaperSpecV29.originalActualWitness_checked",
+      "Mukanov.PaperSpecV29.OriginalLocalPTTransport",
+      "Mukanov.PaperSpecV29.originalLocalPTTransport_checked",
+      "Mukanov.PaperSpecV29.OriginalLocalNormContraction",
+      "Mukanov.PaperSpecV29.originalLocalNormContraction_checked",
+      "Mukanov.PaperSpecV29.OriginalSameTMSVOutputPT",
+      "Mukanov.PaperSpecV29.originalSameTMSVOutputPT_checked",
+      "Mukanov.PaperSpecV29.OriginalEBTMSVZeroNecessary",
+      "Mukanov.PaperSpecV29.originalEBTMSVZeroNecessary_checked",
+      "Mukanov.PaperSpecV29.OriginalLocalLogNorm",
+      "Mukanov.PaperSpecV29.originalLocalLogNorm_checked",
+      "Mukanov.PaperSpecV29.OriginalCPDivisibleNoRevival",
+      "Mukanov.PaperSpecV29.originalCPDivisibleNoRevival_checked"
+    ],
+    "all_audited": true,
+    "sha256": "50b600ae88340f47a788c9dc764e3f1001327e1031241418d3c3fd85dbc99c28"
+  }
+]

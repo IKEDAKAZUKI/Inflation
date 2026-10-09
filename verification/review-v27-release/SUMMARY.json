@@ -1,0 +1,93 @@
+{
+  "version": 27,
+  "verified_at_utc": "2026-09-23T13:27:50.725075+00:00",
+  "verified_base_commit": "46f12263aea5b203070d46713b7dc37ad6553559",
+  "passed": true,
+  "source_unchanged": true,
+  "verified_source_inputs": 340,
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checks": [
+    {
+      "name": "imports",
+      "exit_code": 0,
+      "elapsed_seconds": 0.45
+    },
+    {
+      "name": "proof-escapes",
+      "exit_code": 0,
+      "elapsed_seconds": 0.44
+    },
+    {
+      "name": "audit-guard-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.44
+    },
+    {
+      "name": "claim-guard-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.44
+    },
+    {
+      "name": "coverage",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06
+    },
+    {
+      "name": "source-versions",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06
+    },
+    {
+      "name": "source-version-guard-tests",
+      "exit_code": 0,
+      "elapsed_seconds": 0.38
+    },
+    {
+      "name": "claims",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "elapsed_seconds": 797.91
+    },
+    {
+      "name": "prepare-audit",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1
+    },
+    {
+      "name": "lean-audit",
+      "exit_code": 0,
+      "elapsed_seconds": 294.93
+    },
+    {
+      "name": "axiom-check",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1
+    }
+  ],
+  "axiom_targets_checked": 1741,
+  "baseline_targets_retained": 1648,
+  "new_audit_targets": 93,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "test_suite_executions": {
+    "audit-guard-tests": 24,
+    "claim-guard-tests": 148,
+    "source-version-guard-tests": 3
+  },
+  "total_guard_test_executions": 175,
+  "rooted_modules": 239,
+  "lean_source_files_scanned": 241,
+  "canonical_equation_labels_mapped": 179,
+  "registered_claims": 206,
+  "incremental_build_not_cold_rebuild": true,
+  "full_paper_complete": false,
+  "report_scope": "Local verification only; exact Git-blob match and new-head hosted outcome are recorded separately on PR 3."
+}

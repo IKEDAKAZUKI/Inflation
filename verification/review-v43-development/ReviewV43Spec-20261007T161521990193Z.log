@@ -1,0 +1,236 @@
+Mukanov/Paper/ReviewV43Spec.lean:25:40: error: Application type mismatch: The argument
+  S
+has type
+  Phase
+but is expected to have type
+  Mat4
+in the application
+  IsPaperSymplectic S
+Mukanov/Paper/ReviewV43Spec.lean:28:8: error: Type mismatch
+  Sp4.lower P * linearLift A * Sp4.upper Q * Sp4.lower (-t • 1)
+has type
+  Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ
+but is expected to have type
+  Phase
+Mukanov/Paper/ReviewV43Spec.lean:30:79: error: Type mismatch
+  original_finite_factorization
+has type
+  ∀ (S : Sp4.Phase),
+    IsPaperSymplectic S →
+      ∃ t A P Q,
+        (t = 0 ∨ t = 1 ∨ t = -1) ∧
+          Matrix.det A ≠ 0 ∧
+            Matrix.transpose P = P ∧
+              Matrix.transpose Q = Q ∧ S = Sp4.lower P * linearLift A * Sp4.upper Q * Sp4.lower (-t • 1)
+but is expected to have type
+  OriginalFiniteSymplecticWord
+Mukanov/Paper/ReviewV43Spec.lean:34:5: warning: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:48:24: error(lean.invalidField): Invalid field `PosDef`: The environment does not contain `Prod.PosDef`, so it is not possible to project the field `PosDef` from an expression
+  V
+of type `Mode × Quad`
+Mukanov/Paper/ReviewV43Spec.lean:50:17: error(lean.invalidField): Invalid field `transpose`: The environment does not contain `Prod.transpose`, so it is not possible to project the field `transpose` from an expression
+  S
+of type `Mode × Quad`
+Mukanov/Paper/ReviewV43Spec.lean:50:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Phase Mat4 ?m.15
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Paper/ReviewV43Spec.lean:50:61: error(lean.invalidField): Invalid field `transpose`: The environment does not contain `Prod.transpose`, so it is not possible to project the field `transpose` from an expression
+  S
+of type `Mode × Quad`
+Mukanov/Paper/ReviewV43Spec.lean:50:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Phase Sp4.Phase ?m.20
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Paper/ReviewV43Spec.lean:52:75: error: Type mismatch
+  original_two_mode_williamson
+has type
+  ∀ (V : Sp4.Phase),
+    Matrix.PosDef V →
+      ∃ nu mu S,
+        0 < nu ∧ 0 < mu ∧ S * omega4 * Matrix.transpose S = omega4 ∧ S * pairedDiagonal nu mu * Matrix.transpose S = V
+but is expected to have type
+  OriginalPositiveWilliamson
+Mukanov/Paper/ReviewV43Spec.lean:56:28: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:57:5: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:69:5: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:69:48: warning: Variable name `hCP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:84:5: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:84:48: warning: Variable name `hCP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:94:5: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:94:48: warning: Variable name `hCP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:105:5: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:105:48: warning: Variable name `hCP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:116:28: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:117:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:126:5: warning: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:126:48: warning: Variable name `hCP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:135:24: error(lean.invalidField): Invalid field `PosDef`: The environment does not contain `Prod.PosDef`, so it is not possible to project the field `PosDef` from an expression
+  V
+of type `Mode × Quad`
+Mukanov/Paper/ReviewV43Spec.lean:136:36: error: Application type mismatch: The argument
+  V
+has type
+  Phase
+but is expected to have type
+  Sp4.Phase
+in the application
+  smallestSymplecticFrequency V
+Mukanov/Paper/ReviewV43Spec.lean:137:34: error: Application type mismatch: The argument
+  V
+has type
+  Phase
+but is expected to have type
+  Sp4.Phase
+in the application
+  smallestSymplecticFrequency V
+Mukanov/Paper/ReviewV43Spec.lean:137:65: error: Application type mismatch: The argument
+  V
+has type
+  Phase
+but is expected to have type
+  Sp4.Phase
+in the application
+  largestSymplecticFrequency V
+Mukanov/Paper/ReviewV43Spec.lean:138:27: error: Application type mismatch: The argument
+  V
+has type
+  Phase
+but is expected to have type
+  Sp4.Phase
+in the application
+  symplecticDelta V
+Mukanov/Paper/ReviewV43Spec.lean:138:45: error: Application type mismatch: The argument
+  V
+has type
+  Phase
+but is expected to have type
+  Matrix (?m.38 V hV) (?m.38 V hV) ℝ
+in the application
+  Matrix.det V
+Mukanov/Paper/ReviewV43Spec.lean:140:85: error: Type mismatch
+  original_positive_symplectic_frequencies
+has type
+  ∀ (V : Sp4.Phase),
+    Matrix.PosDef V →
+      0 < smallestSymplecticFrequency V ∧
+        smallestSymplecticFrequency V ≤ largestSymplecticFrequency V ∧ 0 ≤ symplecticDelta V ^ 2 - 4 * Matrix.det V
+but is expected to have type
+  OriginalPositiveSymplecticRoots
+Mukanov/Paper/ReviewV43Spec.lean:143:56: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:144:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:157:14: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:189:5: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:189:32: warning: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:195:17: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43Spec.lean:195:31: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

@@ -1,0 +1,123 @@
+{
+  "review_package": "Inflation_formalization_review_v12",
+  "reviewed_source_commit": "bec1a983a61fea200d3eab0de1410cea7337c116",
+  "release": "review-v16",
+  "full_paper_complete": false,
+  "benchmark_intervals_certified": false,
+  "items": [
+    {
+      "id": "QSI-FAST",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.qsi_slow_response_error_exact",
+        "Mukanov.qsiSlowErrorStack_rank_one",
+        "Mukanov.qsiCoherent_common_maximizer"
+      ],
+      "scope": "Actual exponential response, outer-product stack and common maximizing direction."
+    },
+    {
+      "id": "W2-MEAN",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.wasserstein2Sq_mean_lower",
+        "Mukanov.wasserstein2Sq_ne_top",
+        "Mukanov.wasserstein2Sq_toReal_mean_lower"
+      ],
+      "scope": "All actual probability couplings; finite second moments; ENNReal before Real; Gaussian specialization."
+    },
+    {
+      "id": "QSI-PROBE",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.qsiCoherentVector_admissible",
+        "Mukanov.qsiCoherentVector_energy",
+        "Mukanov.qsiCoherent_common_maximizer"
+      ],
+      "scope": "Source covariance uncertainty, Euclidean energy and a common maximizing direction."
+    },
+    {
+      "id": "QSI-JOINT",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Physical finite-dimensional exact/reduced joint law with the source cross covariance is not yet constructed."
+    },
+    {
+      "id": "QSI-UPPER",
+      "status": "PARTIAL",
+      "targets": [
+        "Mukanov.qsiSynchronousNoiseError_exact",
+        "Mukanov.qsiActualSlowUpperSq_eq",
+        "Mukanov.qsiSlowUpper_suffix_of_endpoints",
+        "Mukanov.wasserstein2Sq_synchronous_upper"
+      ],
+      "scope": "General genuine synchronous coupling and actual deterministic response/noise coefficients are proved. The physical joint QSI law and equality of its coupling cost to those coefficients remain open."
+    },
+    {
+      "id": "QSI-DET",
+      "status": "PROVED",
+      "targets": [
+        "Mukanov.qsiNoise_det_two_scalar"
+      ],
+      "scope": "Two-scalar determinant of the actual integrated noise, derived through its spectral integral."
+    },
+    {
+      "id": "HANKEL",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Actual Hankel normalization and validated parameter enclosures are not proved."
+    },
+    {
+      "id": "CERT-FWD",
+      "status": "NOT_INTERVAL_CERTIFIED",
+      "targets": [],
+      "scope": "No theorem establishes the two benchmark enclosures at t=1/10."
+    },
+    {
+      "id": "CERT-REV",
+      "status": "NOT_INTERVAL_CERTIFIED",
+      "targets": [
+        "Mukanov.qsi_coherent_gaussian_mean_lower"
+      ],
+      "scope": "A genuine mean lower bound is proved, but no benchmark enclosure at t=3/10 is certified."
+    },
+    {
+      "id": "OPEN",
+      "status": "PARTIAL",
+      "targets": [
+        "Mukanov.qsi_fixed_forward_region_open",
+        "Mukanov.qsi_fixed_reverse_region_open"
+      ],
+      "scope": "Generic strict finite-time regions are open. Source coefficient continuity, a certified point and nonempty physical neighborhoods remain open."
+    },
+    {
+      "id": "MS-MARG",
+      "status": "PENDING_INTEGRATION",
+      "targets": [],
+      "scope": "Base global MS/BD and retained-marginal physicality results are preserved; variable-noise periodicity integration is not added."
+    },
+    {
+      "id": "UV-GEN",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Original locally-L1/AC generality, compact-parameter uniformity and the independent sharp oscillatory tail remain open."
+    },
+    {
+      "id": "SEMANTICS",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Bosonic states, POVMs, normal channels, all-reference EB and TMSV trace-norm interpretation remain open."
+    },
+    {
+      "id": "GEOM-NUM",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "Finite-turn covariant action, smooth jets and validated actual ODE/figure data remain open."
+    },
+    {
+      "id": "SOURCE-VALUES",
+      "status": "PENDING",
+      "targets": [],
+      "scope": "The full Bures formula and original quoted numerical values remain separate unproved claims; none is deleted."
+    }
+  ]
+}

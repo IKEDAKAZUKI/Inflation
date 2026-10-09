@@ -1,0 +1,9 @@
+Mukanov/Bosonic/OriginalObservationCover.lean:50:2366: error: Application type mismatch: The argument
+  integer_observation_windows_batch24_chain
+has type
+  ObservationChain (91 / 16) (6 / 1) integerObservationWindowsBatch24
+but is expected to have type
+  ObservationChain (91 / 16) 6 ?m.522
+in the application
+  observation_chain_append (85 / 16) (91 / 16) 6 integerObservationWindowsBatch23 ?m.522
+    integer_observation_windows_batch23_chain integer_observation_windows_batch24_chain

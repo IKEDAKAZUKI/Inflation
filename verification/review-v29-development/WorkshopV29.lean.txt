@@ -1,0 +1,773 @@
+import Mukanov.Bosonic.HilbertSchmidtRows
+import Mukanov.Bosonic.SeparablePPT
+import Mukanov.Bosonic.ActualPPTCriterion
+import Mukanov.Bosonic.LocalChannels
+
+-- BEGIN MODULE HSNormBounds
+
+/-! Hilbert--Schmidt and operator norm control, on the original Fock maps.
+The trace-class inclusion uses the existing CFC polar factorization. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+
+/-- Reconstruct a bounded map from the rows of its actual adjoint. -/
+theorem hs_row_reconstruction {ι κ : Type*}
+    (A : FockSpace ι →L[ℂ] FockSpace κ) (hA : IsFockHilbertSchmidt A) :
+    fockRowOperator (fun j => A.adjoint (ket j)) (hs_adjoint A hA).1 = A := by
+  apply ContinuousLinearMap.ext
+  intro x
+  apply lp.ext
+  funext j
+  change inner ℂ (A.adjoint (ket j)) x = A x j
+  rw [ContinuousLinearMap.adjoint_inner_left,ket_inner]
+
+/-- Operator norm is bounded by the Hilbert--Schmidt norm, not confused
+with the paper's spectral-norm notation. -/
+theorem hs_operator_norm_le {ι κ : Type*}
+    (A : FockSpace ι →L[ℂ] FockSpace κ) (hA : IsFockHilbertSchmidt A) :
+    ‖A‖ ≤ fockHSNorm A := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (hs_norm_nonneg A)
+  intro x
+  have hb := fock_row_vector_bound (fun j => A.adjoint (ket j)) (hs_adjoint A hA).1 x
+  have he := congrArg (fun B : FockSpace ι →L[ℂ] FockSpace κ => B x)
+    (hs_row_reconstruction A hA)
+  change fockRowVector (fun j => A.adjoint (ket j)) (hs_adjoint A hA).1 x = A x at he
+  rw [he] at hb
+  change ‖A x‖ ≤ fockHSNorm A.adjoint * ‖x‖ at hb
+  simpa only [(hs_adjoint A hA).2] using hb
+
+/-- Every original trace-class operator is Hilbert--Schmidt, with norm
+at most its original CFC trace norm. No new completion is substituted. -/
+theorem trace_class_is_hs {ι : Type*} (A : FockOperator ι)
+    (hA : IsFockTraceClass A) :
+    IsFockHilbertSchmidt A ∧ fockHSNorm A ≤ fockTraceNorm A := by
+  obtain ⟨P,Q,hP,hQ,hPQ,hbound⟩ := trace_class_hs_factorization A hA
+  have h := hs_left_ideal P.adjoint Q hQ
+  change IsFockHilbertSchmidt (P.adjoint * Q) ∧
+    fockHSNorm (P.adjoint * Q) ≤ ‖P.adjoint‖ * fockHSNorm Q at h
+  rw [← hPQ] at h
+  refine ⟨h.1,h.2.trans ?_⟩
+  exact (mul_le_mul_of_nonneg_right
+    ((hs_operator_norm_le P.adjoint (hs_adjoint P hP).1).trans_eq (hs_adjoint P hP).2)
+    (hs_norm_nonneg Q)).trans hbound
+
+end Mukanov.Bosonic
+
+-- BEGIN MODULE HSPartialTranspose
+
+/-! Actual partial transpose on the Hilbert--Schmidt domain. Four Fock
+indices are permuted; square-summable conjugate rows construct the bounded
+operator. No trace-class-to-trace-class continuity is asserted. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+
+/-- All matrix coefficients, counted once, have the column HS square sum. -/
+lemma hs_matrix_extended_sum {ι κ : Type*}
+    (A : FockSpace ι →L[ℂ] FockSpace κ) :
+    (∑' p : κ × ι, ENNReal.ofReal (‖A (ket p.2) p.1‖^2)) =
+      ∑' i, ENNReal.ofReal (‖A (ket i)‖^2) := by
+  calc
+    _ = ∑' j : κ, ∑' i : ι, ENNReal.ofReal (‖A (ket i) j‖^2) :=
+      ENNReal.tsum_prod (f:=fun j i => ENNReal.ofReal (‖A (ket i) j‖^2))
+    _ = ∑' i : ι, ∑' j : κ, ENNReal.ofReal (‖A (ket i) j‖^2) := ENNReal.tsum_comm
+    _ = _ := by
+      apply tsum_congr
+      intro i
+      have hp := hilbert_basis_extended_parseval (fockBasis κ) (A (ket i))
+      change (∑' j, ENNReal.ofReal (‖inner ℂ (ket j) (A (ket i))‖^2)) =
+        ENNReal.ofReal (‖A (ket i)‖^2) at hp
+      simpa only [ket_inner] using hp
+
+lemma hs_matrix_summable {ι κ : Type*}
+    (A : FockSpace ι →L[ℂ] FockSpace κ) (hA : IsFockHilbertSchmidt A) :
+    Summable (fun p : κ × ι => ‖A (ket p.2) p.1‖^2) := by
+  apply (nonnegative_tsum_finite_iff _ (fun _ => sq_nonneg _)).mp
+  rw [hs_matrix_extended_sum]
+  exact hA.tsum_ofReal_ne_top
+
+lemma hs_matrix_sum {ι κ : Type*}
+    (A : FockSpace ι →L[ℂ] FockSpace κ) (hA : IsFockHilbertSchmidt A) :
+    (∑' p : κ × ι, ‖A (ket p.2) p.1‖^2) = fockHSSquare A := by
+  have he := hs_matrix_extended_sum A
+  rw [← ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) (hs_matrix_summable A hA),
+    ← ENNReal.ofReal_tsum_of_nonneg (fun _ => sq_nonneg _) hA] at he
+  have h := congrArg ENNReal.toReal he
+  simpa only [fockHSSquare,ENNReal.toReal_ofReal (tsum_nonneg (fun _ => sq_nonneg _))] using h
+
+/-- Swap only the reference row/column indices. -/
+def referencePTIndex (ι κ : Type*) : ((ι × κ) × (ι × κ)) ≃ ((ι × κ) × (ι × κ)) where
+  toFun p := ((p.1.1,p.2.2),(p.2.1,p.1.2))
+  invFun p := ((p.1.1,p.2.2),(p.2.1,p.1.2))
+  left_inv := by rintro ⟨⟨i,k⟩,⟨j,l⟩⟩; rfl
+  right_inv := by rintro ⟨⟨i,k⟩,⟨j,l⟩⟩; rfl
+
+lemma hs_pt_matrix_summable {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) :
+    Summable (fun p : (ι × κ) × (ι × κ) =>
+      ‖A (ket (p.2.1,p.1.2)) (p.1.1,p.2.2)‖^2) :=
+  (referencePTIndex ι κ).summable_iff.mpr (hs_matrix_summable A hA)
+
+/-- Conjugation is required because the inner product is antilinear in its
+first argument. These are actual l2 row vectors, not formal coefficients. -/
+def hsPTRow {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) (p : ι × κ) : FockSpace (ι × κ) :=
+  ⟨fun q => star (A (ket (q.1,p.2)) (p.1,q.2)), memℓp_gen (by
+    simpa only [norm_star,ENNReal.toReal_ofNat,Real.rpow_two] using
+      (hs_pt_matrix_summable A hA).prod_factor p)⟩
+
+lemma hs_pt_row_norm_sq {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) (p : ι × κ) :
+    ‖hsPTRow A hA p‖^2 = ∑' q : ι × κ,
+      ‖A (ket (q.1,p.2)) (p.1,q.2)‖^2 := by
+  simpa only [hsPTRow,norm_star] using (fock_coordinate_square_sum (hsPTRow A hA p)).tsum_eq.symm
+
+lemma hs_pt_rows_summable {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) : Summable (fun p => ‖hsPTRow A hA p‖^2) := by
+  simpa only [hs_pt_row_norm_sq] using (hs_pt_matrix_summable A hA).prod
+
+/-- Construct the bounded reference partial transpose of an HS operator. -/
+def hsPartialTranspose {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) : FockOperator (ι × κ) :=
+  fockRowOperator (hsPTRow A hA) (hs_pt_rows_summable A hA)
+
+/-- The constructed operator satisfies the original literal PT relation. -/
+theorem hs_partial_transpose_correct {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) : HasReferencePartialTranspose A (hsPartialTranspose A hA) := by
+  intro i j k l
+  simp only [ket_inner,hsPartialTranspose,fock_row_operator_apply,inner_ket,hsPTRow,star_star]
+
+/-- Exact HS isometry; in particular the output remains in the HS domain. -/
+theorem hs_partial_transpose_isometry {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) :
+    IsFockHilbertSchmidt (hsPartialTranspose A hA) ∧
+    fockHSNorm (hsPartialTranspose A hA) = fockHSNorm A := by
+  have hr := fock_row_operator_hs (hsPTRow A hA) (hs_pt_rows_summable A hA)
+  refine ⟨hr.1,?_⟩
+  have he : (∑' p, ‖hsPTRow A hA p‖^2) = fockHSSquare A := by
+    simp_rw [hs_pt_row_norm_sq]
+    rw [← (hs_pt_matrix_summable A hA).tsum_prod]
+    exact ((referencePTIndex ι κ).tsum_eq
+      (fun p : (ι × κ) × (ι × κ) => ‖A (ket p.2) p.1‖^2)).trans (hs_matrix_sum A hA)
+  rw [he] at hr
+  have hsq : fockHSNorm (hsPartialTranspose A hA)^2 = fockHSNorm A^2 := hr.2.trans (hs_norm_sq A).symm
+  nlinarith [hs_norm_nonneg (hsPartialTranspose A hA),hs_norm_nonneg A]
+
+/-- The HS transpose squares to the same bounded operator. -/
+theorem hs_partial_transpose_involution {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) :
+    hsPartialTranspose (hsPartialTranspose A hA) (hs_partial_transpose_isometry A hA).1 = A := by
+  apply reference_partial_transpose_unique
+    (hs_partial_transpose_correct _ (hs_partial_transpose_isometry A hA).1)
+  intro i j k l
+  exact (hs_partial_transpose_correct A hA i j l k).symm
+
+/-- The transpose commutes with adjoints on its proved HS domain. -/
+theorem hs_partial_transpose_adjoint {ι κ : Type*} (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) :
+    hsPartialTranspose A.adjoint (hs_adjoint A hA).1 = (hsPartialTranspose A hA).adjoint := by
+  exact reference_partial_transpose_unique (hs_partial_transpose_correct _ (hs_adjoint A hA).1)
+    (reference_pt_adjoint (hs_partial_transpose_correct A hA))
+
+end Mukanov.Bosonic
+
+-- BEGIN MODULE CanonicalPartialTranspose
+
+/-! The canonical reference PT exists for every trace-class input as an
+actual bounded Hilbert--Schmidt operator. Its codomain is NOT trace class.
+Closed separability supplies positivity without an externally provided PT. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+
+lemma hs_partial_transpose_add {ι κ : Type*} (A B : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) :
+    hsPartialTranspose (A+B) (hs_add A B hA hB).1 =
+      hsPartialTranspose A hA + hsPartialTranspose B hB := by
+  apply reference_partial_transpose_unique (hs_partial_transpose_correct _ (hs_add A B hA hB).1)
+  intro i j k l
+  simp only [ContinuousLinearMap.add_apply,inner_add_right,
+    hs_partial_transpose_correct A hA i j k l,hs_partial_transpose_correct B hB i j k l]
+
+lemma hs_partial_transpose_smul {ι κ : Type*} (z : ℂ) (A : FockOperator (ι × κ))
+    (hA : IsFockHilbertSchmidt A) :
+    hsPartialTranspose (z • A) (hs_smul z A hA) = z • hsPartialTranspose A hA := by
+  apply reference_partial_transpose_unique (hs_partial_transpose_correct _ (hs_smul z A hA))
+  intro i j k l
+  simp only [ContinuousLinearMap.smul_apply,inner_smul_right,
+    hs_partial_transpose_correct A hA i j k l]
+
+/-- Canonical PT on the original trace-class subtype, into bounded operators. -/
+def canonicalReferencePT {ι κ : Type*} (T : FockTraceClass (ι × κ)) : FockOperator (ι × κ) :=
+  hsPartialTranspose T.val (trace_class_is_hs T.val T.property).1
+
+theorem canonical_reference_pt_correct {ι κ : Type*} (T : FockTraceClass (ι × κ)) :
+    HasReferencePartialTranspose T.val (canonicalReferencePT T) :=
+  hs_partial_transpose_correct T.val (trace_class_is_hs T.val T.property).1
+
+theorem canonical_reference_pt_hs {ι κ : Type*} (T : FockTraceClass (ι × κ)) :
+    IsFockHilbertSchmidt (canonicalReferencePT T) ∧
+    fockHSNorm (canonicalReferencePT T) = fockHSNorm T.val :=
+  hs_partial_transpose_isometry T.val (trace_class_is_hs T.val T.property).1
+
+/-- The full norm chain is derived on the correct domains. -/
+theorem canonical_reference_pt_norm_bounds {ι κ : Type*} (T : FockTraceClass (ι × κ)) :
+    ‖canonicalReferencePT T‖ ≤ fockHSNorm (canonicalReferencePT T) ∧
+    fockHSNorm (canonicalReferencePT T) = fockHSNorm T.val ∧
+    fockHSNorm T.val ≤ ‖T‖ :=
+  ⟨hs_operator_norm_le _ (canonical_reference_pt_hs T).1,
+    (canonical_reference_pt_hs T).2,(trace_class_is_hs T.val T.property).2⟩
+
+/-- Norm-one control from S1 to B(H), via the proved S2 isometry. -/
+def referencePTToOperator {ι κ : Type*} :
+    FockTraceClass (ι × κ) →L[ℂ] FockOperator (ι × κ) :=
+  ({toFun := canonicalReferencePT,
+    map_add' := by
+      intro A B
+      exact hs_partial_transpose_add A.val B.val
+        (trace_class_is_hs A.val A.property).1 (trace_class_is_hs B.val B.property).1,
+    map_smul' := by
+      intro z A
+      exact hs_partial_transpose_smul z A.val (trace_class_is_hs A.val A.property).1} :
+    FockTraceClass (ι × κ) →ₗ[ℂ] FockOperator (ι × κ)).mkContinuous 1 (by
+      intro T
+      change ‖canonicalReferencePT T‖ ≤ 1*‖T‖
+      rw [one_mul]
+      have h := canonical_reference_pt_norm_bounds T
+      exact (h.1.trans_eq h.2.1).trans h.2.2)
+
+@[simp] theorem reference_pt_to_operator_apply {ι κ : Type*} (T : FockTraceClass (ι × κ)) :
+    referencePTToOperator T = canonicalReferencePT T := rfl
+
+/-- Every supplied bounded PT is this same constructed operator. -/
+theorem canonical_reference_pt_unique {ι κ : Type*} (T : FockTraceClass (ι × κ))
+    (S : FockOperator (ι × κ)) (h : HasReferencePartialTranspose T.val S) :
+    canonicalReferencePT T = S := reference_partial_transpose_unique (canonical_reference_pt_correct T) h
+
+theorem canonical_reference_pt_selfadjoint {ι κ : Type*} (T : FockTraceClass (ι × κ))
+    (hT : IsSelfAdjoint T.val) : IsSelfAdjoint (canonicalReferencePT T) :=
+  reference_pt_selfadjoint (canonical_reference_pt_correct T) hT
+
+/-- The diagonal trace is preserved; this does not assert trace-class
+membership of the output absolute value. -/
+theorem canonical_reference_pt_trace {ι κ : Type*} (T : FockTraceClass (ι × κ)) :
+    fockTrace (canonicalReferencePT T) = FockTraceClass.trace T :=
+  reference_pt_trace (canonical_reference_pt_correct T)
+
+/-- Full trace-norm closed separability implies positivity of the canonical
+bounded PT. No countable product decomposition or external PT is required. -/
+theorem separable_canonical_reference_pt_nonneg {ι κ : Type*} (T : FockTraceClass (ι × κ))
+    (hT : FockTraceClass.IsSeparable T) : 0 ≤ canonicalReferencePT T :=
+  FockTraceClass.separable_partial_transpose_nonneg hT (canonical_reference_pt_correct T)
+
+/-- Trace-norm changes of the input control the operator-norm change of PT. -/
+theorem canonical_reference_pt_lipschitz {ι κ : Type*} (T S : FockTraceClass (ι × κ)) :
+    ‖canonicalReferencePT T - canonicalReferencePT S‖ ≤ ‖T-S‖ := by
+  have he : canonicalReferencePT T - canonicalReferencePT S = canonicalReferencePT (T-S) :=
+    ((referencePTToOperator (ι:=ι) (κ:=κ)).map_sub T S).symm
+  rw [he]
+  have h := canonical_reference_pt_norm_bounds (T-S)
+  exact (h.1.trans_eq h.2.1).trans h.2.2
+
+end Mukanov.Bosonic
+
+-- BEGIN MODULE TraceMatrixUnits
+
+/-! Finite Fock matrix units determine continuous trace-class maps. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+namespace FockTraceClass
+
+lemma rankOneOp_add_left {ι : Type*} (u v z : FockSpace ι) :
+    rankOneOp (u+v) z = rankOneOp u z + rankOneOp v z := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp only [rankOneOp_val,val_add,ContinuousLinearMap.add_apply,rankOne_apply,smul_add]
+
+lemma rankOneOp_add_right {ι : Type*} (u v z : FockSpace ι) :
+    rankOneOp u (v+z) = rankOneOp u v + rankOneOp u z := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp only [rankOneOp_val,val_add,ContinuousLinearMap.add_apply,rankOne_apply,inner_add_left,add_smul]
+lemma rankOneOp_smul_left {ι : Type*} (c : ℂ) (u v : FockSpace ι) :
+    rankOneOp (c • u) v = c • rankOneOp u v := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp only [rankOneOp_val,val_smul,ContinuousLinearMap.smul_apply,rankOne_apply,smul_smul,mul_comm]
+
+lemma rankOneOp_smul_right {ι : Type*} (c : ℂ) (u v : FockSpace ι) :
+    rankOneOp u (c • v) = star c • rankOneOp u v := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp only [rankOneOp_val,val_smul,ContinuousLinearMap.smul_apply,rankOne_apply,inner_smul_left,smul_smul]
+  rfl
+
+@[simp] lemma rankOneOp_zero_left {ι : Type*} (v : FockSpace ι) : rankOneOp 0 v = 0 := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp [rankOneOp,rankOne_apply]
+
+@[simp] lemma rankOneOp_zero_right {ι : Type*} (u : FockSpace ι) : rankOneOp u 0 = 0 := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro x
+  simp [rankOneOp,rankOne_apply]
+lemma rankOneOp_sum_left {ι α : Type*} (s : Finset α) (u : α → FockSpace ι) (v : FockSpace ι) :
+    rankOneOp (∑ i ∈ s,u i) v = ∑ i ∈ s,rankOneOp (u i) v := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih => simp only [Finset.sum_insert ha,rankOneOp_add_left,ih]
+
+lemma rankOneOp_sum_right {ι α : Type*} (s : Finset α) (u : FockSpace ι) (v : α → FockSpace ι) :
+    rankOneOp u (∑ i ∈ s,v i) = ∑ i ∈ s,rankOneOp u (v i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih => simp only [Finset.sum_insert ha,rankOneOp_add_right,ih]
+
+/-- Exact finite expansion, conjugating the bra coefficient. -/
+theorem rankOneOp_finiteKet {ι : Type*} (s t : Finset ι) (u v : FockSpace ι) :
+    rankOneOp (finiteKet s u) (finiteKet t v) =
+      ∑ i ∈ s,∑ j ∈ t,(u i * star (v j)) • rankOneOp (ket i) (ket j) := by
+  unfold finiteKet
+  rw [rankOneOp_sum_left]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [rankOneOp_smul_left,rankOneOp_sum_right,Finset.smul_sum]
+  simp only [rankOneOp_smul_right,smul_smul]
+
+lemma rankOneOp_sub_decomposition {ι : Type*} (u v x y : FockSpace ι) :
+    rankOneOp u v - rankOneOp x y = rankOneOp (u-x) v + rankOneOp x (v-y) := by
+  apply Subtype.ext
+  apply ContinuousLinearMap.ext
+  intro z
+  simp only [rankOneOp_val,val_sub,val_add,ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.add_apply,rankOne_apply,inner_sub_left,sub_smul,smul_sub]
+  abel
+lemma rankOneOp_difference_bound {ι : Type*} (u v x y : FockSpace ι) :
+    ‖rankOneOp u v - rankOneOp x y‖ ≤ ‖u-x‖*‖v‖ + ‖x‖*‖v-y‖ := by
+  rw [rankOneOp_sub_decomposition]
+  exact (norm_add_le _ _).trans_eq (by rw [rankOneOp_norm,rankOneOp_norm])
+
+/-- Convergence of both vectors gives trace-norm convergence, also for
+nonpositive off-diagonal rank-one operators. -/
+theorem rankOneOp_tendsto {ι α : Type*} {F : Filter α}
+    (u v : α → FockSpace ι) (x y : FockSpace ι)
+    (hu : Tendsto u F (𝓝 x)) (hv : Tendsto v F (𝓝 y)) :
+    Tendsto (fun a => rankOneOp (u a) (v a)) F (𝓝 (rankOneOp x y)) := by
+  have hu0 := tendsto_iff_norm_sub_tendsto_zero.mp hu
+  have hv0 := tendsto_iff_norm_sub_tendsto_zero.mp hv
+  have hb : Tendsto (fun a => ‖u a-x‖*‖v a‖ + ‖x‖*‖v a-y‖) F (𝓝 0) := by
+    simpa only [zero_mul,mul_zero,zero_add] using (hu0.mul hv.norm).add (hv0.const_mul ‖x‖)
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
+  exact squeeze_zero (fun _ => norm_nonneg _) (fun a => rankOneOp_difference_bound _ _ _ _) hb
+
+/-- Equality on finite Fock matrix units determines a bounded linear map
+on the entire trace class, not just diagonal or density inputs. -/
+theorem trace_map_ext_matrix_units {ι E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (F G : FockTraceClass ι →L[ℂ] E)
+    (h : ∀ i j,F (rankOneOp (ket i) (ket j)) = G (rankOneOp (ket i) (ket j))) : F=G := by
+  have hr : ∀ u v : FockSpace ι,F (rankOneOp u v)=G (rankOneOp u v) := by
+    intro u v
+    have ht := rankOneOp_tendsto (fun s : Finset ι => finiteKet s u)
+      (fun s : Finset ι => finiteKet s v) u v (finite_ket_tendsto u) (finite_ket_tendsto v)
+    have hf := F.continuous.tendsto (rankOneOp u v) |>.comp ht
+    have hg := G.continuous.tendsto (rankOneOp u v) |>.comp ht
+    have he : ∀ s : Finset ι,F (rankOneOp (finiteKet s u) (finiteKet s v)) =
+        G (rankOneOp (finiteKet s u) (finiteKet s v)) := by
+      intro s
+      simp only [rankOneOp_finiteKet,map_sum,map_smul,h]
+    exact tendsto_nhds_unique (hf.congr' (Filter.Eventually.of_forall he)) hg
+  apply ContinuousLinearMap.ext
+  intro T
+  obtain ⟨u,v,hs,hb,ht⟩ := fock_trace_class_nuclear_series T
+  have hf := F.hasSum ht
+  have hg := G.hasSum ht
+  simp only [hr] at hf
+  exact hf.unique hg
+
+end FockTraceClass
+end Mukanov.Bosonic
+
+-- BEGIN MODULE ReferenceBlocks
+
+/-! Off-diagonal reference factors and actual trace-class block maps.
+Polarization retains complex coherences, not merely diagonal products. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+namespace FockTraceClass
+
+def rightCrossProduct {ι κ : Type*} (y z : FockSpace κ) :
+    FockTraceClass ι →L[ℂ] FockTraceClass (ι × κ) :=
+  sandwich (fockRightEmbed y) (fockRightEmbed z).adjoint
+
+@[simp] lemma right_cross_product_rankOne {ι κ : Type*}
+    (y z : FockSpace κ) (u v : FockSpace ι) :
+    rightCrossProduct y z (rankOneOp u v) = rankOneOp (fockProduct u y) (fockProduct v z) := by
+  simp only [rightCrossProduct,sandwich_rankOne,
+    ContinuousLinearMap.adjoint_adjoint,fock_right_embed_apply]
+
+lemma right_cross_product_coefficient {ι κ : Type*} (y z : FockSpace κ)
+    (T : FockTraceClass ι) (a b : ι) (r s : κ) :
+    inner ℂ (ket (a,r)) ((rightCrossProduct y z T).val (ket (b,s))) =
+      (star (z s)*y r)*inner ℂ (ket a) (T.val (ket b)) := by
+  change inner ℂ (ket (a,r)) (fockRightEmbed y (T.val ((fockRightEmbed z).adjoint (ket (b,s))))) = _
+  rw [right_embed_adjoint_ket,map_smul,map_smul,inner_smul_right]
+  simp only [ket_inner,fock_right_embed_apply,fock_product_apply]
+  ring
+
+/-- Complex polarization of a reference factor, valid for arbitrary local T. -/
+theorem right_cross_product_polarization {ι κ : Type*} (y z : FockSpace κ)
+    (T : FockTraceClass ι) :
+    rightCrossProduct y z T = (1/4 : ℂ) •
+      (rightProduct (y+z) T - rightProduct (y-z) T +
+        Complex.I • rightProduct (y+Complex.I • z) T -
+        Complex.I • rightProduct (y-Complex.I • z) T) := by
+  apply Subtype.ext
+  apply operator_ext_ket
+  rintro ⟨b,s⟩
+  apply lp.ext
+  funext p
+  rcases p with ⟨a,r⟩
+  suffices he : inner ℂ (ket (a,r)) ((rightCrossProduct y z T).val (ket (b,s))) =
+    inner ℂ (ket (a,r)) (((1/4 : ℂ) •
+      (rightProduct (y+z) T - rightProduct (y-z) T +
+        Complex.I • rightProduct (y+Complex.I • z) T -
+        Complex.I • rightProduct (y-Complex.I • z) T)).val (ket (b,s))) by
+    simpa only [ket_inner] using he
+  simp only [right_cross_product_coefficient,val_smul,val_add,val_sub,
+    ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+    inner_smul_right,inner_add_right,inner_sub_right,right_product_coefficient]
+  simp only [lp.coeFn_add,lp.coeFn_sub,lp.coeFn_smul,Pi.add_apply,Pi.sub_apply,
+    Pi.smul_apply,smul_eq_mul,star_add,star_sub,star_mul]
+  apply Complex.ext <;> norm_num [Complex.mul_re,Complex.mul_im,Complex.star_def] <;> ring
+
+/-- Extract the (r,s) reference block as an actual trace-class operator. -/
+def referenceBlock {ι κ : Type*} (r s : κ) :
+    FockTraceClass (ι × κ) →L[ℂ] FockTraceClass ι :=
+  sandwich (fockRightEmbed (ket r)).adjoint (fockRightEmbed (ket s))
+
+lemma reference_block_coefficient {ι κ : Type*} (r s : κ)
+    (T : FockTraceClass (ι × κ)) (a b : ι) :
+    inner ℂ (ket a) ((referenceBlock r s T).val (ket b)) =
+      inner ℂ (ket (a,r)) (T.val (ket (b,s))) := by
+  change inner ℂ (ket a) ((fockRightEmbed (ket r)).adjoint
+    (T.val (fockRightEmbed (ket s) (ket b)))) = _
+  rw [ContinuousLinearMap.adjoint_inner_right,fock_right_embed_apply,
+    fock_right_embed_apply,fock_product_kets,fock_product_kets]
+
+lemma reference_block_cross_product {ι κ : Type*} (r s : κ)
+    (y z : FockSpace κ) (T : FockTraceClass ι) :
+    referenceBlock r s (rightCrossProduct y z T) = (star (z s)*y r) • T := by
+  apply Subtype.ext
+  apply operator_ext_ket
+  intro b
+  apply lp.ext
+  funext a
+  suffices he : inner ℂ (ket a) ((referenceBlock r s (rightCrossProduct y z T)).val (ket b)) =
+    inner ℂ (ket a) (((star (z s)*y r) • T).val (ket b)) by
+    simpa only [ket_inner] using he
+  simp only [reference_block_coefficient,right_cross_product_coefficient,val_smul,
+    ContinuousLinearMap.smul_apply,inner_smul_right]
+
+/-- Literal partial transpose exchanges the two trace-class reference blocks. -/
+lemma reference_block_pt {ι κ : Type*} (T S : FockTraceClass (ι × κ))
+    (hPT : HasReferencePartialTranspose T.val S.val) (r s : κ) :
+    referenceBlock r s S = referenceBlock s r T := by
+  apply Subtype.ext
+  apply operator_ext_ket
+  intro b
+  apply lp.ext
+  funext a
+  suffices he : inner ℂ (ket a) ((referenceBlock r s S).val (ket b)) =
+    inner ℂ (ket a) ((referenceBlock s r T).val (ket b)) by
+    simpa only [ket_inner] using he
+  rw [reference_block_coefficient,reference_block_coefficient]
+  exact hPT a b r s
+
+end FockTraceClass
+end Mukanov.Bosonic
+
+-- BEGIN MODULE LocalChannelPartialTranspose
+
+/-! General local-channel PT transport on its actual trace-class graph.
+Complex polarization and density of finite matrix units prove block naturality.
+There is no globally trace-norm-continuous partial transpose assumption. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder ENNReal
+open FockTraceClass
+namespace FockChannel
+
+/-- Pure reference compatibility extends to off-diagonal reference factors. -/
+theorem tensor_cross_product {ι μ κ : Type} (C : FockChannel ι μ)
+    (y z : FockSpace κ) (T : FockTraceClass ι) :
+    C.tensor κ (rightCrossProduct y z T) = rightCrossProduct y z (C.map T) := by
+  simp only [right_cross_product_polarization,map_smul,map_add,map_sub,C.tensor_product]
+
+/-- Extracting a reference block commutes with the same local channel,
+for every trace-class input. -/
+theorem tensor_reference_block_map {ι μ κ : Type} (C : FockChannel ι μ) (r s : κ) :
+    (referenceBlock r s).comp (C.tensor κ) = C.map.comp (referenceBlock r s) := by
+  apply trace_map_ext_matrix_units
+  rintro ⟨i,k⟩ ⟨j,l⟩
+  have he : rankOneOp (ket (i,k)) (ket (j,l)) =
+      rightCrossProduct (ket k) (ket l) (rankOneOp (ket i) (ket j)) := by
+    simp only [right_cross_product_rankOne,fock_product_kets]
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [he,tensor_cross_product,reference_block_cross_product,reference_block_cross_product,map_smul]
+
+@[simp] theorem tensor_reference_block {ι μ κ : Type} (C : FockChannel ι μ)
+    (r s : κ) (T : FockTraceClass (ι × κ)) :
+    referenceBlock r s (C.tensor κ T) = C.map (referenceBlock r s T) :=
+  congrArg (fun F : FockTraceClass (ι × κ) →L[ℂ] FockTraceClass μ => F T)
+    (tensor_reference_block_map C r s)
+
+/-- General local-channel transport of an existing TRACE-CLASS PT.
+Both original operators stay in the original domain under C.tensor. -/
+theorem tensor_partial_transpose {ι μ κ : Type} (C : FockChannel ι μ)
+    (T S : FockTraceClass (ι × κ)) (hPT : HasReferencePartialTranspose T.val S.val) :
+    HasReferencePartialTranspose (C.tensor κ T).val (C.tensor κ S).val := by
+  intro a b r s
+  calc
+    _ = inner ℂ (ket a) ((referenceBlock r s (C.tensor κ S)).val (ket b)) :=
+      (reference_block_coefficient r s (C.tensor κ S) a b).symm
+    _ = inner ℂ (ket a) ((C.map (referenceBlock r s S)).val (ket b)) := by
+      rw [tensor_reference_block]
+    _ = inner ℂ (ket a) ((C.map (referenceBlock s r T)).val (ket b)) := by
+      rw [reference_block_pt T S hPT r s]
+    _ = inner ℂ (ket a) ((referenceBlock s r (C.tensor κ T)).val (ket b)) := by
+      rw [tensor_reference_block]
+    _ = _ := reference_block_coefficient s r (C.tensor κ T) a b
+
+/-- The transported trace-class operator is the canonical bounded PT of
+this same output, not just a separately declared candidate. -/
+theorem tensor_canonical_pt_of_trace_class_pair {ι μ κ : Type} (C : FockChannel ι μ)
+    (T S : FockTraceClass (ι × κ)) (hPT : HasReferencePartialTranspose T.val S.val) :
+    canonicalReferencePT (C.tensor κ T) = (C.tensor κ S).val :=
+  canonical_reference_pt_unique _ _ (tensor_partial_transpose C T S hPT)
+
+end FockChannel
+end Mukanov.Bosonic
+
+-- BEGIN MODULE CanonicalPPTWitness
+
+/-! Actual mixed-state witnesses without an externally supplied PT operator.
+General X,Y still require identification of the same density's covariance;
+this module does not claim a construction of general Gaussian channels. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov
+open Bosonic
+open scoped ComplexOrder
+
+/-- A violated uncertainty matrix certifies nonseparability of the same
+actual finite-energy density. No existing PT is an input hypothesis. -/
+theorem actual_not_separable_of_pt_uncertainty_violation
+    (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator)
+    {d : Phase → ℝ} {V : Matrix Phase Phase ℝ}
+    (hV : HasFockCovariance rho.operator d V)
+    (hbad : ¬Matrix.PosSemidef (fockUncertaintyMatrix (referencePTCovariance V))) :
+    ¬FockTraceClass.IsSeparable (FockTraceClass.ofDensity rho) := by
+  intro hs
+  exact hbad (positive_pt_quantum_uncertainty rho he
+    (canonicalReferencePT (FockTraceClass.ofDensity rho))
+    (canonical_reference_pt_correct (FockTraceClass.ofDensity rho))
+    (separable_canonical_reference_pt_nonneg _ hs) hV)
+
+/-- The root-free source witness detects actual entanglement, not merely
+nonpositivity conditional on the existence of a PT operator. -/
+theorem actual_not_separable_of_gaussian_witness
+    (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator)
+    (Phi : OneModeGaussianData) {n : ℝ} (hn : 0<n)
+    {d : Phase → ℝ} (hV : HasFockCovariance rho.operator d (tmsvOutputCovariance Phi n))
+    (hw : 0<gaussianWitness Phi) :
+    ¬FockTraceClass.IsSeparable (FockTraceClass.ofDensity rho) := by
+  intro hs
+  exact actual_existing_pt_npt_of_witness rho he Phi hn hV
+    (canonicalReferencePT (FockTraceClass.ofDensity rho))
+    (canonical_reference_pt_correct (FockTraceClass.ofDensity rho)) hw
+    (separable_canonical_reference_pt_nonneg _ hs)
+
+/-- Closed separability gives the manuscript threshold without an external
+PT argument. Covariance identification for general X,Y stays explicit. -/
+theorem actual_separable_implies_gaussian_threshold
+    (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator)
+    (Phi : GaussianChannel1) (hCP : Phi.Physical) {n : ℝ} (hn : 0<n)
+    {d : Phase → ℝ} (hV : HasFockCovariance rho.operator d (tmsvOutputCovariance Phi.toOneModeGaussianData n))
+    (hs : FockTraceClass.IsSeparable (FockTraceClass.ofDensity rho)) :
+    Phi.toOneModeGaussianData.GaussianEBScalar :=
+  actual_positive_pt_implies_gaussian_threshold rho he Phi hCP hn hV
+    (canonicalReferencePT (FockTraceClass.ofDensity rho))
+    (canonical_reference_pt_correct (FockTraceClass.ofDensity rho))
+    (separable_canonical_reference_pt_nonneg _ hs)
+
+end Mukanov
+
+-- BEGIN MODULE PositiveMapTraceNorm
+
+/-! Jordan decomposition proves self-adjoint trace-norm contraction for
+actual positive trace-preserving maps. Complete positivity is not assumed
+as an extra norm law, and no Gaussian input restriction is used. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open scoped ComplexOrder CStarAlgebra NonUnitalContinuousFunctionalCalculus
+open FockTraceClass
+
+/-- A positive trace-preserving map preserves the original trace norm on
+positive trace-class operators. -/
+theorem positive_map_norm_eq {ι μ : Type*}
+    (F : FockTraceClass ι →L[ℂ] FockTraceClass μ)
+    (hp : ∀ T,0≤T.val → 0≤(F T).val)
+    (ht : ∀ T,FockTraceClass.trace (F T)=FockTraceClass.trace T)
+    (T : FockTraceClass ι) (hT : 0≤T.val) : ‖F T‖=‖T‖ := by
+  have h := ht T
+  change fockTrace (F T).val=fockTrace T.val at h
+  rw [positive_trace_eq_norm _ (hp T hT) (F T).property,
+    positive_trace_eq_norm _ hT T.property] at h
+  exact Complex.ofReal_injective h
+
+/-- Actual self-adjoint trace-class inputs have self-adjoint outputs and
+contract in trace norm, from the genuine CFC positive and negative parts. -/
+theorem positive_map_selfadjoint_contraction {ι μ : Type*}
+    (F : FockTraceClass ι →L[ℂ] FockTraceClass μ)
+    (hp : ∀ T,0≤T.val → 0≤(F T).val)
+    (ht : ∀ T,FockTraceClass.trace (F T)=FockTraceClass.trace T)
+    (T : FockTraceClass ι) (hT : IsSelfAdjoint T.val) :
+    IsSelfAdjoint (F T).val ∧ ‖F T‖≤‖T‖ := by
+  have hj := selfadjoint_jordan_trace_class T.val hT T.property
+  let P : FockTraceClass ι := ⟨T.val⁺,hj.1⟩
+  let N : FockTraceClass ι := ⟨T.val⁻,hj.2⟩
+  have hP : 0≤P.val := CFC.posPart_nonneg T.val
+  have hN : 0≤N.val := CFC.negPart_nonneg T.val
+  have he : T=P-N := by
+    apply Subtype.ext
+    exact (CFC.posPart_sub_negPart T.val hT).symm
+  have hf : F T=F P-F N := by rw [he,map_sub]
+  have hn : ‖T‖=‖P‖+‖N‖ := (selfadjoint_trace_jordan T.val hT T.property).2.2
+  constructor
+  · rw [hf,val_sub]
+    exact (hp P hP).isSelfAdjoint.sub (hp N hN).isSelfAdjoint
+  · rw [hf]
+    calc
+      ‖F P-F N‖ ≤ ‖F P‖+‖F N‖ := norm_sub_le _ _
+      _ = ‖P‖+‖N‖ := by rw [positive_map_norm_eq F hp ht P hP,positive_map_norm_eq F hp ht N hN]
+      _ = ‖T‖ := hn.symm
+
+namespace FockChannel
+
+theorem tensor_selfadjoint_contraction {ι μ κ : Type} (C : FockChannel ι μ)
+    (T : FockTraceClass (ι × κ)) (hT : IsSelfAdjoint T.val) :
+    IsSelfAdjoint (C.tensor κ T).val ∧ ‖C.tensor κ T‖≤‖T‖ :=
+  positive_map_selfadjoint_contraction (C.tensor κ) (C.tensor_positive κ) (C.tensor_trace κ) T hT
+
+theorem map_selfadjoint_contraction {ι μ : Type} (C : FockChannel ι μ)
+    (T : FockTraceClass ι) (hT : IsSelfAdjoint T.val) :
+    IsSelfAdjoint (C.map T).val ∧ ‖C.map T‖≤‖T‖ :=
+  positive_map_selfadjoint_contraction C.map C.positive C.trace_preserving T hT
+
+end FockChannel
+end Mukanov.Bosonic
+
+-- BEGIN MODULE LocalChannelTMSV
+
+/-! The same finite-energy source TMSV through any actual local channel.
+Its output PT is trace class by transport of the source PT, not by a false
+claim that finite energy implies trace-class partial transpose. -/
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+namespace Mukanov.Bosonic
+open Filter Topology InnerProductSpace
+open scoped ComplexOrder
+open FockTraceClass
+
+def sourceTMSVTracePT (n : ℝ) (hn : 0<n) : FockTraceClass (ℕ × ℕ) :=
+  ⟨schmidtPartialTranspose (tmsvCoefficient (tmsvParameter n)),
+    (source_tmsv_operator_bridge n hn).2.1⟩
+
+lemma source_tmsv_trace_pt_correct (n : ℝ) (hn : 0<n) :
+    HasReferencePartialTranspose (sourceTMSV n hn).operator (sourceTMSVTracePT n hn).val :=
+  (source_tmsv_operator_bridge n hn).1
+
+lemma source_tmsv_trace_pt_norm (n : ℝ) (hn : 0<n) :
+    ‖sourceTMSVTracePT n hn‖ = (1+tmsvParameter n)/(1-tmsvParameter n) :=
+  (source_tmsv_operator_bridge n hn).2.2.2.1
+
+namespace FockChannel
+
+def sourceTMSVOutput (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) : FockTraceClass (ℕ × ℕ) :=
+  C.tensor ℕ (ofDensity (sourceTMSV n hn))
+
+def sourceTMSVOutputPT (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) : FockTraceClass (ℕ × ℕ) :=
+  C.tensor ℕ (sourceTMSVTracePT n hn)
+
+/-- The same channel constructs both the density and its trace-class PT. -/
+theorem source_tmsv_output_pt_domain (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) :
+    IsDensity (sourceTMSVOutput C n hn) ∧
+    HasReferencePartialTranspose (sourceTMSVOutput C n hn).val (sourceTMSVOutputPT C n hn).val ∧
+    IsSelfAdjoint (sourceTMSVOutputPT C n hn).val ∧
+    trace (sourceTMSVOutputPT C n hn)=1 := by
+  have hd := C.tensor_density (ofDensity (sourceTMSV n hn)) ⟨(sourceTMSV n hn).positive,(sourceTMSV n hn).trace_one⟩
+  have hp := tensor_partial_transpose C (ofDensity (sourceTMSV n hn))
+    (sourceTMSVTracePT n hn) (source_tmsv_trace_pt_correct n hn)
+  exact ⟨hd,hp,reference_pt_selfadjoint hp hd.1.isSelfAdjoint,(reference_pt_trace hp).trans hd.2⟩
+
+/-- A quantitative trace-norm bound valid without Gaussianity of the map. -/
+theorem source_tmsv_output_pt_norm_bounds (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) :
+    1 ≤ ‖sourceTMSVOutputPT C n hn‖ ∧
+    ‖sourceTMSVOutputPT C n hn‖ ≤ (1+tmsvParameter n)/(1-tmsvParameter n) := by
+  have hd := source_tmsv_output_pt_domain C n hn
+  have hi := reference_pt_selfadjoint (source_tmsv_trace_pt_correct n hn)
+    (sourceTMSV n hn).positive.isSelfAdjoint
+  exact ⟨(selfadjoint_trace_one_norm _ hd.2.2.1 (sourceTMSVOutputPT C n hn).property hd.2.2.2).1,
+    (tensor_selfadjoint_contraction C (sourceTMSVTracePT n hn) hi).2.trans_eq (source_tmsv_trace_pt_norm n hn)⟩
+
+/-- The output PT is the already constructed canonical bounded PT. -/
+theorem source_tmsv_output_canonical_pt (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) :
+    canonicalReferencePT (sourceTMSVOutput C n hn) = (sourceTMSVOutputPT C n hn).val :=
+  canonical_reference_pt_unique _ _ (source_tmsv_output_pt_domain C n hn).2.1
+
+/-- The qualitative zero test is independent of a Williamson formula. -/
+theorem source_tmsv_output_log_zero_iff (C : FockChannel ℕ ℕ) (n : ℝ) (hn : 0<n) :
+    0≤Real.log ‖sourceTMSVOutputPT C n hn‖ ∧
+    (Real.log ‖sourceTMSVOutputPT C n hn‖=0 ↔ 0≤canonicalReferencePT (sourceTMSVOutput C n hn)) := by
+  have hd := source_tmsv_output_pt_domain C n hn
+  have hj := selfadjoint_trace_one_log_norm _ hd.2.2.1 (sourceTMSVOutputPT C n hn).property hd.2.2.2
+  rw [source_tmsv_output_canonical_pt]
+  exact ⟨hj.1,hj.2.1⟩
+
+/-- Actual all-reference EB implies zero logarithmic PT norm for the same
+source output. The converse for general Gaussian maps is not assumed. -/
+theorem eb_source_tmsv_log_zero (C : FockChannel ℕ ℕ) (hC : C.IsEntanglementBreaking)
+    (n : ℝ) (hn : 0<n) : Real.log ‖sourceTMSVOutputPT C n hn‖=0 := by
+  apply (source_tmsv_output_log_zero_iff C n hn).2.mpr
+  exact separable_canonical_reference_pt_nonneg _
+    (hC ℕ (ofDensity (sourceTMSV n hn)) ⟨(sourceTMSV n hn).positive,(sourceTMSV n hn).trace_one⟩)
+
+end FockChannel
+end Mukanov.Bosonic
+
+#check Mukanov.Bosonic.canonical_reference_pt_lipschitz

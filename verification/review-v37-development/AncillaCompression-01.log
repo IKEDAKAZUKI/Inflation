@@ -1,0 +1,70 @@
+Mukanov/Bosonic/AncillaCompression.lean:75:2: error: `simp` made no progress
+Mukanov/Bosonic/AncillaCompression.lean:63:34: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:63:51: warning: This simp argument is unused:
+  ite_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:63:61: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:63:71: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, ite_smul, one_smul, Finset.sum_ite_eq', Finset.mem_univ,
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:64:4: warning: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.mem_univ,
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:64:24: warning: This simp argument is unused:
+  Finset.mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
+    if_true] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:64:41: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureDirection, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
+    Finset.mem_univ] at hg
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/AncillaCompression.lean:102:4: error: Tactic `apply` failed: could not unify the conclusion of `fock_operator_ext_exponential`
+  ?A = ?B
+with the goal
+  (ancillaVacuumInsert ∘SL ancillaVacuumExtract) ∘SL A = A
+
+Note: The full type of `fock_operator_ext_exponential` is
+  ∀ (A B : FockOperator ℕ), (∀ (z : ℂ), A (exponentialVector z) = B (exponentialVector z)) → A = B
+
+U : JointFockUnitary
+hU : CommutesAncilla U
+x : ↥(FockSpace ℕ)
+A : ↥(FockSpace ℕ) →L[ℂ] ↥(FockSpace (ℕ × ℕ)) := ↑↑U ∘SL ancillaVacuumInsert
+⊢ (ancillaVacuumInsert ∘SL ancillaVacuumExtract) ∘SL A = A

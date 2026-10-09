@@ -1,0 +1,6 @@
+Mukanov/Bosonic/CanonicalChannelMoments.lean:19:2: error: Type mismatch
+  canonical_loss_amplifier_response tau y ht hcp
+has type
+  √(canonicalLossTransmission tau y) * squeezingScale (gainSqueezingParameter (canonicalAmplifierGain tau y)) = √tau
+but is expected to have type
+  squeezingScale (gainSqueezingParameter (canonicalAmplifierGain tau y)) * √(canonicalLossTransmission tau y) = √tau

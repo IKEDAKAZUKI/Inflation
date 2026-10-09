@@ -1,0 +1,53 @@
+Mukanov/Bosonic/PositionKernel.lean:35:67: error: unsolved goals
+w z : ℂ
+q : ℝ
+⊢ Complex.exp (-↑q ^ 2 / (starRingEnd ℂ) 2 + ↑√2 * (starRingEnd ℂ) w * ↑q - (starRingEnd ℂ) w ^ 2 / (starRingEnd ℂ) 2) =
+      Complex.exp (-↑q ^ 2 / 2 + ↑√2 * (starRingEnd ℂ) w * ↑q - (starRingEnd ℂ) w ^ 2 / 2) ∨
+    positionNormalization = 0
+Mukanov/Bosonic/PositionKernel.lean:36:25: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [positionKernel, ← Complex.exp_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:56:50: error: unsolved goals
+z : ℂ
+h : Integrable (fun x => RCLike.re (star (positionKernel z x) * positionKernel z x)) volume
+a : ℂ
+⊢ a.re * a.re + a.im * a.im = ‖a‖ * ‖a‖
+Mukanov/Bosonic/PositionKernel.lean:57:10: warning: This simp argument is unused:
+  Complex.sq_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.normSq_apply, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:57:26: warning: This simp argument is unused:
+  Complex.normSq_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sq_norm, Complex.star_def, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:57:47: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.sq_norm, Complex.normSq_apply, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:74:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ), Complex.exp (-↑1 * ↑x ^ 2 + ?c * ↑x)
+in the target expression
+  ↑(positionNormalization ^ 2) *
+      (Complex.exp (-(star w ^ 2 + z ^ 2) / 2) * ∫ (a : ℝ), Complex.exp (-1 * ↑a ^ 2 + ↑√2 * (star w + z) * ↑a)) =
+    ⟪exponentialVector w, exponentialVector z⟫_ℂ
+
+w z : ℂ
+he :
+  (fun q => Complex.exp (-↑q ^ 2 + ↑√2 * (star w + z) * ↑q - (star w ^ 2 + z ^ 2) / 2)) = fun q =>
+    Complex.exp (-(star w ^ 2 + z ^ 2) / 2) * Complex.exp (-1 * ↑q ^ 2 + ↑√2 * (star w + z) * ↑q)
+⊢ ↑(positionNormalization ^ 2) *
+      (Complex.exp (-(star w ^ 2 + z ^ 2) / 2) * ∫ (a : ℝ), Complex.exp (-1 * ↑a ^ 2 + ↑√2 * (star w + z) * ↑a)) =
+    ⟪exponentialVector w, exponentialVector z⟫_ℂ

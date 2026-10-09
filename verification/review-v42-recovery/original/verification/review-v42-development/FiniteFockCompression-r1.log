@@ -1,0 +1,106 @@
+Mukanov/Bosonic/FiniteFockCompression.lean:19:34: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/FiniteFockCompression.lean:17:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.fock_finite_projection_apply`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Mukanov/Bosonic/FiniteFockCompression.lean:24:8: warning: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.coeFn_smul, ket_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:28:44: error: expected token
+Mukanov/Bosonic/FiniteFockCompression.lean:28:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/FiniteFockCompression.lean:28:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/FiniteFockCompression.lean:40:40: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.adjoint_rankOne`
+Mukanov/Bosonic/FiniteFockCompression.lean:38:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.fock_finite_projection_adjoint`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Mukanov/Bosonic/FiniteFockCompression.lean:44:2: error: Type mismatch: After simplification, term
+  HilbertBasis.hasSum_repr (fockBasis ι) x
+ has type
+  HasSum (fun i => ↑((fockBasis ι).repr x) i • (fockBasis ι) i) x
+but is expected to have type
+  Tendsto (fun s => ∑ x_1 ∈ s, ↑x x_1 • ket x_1) atTop (𝓝 x)
+Mukanov/Bosonic/FiniteFockCompression.lean:91:18: error(lean.unknownIdentifier): Unknown identifier `val_sum`
+Mukanov/Bosonic/FiniteFockCompression.lean:83:73: error: unsolved goals
+ι : Type u_1
+inst✝ : DecidableEq ι
+s : Finset ι
+T : FockTraceClass ι
+k l : ι
+⊢ (if l ∈ s then ↑(↑T (if k ∈ s then ket k else 0)) l else 0) =
+    ↑(↑(∑ x ∈ s, ∑ x_1 ∈ s, ↑(↑T (ket x_1)) x • rankOneOp (ket x) (ket x_1)) (ket k)) l
+Mukanov/Bosonic/FiniteFockCompression.lean:90:8: warning: This simp argument is unused:
+  fock_finite_projection_coordinate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_apply, rankOneOp_val, val_sum, val_smul, matrixUnit, rankOne_apply, ket_inner,
+    ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:91:4: warning: This simp argument is unused:
+  rankOneOp_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, val_sum, val_smul, matrixUnit,
+    rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:91:26: warning: This simp argument is unused:
+  val_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, rankOneOp_val, val_sum, matrixUnit,
+    rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:91:35: warning: This simp argument is unused:
+  matrixUnit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, rankOneOp_val, val_sum, val_smul,
+    rankOne_apply, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:91:46: warning: This simp argument is unused:
+  rankOne_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, rankOneOp_val, val_sum, val_smul,
+    matrixUnit, ket_inner, ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:91:60: warning: This simp argument is unused:
+  ket_inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, rankOneOp_val, val_sum, val_smul,
+    matrixUnit, rankOne_apply, ket_apply, lp.coeFn_sum, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FiniteFockCompression.lean:92:4: warning: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fock_finite_projection_coordinate, fock_finite_projection_apply, rankOneOp_val, val_sum, val_smul,
+    matrixUnit, rankOne_apply, ket_inner, ket_apply, lp.coeFn_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

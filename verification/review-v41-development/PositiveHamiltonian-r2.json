@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T00:18:29.571134+00:00",
+  "finished_at_utc": "2026-10-06T00:18:37.623946+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Gaussian/.PositiveHamiltonian-midem0ri.olean",
+    "Mukanov/Gaussian/PositiveHamiltonian.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v41-zcs88mp6/source",
+  "source": "/private/tmp/inflation-v41-zcs88mp6/source/Mukanov/Gaussian/PositiveHamiltonian.lean",
+  "source_sha256_before": "510ae1fe71deca318805ca8e8d0a1f8d1c8aa7771bf4952c4d3acb0591078742",
+  "source_sha256_after": "510ae1fe71deca318805ca8e8d0a1f8d1c8aa7771bf4952c4d3acb0591078742",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 8.053,
+  "log": "/private/tmp/inflation-v41-zcs88mp6/source/verification/review-v41-development/PositiveHamiltonian-r2.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Gaussian/PositiveHamiltonian.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "812fb8e9fef5ee2e6324d81a07b81b0302f23980f753cc859a5dcdec696cfd24",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

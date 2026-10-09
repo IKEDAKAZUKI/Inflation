@@ -1,0 +1,185 @@
+Mukanov/Symplectic/SkewNormalForm.lean:76:44: error: unsolved goals
+case «0».«1».«0».«0»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪f, e⟫_ℝ = 0
+
+case «1».«0».«0».«0»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪g, e⟫_ℝ = 0
+
+case «1».«0».«0».«1»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪g, f⟫_ℝ = 0
+
+case «1».«1».«0».«0»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪h, e⟫_ℝ = 0
+
+case «1».«1».«0».«1»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪h, f⟫_ℝ = 0
+
+case «1».«1».«1».«0»
+e f g h : PhaseVec
+he : ‖e‖ = 1
+hf : ‖f‖ = 1
+hg : ‖g‖ = 1
+hh : ‖h‖ = 1
+hef : ⟪e, f⟫_ℝ = 0
+heg : ⟪e, g⟫_ℝ = 0
+heh : ⟪e, h⟫_ℝ = 0
+hfg : ⟪f, g⟫_ℝ = 0
+hfh : ⟪f, h⟫_ℝ = 0
+hgh : ⟪g, h⟫_ℝ = 0
+⊢ ⟪h, g⟫_ℝ = 0
+Mukanov/Symplectic/SkewNormalForm.lean:80:23: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh, real_inner_comm f e, real_inner_comm g e,
+    real_inner_comm h e, real_inner_comm g f, real_inner_comm h f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:81:6: warning: This simp argument is unused:
+  real_inner_comm f e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm g e, real_inner_comm h e, real_inner_comm g f, real_inner_comm h f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:81:26: warning: This simp argument is unused:
+  real_inner_comm g e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm f e, real_inner_comm h e, real_inner_comm g f, real_inner_comm h f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:81:46: warning: This simp argument is unused:
+  real_inner_comm h e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm f e, real_inner_comm g e, real_inner_comm g f, real_inner_comm h f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:82:6: warning: This simp argument is unused:
+  real_inner_comm g f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm f e, real_inner_comm g e, real_inner_comm h e, real_inner_comm h f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:82:26: warning: This simp argument is unused:
+  real_inner_comm h f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm f e, real_inner_comm g e, real_inner_comm h e, real_inner_comm g f, real_inner_comm h g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:82:46: warning: This simp argument is unused:
+  real_inner_comm h g
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [planeColumns, real_inner_self_eq_norm_sq, he, hf, hg, hh, hef, heg, heh, hfg, hfh, hgh,
+    real_inner_comm f e, real_inner_comm g e, real_inner_comm h e, real_inner_comm g f, real_inner_comm h f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Symplectic/SkewNormalForm.lean:91:4: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.41 = ?m.42 ↔ ?m.42 = ?m.41
+
+Note: Expected a function because this term is being applied to the argument
+  j
+Mukanov/Symplectic/SkewNormalForm.lean:89:2: error: Type mismatch: After simplification, term
+  hi
+ has type
+  ∑ x, (planeColumns e f g h i).ofLp x * (planeColumns e f g h j).ofLp x = if j = i then 1 else 0
+but is expected to have type
+  ∑ j_1, (planeColumns e f g h i).ofLp j_1 * (planeColumns e f g h j).ofLp j_1 = if i = j then 1 else 0
+Mukanov/Symplectic/SkewNormalForm.lean:100:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  K i (0, 0) * e.ofLp (0, 0) + K i (0, 1) * e.ofLp (0, 1) + (K i (1, 0) * e.ofLp (1, 0) + K i (1, 1) * e.ofLp (1, 1)) =
+    -(nu * f.ofLp i)
+but is expected to have type
+  K i (0, 0) * e.ofLp (0, 0) + K i (0, 1) * e.ofLp (0, 1) + (K i (1, 0) * e.ofLp (1, 0) + K i (1, 1) * e.ofLp (1, 1)) =
+    -(f.ofLp i * nu)
+Mukanov/Symplectic/SkewNormalForm.lean:103:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  K i (0, 0) * f.ofLp (0, 0) + K i (0, 1) * f.ofLp (0, 1) + (K i (1, 0) * f.ofLp (1, 0) + K i (1, 1) * f.ofLp (1, 1)) =
+    nu * e.ofLp i
+but is expected to have type
+  K i (0, 0) * f.ofLp (0, 0) + K i (0, 1) * f.ofLp (0, 1) + (K i (1, 0) * f.ofLp (1, 0) + K i (1, 1) * f.ofLp (1, 1)) =
+    e.ofLp i * nu
+Mukanov/Symplectic/SkewNormalForm.lean:106:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  K i (0, 0) * g.ofLp (0, 0) + K i (0, 1) * g.ofLp (0, 1) + (K i (1, 0) * g.ofLp (1, 0) + K i (1, 1) * g.ofLp (1, 1)) =
+    -(mu * h.ofLp i)
+but is expected to have type
+  K i (0, 0) * g.ofLp (0, 0) + K i (0, 1) * g.ofLp (0, 1) + (K i (1, 0) * g.ofLp (1, 0) + K i (1, 1) * g.ofLp (1, 1)) =
+    -(h.ofLp i * mu)
+Mukanov/Symplectic/SkewNormalForm.lean:109:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  K i (0, 0) * h.ofLp (0, 0) + K i (0, 1) * h.ofLp (0, 1) + (K i (1, 0) * h.ofLp (1, 0) + K i (1, 1) * h.ofLp (1, 1)) =
+    mu * g.ofLp i
+but is expected to have type
+  K i (0, 0) * h.ofLp (0, 0) + K i (0, 1) * h.ofLp (0, 1) + (K i (1, 0) * h.ofLp (1, 0) + K i (1, 1) * h.ofLp (1, 1)) =
+    g.ofLp i * mu

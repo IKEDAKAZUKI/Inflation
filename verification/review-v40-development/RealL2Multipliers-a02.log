@@ -1,0 +1,6 @@
+Mukanov/Bosonic/RealL2Multipliers.lean:141:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.real_multiplier_pairing`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

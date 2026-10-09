@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T00:21:49.016290+00:00",
+  "finished_at_utc": "2026-10-06T00:21:58.053097+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Bosonic/.HamiltonianGroundState-xj9cy9ka.olean",
+    "Mukanov/Bosonic/HamiltonianGroundState.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v41-zcs88mp6/source",
+  "source": "/private/tmp/inflation-v41-zcs88mp6/source/Mukanov/Bosonic/HamiltonianGroundState.lean",
+  "source_sha256_before": "5571d4ce18aa2f982d19e71c327ea3a5e3cddf41b135d0d8f7e91d1170294f46",
+  "source_sha256_after": "5571d4ce18aa2f982d19e71c327ea3a5e3cddf41b135d0d8f7e91d1170294f46",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 9.036,
+  "log": "/private/tmp/inflation-v41-zcs88mp6/source/verification/review-v41-development/HamiltonianGroundState-r1.log",
+  "log_sha256": "e13e21852215a9be89f67a569c3aaab1705e3b5e21ffdf1ece75ad1eb5db1c0e",
+  "output": "/private/tmp/inflation-v41-zcs88mp6/source/.lake/build/lib/lean/Mukanov/Bosonic/HamiltonianGroundState.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "bac2244d6df47d5bc9c5d7b94607e4d74a98d27be4b09ce22d353405f212a75f",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

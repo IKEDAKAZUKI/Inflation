@@ -1,0 +1,8 @@
+Mukanov/Bosonic/JointWeylFlow.lean:155:58: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_prod_type, Fin.sum_univ_two, exponentialProductQuadrature, ite_true,
+    show (1 : Fin 2) ≠ 0 by decide, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

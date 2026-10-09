@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T23:08:55.070966+00:00",
+  "finished_at_utc": "2026-10-05T23:08:59.904903+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.StrongProjectionSums-hvzpfav2.olean",
+    "Mukanov/Bosonic/StrongProjectionSums.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/StrongProjectionSums.lean",
+  "source_sha256_before": "5210c0c78a6850d6a09c5c7427a21f35950caa0cc90a6fbe5c58b5fa4906f0f5",
+  "source_sha256_after": "5210c0c78a6850d6a09c5c7427a21f35950caa0cc90a6fbe5c58b5fa4906f0f5",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.834,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-final-local-r3/StrongProjectionSums.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/StrongProjectionSums.olean",
+  "previous_output_sha256": "c5e1aa3bd9865d02d7fe2967c373738641fcbfccc931469a28455bab52a02d74",
+  "output_sha256_after": "c5e1aa3bd9865d02d7fe2967c373738641fcbfccc931469a28455bab52a02d74",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:53:03.778244+00:00",
+  "finished_at_utc": "2026-10-07T16:54:03.010191+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/.lake/build/lib/lean/Mukanov/Bosonic/.OneModePurity-1ih2m_3d.olean",
+    "Mukanov/Bosonic/OneModePurity.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/Mukanov/Bosonic/OneModePurity.lean",
+  "source_sha256_before": "a67c6f6d634a1634f9b7b09cd3de389c7a597bb2636ddca12bc509cedb2aa7d2",
+  "source_sha256_after": "a67c6f6d634a1634f9b7b09cd3de389c7a597bb2636ddca12bc509cedb2aa7d2",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 59.231,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/receipts/OneModePurity-20261007T165303590582Z.log",
+  "log_sha256": "b186df2e94306c55bd736301cb83ed1735ce3b2adb7f98c9dead78db62b26957",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/.lake/build/lib/lean/Mukanov/Bosonic/OneModePurity.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,12 @@
+[
+  "Mukanov/Bosonic/TMSVCoherentKernel.lean",
+  "Mukanov/Bosonic/TMSVGaussianIntegral.lean",
+  "Mukanov/Bosonic/TMSVCharacteristic.lean",
+  "Mukanov/Bosonic/CoherentUnitary.lean",
+  "Mukanov/Bosonic/JointDisplacement.lean",
+  "Mukanov/Bosonic/SqueezingAlgebra.lean",
+  "Mukanov/Bosonic/SqueezingUnitary.lean",
+  "Mukanov/Bosonic/SqueezingWeyl.lean",
+  "Mukanov/Bosonic/SqueezingChannel.lean",
+  "Mukanov/Paper/ReviewV33Spec.lean"
+]

@@ -1,0 +1,4 @@
+rational boundary certificate source reproduced: SHA256=c7954829c1ad5f7c95202e71fee274fa0ae76b99e5131f62a693c4377965a5c2
+canonical Hankel certificate sources reproduced: 8 modules
+v21 source-scope guards OK: all 979 old targets retained; original L1 and varying BD contracts present
+claim registry OK: 156 claims, categories={'THEOREM': 3, 'PROSE_MATHEMATICAL': 125, 'NUMERICAL': 3, 'FIGURE': 4, 'PROPOSITION': 13, 'COROLLARY': 5, 'LEMMA': 3}, 127 targets

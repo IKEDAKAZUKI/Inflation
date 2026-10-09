@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T02:40:52.771129+00:00",
+  "finished_at_utc": "2026-10-08T02:42:29.594228+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.PreconditionedResidual-0bt9jxl1.olean",
+    "Mukanov/Analysis/PreconditionedResidual.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/PreconditionedResidual.lean",
+  "source_sha256_before": "12f62b2ea77b20afa8e2281eb1d24515cd0c4eb36e3c171921d4c52f3b85c68e",
+  "source_sha256_after": "12f62b2ea77b20afa8e2281eb1d24515cd0c4eb36e3c171921d4c52f3b85c68e",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 96.822,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/PreconditionedResidual-20261008T024052727642Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/PreconditionedResidual.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "6243bc073eda8a7d2a9f2e30b66579604f6f9e917327c2d2dbcf652cf804cddc",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

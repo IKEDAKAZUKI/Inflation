@@ -1,0 +1,12 @@
+{
+  "legacy_targets": 1971,
+  "v30_targets": 106,
+  "v31_targets": 103,
+  "v32_targets": 102,
+  "v33_targets": 103,
+  "total_targets": 2385,
+  "protected_v32_inputs": 434,
+  "independent_propositions": 7,
+  "full_paper_complete": false,
+  "gaussian_implementer_existence": "explicit_two_mode_squeezer_only"
+}

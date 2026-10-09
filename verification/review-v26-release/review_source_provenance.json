@@ -1,0 +1,22 @@
+{
+  "review_package": "Inflation_formalization_review_v17(3).zip",
+  "review_zip_sha256": "3cb63fc5f276ea026529158fd0a294febae478beb14aa953c94fde6b9ccf34a8",
+  "review_zip_bytes": 30495,
+  "review_markdown": "貼り付けたマークダウン（1）(20260923-005411).md",
+  "review_markdown_sha256": "dba3e5856fcb7dbeaa0f98edc39842319bc1a2e366bd82ec951f6504260f086a",
+  "review_markdown_bytes": 23166,
+  "requested_drive_folder_id": "13XjiLpYGKZVWp-WOZcCl6dBfsMtMGL8B",
+  "requested_drive_tex_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5",
+  "requested_drive_tex_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "requested_drive_tex_bytes": 102080,
+  "canonical_manuscript_sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+  "published_starting_base_commit": "cdf0c3038bd8e696d2c1da940bc09873aa45afe0",
+  "starting_base_release": "v25",
+  "previous_hosted_run_number": 35,
+  "previous_hosted_run_id": 35768093335,
+  "previous_hosted_run_status": "success",
+  "previous_hosted_run_is_v26_evidence": false,
+  "external_review_evaluated_release": "v24",
+  "review_algebra_checks_counted_as_new_Lean_proofs": false,
+  "manuscript_and_dependency_pin_changes": false
+}

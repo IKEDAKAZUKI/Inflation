@@ -1,0 +1,4 @@
+Mukanov/FiniteTurn/CellChainData.lean:52:2: error: 'change' tactic failed, pattern
+  (if i = j then ↑cellDenominator else ↑0) / ↑cellDenominator = if i = j then 1 else 0
+is not definitionally equal to target
+  anchorReal initialCellAnchor i j = 1 i j

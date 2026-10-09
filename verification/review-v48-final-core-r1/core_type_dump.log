@@ -1,0 +1,904 @@
+LATEST_PDF_V48_TYPES_BEGIN
+structure Mukanov.LatestPDFUVData : Type
+number of parameters: 0
+fields:
+  Mukanov.LatestPDFUVData.r : ℝ → ℝ
+  Mukanov.LatestPDFUVData.rInf : ℝ
+  Mukanov.LatestPDFUVData.Kosc : ℝ → Mukanov.Mat4
+  Mukanov.LatestPDFUVData.Krem : ℝ → Mukanov.Mat4
+  Mukanov.LatestPDFUVData.Gtilde : ℝ → Mukanov.Mat4
+  Mukanov.LatestPDFUVData.xStar : ℝ
+  Mukanov.LatestPDFUVData.gK : ℝ → ℝ
+constructor:
+  Mukanov.LatestPDFUVData.mk (r : ℝ → ℝ) (rInf : ℝ) (Kosc Krem Gtilde : ℝ → Mukanov.Mat4) (xStar : ℝ) (gK : ℝ → ℝ) :
+    Mukanov.LatestPDFUVData
+structure Mukanov.LatestPDFUVHypotheses (d : Mukanov.LatestPDFUVData) (xMin cK : ℝ) : Prop
+number of parameters: 3
+fields:
+  Mukanov.LatestPDFUVHypotheses.xMin_pos : LT.lt.{0} 0 xMin
+  Mukanov.LatestPDFUVHypotheses.cK_nonneg : LE.le.{0} 0 cK
+  Mukanov.LatestPDFUVHypotheses.rInf_ne_zero : Ne.{1} d.rInf 0
+  Mukanov.LatestPDFUVHypotheses.xStar_mem : LE.le.{0} xMin d.xStar
+  Mukanov.LatestPDFUVHypotheses.turnLocallyIntegrable : Mukanov.LocallyIntervalIntegrableOnIci.{0}
+      (fun u => HDiv.hDiv.{0, 0, 0} (d.r u) u) xMin
+  Mukanov.LatestPDFUVHypotheses.oscillatoryLocallyIntegrable : Mukanov.LocallyIntervalIntegrableOnIci.{0}
+      d.coefficients.KoscRot xMin
+  Mukanov.LatestPDFUVHypotheses.r_tends : Filter.Tendsto.{0, 0} d.r Filter.atTop.{0} (nhds.{0} d.rInf)
+  Mukanov.LatestPDFUVHypotheses.decomposition : ∀ (x : ℝ),
+      GE.ge.{0} x xMin →
+        Eq.{1} (d.Gtilde x)
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0}
+              (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (d.r x) (HMul.hMul.{0, 0, 0} 2 x)) Mukanov.BS4.kBS4)
+              (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 x) (d.Kosc x)))
+            (d.Krem x))
+  Mukanov.LatestPDFUVHypotheses.oscillatoryPrimitiveExists : ∀ (x : ℝ),
+      GE.ge.{0} x xMin → Mukanov.ImproperIntegrableAtTop.{0} d.coefficients.KoscRot x
+  Mukanov.LatestPDFUVHypotheses.remIntegrable : MeasureTheory.IntegrableOn.{0, 0} d.Krem (Set.Ici.{0} xMin)
+      MeasureTheory.MeasureSpace.volume.{0}
+  Mukanov.LatestPDFUVHypotheses.turnIntegrable : MeasureTheory.IntegrableOn.{0, 0}
+      (fun u => HDiv.hDiv.{0, 0, 0} (abs.{0} (HSub.hSub.{0, 0, 0} (d.r u) d.rInf)) u) (Set.Ici.{0} xMin)
+      MeasureTheory.MeasureSpace.volume.{0}
+  Mukanov.LatestPDFUVHypotheses.epsUV_tends : Filter.Tendsto.{0, 0} d.epsUV Filter.atTop.{0} (nhds.{0} 0)
+  Mukanov.LatestPDFUVHypotheses.multiplierEnvelope : ∀ (u : ℝ),
+      GE.ge.{0} u xMin →
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (Norm.norm.{0} (d.P u))
+            (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} (d.coefficients.KoscRot u)) (Norm.norm.{0} (d.coefficients.KremRot u))))
+          (d.gK u)
+  Mukanov.LatestPDFUVHypotheses.multiplierNonneg : ∀ (u : ℝ), GE.ge.{0} u xMin → LE.le.{0} 0 (d.gK u)
+  Mukanov.LatestPDFUVHypotheses.multiplierIntegrable : MeasureTheory.IntegrableOn.{0, 0} d.gK (Set.Ici.{0} xMin)
+      MeasureTheory.MeasureSpace.volume.{0}
+  Mukanov.LatestPDFUVHypotheses.multiplierTail : ∀ (t : ℝ),
+      GE.ge.{0} t xMin →
+        LE.le.{0} (∫ (u : ℝ) in Set.Ici.{0} t, d.gK u)
+          (HMul.hMul.{0, 0, 0} cK (HAdd.hAdd.{0, 0, 0} (d.epsOsc t) (d.epsRem t)))
+  Mukanov.LatestPDFUVHypotheses.rawLocallyIntegrable : MeasureTheory.LocallyIntegrableOn.{0, 0}
+      d.coefficients.rawGenerator (Set.Ioi.{0} 0) MeasureTheory.MeasureSpace.volume.{0}
+  Mukanov.LatestPDFUVHypotheses.rawHamiltonian : ∀ᵐ (t : ℝ),
+      LT.lt.{0} 0 t →
+        Eq.{1}
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (d.coefficients.rawGenerator t)) Mukanov.omega4)
+            (HMul.hMul.{0, 0, 0} Mukanov.omega4 (d.coefficients.rawGenerator t)))
+          0
+constructor:
+  Mukanov.LatestPDFUVHypotheses.mk {d : Mukanov.LatestPDFUVData} {xMin cK : ℝ} (xMin_pos : LT.lt.{0} 0 xMin)
+    (cK_nonneg : LE.le.{0} 0 cK) (rInf_ne_zero : Ne.{1} d.rInf 0) (xStar_mem : LE.le.{0} xMin d.xStar)
+    (turnLocallyIntegrable : Mukanov.LocallyIntervalIntegrableOnIci.{0} (fun u => HDiv.hDiv.{0, 0, 0} (d.r u) u) xMin)
+    (oscillatoryLocallyIntegrable : Mukanov.LocallyIntervalIntegrableOnIci.{0} d.coefficients.KoscRot xMin)
+    (r_tends : Filter.Tendsto.{0, 0} d.r Filter.atTop.{0} (nhds.{0} d.rInf))
+    (decomposition :
+      ∀ (x : ℝ),
+        GE.ge.{0} x xMin →
+          Eq.{1} (d.Gtilde x)
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (d.r x) (HMul.hMul.{0, 0, 0} 2 x)) Mukanov.BS4.kBS4)
+                (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 x) (d.Kosc x)))
+              (d.Krem x)))
+    (oscillatoryPrimitiveExists :
+      ∀ (x : ℝ), GE.ge.{0} x xMin → Mukanov.ImproperIntegrableAtTop.{0} d.coefficients.KoscRot x)
+    (remIntegrable : MeasureTheory.IntegrableOn.{0, 0} d.Krem (Set.Ici.{0} xMin) MeasureTheory.MeasureSpace.volume.{0})
+    (turnIntegrable :
+      MeasureTheory.IntegrableOn.{0, 0} (fun u => HDiv.hDiv.{0, 0, 0} (abs.{0} (HSub.hSub.{0, 0, 0} (d.r u) d.rInf)) u)
+        (Set.Ici.{0} xMin) MeasureTheory.MeasureSpace.volume.{0})
+    (epsUV_tends : Filter.Tendsto.{0, 0} d.epsUV Filter.atTop.{0} (nhds.{0} 0))
+    (multiplierEnvelope :
+      ∀ (u : ℝ),
+        GE.ge.{0} u xMin →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (Norm.norm.{0} (d.P u))
+              (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} (d.coefficients.KoscRot u))
+                (Norm.norm.{0} (d.coefficients.KremRot u))))
+            (d.gK u))
+    (multiplierNonneg : ∀ (u : ℝ), GE.ge.{0} u xMin → LE.le.{0} 0 (d.gK u))
+    (multiplierIntegrable :
+      MeasureTheory.IntegrableOn.{0, 0} d.gK (Set.Ici.{0} xMin) MeasureTheory.MeasureSpace.volume.{0})
+    (multiplierTail :
+      ∀ (t : ℝ),
+        GE.ge.{0} t xMin →
+          LE.le.{0} (∫ (u : ℝ) in Set.Ici.{0} t, d.gK u)
+            (HMul.hMul.{0, 0, 0} cK (HAdd.hAdd.{0, 0, 0} (d.epsOsc t) (d.epsRem t))))
+    (rawLocallyIntegrable :
+      MeasureTheory.LocallyIntegrableOn.{0, 0} d.coefficients.rawGenerator (Set.Ioi.{0} 0)
+        MeasureTheory.MeasureSpace.volume.{0})
+    (rawHamiltonian :
+      ∀ᵐ (t : ℝ),
+        LT.lt.{0} 0 t →
+          Eq.{1}
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (d.coefficients.rawGenerator t)) Mukanov.omega4)
+              (HMul.hMul.{0, 0, 0} Mukanov.omega4 (d.coefficients.rawGenerator t)))
+            0) :
+    Mukanov.LatestPDFUVHypotheses d xMin cK
+def Mukanov.LatestPDFUVData.toUV : Mukanov.LatestPDFUVData → Mukanov.UVKernelData :=
+fun d =>
+  have __src := d.coefficients;
+  { r := __src.r, rInf := __src.rInf, Kosc := __src.Kosc, Krem := __src.Krem, Gtilde := __src.Gtilde,
+    xStar := __src.xStar, gK := __src.gK, epsOsc := d.epsOsc, epsRem := d.epsRem, epsTurn := d.epsTurn }
+def Mukanov.exactOscillatoryTail : (ℝ → Mukanov.Mat4) → ℝ → ℝ :=
+fun f t =>
+  SupSet.sSup.{0} (Set.image.{0, 0} (fun z => Norm.norm.{0} (Mukanov.improperIntegralAtTop.{0} f z)) (Set.Ici.{0} t))
+def Mukanov.LatestPDFUVData.epsRem : Mukanov.LatestPDFUVData → ℝ → ℝ :=
+fun d t => ∫ (u : ℝ) in Set.Ici.{0} t, Norm.norm.{0} (d.Krem u)
+def Mukanov.LatestPDFUVData.epsTurn : Mukanov.LatestPDFUVData → ℝ → ℝ :=
+fun d t => ∫ (u : ℝ) in Set.Ici.{0} t, HDiv.hDiv.{0, 0, 0} (abs.{0} (HSub.hSub.{0, 0, 0} (d.r u) d.rInf)) u
+def Mukanov.LatestPDFUVData.epsUV : Mukanov.LatestPDFUVData → ℝ → ℝ :=
+fun d t => HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (d.epsOsc t) (d.epsRem t)) (d.epsTurn t)
+def Mukanov.GeneralUVPositiveFrequencyBoundary : Mukanov.UVKernelData → (ℝ → Mukanov.PositiveModes) → Prop :=
+fun d M =>
+  Mukanov.LocallyACPositiveModes M ∧
+    (∀ᵐ (x : ℝ),
+        LT.lt.{0} 0 x → HasDerivAt.{0, 0} M (HMul.hMul.{0, 0, 0} (Mukanov.complexify4 (d.rawGenerator x)) (M x)) x) ∧
+      Filter.Tendsto.{0, 0} (fun x => HMul.hMul.{0, 0, 0} (Mukanov.complexify4 (Inv.inv.{0} (d.rawFrame x))) (M x))
+        Filter.atTop.{0} (nhds.{0} Mukanov.positiveFrequencyFrame)
+structure Mukanov.LatestPDFTheorem2Conclusion (d : Mukanov.LatestPDFUVData) (a : ℝ) (W : ℝ → Mukanov.Mat4)
+  (M : ℝ → Mukanov.PositiveModes) : Prop
+number of parameters: 4
+fields:
+  Mukanov.LatestPDFTheorem2Conclusion.rawAC : Mukanov.LocallyACMatrixOnIoi W 0
+  Mukanov.LatestPDFTheorem2Conclusion.rawODE : ∀ᵐ (x : ℝ),
+      LT.lt.{0} 0 x → HasDerivAt.{0, 0} W (HMul.hMul.{0, 0, 0} (d.toUV.rawGenerator x) (W x)) x
+  Mukanov.LatestPDFTheorem2Conclusion.symplectic : ∀ (x : ℝ), GT.gt.{0} x 0 → Mukanov.IsPaperSymplectic (W x)
+  Mukanov.LatestPDFTheorem2Conclusion.normalized : Filter.Tendsto.{0, 0}
+      (fun x => HMul.hMul.{0, 0, 0} (Inv.inv.{0} (d.toUV.rawFrame x)) (W x)) Filter.atTop.{0} (nhds.{0} 1)
+  Mukanov.LatestPDFTheorem2Conclusion.independentBD : Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV M
+  Mukanov.LatestPDFTheorem2Conclusion.uniqueBD : ∀ (B : ℝ → Mukanov.PositiveModes),
+      Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV B → ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (B x) (M x)
+  Mukanov.LatestPDFTheorem2Conclusion.BDCovariance : ∀ (x : ℝ),
+      GT.gt.{0} x 0 → Eq.{1} (Mukanov.modeCovariance (M x)) (Mukanov.symplecticVacuumCovariance (W x))
+  Mukanov.LatestPDFTheorem2Conclusion.BDNormalization : ∀ (x : ℝ),
+      GT.gt.{0} x 0 →
+        Eq.{1}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (M x)) (Mukanov.complexify4 Mukanov.omega4)) (M x))
+            (HSMul.hSMul.{0, 0, 0} (Neg.neg.{0} Complex.I) 1) ∧
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (M x)) (Mukanov.complexify4 Mukanov.omega4)) (M x))
+            0
+  Mukanov.LatestPDFTheorem2Conclusion.rawPropagator : Mukanov.RawPropagatorBoundary d.toUV.rawGenerator
+      (Mukanov.fundamentalFlow W)
+  Mukanov.LatestPDFTheorem2Conclusion.uniquePropagator : ∀ (S : ℝ → ℝ → Mukanov.Mat4),
+      Mukanov.RawPropagatorBoundary d.toUV.rawGenerator S →
+        ∀ (x : ℝ), GT.gt.{0} x 0 → ∀ (t : ℝ), GT.gt.{0} t 0 → Eq.{1} (S x t) (Mukanov.fundamentalFlow W x t)
+  Mukanov.LatestPDFTheorem2Conclusion.flowComposition : ∀ (x t u : ℝ),
+      LT.lt.{0} 0 t →
+        Eq.{1} (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Mukanov.fundamentalFlow W t u))
+          (Mukanov.fundamentalFlow W x u)
+  Mukanov.LatestPDFTheorem2Conclusion.exactBDTransport : ∀ (x : ℝ),
+      GT.gt.{0} x 0 →
+        ∀ (t : ℝ),
+          GT.gt.{0} t 0 →
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Mukanov.modeCovariance (M t)))
+                (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+              (Mukanov.modeCovariance (M x))
+  Mukanov.LatestPDFTheorem2Conclusion.uncertainty : ∀ (x : ℝ),
+      GT.gt.{0} x 0 → Matrix.PosSemidef.{0, 0} (Mukanov.covariance4Uncertainty (Mukanov.modeCovariance (M x)))
+  Mukanov.LatestPDFTheorem2Conclusion.quantitative : ∀ (VE : Mukanov.Mat2),
+      Matrix.PosSemidef.{0, 0} VE →
+        ∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+          (∀ (t : ℝ),
+              GE.ge.{0} t a →
+                LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (Sigma t) (HSMul.hSMul.{0, 0, 0} (1 / 2) 1))) (epsIn t)) →
+            Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0} (nhds.{0} 0) →
+              ∀ (x : ℝ),
+                GT.gt.{0} x 0 →
+                  ∃ C Cy Csigma t0,
+                    LE.le.{0} 0 C ∧
+                      LE.le.{0} 0 Cy ∧
+                        LE.le.{0} 0 Csigma ∧
+                          LT.lt.{0} 0 t0 ∧
+                            LE.le.{0} x t0 ∧
+                              ∀ (t : ℝ),
+                                GE.ge.{0} t t0 →
+                                  LE.le.{0}
+                                      (HAdd.hAdd.{0, 0, 0}
+                                        (abs.{0}
+                                          (HSub.hSub.{0, 0, 0} (Mukanov.flowResponse W x (Mukanov.periodShift d.rInf t))
+                                            (Mukanov.flowResponse W x t)))
+                                        (abs.{0}
+                                          (HSub.hSub.{0, 0, 0}
+                                            (Matrix.det.{0, 0}
+                                              (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+                                            (Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))))
+                                      (HMul.hMul.{0, 0, 0} C (d.epsUV t)) ∧
+                                    LE.le.{0}
+                                        (HAdd.hAdd.{0, 0, 0}
+                                          (abs.{0}
+                                            (HSub.hSub.{0, 0, 0}
+                                              (Mukanov.flowResponse W x (Mukanov.periodShift d.rInf t))
+                                              (Mukanov.flowResponse W x t)))
+                                          (abs.{0}
+                                            (HSub.hSub.{0, 0, 0}
+                                              √(Matrix.det.{0, 0}
+                                                  (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+                                              √(Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))))
+                                        (HMul.hMul.{0, 0, 0} Cy (d.epsUV t)) ∧
+                                      LE.le.{0}
+                                        (Norm.norm.{0}
+                                          (HSub.hSub.{0, 0, 0}
+                                            (HMul.hMul.{0, 0, 0}
+                                              (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Sigma t))
+                                              (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+                                            (Mukanov.modeCovariance (M x))))
+                                        (HMul.hMul.{0, 0, 0} Csigma (HAdd.hAdd.{0, 0, 0} (d.epsUV t) (epsIn t)))
+  Mukanov.LatestPDFTheorem2Conclusion.covarianceConvergence : ∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+      (∀ (t : ℝ),
+          GE.ge.{0} t a →
+            LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (Sigma t) (HSMul.hSMul.{0, 0, 0} (1 / 2) 1))) (epsIn t)) →
+        Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0} (nhds.{0} 0) →
+          ∀ (x : ℝ),
+            GT.gt.{0} x 0 →
+              Filter.Tendsto.{0, 0}
+                (fun t =>
+                  HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Sigma t))
+                    (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+                Filter.atTop.{0} (nhds.{0} (Mukanov.modeCovariance (M x)))
+  Mukanov.LatestPDFTheorem2Conclusion.channelPhysicality : ∀ (VE : Mukanov.Mat2),
+      Mukanov.IsQuantumCovariance VE →
+        ∀ (x : ℝ),
+          GT.gt.{0} x 0 →
+            ∀ (t : ℝ),
+              GT.gt.{0} t 0 →
+                Matrix.PosSemidef.{0, 0}
+                  (Mukanov.msGaussianCPMatrix (Mukanov.systemBlock (Mukanov.fundamentalFlow W x t))
+                    (Mukanov.environmentBlock (Mukanov.fundamentalFlow W x t)) VE)
+constructor:
+  Mukanov.LatestPDFTheorem2Conclusion.mk {d : Mukanov.LatestPDFUVData} {a : ℝ} {W : ℝ → Mukanov.Mat4}
+    {M : ℝ → Mukanov.PositiveModes} (rawAC : Mukanov.LocallyACMatrixOnIoi W 0)
+    (rawODE : ∀ᵐ (x : ℝ), LT.lt.{0} 0 x → HasDerivAt.{0, 0} W (HMul.hMul.{0, 0, 0} (d.toUV.rawGenerator x) (W x)) x)
+    (symplectic : ∀ (x : ℝ), GT.gt.{0} x 0 → Mukanov.IsPaperSymplectic (W x))
+    (normalized :
+      Filter.Tendsto.{0, 0} (fun x => HMul.hMul.{0, 0, 0} (Inv.inv.{0} (d.toUV.rawFrame x)) (W x)) Filter.atTop.{0}
+        (nhds.{0} 1))
+    (independentBD : Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV M)
+    (uniqueBD :
+      ∀ (B : ℝ → Mukanov.PositiveModes),
+        Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV B → ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (B x) (M x))
+    (BDCovariance :
+      ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (Mukanov.modeCovariance (M x)) (Mukanov.symplecticVacuumCovariance (W x)))
+    (BDNormalization :
+      ∀ (x : ℝ),
+        GT.gt.{0} x 0 →
+          Eq.{1}
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (M x)) (Mukanov.complexify4 Mukanov.omega4)) (M x))
+              (HSMul.hSMul.{0, 0, 0} (Neg.neg.{0} Complex.I) 1) ∧
+            Eq.{1}
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (M x)) (Mukanov.complexify4 Mukanov.omega4)) (M x))
+              0)
+    (rawPropagator : Mukanov.RawPropagatorBoundary d.toUV.rawGenerator (Mukanov.fundamentalFlow W))
+    (uniquePropagator :
+      ∀ (S : ℝ → ℝ → Mukanov.Mat4),
+        Mukanov.RawPropagatorBoundary d.toUV.rawGenerator S →
+          ∀ (x : ℝ), GT.gt.{0} x 0 → ∀ (t : ℝ), GT.gt.{0} t 0 → Eq.{1} (S x t) (Mukanov.fundamentalFlow W x t))
+    (flowComposition :
+      ∀ (x t u : ℝ),
+        LT.lt.{0} 0 t →
+          Eq.{1} (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Mukanov.fundamentalFlow W t u))
+            (Mukanov.fundamentalFlow W x u))
+    (exactBDTransport :
+      ∀ (x : ℝ),
+        GT.gt.{0} x 0 →
+          ∀ (t : ℝ),
+            GT.gt.{0} t 0 →
+              Eq.{1}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Mukanov.modeCovariance (M t)))
+                  (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+                (Mukanov.modeCovariance (M x)))
+    (uncertainty :
+      ∀ (x : ℝ),
+        GT.gt.{0} x 0 → Matrix.PosSemidef.{0, 0} (Mukanov.covariance4Uncertainty (Mukanov.modeCovariance (M x))))
+    (quantitative :
+      ∀ (VE : Mukanov.Mat2),
+        Matrix.PosSemidef.{0, 0} VE →
+          ∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+            (∀ (t : ℝ),
+                GE.ge.{0} t a →
+                  LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (Sigma t) (HSMul.hSMul.{0, 0, 0} (1 / 2) 1)))
+                    (epsIn t)) →
+              Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0} (nhds.{0} 0) →
+                ∀ (x : ℝ),
+                  GT.gt.{0} x 0 →
+                    ∃ C Cy Csigma t0,
+                      LE.le.{0} 0 C ∧
+                        LE.le.{0} 0 Cy ∧
+                          LE.le.{0} 0 Csigma ∧
+                            LT.lt.{0} 0 t0 ∧
+                              LE.le.{0} x t0 ∧
+                                ∀ (t : ℝ),
+                                  GE.ge.{0} t t0 →
+                                    LE.le.{0}
+                                        (HAdd.hAdd.{0, 0, 0}
+                                          (abs.{0}
+                                            (HSub.hSub.{0, 0, 0}
+                                              (Mukanov.flowResponse W x (Mukanov.periodShift d.rInf t))
+                                              (Mukanov.flowResponse W x t)))
+                                          (abs.{0}
+                                            (HSub.hSub.{0, 0, 0}
+                                              (Matrix.det.{0, 0}
+                                                (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+                                              (Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))))
+                                        (HMul.hMul.{0, 0, 0} C (d.epsUV t)) ∧
+                                      LE.le.{0}
+                                          (HAdd.hAdd.{0, 0, 0}
+                                            (abs.{0}
+                                              (HSub.hSub.{0, 0, 0}
+                                                (Mukanov.flowResponse W x (Mukanov.periodShift d.rInf t))
+                                                (Mukanov.flowResponse W x t)))
+                                            (abs.{0}
+                                              (HSub.hSub.{0, 0, 0}
+                                                √(Matrix.det.{0, 0}
+                                                    (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+                                                √(Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))))
+                                          (HMul.hMul.{0, 0, 0} Cy (d.epsUV t)) ∧
+                                        LE.le.{0}
+                                          (Norm.norm.{0}
+                                            (HSub.hSub.{0, 0, 0}
+                                              (HMul.hMul.{0, 0, 0}
+                                                (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Sigma t))
+                                                (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+                                              (Mukanov.modeCovariance (M x))))
+                                          (HMul.hMul.{0, 0, 0} Csigma (HAdd.hAdd.{0, 0, 0} (d.epsUV t) (epsIn t))))
+    (covarianceConvergence :
+      ∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+        (∀ (t : ℝ),
+            GE.ge.{0} t a →
+              LE.le.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (Sigma t) (HSMul.hSMul.{0, 0, 0} (1 / 2) 1))) (epsIn t)) →
+          Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0} (nhds.{0} 0) →
+            ∀ (x : ℝ),
+              GT.gt.{0} x 0 →
+                Filter.Tendsto.{0, 0}
+                  (fun t =>
+                    HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t) (Sigma t))
+                      (Matrix.transpose.{0, 0, 0} (Mukanov.fundamentalFlow W x t)))
+                  Filter.atTop.{0} (nhds.{0} (Mukanov.modeCovariance (M x))))
+    (channelPhysicality :
+      ∀ (VE : Mukanov.Mat2),
+        Mukanov.IsQuantumCovariance VE →
+          ∀ (x : ℝ),
+            GT.gt.{0} x 0 →
+              ∀ (t : ℝ),
+                GT.gt.{0} t 0 →
+                  Matrix.PosSemidef.{0, 0}
+                    (Mukanov.msGaussianCPMatrix (Mukanov.systemBlock (Mukanov.fundamentalFlow W x t))
+                      (Mukanov.environmentBlock (Mukanov.fundamentalFlow W x t)) VE)) :
+    Mukanov.LatestPDFTheorem2Conclusion d a W M
+def Mukanov.LatestPDFInvariantPeriodicity : Mukanov.LatestPDFUVData → (ℝ → Mukanov.Mat4) → Mukanov.Mat2 → ℝ → Prop :=
+fun d W VE x =>
+  Filter.Tendsto.{0, 0}
+      (fun t =>
+        HSub.hSub.{0, 0, 0} (Mukanov.flowResponse W x (Mukanov.periodShift d.rInf t)) (Mukanov.flowResponse W x t))
+      Filter.atTop.{0} (nhds.{0} 0) ∧
+    Filter.Tendsto.{0, 0}
+        (fun t =>
+          HSub.hSub.{0, 0, 0} (Matrix.det.{0, 0} (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+            (Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))
+        Filter.atTop.{0} (nhds.{0} 0) ∧
+      Filter.Tendsto.{0, 0}
+        (fun t =>
+          HSub.hSub.{0, 0, 0} √(Matrix.det.{0, 0} (Mukanov.flowNoise W VE x (Mukanov.periodShift d.rInf t)))
+            √(Matrix.det.{0, 0} (Mukanov.flowNoise W VE x t)))
+        Filter.atTop.{0} (nhds.{0} 0)
+def Mukanov.Bosonic.FockChannel.IsEntanglementBreaking : {ι μ : Type} → Mukanov.Bosonic.FockChannel ι μ → Prop :=
+fun {ι μ} C =>
+  ∀ (κ : Type) (T : Mukanov.Bosonic.FockTraceClass.{0} (Prod.{0, 0} ι κ)),
+    Mukanov.Bosonic.FockTraceClass.IsDensity.{0} T → Mukanov.Bosonic.FockTraceClass.IsSeparable.{0, 0} ((C.tensor κ) T)
+def Mukanov.Bosonic.FockTraceClass.IsSeparable.{u_1, u_2} : {ι : Type u_1} →
+  {κ : Type u_2} → Mukanov.Bosonic.FockTraceClass.{max u_2 u_1} (Prod.{u_1, u_2} ι κ) → Prop :=
+fun {ι} {κ} T =>
+  Membership.mem.{max u_1 u_2, max u_1 u_2}
+    ((closedConvexHull.{0, max u_1 u_2} ℝ) (Mukanov.Bosonic.FockTraceClass.productPureStates.{u_1, u_2} ι κ)) T
+def Mukanov.Bosonic.ActualGaussianWeylLaw : Mukanov.Bosonic.FockChannel ℕ ℕ →
+  Mukanov.Bosonic.OnePhaseMatrix → Mukanov.Bosonic.OnePhaseMatrix → Prop :=
+fun C X Y =>
+  ∀ (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ) (xi : Mukanov.Bosonic.WeylSpace),
+    Eq.{1} (Mukanov.Bosonic.fockTrace.{0} (HMul.hMul.{0, 0, 0} (↑(C.map T)) (Mukanov.Bosonic.weyl xi)))
+      (HMul.hMul.{0, 0, 0} (Complex.exp ↑(HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (Mukanov.Bosonic.oneCovarianceForm Y xi)) 2))
+        (Mukanov.Bosonic.fockTrace.{0}
+          (HMul.hMul.{0, 0, 0} (↑T) (Mukanov.Bosonic.weyl (Mukanov.Bosonic.oneWeylPullback X xi)))))
+def Mukanov.Bosonic.HasJointMomentLaw : Mukanov.Bosonic.FockChannel ℕ ℕ →
+  Mukanov.Bosonic.OnePhaseMatrix → Mukanov.Bosonic.OnePhaseMatrix → Prop :=
+fun C X Y =>
+  ∀ (rho : Mukanov.Bosonic.FockDensity.{0} (Prod.{0, 0} ℕ ℕ))
+    (he : Mukanov.Bosonic.HasFiniteFockEnergy (Mukanov.Bosonic.FockDensity.operator.{0} rho)),
+    Mukanov.Bosonic.HasFiniteFockEnergy
+        (Mukanov.Bosonic.FockDensity.operator.{0} (Mukanov.Bosonic.channelOutputDensity C rho)) ∧
+      Mukanov.Bosonic.HasFockCovariance
+        (Mukanov.Bosonic.FockDensity.operator.{0} (Mukanov.Bosonic.channelOutputDensity C rho))
+        (Mukanov.Bosonic.channelMomentMean X (Mukanov.Bosonic.densityQuadratureMean rho he))
+        (Mukanov.Bosonic.channelMomentCovariance X Y (Mukanov.Bosonic.finiteEnergyCovariance rho he))
+def Mukanov.logPreparationPeriod : ℝ → ℝ :=
+fun rInf => HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 Real.pi) (abs.{0} rInf)
+def Mukanov.periodShift : ℝ → ℝ → ℝ :=
+fun r t => HMul.hMul.{0, 0, 0} t (Real.exp (Mukanov.logPreparationPeriod r))
+def Mukanov.UVKernelData.theta : Mukanov.UVKernelData → ℝ → ℝ :=
+fun d x => HMul.hMul.{0, 0, 0} (1 / 2) (∫ (u : ℝ) in d.xStar..x, HDiv.hDiv.{0, 0, 0} (d.r u) u)
+def Mukanov.UVKernelData.rawFrame : Mukanov.UVKernelData → ℝ → Mukanov.Mat4 :=
+fun d x => HMul.hMul.{0, 0, 0} (d.freeFrame x) (Mukanov.bsRotation4 (d.theta x))
+def Mukanov.UVKernelData.rawGenerator : Mukanov.UVKernelData → ℝ → Mukanov.Mat4 :=
+fun d x =>
+  HAdd.hAdd.{0, 0, 0} (Neg.neg.{0} Mukanov.omega4)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (d.freeFrame x) (d.Gtilde x))
+      (Matrix.transpose.{0, 0, 0} (d.freeFrame x)))
+def Mukanov.improperIntegralAtTop.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} E] → [NormedSpace.{0, u_1} ℝ E] → (ℝ → E) → ℝ → E :=
+fun {E} [NormedAddCommGroup.{u_1} E] [NormedSpace.{0, u_1} ℝ E] f X =>
+  if h : Mukanov.ImproperIntegrableAtTop.{u_1} f X then Classical.choose.{u_1 + 1} h else 0
+def Mukanov.LatestPDFUVData.epsOsc : Mukanov.LatestPDFUVData → ℝ → ℝ :=
+fun d => Mukanov.exactOscillatoryTail d.coefficients.KoscRot
+def Mukanov.RawPropagatorBoundary : (ℝ → Mukanov.Mat4) → (ℝ → ℝ → Mukanov.Mat4) → Prop :=
+fun K S =>
+  ∀ (t : ℝ),
+    GT.gt.{0} t 0 →
+      Mukanov.LocallyACMatrixOnIoi (fun x => S x t) 0 ∧
+        (∀ᵐ (x : ℝ), LT.lt.{0} 0 x → HasDerivAt.{0, 0} (fun u => S u t) (HMul.hMul.{0, 0, 0} (K x) (S x t)) x) ∧
+          Eq.{1} (S t t) 1
+def Mukanov.LatestPDFCoreSpec.Theorem1 : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (data : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C data.X data.Y →
+    data.Physical →
+      LE.le.{0} (Matrix.det.{0, 0} data.X) 0 →
+        ∀ (κ : Type) (T : Mukanov.Bosonic.FockTraceClass.{0} (Prod.{0, 0} ℕ κ)),
+          Mukanov.Bosonic.FockTraceClass.IsDensity.{0} T →
+            Mukanov.Bosonic.FockTraceClass.IsSeparable.{0, 0} ((C.tensor κ) T)
+def Mukanov.LatestPDFCoreSpec.Theorem2 : Prop :=
+∀ (d : Mukanov.LatestPDFUVData) (a cK : ℝ),
+  LT.lt.{0} 0 a →
+    LE.le.{0} 0 cK →
+      Ne.{1} d.rInf 0 →
+        LE.le.{0} a d.xStar →
+          Mukanov.LocallyIntervalIntegrableOnIci.{0} (fun u => HDiv.hDiv.{0, 0, 0} (d.r u) u) a →
+            Mukanov.LocallyIntervalIntegrableOnIci.{0} d.coefficients.KoscRot a →
+              Filter.Tendsto.{0, 0} d.r Filter.atTop.{0} (nhds.{0} d.rInf) →
+                (∀ (x : ℝ),
+                    GE.ge.{0} x a →
+                      Eq.{1} (d.Gtilde x)
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HAdd.hAdd.{0, 0, 0}
+                            (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (d.r x) (HMul.hMul.{0, 0, 0} 2 x))
+                              Mukanov.BS4.kBS4)
+                            (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 x) (d.Kosc x)))
+                          (d.Krem x))) →
+                  (∀ (x : ℝ), GE.ge.{0} x a → Mukanov.ImproperIntegrableAtTop.{0} d.coefficients.KoscRot x) →
+                    MeasureTheory.IntegrableOn.{0, 0} d.Krem (Set.Ici.{0} a) MeasureTheory.MeasureSpace.volume.{0} →
+                      MeasureTheory.IntegrableOn.{0, 0}
+                          (fun u => HDiv.hDiv.{0, 0, 0} (abs.{0} (HSub.hSub.{0, 0, 0} (d.r u) d.rInf)) u)
+                          (Set.Ici.{0} a) MeasureTheory.MeasureSpace.volume.{0} →
+                        Filter.Tendsto.{0, 0} d.epsUV Filter.atTop.{0} (nhds.{0} 0) →
+                          (∀ (u : ℝ),
+                              GE.ge.{0} u a →
+                                LE.le.{0}
+                                  (HMul.hMul.{0, 0, 0} (Norm.norm.{0} (d.P u))
+                                    (HAdd.hAdd.{0, 0, 0} (Norm.norm.{0} (d.coefficients.KoscRot u))
+                                      (Norm.norm.{0} (d.coefficients.KremRot u))))
+                                  (d.gK u)) →
+                            (∀ (u : ℝ), GE.ge.{0} u a → LE.le.{0} 0 (d.gK u)) →
+                              MeasureTheory.IntegrableOn.{0, 0} d.gK (Set.Ici.{0} a)
+                                  MeasureTheory.MeasureSpace.volume.{0} →
+                                (∀ (t : ℝ),
+                                    GE.ge.{0} t a →
+                                      LE.le.{0} (∫ (u : ℝ) in Set.Ici.{0} t, d.gK u)
+                                        (HMul.hMul.{0, 0, 0} cK (HAdd.hAdd.{0, 0, 0} (d.epsOsc t) (d.epsRem t)))) →
+                                  MeasureTheory.LocallyIntegrableOn.{0, 0} d.coefficients.rawGenerator (Set.Ioi.{0} 0)
+                                      MeasureTheory.MeasureSpace.volume.{0} →
+                                    (∀ᵐ (t : ℝ),
+                                        LT.lt.{0} 0 t →
+                                          Eq.{1}
+                                            (HAdd.hAdd.{0, 0, 0}
+                                              (HMul.hMul.{0, 0, 0}
+                                                (Matrix.transpose.{0, 0, 0} (d.coefficients.rawGenerator t))
+                                                Mukanov.omega4)
+                                              (HMul.hMul.{0, 0, 0} Mukanov.omega4 (d.coefficients.rawGenerator t)))
+                                            0) →
+                                      ∃ W M,
+                                        Mukanov.LocallyACMatrixOnIoi W 0 ∧
+                                          (∀ᵐ (x : ℝ),
+                                              LT.lt.{0} 0 x →
+                                                HasDerivAt.{0, 0} W (HMul.hMul.{0, 0, 0} (d.toUV.rawGenerator x) (W x))
+                                                  x) ∧
+                                            (∀ (x : ℝ), GT.gt.{0} x 0 → Mukanov.IsPaperSymplectic (W x)) ∧
+                                              Filter.Tendsto.{0, 0}
+                                                  (fun x => HMul.hMul.{0, 0, 0} (Inv.inv.{0} (d.toUV.rawFrame x)) (W x))
+                                                  Filter.atTop.{0} (nhds.{0} 1) ∧
+                                                Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV M ∧
+                                                  (∀ (B : ℝ → Mukanov.PositiveModes),
+                                                      Mukanov.GeneralUVPositiveFrequencyBoundary d.toUV B →
+                                                        ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (B x) (M x)) ∧
+                                                    (∀ (x : ℝ),
+                                                        GT.gt.{0} x 0 →
+                                                          Eq.{1} (Mukanov.modeCovariance (M x))
+                                                            (Mukanov.symplecticVacuumCovariance (W x))) ∧
+                                                      (∀ (x : ℝ),
+                                                          GT.gt.{0} x 0 →
+                                                            Eq.{1}
+                                                                (HMul.hMul.{0, 0, 0}
+                                                                  (HMul.hMul.{0, 0, 0}
+                                                                    (Matrix.conjTranspose.{0, 0, 0} (M x))
+                                                                    (Mukanov.complexify4 Mukanov.omega4))
+                                                                  (M x))
+                                                                (HSMul.hSMul.{0, 0, 0} (Neg.neg.{0} Complex.I) 1) ∧
+                                                              Eq.{1}
+                                                                (HMul.hMul.{0, 0, 0}
+                                                                  (HMul.hMul.{0, 0, 0}
+                                                                    (Matrix.transpose.{0, 0, 0} (M x))
+                                                                    (Mukanov.complexify4 Mukanov.omega4))
+                                                                  (M x))
+                                                                0) ∧
+                                                        Mukanov.RawPropagatorBoundary d.toUV.rawGenerator
+                                                            (Mukanov.fundamentalFlow W) ∧
+                                                          (∀ (S : ℝ → ℝ → Mukanov.Mat4),
+                                                              Mukanov.RawPropagatorBoundary d.toUV.rawGenerator S →
+                                                                ∀ (x : ℝ),
+                                                                  GT.gt.{0} x 0 →
+                                                                    ∀ (t : ℝ),
+                                                                      GT.gt.{0} t 0 →
+                                                                        Eq.{1} (S x t)
+                                                                          (Mukanov.fundamentalFlow W x t)) ∧
+                                                            (∀ (x t u : ℝ),
+                                                                LT.lt.{0} 0 t →
+                                                                  Eq.{1}
+                                                                    (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x t)
+                                                                      (Mukanov.fundamentalFlow W t u))
+                                                                    (Mukanov.fundamentalFlow W x u)) ∧
+                                                              (∀ (x : ℝ),
+                                                                  GT.gt.{0} x 0 →
+                                                                    ∀ (t : ℝ),
+                                                                      GT.gt.{0} t 0 →
+                                                                        Eq.{1}
+                                                                          (HMul.hMul.{0, 0, 0}
+                                                                            (HMul.hMul.{0, 0, 0}
+                                                                              (Mukanov.fundamentalFlow W x t)
+                                                                              (Mukanov.modeCovariance (M t)))
+                                                                            (Matrix.transpose.{0, 0, 0}
+                                                                              (Mukanov.fundamentalFlow W x t)))
+                                                                          (Mukanov.modeCovariance (M x))) ∧
+                                                                (∀ (x : ℝ),
+                                                                    GT.gt.{0} x 0 →
+                                                                      Matrix.PosSemidef.{0, 0}
+                                                                        (Mukanov.covariance4Uncertainty
+                                                                          (Mukanov.modeCovariance (M x)))) ∧
+                                                                  (∀ (VE : Mukanov.Mat2),
+                                                                      Matrix.PosSemidef.{0, 0} VE →
+                                                                        ∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+                                                                          (∀ (t : ℝ),
+                                                                              GE.ge.{0} t a →
+                                                                                LE.le.{0}
+                                                                                  (Norm.norm.{0}
+                                                                                    (HSub.hSub.{0, 0, 0} (Sigma t)
+                                                                                      (HSMul.hSMul.{0, 0, 0} (1 / 2)
+                                                                                        1)))
+                                                                                  (epsIn t)) →
+                                                                            Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0}
+                                                                                (nhds.{0} 0) →
+                                                                              ∀ (x : ℝ),
+                                                                                GT.gt.{0} x 0 →
+                                                                                  ∃ C Cy Csigma t0,
+                                                                                    LE.le.{0} 0 C ∧
+                                                                                      LE.le.{0} 0 Cy ∧
+                                                                                        LE.le.{0} 0 Csigma ∧ ⋯) ∧
+                                                                    (∀ (Sigma : ℝ → Mukanov.Mat4) (epsIn : ℝ → ℝ),
+                                                                        (∀ (t : ℝ),
+                                                                            GE.ge.{0} t a →
+                                                                              LE.le.{0}
+                                                                                (Norm.norm.{0}
+                                                                                  (HSub.hSub.{0, 0, 0} (Sigma t)
+                                                                                    (HSMul.hSMul.{0, 0, 0} (1 / 2) 1)))
+                                                                                (epsIn t)) →
+                                                                          Filter.Tendsto.{0, 0} epsIn Filter.atTop.{0}
+                                                                              (nhds.{0} 0) →
+                                                                            ∀ (x : ℝ),
+                                                                              GT.gt.{0} x 0 →
+                                                                                Filter.Tendsto.{0, 0}
+                                                                                  (fun t =>
+                                                                                    HMul.hMul.{0, 0, 0}
+                                                                                      (HMul.hMul.{0, 0, 0}
+                                                                                        (Mukanov.fundamentalFlow W x t)
+                                                                                        (Sigma t))
+                                                                                      (Matrix.transpose.{0, 0, 0}
+                                                                                        (Mukanov.fundamentalFlow W x
+                                                                                          t)))
+                                                                                  Filter.atTop.{0}
+                                                                                  (nhds.{0}
+                                                                                    (Mukanov.modeCovariance (M x)))) ∧
+                                                                      (∀ (VE : Mukanov.Mat2),
+                                                                          Mukanov.IsQuantumCovariance VE →
+                                                                            ∀ (x : ℝ),
+                                                                              GT.gt.{0} x 0 →
+                                                                                ∀ (t : ℝ),
+                                                                                  GT.gt.{0} t 0 →
+                                                                                    Matrix.PosSemidef.{0, 0}
+                                                                                      (Mukanov.msGaussianCPMatrix
+                                                                                        (Mukanov.systemBlock
+                                                                                          (Mukanov.fundamentalFlow W x
+                                                                                            t))
+                                                                                        (Mukanov.environmentBlock
+                                                                                          (Mukanov.fundamentalFlow W x
+                                                                                            t))
+                                                                                        VE)) ∧
+                                                                        ∀ (VE : Mukanov.Mat2),
+                                                                          Matrix.PosSemidef.{0, 0} VE →
+                                                                            ∀ (x : ℝ),
+                                                                              GT.gt.{0} x 0 →
+                                                                                Mukanov.LatestPDFInvariantPeriodicity d
+                                                                                  W VE x
+def Mukanov.LatestPDFCoreSpec.ExactSupremumBounded : Prop :=
+∀ {f : ℝ → Mukanov.Mat4} {a t : ℝ},
+  Mukanov.LocallyIntervalIntegrableOnIci.{0} f a →
+    (∀ (z : ℝ), GE.ge.{0} z a → Mukanov.ImproperIntegrableAtTop.{0} f z) →
+      LE.le.{0} a t →
+        BddAbove.{0} (Set.image.{0, 0} (fun z => Norm.norm.{0} (Mukanov.improperIntegralAtTop.{0} f z)) (Set.Ici.{0} t))
+def Mukanov.LatestPDFCoreSpec.ExactSupremumAntitone : Prop :=
+∀ {f : ℝ → Mukanov.Mat4} {a : ℝ},
+  Mukanov.LocallyIntervalIntegrableOnIci.{0} f a →
+    (∀ (z : ℝ), GE.ge.{0} z a → Mukanov.ImproperIntegrableAtTop.{0} f z) →
+      AntitoneOn.{0, 0} (Mukanov.exactOscillatoryTail f) (Set.Ici.{0} a)
+def Mukanov.LatestPDFCoreSpec.IndependentBDUniqueness : Prop :=
+∀ (d : Mukanov.UVKernelData),
+  (∀ᵐ (x : ℝ),
+      LT.lt.{0} 0 x →
+        Eq.{1}
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (d.rawGenerator x)) Mukanov.omega4)
+            (HMul.hMul.{0, 0, 0} Mukanov.omega4 (d.rawGenerator x)))
+          0) →
+    ∀ {M N : ℝ → Mukanov.PositiveModes},
+      Mukanov.GeneralUVPositiveFrequencyBoundary d M →
+        Mukanov.GeneralUVPositiveFrequencyBoundary d N → ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (M x) (N x)
+def Mukanov.LatestPDFCoreSpec.ExactModeTransport : Prop :=
+∀ (d : Mukanov.UVKernelData) {W : ℝ → Mukanov.Mat4},
+  Mukanov.LocallyACMatrixOnIoi W 0 →
+    (∀ᵐ (x : ℝ), LT.lt.{0} 0 x → HasDerivAt.{0, 0} W (HMul.hMul.{0, 0, 0} (d.rawGenerator x) (W x)) x) →
+      (∀ (x : ℝ), GT.gt.{0} x 0 → Mukanov.IsPaperSymplectic (W x)) →
+        (∀ᵐ (x : ℝ),
+            LT.lt.{0} 0 x →
+              Eq.{1}
+                (HAdd.hAdd.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (Matrix.transpose.{0, 0, 0} (d.rawGenerator x)) Mukanov.omega4)
+                  (HMul.hMul.{0, 0, 0} Mukanov.omega4 (d.rawGenerator x)))
+                0) →
+          Filter.Tendsto.{0, 0} (fun x => HMul.hMul.{0, 0, 0} (Inv.inv.{0} (d.rawFrame x)) (W x)) Filter.atTop.{0}
+              (nhds.{0} 1) →
+            ∀ {M : ℝ → Mukanov.PositiveModes},
+              Mukanov.GeneralUVPositiveFrequencyBoundary d M →
+                ∀ {x t : ℝ},
+                  LT.lt.{0} 0 x →
+                    LT.lt.{0} 0 t →
+                      Eq.{1} (HMul.hMul.{0, 0, 0} (Mukanov.complexify4 (Mukanov.fundamentalFlow W x t)) (M t)) (M x)
+def Mukanov.LatestPDFCoreSpec.IndependentRawGenerator : Prop :=
+∀ (d : Mukanov.LatestPDFUVData) (G : ℝ → Mukanov.Mat4),
+  (∀ (x : ℝ),
+      GT.gt.{0} x 0 →
+        Eq.{1} (d.Gtilde x)
+          (HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (d.toUV.freeFrame x)) (HAdd.hAdd.{0, 0, 0} (G x) Mukanov.omega4))
+            (d.toUV.freeFrame x))) →
+    ∀ (x : ℝ), GT.gt.{0} x 0 → Eq.{1} (G x) (d.toUV.rawGenerator x)
+def Mukanov.LatestPDFCoreSpec.RetainedChannelWeyl : Prop :=
+∀ (U : Mukanov.Bosonic.JointFockUnitary) (S : Mukanov.Bosonic.JointPhaseMatrix),
+  Mukanov.Bosonic.ImplementsJoint U S →
+    ∀ (rho : Mukanov.Bosonic.FockDensity.{0} (Prod.{0, 0} ℕ ℕ)) (V : Mukanov.Bosonic.JointPhaseMatrix),
+      (∀ (a : Mukanov.Bosonic.JointQuadratureDirection),
+          Eq.{1} (Mukanov.Bosonic.densityWeylCharacteristic rho a)
+            (Complex.exp ↑(HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (Mukanov.Bosonic.jointQuadraticForm V a)) 2))) →
+        Mukanov.Bosonic.ActualGaussianWeylLaw
+          (Mukanov.Bosonic.retainedDilation U (Mukanov.Bosonic.FockTraceClass.ofDensity.{0} rho) ⋯)
+          (Mukanov.systemBlock S) (Mukanov.msChannelNoise (Mukanov.environmentBlock S) (Mukanov.block22 V))
+def Mukanov.LatestPDFCoreSpec.PureChannelWeyl : Prop :=
+∀ (U : Mukanov.Bosonic.JointFockUnitary) (S : Mukanov.Bosonic.JointPhaseMatrix),
+  Mukanov.Bosonic.ImplementsJoint U S →
+    Mukanov.Bosonic.ActualGaussianWeylLaw
+      (Mukanov.Bosonic.preparedDilation U Mukanov.Bosonic.numberVacuum Mukanov.Bosonic.number_vacuum_density)
+      (Mukanov.systemBlock S) (Mukanov.msChannelNoise (Mukanov.environmentBlock S) (HSMul.hSMul.{0, 0, 0} (1 / 2) 1))
+def Mukanov.LatestPDFCoreSpec.UniqueActualChannel : Prop :=
+∀ (C D : Mukanov.Bosonic.FockChannel ℕ ℕ) (X Y : Mukanov.Bosonic.OnePhaseMatrix),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C X Y → Mukanov.Bosonic.ActualGaussianWeylLaw D X Y → Eq.{2} C D
+def Mukanov.LatestPDFCoreSpec.AllRankMomentLaw : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (Phi : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C Phi.X Phi.Y → Phi.Physical → Mukanov.Bosonic.HasJointMomentLaw C Phi.X Phi.Y
+def Mukanov.LatestPDFCoreSpec.OriginalCPFactorization : Prop :=
+∀ {A B sigmaE : Mukanov.Mat2},
+  Mukanov.TopLeftSymplecticIdentity A B →
+    Eq.{1} (Mukanov.msGaussianCPMatrix A B sigmaE)
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Mukanov.complexify2 B) (Mukanov.covarianceUncertaintyMatrix sigmaE))
+        (Matrix.conjTranspose.{0, 0, 0} (Mukanov.complexify2 B)))
+def Mukanov.LatestPDFCoreSpec.ActualEBScalarEquivalence : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (Phi : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C Phi.X Phi.Y → Phi.Physical → (C.IsEntanglementBreaking ↔ Phi.GaussianEBScalar)
+def Mukanov.LatestPDFCoreSpec.MeasurementNormalization : Prop :=
+∀ (X Y : Mukanov.Mat2) (hY : Matrix.PosSemidef.{0, 0} Y) (ht : Ne.{1} (Matrix.det.{0, 0} X) 0)
+  (hy :
+    LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (abs.{0} (Matrix.det.{0, 0} X))) 2) √(Matrix.det.{0, 0} Y))
+  (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+  MeasureTheory.Integrable.{0, 0} (fun p => (Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T)
+      MeasureTheory.MeasureSpace.volume.{0} ∧
+    Eq.{1} (∫ (p : Prod.{0, 0} ℝ ℝ), (Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T)
+      (Mukanov.Bosonic.FockTraceClass.trace.{0} T)
+def Mukanov.LatestPDFCoreSpec.MeasurementPositivity : Prop :=
+∀ (X Y : Mukanov.Mat2) (hY : Matrix.PosSemidef.{0, 0} Y) (ht : Ne.{1} (Matrix.det.{0, 0} X) 0)
+  (hy :
+    LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (abs.{0} (Matrix.det.{0, 0} X))) 2) √(Matrix.det.{0, 0} Y))
+  (p : Prod.{0, 0} ℝ ℝ) (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+  LE.le.{0} 0 ↑T → LE.le.{0} 0 ((Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T)
+def Mukanov.LatestPDFCoreSpec.PreparedDensity : Prop :=
+∀ (X Y : Mukanov.Mat2) (hY : Matrix.PosSemidef.{0, 0} Y)
+  (hy :
+    LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (abs.{0} (Matrix.det.{0, 0} X))) 2) √(Matrix.det.{0, 0} Y))
+  (p : Prod.{0, 0} ℝ ℝ),
+  Mukanov.Bosonic.FockTraceClass.IsDensity.{0} (Mukanov.Bosonic.originalSplitPrepared X Y hY hy p)
+def Mukanov.LatestPDFCoreSpec.ActualMeasurePrepare : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (X Y : Mukanov.Mat2),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C X Y →
+    ∀ (hY : Matrix.PosSemidef.{0, 0} Y) (ht : Ne.{1} (Matrix.det.{0, 0} X) 0)
+      (hy :
+        LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (abs.{0} (Matrix.det.{0, 0} X))) 2)
+          √(Matrix.det.{0, 0} Y))
+      (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+      MeasureTheory.Integrable.{0, 0}
+          (fun p =>
+            HSMul.hSMul.{0, 0, 0} ((Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T)
+              (Mukanov.Bosonic.originalSplitPrepared X Y hY hy p))
+          MeasureTheory.MeasureSpace.volume.{0} ∧
+        Eq.{1} (C.map T)
+          (∫ (p : Prod.{0, 0} ℝ ℝ),
+            HSMul.hSMul.{0, 0, 0} ((Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T)
+              (Mukanov.Bosonic.originalSplitPrepared X Y hY hy p))
+def Mukanov.LatestPDFCoreSpec.MeasurementCharacteristic : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (X Y : Mukanov.Mat2),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C X Y →
+    ∀ (hY : Matrix.PosSemidef.{0, 0} Y) (ht : Ne.{1} (Matrix.det.{0, 0} X) 0)
+      (hy :
+        LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (abs.{0} (Matrix.det.{0, 0} X))) 2)
+          √(Matrix.det.{0, 0} Y))
+      (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ) (xi : Mukanov.Bosonic.WeylSpace),
+      Eq.{1}
+        (∫ (p : Prod.{0, 0} ℝ ℝ),
+          HMul.hMul.{0, 0, 0}
+            (Mukanov.Bosonic.coherentPhase
+              (Mukanov.Bosonic.weylAmplitude
+                (Mukanov.Bosonic.oneWeylPullback (Mukanov.Bosonic.originalSplitOutcomeResponse X Y) xi))
+              p)
+            ((Mukanov.Bosonic.originalSplitWeight X Y hY ht hy p) T))
+        (HMul.hMul.{0, 0, 0}
+          (Complex.exp
+            ↑(HDiv.hDiv.{0, 0, 0}
+                (Neg.neg.{0} (Mukanov.Bosonic.oneCovarianceForm (Mukanov.Bosonic.originalMeasuredNoise X Y) xi)) 2))
+          (Mukanov.Bosonic.fockTrace.{0}
+            (HMul.hMul.{0, 0, 0} (↑T) (Mukanov.Bosonic.weyl (Mukanov.Bosonic.oneWeylPullback X xi)))))
+def Mukanov.LatestPDFCoreSpec.SharpMeasurementNormalization : Prop :=
+∀ (X : Mukanov.Mat2) (hd : Eq.{1} (Matrix.det.{0, 0} X) 0) (hX : Ne.{1} X 0) (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+  MeasureTheory.Integrable.{0, 0} (Mukanov.Bosonic.rankOneMeasurementWeight X hd hX T)
+      MeasureTheory.MeasureSpace.volume.{0} ∧
+    Eq.{1} (∫ (q : ℝ), Mukanov.Bosonic.rankOneMeasurementWeight X hd hX T q)
+      (Mukanov.Bosonic.FockTraceClass.trace.{0} T)
+def Mukanov.LatestPDFCoreSpec.SharpPreparedDensity : Prop :=
+∀ (X Y : Mukanov.Mat2) (hd : Eq.{1} (Matrix.det.{0, 0} X) 0) (hX : Ne.{1} X 0) (hY : Matrix.PosSemidef.{0, 0} Y)
+  (hy : LE.le.{0} (1 / 2) √(Matrix.det.{0, 0} Y)) (q : ℝ),
+  Mukanov.Bosonic.FockTraceClass.IsDensity.{0} (Mukanov.Bosonic.rankOnePreparedState X Y hd hX hY hy q)
+def Mukanov.LatestPDFCoreSpec.ActualSharpMeasurePrepare : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (X Y : Mukanov.Mat2),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C X Y →
+    ∀ (hd : Eq.{1} (Matrix.det.{0, 0} X) 0) (hX : Ne.{1} X 0) (hY : Matrix.PosSemidef.{0, 0} Y)
+      (hy : LE.le.{0} (1 / 2) √(Matrix.det.{0, 0} Y)) (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+      MeasureTheory.Integrable.{0, 0}
+          (fun q =>
+            HSMul.hSMul.{0, 0, 0} (Mukanov.Bosonic.rankOneMeasurementWeight X hd hX T q)
+              (Mukanov.Bosonic.rankOnePreparedState X Y hd hX hY hy q))
+          MeasureTheory.MeasureSpace.volume.{0} ∧
+        Eq.{1} (C.map T)
+          (∫ (q : ℝ),
+            HSMul.hSMul.{0, 0, 0} (Mukanov.Bosonic.rankOneMeasurementWeight X hd hX T q)
+              (Mukanov.Bosonic.rankOnePreparedState X Y hd hX hY hy q))
+def Mukanov.LatestPDFCoreSpec.ZeroResponseReplacer : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (Y : Mukanov.Mat2),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C 0 Y →
+    ∀ (T : Mukanov.Bosonic.FockTraceClass.{0} ℕ),
+      Eq.{1} (C.map T)
+        (HSMul.hSMul.{0, 0, 0} (Mukanov.Bosonic.FockTraceClass.trace.{0} T) (C.map Mukanov.Bosonic.numberVacuum))
+def Mukanov.LatestPDFCoreSpec.FinitePositiveEnergyEquivalence : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (data : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C data.X data.Y →
+    data.Physical →
+      ∀ (n : ℝ) (hn : LT.lt.{0} 0 n),
+        C.IsEntanglementBreaking ↔ Eq.{1} (Real.log (Norm.norm.{0} (C.sourceTMSVOutputPT n hn))) 0
+def Mukanov.LatestPDFCoreSpec.PositiveHamiltonianEquivalence : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (data : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C data.X data.Y →
+    data.Physical →
+      ∀ (hS : Mukanov.Mat2) (hh : Matrix.PosDef.{0, 0} hS) (n : ℝ) (hn : LT.lt.{0} 0 n),
+        C.IsEntanglementBreaking ↔
+          Eq.{1} (Real.log (Norm.norm.{0} ((Mukanov.Bosonic.hamiltonianInputChannel C hS hh).sourceTMSVOutputPT n hn)))
+            0
+def Mukanov.LatestPDFCoreSpec.ExactEnergyBudget : Prop :=
+∀ (C : Mukanov.Bosonic.FockChannel ℕ ℕ) (Phi : Mukanov.GaussianChannel1),
+  Mukanov.Bosonic.ActualGaussianWeylLaw C Phi.X Phi.Y →
+    Phi.Physical →
+      ∀ (h : Mukanov.Mat2) (hh : Matrix.PosDef.{0, 0} h) (E : ℝ),
+        LT.lt.{0} 0 E →
+          ∃ n,
+            ∃ (hn : LT.lt.{0} 0 n) (he :
+              Mukanov.Bosonic.HasFiniteFockEnergy
+                (Mukanov.Bosonic.FockDensity.operator.{0} (Mukanov.Bosonic.hamiltonianPreparedSource h hh n hn))),
+              Eq.{1} n (HDiv.hDiv.{0, 0, 0} E (Mukanov.inputHamiltonianFrequency h)) ∧
+                Eq.{1}
+                    (HSub.hSub.{0, 0, 0}
+                      (Mukanov.Bosonic.quadraticInputEnergy h (Mukanov.Bosonic.hamiltonianPreparedSource h hh n hn) he)
+                      (HDiv.hDiv.{0, 0, 0} (Mukanov.inputHamiltonianFrequency h) 2))
+                    E ∧
+                  Eq.{1} ((Mukanov.Bosonic.hamiltonianInputChannel C h hh).sourceTMSVOutput n hn)
+                      ((C.tensor ℕ)
+                        (Mukanov.Bosonic.FockTraceClass.ofDensity.{0}
+                          (Mukanov.Bosonic.hamiltonianPreparedSource h hh n hn))) ∧
+                    (Eq.{1}
+                        (Real.log
+                          (Norm.norm.{0} ((Mukanov.Bosonic.hamiltonianInputChannel C h hh).sourceTMSVOutputPT n hn)))
+                        0 ↔
+                      C.IsEntanglementBreaking)
+def Mukanov.LatestPDFCoreSpec.ConstantCouplingAnalyticSeparation : Prop :=
+∀ {r m2 xStar ell : ℝ} (hr : Ne.{1} r 0) (he : LT.lt.{0} 0 ell) (hs : LE.le.{0} ell xStar),
+  have d := Mukanov.msUVData r m2 xStar ell;
+  have F := Mukanov.msCanonicalF hr he hs;
+  have W := Mukanov.msCanonicalW hr he hs;
+  ∃ x,
+    GT.gt.{0} x (Mukanov.msTailCutoff r ell) ∧
+      LT.lt.{0} 0 x ∧
+        LT.lt.{0} (Norm.norm.{0} (HSub.hSub.{0, 0, 0} (F x) 1)) (1 / 2) ∧
+          (∀ (phi : ℝ),
+              Filter.Tendsto.{0, 0}
+                (fun j =>
+                  HMul.hMul.{0, 0, 0}
+                    (HMul.hMul.{0, 0, 0} (Mukanov.fundamentalFlow W x (Mukanov.preparationSubsequence x r phi j))
+                      (HSMul.hSMul.{0, 0, 0} (1 / 2) 1))
+                    (Matrix.transpose.{0, 0, 0}
+                      (Mukanov.fundamentalFlow W x (Mukanov.preparationSubsequence x r phi j))))
+                Filter.atTop.{0} (nhds.{0} (Mukanov.symplecticVacuumCovariance (W x)))) ∧
+            (∀ (phi : ℝ),
+                Filter.Tendsto.{0, 0} (fun j => Mukanov.flowResponse W x (Mukanov.preparationSubsequence x r phi j))
+                  Filter.atTop.{0}
+                  (nhds.{0}
+                    (Matrix.det.{0, 0}
+                      (Mukanov.systemBlock
+                        (HMul.hMul.{0, 0, 0} (W x)
+                          (Mukanov.bsRotation4 (HSub.hSub.{0, 0, 0} (Neg.neg.{0} (d.theta x)) phi))))))) ∧
+              ¬∃ L, Filter.Tendsto.{0, 0} (Mukanov.flowResponse W x) Filter.atTop.{0} (nhds.{0} L)
+theorem Mukanov.LatestPDFCoreSpec.theorem1_checked : Mukanov.LatestPDFCoreSpec.Theorem1 :=
+Mukanov.Bosonic.latestPDF_theorem1_all_reference
+theorem Mukanov.LatestPDFCoreSpec.theorem2_checked : Mukanov.LatestPDFCoreSpec.Theorem2 :=
+fun d a cK h_xMin_pos h_cK_nonneg h_rInf_ne_zero h_xStar_mem h_turnLocallyIntegrable h_oscillatoryLocallyIntegrable
+    h_r_tends h_decomposition h_oscillatoryPrimitiveExists h_remIntegrable h_turnIntegrable h_epsUV_tends
+    h_multiplierEnvelope h_multiplierNonneg h_multiplierIntegrable h_multiplierTail h_rawLocallyIntegrable
+    h_rawHamiltonian =>
+  have hs :=
+    { xMin_pos := h_xMin_pos, cK_nonneg := h_cK_nonneg, rInf_ne_zero := h_rInf_ne_zero, xStar_mem := h_xStar_mem,
+      turnLocallyIntegrable := h_turnLocallyIntegrable, oscillatoryLocallyIntegrable := h_oscillatoryLocallyIntegrable,
+      r_tends := h_r_tends, decomposition := h_decomposition,
+      oscillatoryPrimitiveExists := h_oscillatoryPrimitiveExists, remIntegrable := h_remIntegrable,
+      turnIntegrable := h_turnIntegrable, epsUV_tends := h_epsUV_tends, multiplierEnvelope := h_multiplierEnvelope,
+      multiplierNonneg := h_multiplierNonneg, multiplierIntegrable := h_multiplierIntegrable,
+      multiplierTail := h_multiplierTail, rawLocallyIntegrable := h_rawLocallyIntegrable,
+      rawHamiltonian := h_rawHamiltonian };
+  Exists.casesOn.{1} (Mukanov.latestPDF_theorem2_with_periodicity d hs) fun W h =>
+    Exists.casesOn.{1} h fun M h =>
+      And.casesOn.{0} h fun h hp =>
+        Exists.intro.{1} W
+          (Exists.intro.{1} M
+            ⟨h.rawAC,
+              ⟨h.rawODE,
+                ⟨h.symplectic,
+                  ⟨h.normalized,
+                    ⟨h.independentBD,
+                      ⟨h.uniqueBD,
+                        ⟨h.BDCovariance,
+                          ⟨h.BDNormalization,
+                            ⟨h.rawPropagator,
+                              ⟨h.uniquePropagator,
+                                ⟨h.flowComposition,
+                                  ⟨h.exactBDTransport,
+                                    ⟨h.uncertainty,
+                                      ⟨h.quantitative,
+                                        ⟨h.covarianceConvergence, ⟨h.channelPhysicality, hp⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩)
+LATEST_PDF_V48_TYPES_END

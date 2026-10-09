@@ -1,0 +1,40 @@
+Mukanov/Bosonic/PassivePair.lean:25:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (F.symm ?c)
+in the target expression
+  (fun p => jointExponential (F p)) (F.symm p) = jointExponential p
+
+F : (ℂ × ℂ) ≃ₗ[ℂ] ℂ × ℂ
+hF : ∀ (p q : ℂ × ℂ), pairHermitian (F p) (F q) = pairHermitian p q
+p : ℂ × ℂ
+⊢ (fun p => jointExponential (F p)) (F.symm p) = jointExponential p
+Mukanov/Bosonic/PassivePair.lean:29:16: warning: declaration uses `sorry`
+Mukanov/Bosonic/PassivePair.lean:72:30: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairMix, Prod.snd, Complex.ofReal_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PassivePair.lean:72:40: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairMix, Prod.fst, Complex.ofReal_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PassivePair.lean:89:37: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairHermitian, pairMix, Prod.snd, star_add, star_mul, star_neg, Complex.star_def,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PassivePair.lean:89:47: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pairHermitian, pairMix, Prod.fst, star_add, star_mul, star_neg, Complex.star_def,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

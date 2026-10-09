@@ -1,0 +1,16 @@
+Mukanov/Bosonic/RealFourierUniqueness.lean:34:84: error: Application type mismatch: The argument
+  hg
+has type
+  ContDiff ℝ (↑⊤) g
+but is expected to have type
+  ContDiff ℝ ⊤ g
+in the application
+  ContDiff.comp (ContinuousLinearMap.contDiff Complex.ofRealCLM) hg
+Mukanov/Bosonic/RealFourierUniqueness.lean:35:38: error: Application type mismatch: The argument
+  hs
+has type
+  ContDiff ℝ ⊤ (⇑Complex.ofRealCLM ∘ g)
+but is expected to have type
+  ContDiff ℝ (↑⊤) (⇑Complex.ofRealCLM ∘ g)
+in the application
+  hc.toSchwartzMap hs

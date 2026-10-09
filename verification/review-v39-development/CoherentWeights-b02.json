@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:09:46.827719+00:00",
+  "finished_at_utc": "2026-10-05T03:09:51.357975+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.CoherentWeights-7hokayz_.olean",
+    "Mukanov/Bosonic/CoherentWeights.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/CoherentWeights.lean",
+  "source_sha256_before": "5c4df21310d7604182f421794ad71d4b758953a62fa6c54d32a51b98a630ea61",
+  "source_sha256_after": "5c4df21310d7604182f421794ad71d4b758953a62fa6c54d32a51b98a630ea61",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.53,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/CoherentWeights-b02.log",
+  "log_sha256": "fa22bad214b64cb6117c0964d1a5b27d578d1a744938829dfb89873794dd073e",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/CoherentWeights.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

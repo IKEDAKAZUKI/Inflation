@@ -1,0 +1,89 @@
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:126:2: error: Tactic `rfl` failed: The left-hand side
+  ∑ x ∈ a.support, a x • (ContinuousLinearMap.toSpanSingleton ℂ (ket r)).compLp (positionAnalysis (exponentialVector x))
+is not definitionally equal to the right-hand side
+  (ContinuousLinearMap.toSpanSingleton ℂ (ket r)).compLp (∑ x ∈ a.support, a x • positionAnalysis (exponentialVector x))
+
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+r : κ
+a : ℂ →₀ ℂ
+hgen :
+  ∀ (z : ℂ),
+    positionReferenceAnalysis ((fockRightEmbed (ket r)) (exponentialVector z)) =
+      (ContinuousLinearMap.toSpanSingleton ℂ (ket r)).compLp (positionAnalysis (exponentialVector z))
+⊢ ∑ x ∈ a.support,
+      a x • (ContinuousLinearMap.toSpanSingleton ℂ (ket r)).compLp (positionAnalysis (exponentialVector x)) =
+    (ContinuousLinearMap.toSpanSingleton ℂ (ket r)).compLp
+      (∑ x ∈ a.support, a x • positionAnalysis (exponentialVector x))
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:12: error: don't know how to synthesize implicit argument `α`
+  @Eq (↥(FockSpace ?m.36) →L[ℂ] ↥(RealL2 ↥(FockSpace ?m.36))) (positionReferenceAnalysis ∘SL fockLeftEmbed x)
+    (realScalarFibre (positionAnalysis x))
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:61: error: don't know how to synthesize implicit argument `κ`
+  @realScalarFibre ?m.36 (positionAnalysis x)
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:12: error: don't know how to synthesize implicit argument `M₃`
+  @ContinuousLinearMap.comp ℂ ℂ ℂ Complex.instSemiring Complex.instSemiring Complex.instSemiring (RingHom.id ℂ)
+    (RingHom.id ℂ) (RingHom.id ℂ) (↥(FockSpace ?m.36)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (FockSpace ?m.36).toAddCommGroup.toAddCommMonoid (↥(FockSpace (ℕ × ?m.36)))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (FockSpace (ℕ × ?m.36)).toAddCommGroup.toAddCommMonoid
+    (↥(RealL2 ↥(FockSpace ?m.36))) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Lp.instAddCommGroup.toAddCommMonoid lp.instModuleSubtypePreLpMemAddSubgroup lp.instModuleSubtypePreLpMemAddSubgroup
+    Lp.instModule ⋯ positionReferenceAnalysis (fockLeftEmbed x)
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:12: error: don't know how to synthesize implicit argument `M₂`
+  @ContinuousLinearMap.comp ℂ ℂ ℂ Complex.instSemiring Complex.instSemiring Complex.instSemiring (RingHom.id ℂ)
+    (RingHom.id ℂ) (RingHom.id ℂ) (↥(FockSpace ?m.36)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (FockSpace ?m.36).toAddCommGroup.toAddCommMonoid (↥(FockSpace (ℕ × ?m.36)))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (FockSpace (ℕ × ?m.36)).toAddCommGroup.toAddCommMonoid
+    (↥(RealL2 ↥(FockSpace ?m.36))) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Lp.instAddCommGroup.toAddCommMonoid lp.instModuleSubtypePreLpMemAddSubgroup lp.instModuleSubtypePreLpMemAddSubgroup
+    Lp.instModule ⋯ positionReferenceAnalysis (fockLeftEmbed x)
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:12: error: don't know how to synthesize implicit argument `M₁`
+  @ContinuousLinearMap.comp ℂ ℂ ℂ Complex.instSemiring Complex.instSemiring Complex.instSemiring (RingHom.id ℂ)
+    (RingHom.id ℂ) (RingHom.id ℂ) (↥(FockSpace ?m.36)) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (FockSpace ?m.36).toAddCommGroup.toAddCommMonoid (↥(FockSpace (ℕ × ?m.36)))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (FockSpace (ℕ × ?m.36)).toAddCommGroup.toAddCommMonoid
+    (↥(RealL2 ↥(FockSpace ?m.36))) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    Lp.instAddCommGroup.toAddCommMonoid lp.instModuleSubtypePreLpMemAddSubgroup lp.instModuleSubtypePreLpMemAddSubgroup
+    Lp.instModule ⋯ positionReferenceAnalysis (fockLeftEmbed x)
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:44: error: don't know how to synthesize implicit argument `κ`
+  @fockLeftEmbed ℕ ?m.36 x
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:131:38: error: don't know how to synthesize placeholder
+context:
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ Type ?u.28
+Mukanov/Bosonic/ReferencePositionAnalysis.lean:130:90: error: unsolved goals
+κ : Type u_1
+x : ↥(FockSpace ℕ)
+y : ↥(FockSpace κ)
+⊢ positionReferenceAnalysis (fockProduct x y) = (realScalarFibre (positionAnalysis x)) y

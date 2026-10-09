@@ -1,0 +1,16 @@
+Mukanov/Bosonic/QSIEnergyPreparation.lean:70:2: error: linarith failed to find a contradiction
+case h1
+mu : ℝ
+hm : 0 < mu
+n : ℝ
+hn : 0 < n
+he : HasFiniteFockEnergy (qsiEnergyPreparedInput mu hm n hn).operator
+hu :
+  densityQuadratureMean (qsiEnergyPreparedInput mu hm n hn) he = 0 ∧
+    finiteEnergyCovariance (qsiEnergyPreparedInput mu hm n hn) he =
+      channelMomentCovariance (qsiHamiltonianScale mu) 0 (tmsvCovariance n)
+hs : √mu ^ 2 = mu
+hne : √mu ≠ 0
+a✝ : (n * 2 + 1) * (mu ^ 2 + √mu ^ 4) - mu * √mu ^ 2 * 2 < mu * √mu ^ 2 * n * 2 ^ 2
+⊢ False
+failed

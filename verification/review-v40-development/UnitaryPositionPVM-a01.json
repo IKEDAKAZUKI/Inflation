@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:35:24.986232+00:00",
+  "finished_at_utc": "2026-10-05T19:35:30.264592+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.UnitaryPositionPVM-8xccayak.olean",
+    "Mukanov/Bosonic/UnitaryPositionPVM.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/UnitaryPositionPVM.lean",
+  "source_sha256_before": "96a62f18cf346af39f5018c95fb3db0f9f5239fd93ac67e702b13d71c738ab2b",
+  "source_sha256_after": "96a62f18cf346af39f5018c95fb3db0f9f5239fd93ac67e702b13d71c738ab2b",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 5.278,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/UnitaryPositionPVM-a01.log",
+  "log_sha256": "0c61b14b12dd1437302edbc6258d6a8b783249041897d0b9c1f41e018d625449",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/UnitaryPositionPVM.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

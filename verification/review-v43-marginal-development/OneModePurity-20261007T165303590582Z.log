@@ -1,0 +1,45 @@
+Mukanov/Bosonic/OneModePurity.lean:46:15: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Mukanov/Bosonic/OneModePurity.lean:47:16: warning: This simp argument is unused:
+  Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.mul_apply, signed_diagonal_ket _ ha, map_smul, smul_smul, pow_two,
+    Complex.ofReal_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OneModePurity.lean:71:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fockTrace (rho.operator * weyl ?xi)
+in the target expression
+  fockTrace (↑(ofDensity rho) * weyl (oneWeylPullback S xi)) = Complex.exp ↑(-nu * ‖xi‖ ^ 2 / 2)
+
+rho : FockDensity ℕ
+V : Mat2
+hV : Matrix.PosDef V
+hW : ∀ (xi : WeylSpace), fockTrace (rho.operator * weyl xi) = Complex.exp ↑(-oneCovarianceForm V xi / 2)
+S : Mat2 := inputHamiltonianPreparationMatrix V
+hS : Matrix.det S = 1
+U : OneFockUnitary := symplecticOneUnitary S hS
+hU : ImplementsOne U S
+nu : ℝ := inputHamiltonianFrequency V
+hn : 0 < nu
+hD : S * V * Matrix.transpose S = nu • 1
+T : FockTraceClass ℕ := (implementedOneChannel U).map (ofDensity rho)
+xi : WeylSpace
+⊢ fockTrace (↑(ofDensity rho) * weyl (oneWeylPullback S xi)) = Complex.exp ↑(-nu * ‖xi‖ ^ 2 / 2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ofDensity rho
+  has type
+    FockTraceClass ℕ
+  but is expected to have type
+    { T // IsFockTraceClass T }
+  in the application
+    ↑(ofDensity rho)
+Mukanov/Bosonic/OneModePurity.lean:74:2: error: 'change' tactic failed, pattern
+  (fockUnitaryChannel U) rho.operator = signedGaussianOperator nu
+is not definitionally equal to target
+  ↑T = signedGaussianOperator nu

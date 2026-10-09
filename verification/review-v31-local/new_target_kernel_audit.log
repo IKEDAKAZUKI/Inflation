@@ -1,0 +1,151 @@
+V31_KERNEL_AUDIT_BEGIN
+'Mukanov.Bosonic.FockChannel.eq_of_actual_weyl_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockChannel.eq_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockChannel.tensor_eq_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.actualWeylCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.actual_map_eq_of_weyl_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.actual_weyl_characteristic_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.actual_weyl_characteristic_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.characteristic_reconstructs_exponential_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacementCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_characteristic_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_characteristic_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_characteristic_equicontinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_characteristic_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_characteristic_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.displacement_operator_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.eq_zero_of_displacement_characteristic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.integratedCharacteristicDyad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.integrated_characteristic_dyad_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.integrated_characteristic_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.loss_noise_exponent_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.loss_parameter_product_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.pure_loss_local_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.pure_loss_local_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.rank_one_observable_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.trace_pairing_rank_one_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.weighted_characteristic_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.weyl_amplitude_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.HasDisplacementGeneratorImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacementDyadBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacementDyadIntegrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacementDyadWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacementGeneratorDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_dyad_integrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_dyad_weight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_generator_all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_generator_domain_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_generator_image_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_multiplier_real_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_real_line_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.displacement_weight_matrix_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialDisplacementImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialProductAnnihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialProductCreation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponentialProductQuadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_annihilation_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_creation_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_derivative_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_derivative_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_derivative_inner_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_derivative_zero_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_displacement_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_displacement_matrix_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_displacement_product_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_inner_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_displacement_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_quadrature_core_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_product_weyl_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_sqrt_factorial_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_vector_first_remainder_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_vector_first_remainder_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_vector_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_vector_hasDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exponential_vector_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_product_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_slice_product_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.gaussian_linear_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.integratedDisplacementDyad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.integrated_displacement_dyad_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.integrated_displacement_dyad_eq_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.integrated_displacement_exponential_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.original_quadrature_weyl_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.planeAmplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.planeGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.plane_amplitude_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.plane_gaussian_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.plane_gaussian_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.plane_gaussian_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.plane_gaussian_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.pure_loss_channel_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.pure_loss_channel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.pure_loss_tensor_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.weyl_amplitude_qp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.weyl_generator_qp_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.OriginalAllInputCharacteristicReconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.OriginalAllInputCharacteristicUniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.OriginalAllReferenceChannelUniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.OriginalQuadratureWeylTestFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.OriginalSameKrausReferenceComposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.OriginalStrongFockDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.OriginalStrongWeylDyadReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.originalAllInputCharacteristicReconstruction_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.originalAllInputCharacteristicUniqueness_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.originalAllReferenceChannelUniqueness_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.originalQuadratureWeylTestFamily_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.originalSameKrausReferenceComposition_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV31.originalStrongFockDerivative_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV31.originalStrongWeylDyadReconstruction_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+V31_KERNEL_AUDIT_END

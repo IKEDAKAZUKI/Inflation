@@ -1,0 +1,184 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Gaussian/FiniteSourceInvariants.lean:30:87: error: unsolved goals
+case «0».«0».«0».«0»
+Phi : OneModeGaussianData
+⊢ Phi.X 0 0 ^ 2 * (7 / 10) + Phi.X 0 1 ^ 2 * (7 / 10) =
+    Phi.X 0 0 * Phi.X.transpose 0 0 * (7 / 10) + Phi.X 0 1 * Phi.X.transpose 1 0 * (7 / 10)
+
+case «0».«0».«0».«1»
+Phi : OneModeGaussianData
+⊢ Phi.X 0 0 * Phi.X 1 0 * (7 / 10) + Phi.X 0 1 * Phi.X 1 1 * (7 / 10) =
+    Phi.X 0 0 * Phi.X.transpose 0 1 * (7 / 10) + Phi.X 0 1 * Phi.X.transpose 1 1 * (7 / 10)
+
+case «0».«1».«0».«0»
+Phi : OneModeGaussianData
+⊢ Phi.X 1 0 * Phi.X 0 0 * (7 / 10) + Phi.X 1 1 * Phi.X 0 1 * (7 / 10) =
+    Phi.X 1 0 * Phi.X.transpose 0 0 * (7 / 10) + Phi.X 1 1 * Phi.X.transpose 1 0 * (7 / 10)
+
+case «0».«1».«0».«1»
+Phi : OneModeGaussianData
+⊢ Phi.X 1 0 ^ 2 * (7 / 10) + Phi.X 1 1 ^ 2 * (7 / 10) =
+    Phi.X 1 0 * Phi.X.transpose 0 1 * (7 / 10) + Phi.X 1 1 * Phi.X.transpose 1 1 * (7 / 10)
+
+case «1».«0».«0».«0»
+Phi : OneModeGaussianData
+⊢ Phi.X 0 0 = Phi.X.transpose 0 0 ∨ tmsvC (1 / 5) = 0
+
+case «1».«0».«0».«1»
+Phi : OneModeGaussianData
+⊢ Phi.X 1 0 = Phi.X.transpose 0 1 ∨ tmsvC (1 / 5) = 0
+
+case «1».«1».«0».«0»
+Phi : OneModeGaussianData
+⊢ Phi.X 0 1 = Phi.X.transpose 1 0 ∨ tmsvC (1 / 5) = 0
+
+case «1».«1».«0».«1»
+Phi : OneModeGaussianData
+⊢ Phi.X 1 1 = Phi.X.transpose 1 1 ∨ tmsvC (1 / 5) = 0
+Mukanov/Gaussian/FiniteSourceInvariants.lean:47:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Gaussian/FiniteSourceInvariants.lean:52:39: error: unsolved goals
+Phi : OneModeGaussianData
+D : Mat2 := (7 / 10) • 1
+hleft : (10 / 7) • 1 * D = 1
+this : Invertible D := invertibleOfLeftInverse D ((10 / 7) • 1) hleft
+hi : D⁻¹ = (10 / 7) • 1
+⊢ (7 / 10) ^ 2 = 49 / 100
+Mukanov/Gaussian/FiniteSourceInvariants.lean:55:2: error: No applicable extensionality theorem found for type
+  ℝ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+Mukanov/Gaussian/FiniteSourceInvariants.lean:46:64: warning: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_smul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/FiniteSourceInvariants.lean:46:80: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.smul_mul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Gaussian/FiniteSourceInvariants.lean:52:50: warning: This simp argument is unused:
+  Matrix.det_fin_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Gaussian/FiniteSourceInvariants.lean:63:38: error: unsolved goals
+Phi : OneModeGaussianData
+hs : Phi.Y 1 0 = Phi.Y 0 1
+⊢ 49 / 100 + Phi.X.transpose 0 0 * Phi.X 1 1 * (6 / 25) +
+                                                  Phi.X.transpose 0 0 * Phi.X 1 1 * Phi.X.transpose 1 0 * Phi.X 1 0 *
+                                                    (-49 / 100) +
+                                                Phi.X.transpose 0 0 * Phi.X 1 1 * Phi.X.transpose 1 1 * Phi.X 0 0 *
+                                                  (49 / 100) +
+                                              Phi.X.transpose 0 0 * Phi.X.transpose 0 1 * Phi.X 1 0 * Phi.X 0 0 *
+                                                (49 / 100) +
+                                            Phi.X.transpose 0 0 * Phi.X 1 0 * Phi.Y 0 1 * (-7 / 10) +
+                                          Phi.X.transpose 0 0 * Phi.X 0 0 * Phi.Y 1 1 * (7 / 10) +
+                                        Phi.X.transpose 0 0 ^ 2 * Phi.X 1 0 ^ 2 * (-49 / 200) +
+                                      Phi.X 1 1 * Phi.X 0 1 * Phi.X.transpose 1 0 * Phi.X.transpose 1 1 * (49 / 100) +
+                                    Phi.X 1 1 * Phi.X.transpose 1 0 * Phi.Y 0 1 * (-7 / 10) +
+                                  Phi.X 1 1 * Phi.X.transpose 1 1 * Phi.Y 0 0 * (7 / 10) +
+                                Phi.X 1 1 ^ 2 * Phi.X.transpose 1 0 ^ 2 * (-49 / 200) +
+                              Phi.X.transpose 0 1 * Phi.X 0 1 * (-6 / 25) +
+                            Phi.X.transpose 0 1 * Phi.X 0 1 * Phi.X.transpose 1 0 * Phi.X 1 0 * (49 / 100) +
+                          Phi.X.transpose 0 1 * Phi.X 0 1 * Phi.X.transpose 1 1 * Phi.X 0 0 * (-49 / 100) +
+                        Phi.X.transpose 0 1 * Phi.X 1 0 * Phi.Y 0 0 * (7 / 10) +
+                      Phi.X.transpose 0 1 * Phi.X 0 0 * Phi.Y 0 1 * (-7 / 10) +
+                    Phi.X.transpose 0 1 ^ 2 * Phi.X 0 0 ^ 2 * (-49 / 200) +
+                  Phi.X 0 1 * Phi.X.transpose 1 0 * Phi.Y 1 1 * (7 / 10) +
+                Phi.X 0 1 * Phi.X.transpose 1 1 * Phi.Y 0 1 * (-7 / 10) +
+              Phi.X 0 1 ^ 2 * Phi.X.transpose 1 1 ^ 2 * (-49 / 200) +
+            Phi.X.transpose 1 0 * Phi.X 1 0 * (-6 / 25) +
+          Phi.X.transpose 1 1 * Phi.X 0 0 * (6 / 25) -
+        Phi.Y 0 1 ^ 2 +
+      Phi.Y 1 1 * Phi.Y 0 0 =
+    49 / 100 + Phi.X.transpose 0 0 * Phi.X 1 1 * Phi.X.transpose 1 1 * Phi.X 0 0 * (49 / 100) +
+                                  Phi.X.transpose 0 0 * Phi.X 0 1 * Phi.X 1 0 * Phi.X.transpose 1 1 * (-49 / 100) +
+                                Phi.X.transpose 0 0 * Phi.X 1 0 * Phi.Y 0 1 * (-7 / 10) +
+                              Phi.X.transpose 0 0 * Phi.X 0 0 * Phi.Y 1 1 * (7 / 10) +
+                            Phi.X 1 1 * Phi.X.transpose 0 1 * Phi.X.transpose 1 0 * Phi.X 0 0 * (-49 / 100) +
+                          Phi.X 1 1 * Phi.X.transpose 1 0 * Phi.Y 0 1 * (-7 / 10) +
+                        Phi.X 1 1 * Phi.X.transpose 1 1 * Phi.Y 0 0 * (7 / 10) +
+                      Phi.X 1 1 * Phi.X 0 0 * (12 / 25) +
+                    Phi.X.transpose 0 1 * Phi.X 0 1 * Phi.X.transpose 1 0 * Phi.X 1 0 * (49 / 100) +
+                  Phi.X.transpose 0 1 * Phi.X 1 0 * Phi.Y 0 0 * (7 / 10) +
+                Phi.X.transpose 0 1 * Phi.X 0 0 * Phi.Y 0 1 * (-7 / 10) +
+              Phi.X 0 1 * Phi.X.transpose 1 0 * Phi.Y 1 1 * (7 / 10) +
+            Phi.X 0 1 * Phi.X 1 0 * (-12 / 25) +
+          Phi.X 0 1 * Phi.X.transpose 1 1 * Phi.Y 0 1 * (-7 / 10) -
+        Phi.Y 0 1 ^ 2 +
+      Phi.Y 1 1 * Phi.Y 0 0
+Mukanov/Gaussian/FiniteSourceInvariants.lean:66:58: warning: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sp4.symplecticDelta, Matrix.trace, Matrix.mul_apply, Matrix.det_fin_two, fromBlocks, omega4, Mat2.omega,
+    Fintype.sum_prod_type, Fin.sum_univ_two, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

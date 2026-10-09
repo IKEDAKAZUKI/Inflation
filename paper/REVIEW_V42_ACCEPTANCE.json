@@ -1,0 +1,115 @@
+{
+  "version": "v42",
+  "external_review": "v31",
+  "parent_commit": "3d5b5782606b019e7c29561924447e884dee36fa",
+  "review_archive_sha256": "b3ec4b1ee4fb8b78e70b161c9a286dad856096eca33e8a277924f37d94f6a860",
+  "fresh_drive_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "new_modules": 22,
+  "independent_propositions": 33,
+  "audit_counts": [
+    1971,
+    106,
+    103,
+    102,
+    103,
+    55,
+    41,
+    199,
+    90,
+    103,
+    233,
+    412,
+    102,
+    276
+  ],
+  "preserved_guard_suites": 44,
+  "additional_guard_suites": 3,
+  "total_guard_suites": 47,
+  "implemented_original_obligations": {
+    "bounded_Weyl_square_quotients_and_original_input_limits": true,
+    "same_output_square_root_row_summability_and_whole_range_original_graphs": true,
+    "original_all_rank_mixed_input_finite_energy_and_full_covariance": true,
+    "original_intrinsic_means_cross_moments_and_spectral_energy": true,
+    "original_all_rank_raw_and_general_hS_prepared_source_moments": true,
+    "direct_same_original_output_PT_threshold_from_derived_moments": true,
+    "existing_signed_operator_Weyl_characteristic_every_nu_positive": true,
+    "existing_signed_pair_characteristic_and_diagonal_operator_identification": true,
+    "actual_PT_characteristic_two_separate_trace_class_limits": true,
+    "same_physical_full_covariance_and_real_PT_covariance_positive_definite": true,
+    "explicit_nonlocal_QND_shear_Fock_unitary_and_singular_vacuum_noise_channel": true,
+    "five_constructed_boundary_mixed_moment_regressions": true,
+    "nonzero_singular_noise_actual_NPT_with_positive_real_reversed_covariance": true
+  },
+  "remaining_original_obligations": {
+    "quantitative_Williamson_logarithmic_negativity_formula": false,
+    "general_MS_two_mode_Fock_implementer_and_actual_two_time_dynamics": false,
+    "original_BD_and_finite_surface_density_and_retained_entropy_marginal": false,
+    "remaining_maximal_quadrature_generator_domains": false,
+    "integer_Hankel_order_continuation": false,
+    "full_finite_turn_action_geometry_and_jets": false,
+    "remaining_original_ODE_roots_whole_interval_purity_values_figures": false
+  },
+  "external_review_mapping": {
+    "P1": {
+      "status": "preserved_byte_for_byte"
+    },
+    "P2": {
+      "status": "preserved_byte_for_byte"
+    },
+    "M1": {
+      "status": "bounded_Weyl_HS_quotient_alternative_proved",
+      "method": "Exact nonnegative HS square equals the bounded real-characteristic quotient; original ket derivative limits and finite row sums recover summability."
+    },
+    "M2": {
+      "status": "original_coefficient_graph_constructed_by_direct_row_route",
+      "method": "The same output square root has summable original quadrature-probe rows, giving HS images and original graph membership for every input vector. A separate global position-PVM maximal-domain equivalence is not asserted."
+    },
+    "M3": {
+      "status": "proved",
+      "theorem": "actual_gaussian_all_rank_moment_law",
+      "input_scope": "arbitrary mixed two-mode finite-energy input, same C and original X,Y, no output-domain or rank hypotheses"
+    },
+    "S1": {
+      "status": "proved",
+      "theorem": "signed_gaussian_weyl_characteristic"
+    },
+    "S2": {
+      "status": "proved",
+      "theorem": "reference_pt_tensor_pairing; actual_gaussian_source_pt_characteristic"
+    },
+    "W1": {
+      "status": "same_original_real_covariance_and_reversal_strict_positivity_proved",
+      "quantitative_uniform_bound_claimed": false
+    },
+    "W2": {
+      "status": "remaining_general_construction",
+      "closed_subunit": "original signed characteristic uniqueness and an explicit actual nonlocal QND shear word",
+      "still_pending": "arbitrary two-mode symplectic implementer, same physical-output Williamson identification and quantitative trace-norm formula"
+    },
+    "MS1": {
+      "status": "remaining_original_construction"
+    },
+    "N1": {
+      "status": "remaining_original_certification"
+    },
+    "G1": {
+      "status": "remaining_original_domains_geometry_and_Hankel"
+    },
+    "V1": {
+      "status": "requires_completed_immutable_exact_source_local_and_matching_head_hosted_receipts"
+    }
+  },
+  "domain_scope": "Arbitrary mixed system-reference density with finite total two-mode Fock-energy domain on input. Output finite energy and original intrinsic moments are conclusions. Full trace-class channel identities retain arbitrary reference types through the existing channel structure.",
+  "full_paper_complete": false,
+  "counts_are_paper_completion_percentages": false,
+  "axiom_audit_is_independent_alternative_kernel_replay": false,
+  "output_moments_assumed": false,
+  "unbounded_output_moment_limit_assumed": false,
+  "global_trace_class_PT_boundedness_assumed": false,
+  "subvacuum_signed_operator_treated_as_positive": false,
+  "rank_restriction_added": false,
+  "quantitative_log_negativity_formula_claimed": false,
+  "general_two_mode_implementer_claimed": false,
+  "literal_global_PVM_domain_equivalence_claimed": false,
+  "evidence_rule": "Only completed immutable exact-source local receipts and matching-head hosted CI establish successful release verification. Development and symbolic tests alone are not release evidence."
+}

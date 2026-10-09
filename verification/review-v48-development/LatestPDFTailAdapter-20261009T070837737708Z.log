@@ -1,0 +1,23 @@
+Mukanov/Persistent/LatestPDFTailAdapter.lean:19:0: warning: automatically included section variable(s) unused in theorem `Mukanov.LatestPDFUVHypotheses.exact_rem_nonneg`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Mukanov/Persistent/LatestPDFTailAdapter.lean:23:44: warning: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Persistent/LatestPDFTailAdapter.lean:31:53: error(lean.invalidField): Invalid field `mono_set`: The environment does not contain `And.mono_set`, so it is not possible to project the field `mono_set` from an expression
+  Integrable.norm h.remIntegrable
+of type
+  AEStronglyMeasurable (fun a => ‖d.Krem a‖) (volume.restrict (Ici a)) ∧
+    HasFiniteIntegral (fun a => ‖d.Krem a‖) (volume.restrict (Ici a))
+Mukanov/Persistent/LatestPDFTailAdapter.lean:90:0: warning: automatically included section variable(s) unused in theorem `Mukanov.LatestPDFUVHypotheses.exact_tail_identity`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

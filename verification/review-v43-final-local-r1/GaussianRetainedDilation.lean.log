@@ -1,0 +1,17 @@
+Mukanov/Bosonic/GaussianRetainedDilation.lean:21:65: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+Mukanov/Bosonic/GaussianRetainedDilation.lean:48:53: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, oneWeylPullback, dotProduct, Fin.sum_univ_two, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/GaussianRetainedDilation.lean:48:67: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylPullback, oneWeylPullback, Matrix.mulVec, Fin.sum_univ_two, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

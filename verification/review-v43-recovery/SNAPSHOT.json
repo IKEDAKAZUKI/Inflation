@@ -1,0 +1,150 @@
+{
+  "original_worktree": "/tmp/inflation-v43-6l9dybdj/source",
+  "parent": "06931740cbb4e594e249d26fd3deb12cb36a8b2a",
+  "files": [
+    {
+      "path": "Mukanov/Bosonic/SymplecticTwoMode.lean",
+      "sha256": "84beb8b7fbc85699b31f516fa94f7387fd250730345fe999a688cc9459de11da"
+    },
+    {
+      "path": "Mukanov/Bosonic/TwoModeGateWords.lean",
+      "sha256": "fb116aa062b9480a682f3c570734546795f90dc85bfd74d4ee4a69c020488387"
+    },
+    {
+      "path": "Mukanov/Bosonic/TwoModeGaussianStates.lean",
+      "sha256": "bef1dbfbbfc231d740a5e10b4317d567a7f30ccb1e4f8c185ae8f1950bcc9a13"
+    },
+    {
+      "path": "Mukanov/Bosonic/TwoModeUnitaryTransport.lean",
+      "sha256": "725486e72405a67e7b00b935f980a2b7ae0a383eb9260b75d1c756c327cec437"
+    },
+    {
+      "path": "Mukanov/Bosonic/TwoTimeFrame.lean",
+      "sha256": "55d29ed87e0afc87055669109625d009ff02a26402d202d3d1fc4f60dd26ae54"
+    },
+    {
+      "path": "Mukanov/Symplectic/FiniteFactorization.lean",
+      "sha256": "d1127cb179023c2566d4e7a3d3522d9daf1772636de718d734bdb85fd00d165c"
+    },
+    {
+      "path": "Mukanov/Symplectic/GLTwoWord.lean",
+      "sha256": "3e9e612005df2c3fd64f2ff6669d311b79334487971130f1170c7c9c545299a3"
+    },
+    {
+      "path": "Mukanov/Symplectic/GroupedBlocks.lean",
+      "sha256": "16fe367a0e06457ad94db52da851a49465c7bc6e9a595c48b55fce14e66a2331"
+    },
+    {
+      "path": "Mukanov/Symplectic/SkewPlane.lean",
+      "sha256": "9150b6beb1ee46e5af88c44941fe797fba1d92bac4ee0ce6d4699bf6358a5b62"
+    },
+    {
+      "path": "Mukanov/Symplectic/ThreeChart.lean",
+      "sha256": "1fa82d67ae4d230ea069ba9ddac3bb62499ff79f2b9fcb433f4b923c402789dc"
+    },
+    {
+      "path": "verification/review-v43-development/FiniteFactorization-20261007T002316025919Z.json",
+      "sha256": "9aaf23852cd3c049b123a7ed3d98516e5cb5e1b4e727d640698759554ff05118"
+    },
+    {
+      "path": "verification/review-v43-development/FiniteFactorization-20261007T002316025919Z.log",
+      "sha256": "fda4598c5b107a9fe6b498b89bc1903f9ad8de4db7850da32a638aaf39eece01"
+    },
+    {
+      "path": "verification/review-v43-development/FiniteFactorization-20261007T002733455214Z.json",
+      "sha256": "13ede15dff1fcda5d86fe3895070c98161c2e1653698e1ebaeb2344107832c94"
+    },
+    {
+      "path": "verification/review-v43-development/FiniteFactorization-20261007T002733455214Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v43-development/GLTwoWord-20261007T002853379654Z.json",
+      "sha256": "44d9c8783e6d9453e9d63d2a8b729f3170b7d97481b55c017426f12377b3b807"
+    },
+    {
+      "path": "verification/review-v43-development/GLTwoWord-20261007T002853379654Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v43-development/GroupedBlocks-20261007T000939965184Z.json",
+      "sha256": "8fa36b67567c43e97f83ba876515ecac0be9427b5a6ed75bfc3b6db148e632db"
+    },
+    {
+      "path": "verification/review-v43-development/GroupedBlocks-20261007T000939965184Z.log",
+      "sha256": "8c69447ad96c51ac566b669777fdc57d09c79ce0fbb94ab100e34d2eea951c91"
+    },
+    {
+      "path": "verification/review-v43-development/GroupedBlocks-20261007T001355340152Z.json",
+      "sha256": "fa98c52652f1f96d26894990c66f1f99ebe49cee6bdd718fbb2239838e8671bb"
+    },
+    {
+      "path": "verification/review-v43-development/GroupedBlocks-20261007T001355340152Z.log",
+      "sha256": "9806513f4fe932dc755aa541c6797c9d8088b4f0d6d0b5ece465e49301a1a634"
+    },
+    {
+      "path": "verification/review-v43-development/SkewPlane-20261007T003654204450Z.json",
+      "sha256": "3dbdf56d41b4039ca541d85cee45965b3e4683de08c5bbc4fc94c7a370c8232c"
+    },
+    {
+      "path": "verification/review-v43-development/SkewPlane-20261007T003654204450Z.log",
+      "sha256": "2517833be8d0d1df697af8d223d2493ab70d95e0bea2d9ff765d854fb3bb971a"
+    },
+    {
+      "path": "verification/review-v43-development/SkewPlane-20261007T003944947559Z.json",
+      "sha256": "53b00db966b9c1762120ff910e2634a076000a1fffb95edd6150b8aef4199ba9"
+    },
+    {
+      "path": "verification/review-v43-development/SkewPlane-20261007T003944947559Z.log",
+      "sha256": "7dc03570075acf320c0b2aac6deed58549d390837064ffef989e95e2e37cb673"
+    },
+    {
+      "path": "verification/review-v43-development/SymplecticTwoMode-20261007T003616132531Z.json",
+      "sha256": "337efb77a92a0dd0c1c9d757488e2b4f97cc2d8e9b5de62e8d639765a8e98b35"
+    },
+    {
+      "path": "verification/review-v43-development/SymplecticTwoMode-20261007T003616132531Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v43-development/ThreeChart-20261007T001818841769Z.json",
+      "sha256": "53fb4b1b8cfb6333a01bcb6e267e3cc6a3022a0bdc1839c4b66406e85dade4a0"
+    },
+    {
+      "path": "verification/review-v43-development/ThreeChart-20261007T001818841769Z.log",
+      "sha256": "3610af417e18911033afc1507b414df7ddbc5dee93a420c44087c370b37b9a16"
+    },
+    {
+      "path": "verification/review-v43-development/ThreeChart-20261007T002151202122Z.json",
+      "sha256": "6f3f546185a8133ca788c06adebebe2d81acf3894f1e54ae3b353a4e580e34e7"
+    },
+    {
+      "path": "verification/review-v43-development/ThreeChart-20261007T002151202122Z.log",
+      "sha256": "d2aa7f4ba2c0c513362b0197f130f99724611598609d98cac49b9f6d8c8ab85e"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeGateWords-20261007T003039237926Z.json",
+      "sha256": "b5918e765f6c38c957097a1abb2456e0423baa5782ec47b3d3098973fc171906"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeGateWords-20261007T003039237926Z.log",
+      "sha256": "604eebbf3bbd4c8dddf0fba6126f93f4b1b0a11996a9206be37deec0f4b411e7"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeGateWords-20261007T003428991293Z.json",
+      "sha256": "fabedb612608ab827ed4c056e9d1d1ff9e8a3c8cbe889ada6af8d1c676e257cd"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeGateWords-20261007T003428991293Z.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeUnitaryTransport-20261007T003813924543Z.json",
+      "sha256": "20ff60ffeb6d386d992e9a3ecc7e92d9bd7a9eba7c0194e6814831043cb2eaca"
+    },
+    {
+      "path": "verification/review-v43-development/TwoModeUnitaryTransport-20261007T003813924543Z.log",
+      "sha256": "9599b9a1b5f0257729c850bcd69f84341ba461a9ae8393fb3012a707b96a3629"
+    }
+  ]
+}

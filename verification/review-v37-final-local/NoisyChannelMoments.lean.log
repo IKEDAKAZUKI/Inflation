@@ -1,0 +1,6 @@
+Mukanov/Bosonic/NoisyChannelMoments.lean:30:82: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Bosonic/NoisyChannelMoments.lean:30:82: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

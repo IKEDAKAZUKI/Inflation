@@ -1,0 +1,17 @@
+{
+  "AxiomAuditV38.lean": "ac1cb5b257ef7f6df3f05ccf0bb1468dea5a88daef9d4a96de58795466f13756",
+  "Mukanov/Bosonic/BochnerSeries.lean": "e8c4f17acb4a7d1845ac3f3b37b6aa51a543cc04a39e8f94e1624eb2360e730d",
+  "Mukanov/Bosonic/CoherentAnalysis.lean": "7227ce27c1281704c6eec58643181b6554b1f78c3c97ce5a578e9d98ba919bdb",
+  "Mukanov/Bosonic/CoherentAnalysisKernel.lean": "ce0c1ae432ab3d553be936d1e4b69f802048efc2bd84663b5527bcf7a573bed1",
+  "Mukanov/Bosonic/CoherentEffects.lean": "8cf93e56af954f449765eb0f913571cf3efb1aedc13603e09565280a454c990b",
+  "Mukanov/Bosonic/CoherentFourier.lean": "33a2c3c0e4ccbd2b1ef76e50917fc7f4b26d108422341098d9898b0a16513153",
+  "Mukanov/Bosonic/CoherentL2Multiplier.lean": "0281194f5cdc10ac0644b60ced6ee55a5c0dc5eaa7d50a6a19f95ebb6077484e",
+  "Mukanov/Bosonic/QSIPreparedDynamics.lean": "911bdffafcd14868cc31e068d1369d85c5e47e7d2de527d0ac8cf692bbbb1970",
+  "Mukanov/Bosonic/ThermalPreparation.lean": "ac84fd1d809794797fa9266654ebb20ce23f620179e7b5d5a39494a04564dde5",
+  "Mukanov/Bosonic/UnitaryChannelInverse.lean": "1f8fd8ccb11c9afc6d18512855a62ba5d52cbd0373d3245af5c36b975acc37ab",
+  "Mukanov/Bosonic/VacuumOutputEnergy.lean": "b0f47190953de7bf7baad991100388aa06db7dee148a4c51aa46f0f5285af191",
+  "Mukanov/Paper/ReviewV38Spec.lean": "e292a8db0b6132889f82f716fe87f16afcef459ac4ac48c9837198a8fe3a1fa5",
+  "paper/AXIOM_TARGETS_V38.json": "83de7d29358fd794c3364eb562c6acecafffc1eefea35a0ad9c6aa932a090d5e",
+  "paper/REVIEW_V38_ACCEPTANCE.json": "a3fc4bbe7c41ae3bf7ec7e85ac1025ec4ad2a5a7a78d84c7f9c01b67d4dd2747",
+  "paper/REVIEW_V38_MODULES.json": "0043e9043bbd9d93437de657657db0b7a85477612d0e3d2d7a401bff319de535"
+}

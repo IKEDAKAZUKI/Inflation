@@ -1,0 +1,9 @@
+{
+  "external_review_version": "v34",
+  "archive_name": "Inflation_formalization_review_v34(2).zip",
+  "archive_bytes": 28223,
+  "archive_sha256": "77ae34a13934e9e468c24891491b82207597bc7ebc3b3e897f6aef90b3f22a92",
+  "reviewed_commit": "cdc292ece18b3dd6aaba649eac96237e5d1651a3",
+  "manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "review_exploratory_numerics_are_not_accepted_certificates": true
+}

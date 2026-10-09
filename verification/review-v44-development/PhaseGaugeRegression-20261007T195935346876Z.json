@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T19:59:35.390306+00:00",
+  "finished_at_utc": "2026-10-07T20:04:06.386921+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Bosonic/.PhaseGaugeRegression-nf3vr4ta.olean",
+    "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v44-0b_1v_8p/source",
+  "source": "/private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Bosonic/PhaseGaugeRegression.lean",
+  "source_sha256_before": "84b71a96c1a7cf92a77861f45d87ed10410edf2390d902c2572d1c4271878c83",
+  "source_sha256_after": "84b71a96c1a7cf92a77861f45d87ed10410edf2390d902c2572d1c4271878c83",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 270.994,
+  "log": "/private/tmp/inflation-v44-0b_1v_8p/source/verification/review-v44-development/PhaseGaugeRegression-20261007T195935346876Z.log",
+  "log_sha256": "9511d1aa71fffa311cc5dc2f9ff9dd4185b2284f44919696476fa3d521cbcbe8",
+  "output": "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Bosonic/PhaseGaugeRegression.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

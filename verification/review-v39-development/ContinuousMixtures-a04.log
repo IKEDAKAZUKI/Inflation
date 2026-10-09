@@ -1,0 +1,15 @@
+Mukanov/Bosonic/ContinuousMixtures.lean:28:18: error(lean.unknownIdentifier): Unknown constant `ENNReal.ofReal_norm_eq_enorm`
+Mukanov/Bosonic/ContinuousMixtures.lean:28:4: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  ∫⁻ (x : ℝ × ℝ), ENNReal.ofReal ‖f x‖ = 1
+but is expected to have type
+  ∫⁻ (a : ℝ × ℝ), ↑‖f a‖₊ = 1
+Mukanov/Bosonic/ContinuousMixtures.lean:29:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

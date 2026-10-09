@@ -1,0 +1,14 @@
+.........F..
+======================================================================
+FAIL: test_success_atomically_replaces_output (__main__.CheckedLeanGuards.test_success_atomically_replaces_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/inflation-v42-recovered-v7w761l5/source/scripts/test_checked_lean_guards.py", line 62, in test_success_atomically_replaces_output
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 124 != 0 : 
+
+----------------------------------------------------------------------
+Ran 12 tests in 18.099s
+
+FAILED (failures=1)

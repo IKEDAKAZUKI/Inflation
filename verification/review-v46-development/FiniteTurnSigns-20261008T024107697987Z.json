@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T02:41:07.742714+00:00",
+  "finished_at_utc": "2026-10-08T02:42:32.289343+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Bosonic/.FiniteTurnSigns-gl1s12p6.olean",
+    "Mukanov/Bosonic/FiniteTurnSigns.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Bosonic/FiniteTurnSigns.lean",
+  "source_sha256_before": "912c4f163d843588bf315ef17233adda01958c67729575ddfa389aa75371e329",
+  "source_sha256_after": "912c4f163d843588bf315ef17233adda01958c67729575ddfa389aa75371e329",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 84.546,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/FiniteTurnSigns-20261008T024107697987Z.log",
+  "log_sha256": "a4127d5d25af05c5541aa0d592f61781c8882ec913b8c0ca0b0a5521475694c6",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Bosonic/FiniteTurnSigns.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

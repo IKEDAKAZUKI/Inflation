@@ -1,0 +1,95 @@
+Mukanov/Bosonic/WeylMomentSlopes.lean:51:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:51:37: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:52:6: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:67:42: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:68:4: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:68:65: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Mukanov/Bosonic/WeylMomentSlopes.lean:65:24: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, Complex.ofReal_inv, densityWeylSlope, densityRawDirection,
+    realHSCombination, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:66:58: warning: This simp argument is unused:
+  Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, sub_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, densityWeylSlope, densityRawDirection, realHSCombination,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:67:4: warning: This simp argument is unused:
+  densityRawDirection
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, sub_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, Complex.ofReal_inv, densityWeylSlope, realHSCombination,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:67:24: warning: This simp argument is unused:
+  realHSCombination
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, sub_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, Complex.ofReal_inv, densityWeylSlope, densityRawDirection,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:68:65: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, sub_zero, zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, Complex.ofReal_inv, densityWeylSlope, densityRawDirection,
+    realHSCombination, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:64:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:68:96: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:124:56: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [density_weyl_slope_root_pairing, zero_add, zero_smul, density_weyl_characteristic_zero,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, Complex.ofReal_inv, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:126:22: warning: This simp argument is unused:
+  Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [density_weyl_slope_root_pairing, zero_add, sub_zero, zero_smul, density_weyl_characteristic_zero,
+    RCLike.real_smul_eq_coe_smul (K := ℂ), RCLike.ofReal_inv, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:123:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/WeylMomentSlopes.lean:126:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

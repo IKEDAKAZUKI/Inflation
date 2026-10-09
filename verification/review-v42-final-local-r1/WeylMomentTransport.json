@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T17:11:27.097614+00:00",
+  "finished_at_utc": "2026-10-06T17:11:30.911383+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.WeylMomentTransport-dulmbdb6.olean",
+    "Mukanov/Bosonic/WeylMomentTransport.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/WeylMomentTransport.lean",
+  "source_sha256_before": "f40c919197937e66e440c989597ef710b123384294bb902e5ee717c0d2ee1a63",
+  "source_sha256_after": "f40c919197937e66e440c989597ef710b123384294bb902e5ee717c0d2ee1a63",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 3.814,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-final-local-r1/WeylMomentTransport.lean.log",
+  "log_sha256": "72f95fe2be6fe4faf262c932fcdfd8f7ada2d5981182e49c8c024880862557ef",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/WeylMomentTransport.olean",
+  "previous_output_sha256": "1d0bbe135fffb213443a6d3ab058f9ba7767b4ea1306473f626088f7d5d5ed26",
+  "output_sha256_after": "1d0bbe135fffb213443a6d3ab058f9ba7767b4ea1306473f626088f7d5d5ed26",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

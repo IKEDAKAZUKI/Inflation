@@ -1,0 +1,12 @@
+Mukanov/Bosonic/SharpPVMStrong.lean:49:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasSum ↥(FockSpace ℕ) ℕ NormedAddCommGroup.toSeminormedAddCommGroup.toAddCommMonoid
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun b => ↑↑(LinearIsometryEquiv.symm U) ((positionPVM (B b) ⋯) (U x)))
+    (↑↑(LinearIsometryEquiv.symm U) ((positionPVM (⋃ n, B n) ⋯) (U x))) (SummationFilter.unconditional ℕ)
+but is expected to have type
+  @HasSum ↥(FockSpace ℕ) ℕ (FockSpace ℕ).toAddCommGroup.toAddCommMonoid
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun n => (LinearIsometryEquiv.symm U) ((positionPVM (B n) ⋯) (U x)))
+    ((LinearIsometryEquiv.symm U) ((positionPVM (⋃ n, B n) ⋯) (U x))) (SummationFilter.unconditional ℕ)

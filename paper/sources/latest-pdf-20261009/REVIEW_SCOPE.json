@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "artifact_type": "source_grounded_review_and_uncompiled_proof_blueprint",
+  "authoritative_pdf": {
+    "filename": "main (3).pdf",
+    "sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+    "bytes": 1185536,
+    "pages": 21,
+    "theorem1_page": 6,
+    "theorem2_page": 8,
+    "appendix_a_pages": [
+      14,
+      15
+    ],
+    "appendix_b_pages": [
+      15,
+      16,
+      17
+    ]
+  },
+  "source_code_review": {
+    "repository": "IKEDAKAZUKI/Inflation",
+    "branch": "formalize/unified-manuscript",
+    "commit": "216f75e5451e9dc735e04358d14f23c464180568",
+    "reviewed_files": [
+      {
+        "path": "Mukanov/Persistent/UVStateChannel.lean",
+        "git_blob_sha": "6f8083f027312fbc3d474c963f38ef6c09601fb0",
+        "read_scope": "lines 1-121"
+      },
+      {
+        "path": "Mukanov/Persistent/L1UVCompletion.lean",
+        "git_blob_sha": "492cbe1e5c56c176b5d41c6f043c6c2c0f7149f1",
+        "read_scope": "lines 433-620 plus previously supplied same-commit theorem contents"
+      },
+      {
+        "path": "Mukanov/Persistent/UVStateChannelCompletion.lean",
+        "git_blob_sha": "ad6ea85dd2152ee012f832468d662eb6a624e0c8",
+        "read_scope": "lines 1-186"
+      },
+      {
+        "path": "Mukanov/Bosonic/ActualPhaseConjugatingEB.lean",
+        "git_blob_sha": "bb16e91de74d2cbcee1880918959a13e1aaab974",
+        "read_scope": "full"
+      },
+      {
+        "path": "Mukanov/MS/PositiveFrequency.lean",
+        "git_blob_sha": "cb966e229412680516750f0f0d4b037dd33ece1a",
+        "read_scope": "full"
+      }
+    ]
+  },
+  "this_review_execution": {
+    "pdf_text_review": true,
+    "pdf_page_images_reviewed": [
+      8,
+      15,
+      16,
+      17
+    ],
+    "repository_readback": true,
+    "new_lean_build": false,
+    "new_kernel_replay": false,
+    "new_lean_proofs_compiled": false,
+    "numerical_benchmark_executed": false,
+    "repository_mutated": false,
+    "hosted_ci_started": false,
+    "manuscript_edited": false
+  },
+  "completion_claims": {
+    "new_theorem1_verification_claimed": false,
+    "new_theorem2_verification_claimed": false,
+    "full_paper_complete_claimed": false
+  },
+  "primary_handoffs": [
+    {
+      "id": "T1",
+      "pdf": "p.6 Theorem 1, Eq.(29)",
+      "status": "existing actual all-reference theorem source inspected; latest-PDF core build still required"
+    },
+    {
+      "id": "TAIL",
+      "pdf": "p.15 Eqs.(B5),(B13),(B14)",
+      "status": "exact-tail adapter required at the PDF-facing interface, reuse an equivalent existing adapter if available"
+    },
+    {
+      "id": "BD",
+      "pdf": "p.8 Theorem 2 and p.17 Eqs.(B32)-(B38)",
+      "status": "general-profile independent AC/a.e. BD boundary identification must be exported or completed"
+    },
+    {
+      "id": "PERIOD",
+      "pdf": "p.8 Eq.(45), p.16 Eq.(B24)",
+      "status": "existing quantitative invariant proof source inspected; export on same constructed flow"
+    },
+    {
+      "id": "STATE",
+      "pdf": "p.8 Eq.(47), p.16 Eqs.(B25),(B26)",
+      "status": "existing quantitative covariance proof source inspected; connect to independent BD identity"
+    },
+    {
+      "id": "CORE",
+      "pdf": "latest PDF Theorems 1 and 2",
+      "status": "new literal full-type specification and source-matched verification required"
+    }
+  ],
+  "numerical_certificates_in_required_scope": false,
+  "proposed_module_names_are_existing_verified_files": false
+}

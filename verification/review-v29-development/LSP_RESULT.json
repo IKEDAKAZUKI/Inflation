@@ -1,0 +1,19 @@
+{
+  "scope": "Development LSP elaboration of ten concatenated new modules and eight independent contracts; not standalone or full audit evidence",
+  "document_version": 6,
+  "processing_complete": true,
+  "error_count": 0,
+  "diagnostics_count": 17,
+  "source_inputs": {
+    "Mukanov/Bosonic/CanonicalPPTWitness.lean": "3045a676e124f860d90b3426063af641d806c7ccd351c70e292ae0dd37135f93",
+    "Mukanov/Bosonic/CanonicalPartialTranspose.lean": "5d4f0fb3b050de54069f0b75ffa3d5e272831121a5b50a6ef1642bcf62503efc",
+    "Mukanov/Bosonic/HSNormBounds.lean": "da5e30b95933c32a6cde56d0e778cf8e8a50cdc2909b5f4fc65f49841e999a1b",
+    "Mukanov/Bosonic/HSPartialTranspose.lean": "fb09b9d3ec7485e8eb4c0737971bf25c651b02169970d2717338f6bec8ee433a",
+    "Mukanov/Bosonic/LocalChannelPartialTranspose.lean": "863c22fa818b16219fd4891602d1c661707aec670f7a851ad4a40b7f46979c78",
+    "Mukanov/Bosonic/LocalChannelTMSV.lean": "d71845dbd09713f2ae091b263ccf3f5be95dc1755906c020fd33bf91d9f09200",
+    "Mukanov/Bosonic/PositiveMapTraceNorm.lean": "f8267ba8a3fd8767c3b2ca3067abb5179314870c6fc7989836ddec17083f440f",
+    "Mukanov/Bosonic/ReferenceBlocks.lean": "9fdef910418ca7be4428933766e2f5d259a70bcaaa3ad846b4438282011c9ca6",
+    "Mukanov/Bosonic/TraceMatrixUnits.lean": "1446a463738ef742fb86795d5d7b1e907fba76d105c0ddc38e0f3be158e9545f",
+    "Mukanov/Paper/ReviewV29Spec.lean": "f1f4afe4a2cbdc32d92961c9b55a5e8b87041ade7a4dc20defa6040d3bacbfe9"
+  }
+}

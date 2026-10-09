@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "requested_drive": {
+      "path": "paper/versions/drive-20260910-manuscript.tex",
+      "sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+      "drive_file_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5"
+    },
+    "canonical": {
+      "path": "paper/manuscript/main.tex",
+      "sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521"
+    }
+  },
+  "renamed_or_reorganized_labels": {
+    "eq:nonconstant_orbit_main": {
+      "canonical_labels": [
+        "eq:nontrivial_orbit_main",
+        "thm:state_channel_nonconvergence"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    },
+    "eq:qsi_certified_clock": {
+      "canonical_labels": [
+        "eq:qsi_accuracy_time_definition"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    },
+    "eq:qsi_slow_analytic_onset": {
+      "canonical_labels": [
+        "eq:qsi_slow_accuracy_time_main"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    },
+    "eq:replacement_channel": {
+      "canonical_labels": [
+        "eq:marginal_environment_channel"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    },
+    "eq:replacement_invariant": {
+      "canonical_labels": [
+        "eq:marginal_environment_invariant"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    },
+    "eq:uv_replacement_main": {
+      "canonical_labels": [
+        "eq:uv_marginal_environment_main"
+      ],
+      "scope": "Editorial/source correspondence only; mathematical proof status remains in CLAIMS.yaml and COVERAGE.md."
+    }
+  }
+}

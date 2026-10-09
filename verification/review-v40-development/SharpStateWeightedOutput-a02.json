@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:35:09.824295+00:00",
+  "finished_at_utc": "2026-10-05T19:35:24.900975+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.SharpStateWeightedOutput-3fif_ph4.olean",
+    "Mukanov/Bosonic/SharpStateWeightedOutput.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/SharpStateWeightedOutput.lean",
+  "source_sha256_before": "0cc37c61e2abe807081a466fcdd4626c952e2211146b356ad48b10eceb6f9ae6",
+  "source_sha256_after": "0cc37c61e2abe807081a466fcdd4626c952e2211146b356ad48b10eceb6f9ae6",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 15.076,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/SharpStateWeightedOutput-a02.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/SharpStateWeightedOutput.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "92c8cfb681c1142a8dab6e9a0f53451fc9bcec4edb90de574d545b938680e83f",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

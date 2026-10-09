@@ -1,0 +1,56 @@
+Mukanov/Bosonic/RealL1Integrals.lean:23:17: error: don't know how to synthesize implicit argument `μ`
+  @integral_congr_ae ℝ E inst✝² NormedSpace.complexToReal Real.measureSpace.toMeasurableSpace (volume.restrict ?m.93)
+    (↑↑(f + g)) (↑↑f + ↑↑g) (EventuallyEq.filter_mono (Lp.coeFn_add f g) ae_restrict_le)
+context:
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+B : Set ℝ
+f g : ↥(RealL1 E)
+⊢ Measure ℝ
+Mukanov/Bosonic/RealL1Integrals.lean:23:36: error: don't know how to synthesize implicit argument `l'`
+  @EventuallyEq.filter_mono ℝ E (ae volume) (ae (volume.restrict ?m.93)) (↑↑(f + g)) (↑↑f + ↑↑g) (Lp.coeFn_add f g)
+    ae_restrict_le
+context:
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+B : Set ℝ
+f g : ↥(RealL1 E)
+⊢ Filter ℝ
+Mukanov/Bosonic/RealL1Integrals.lean:23:67: error: don't know how to synthesize implicit argument `s`
+  @ae_restrict_le ℝ Real.measureSpace.toMeasurableSpace volume ?m.93
+context:
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+B : Set ℝ
+f g : ↥(RealL1 E)
+⊢ Set ℝ
+Mukanov/Bosonic/RealL1Integrals.lean:23:11: error: failed to infer `have` declaration type
+Mukanov/Bosonic/RealL1Integrals.lean:21:16: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+B : Set ℝ
+f g : ↥(RealL1 E)
+⊢ ∫ (q : ℝ) in B, ↑↑(f + g) q = (∫ (q : ℝ) in B, ↑↑f q) + ∫ (q : ℝ) in B, ↑↑g q
+Mukanov/Bosonic/RealL1Integrals.lean:26:17: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℂ E
+inst✝ : CompleteSpace E
+B : Set ℝ
+c : ℂ
+f : ↥(RealL1 E)
+⊢ ∫ (q : ℝ) in B, ↑↑(c • f) q = (RingHom.id ℂ) c • ∫ (q : ℝ) in B, ↑↑f q
+Mukanov/Bosonic/RealL1Integrals.lean:37:8: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.real_set_integral_apply`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

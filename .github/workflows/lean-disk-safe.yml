@@ -1,0 +1,89 @@
+name: Lean verification (disk-safe)
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event.label.name == 'lean-disk-safe' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    # One complete cold build is cheaper than repeated 20-minute cancellations.
+    # Warm builds reuse only project artifacts; all proof and source audits remain.
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Prepare disposable runner disk
+        run: python3 scripts/ci_runner_disk.py --execute --min-free-gib 28
+
+      - name: Verify additive workflow and exact source contract
+        run: python3 scripts/check_v45_contracts.py
+
+      - name: Reject proof escapes
+        run: python3 scripts/check_proof_escapes.py
+
+      - name: Verify manuscript provenance and coverage
+        run: |
+          set -euo pipefail
+          python3 scripts/check_imports.py
+          python3 scripts/test_audit_guards.py
+          python3 scripts/test_claim_guards.py
+          python3 scripts/test_source_version_guards.py
+          python3 scripts/check_coverage.py
+          python3 scripts/check_claims.py
+
+      - name: Restore project-only Lean build cache
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.event.pull_request.head.sha || github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          # Never archive dependency packages: whole-.lake caches exhausted disk.
+          use-github-cache: false
+          build: true
+          test: false
+          lint: false
+
+      - name: Verify exact revision and all theorem audit targets
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 scripts/prepare_release_audit.py
+          lake env lean GeneratedReleaseAudit.lean 2>&1 | tee axiom-audit.log
+          python3 scripts/check_axioms.py axiom-audit.log
+
+      - name: Preserve verification log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-axiom-audit-${{ github.event.pull_request.head.sha || github.sha }}
+          path: axiom-audit.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Preserve disposable runner disk report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-runner-space-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/lean-disk-preparation.json
+          if-no-files-found: ignore
+          retention-days: 7

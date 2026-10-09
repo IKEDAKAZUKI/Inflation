@@ -1,0 +1,1772 @@
+Mukanov.Mat2.two_by_two_symplectic_identity (X : Mat2) : (X.mul Mat2.omega).mul X.transpose = Mat2.smul X.det Mat2.omega
+Mukanov.gaussian_cp_defect_scalar (Φ : OneModeGaussianData) :
+  Mat2.omega - (Φ.X.mul Mat2.omega).mul Φ.X.transpose = Mat2.smul (1 - Φ.tau) Mat2.omega
+Mukanov.IsGaussianCP (Φ : OneModeGaussianData) : Prop
+Mukanov.gaussian_measure_prepare_split (Φ : OneModeGaussianData) : preparationNoise Φ + measurementNoise Φ = Φ.Y
+Mukanov.IsQuantumCovariance (sigma : Mat2) : Prop
+Mukanov.tmsvC_sq {n : ℝ} (hn : 0 ≤ n) : tmsvC n ^ 2 = tmsvV n ^ 2 - 1 / 4
+Mukanov.coupledMS_legendre_transform (Hconf aRho k aMs2 vz piZ vs piS : ℝ) :
+  have vzDot := vzVelocityFromMomentum Hconf aRho vz vs piZ;
+  have vsDot := vsVelocityFromMomentum Hconf vs piS;
+  piZ * vzDot + piS * vsDot - coupledMSLagrangian Hconf aRho k aMs2 vz vzDot vs vsDot =
+    coupledMSHamiltonian Hconf aRho k aMs2 vz piZ vs piS
+Mukanov.msGenerator (x r m2 : ℝ) : Mat4
+Mukanov.msGenerator_decomposition {x r m2 : ℝ} (hx : x ≠ 0) :
+  msGenerator x r m2 = freeMSGenerator + (1 / x) • inverseScaleMSGenerator r + (1 / x ^ 2) • massMSGenerator m2
+Mukanov.ms_covariance_decomposition (A B sigmaS sigmaE : Mat2) :
+  msOutputCovariance A B sigmaS sigmaE = A * sigmaS * A.transpose + B * sigmaE * B.transpose
+Mukanov.symplectic_block_det_sum_one {A B : Mat2} (h : TopLeftSymplecticIdentity A B) : Matrix.det A + Matrix.det B = 1
+Mukanov.dilation_response_identity {A B : Mat2} (h : TopLeftSymplecticIdentity A B) : Matrix.det B = 1 - Matrix.det A
+Mukanov.BS4.kBS_sq : BS4.kBS.mul BS4.kBS = BS4.one.neg
+Mukanov.sqrt_regular_bound {a b δ : ℝ} (hδ : 0 < δ) (ha : δ ≤ a) (hb : δ ≤ b) : |√a - √b| ≤ |a - b| / (2 * √δ)
+Mukanov.uvError_tends_zero {d : UVKernelData} {xMin cK : ℝ} (h : UVHypotheses d xMin cK) :
+  Filter.Tendsto d.epsUV Filter.atTop (nhds 0)
+Mukanov.preparationSubsequence_tendsto_atTop {x rInf phi : ℝ} (hx : 0 < x) (hr : rInf ≠ 0) :
+  Filter.Tendsto (preparationSubsequence x rInf phi) Filter.atTop Filter.atTop
+Mukanov.globalMetricFactor_gt_half {chi kappa s : ℝ} (hsmall : |chi * kappa * s| < 1 / 2) :
+  1 / 2 < globalMetricFactor chi kappa s
+Mukanov.completedMetric_eq_local {chi kappa s : ℝ} (hchi : chi = 1) :
+  completedTubularMetric chi kappa s = tubularMetric kappa s
+Mukanov.ChannelCalculus.eb_revival_excludes_cpDivisible (C : ChannelCalculus) (Φ : ℝ → C.Channel) {a b : ℝ}
+  (hab : a ≤ b) (hEBa : C.IsEB (Φ a)) (hNotEBb : ¬C.IsEB (Φ b)) : ¬C.CPDivisible Φ
+Mukanov.qsi_drift_omega_identity (μ : ℝ) :
+  qsiDrift μ * Mat2.omega + Mat2.omega * Matrix.transpose (qsiDrift μ) = -3 • Mat2.omega
+Mukanov.qsiXMatrix_semigroup (mu N h : ℝ) : qsiXMatrix mu (N + h) = qsiXMatrix mu h * qsiXMatrix mu N
+Mukanov.qsiNoise (mu N : ℝ) (D : Mat2) : Mat2
+Mukanov.qsiNoise_zero (mu : ℝ) (D : Mat2) : qsiNoise mu 0 D = 0
+Mukanov.slowUpperSq_le_endpointMax {lam a b N M t : ℝ} (hlam : lam < 0) (hNM : N ≤ M) (htN : N ≤ t) (htM : t ≤ M) :
+  slowUpperSq lam a b t ≤ max (slowUpperSq lam a b N) (slowUpperSq lam a b M)
+Mukanov.reductionFirst_region_open.{u_1} {α : Type u_1} [TopologicalSpace α] (Nacc NEB : α → ℝ) (hacc : Continuous Nacc)
+  (heb : Continuous NEB) : IsOpen {p | Nacc p < NEB p}
+Mukanov.TwoModeBlocks.response_memory_path (S21 S10 : TwoModeBlocks) :
+  (S21.comp S10).A = (S21.A.mul S10.A).add (S21.B.mul S10.C)
+Mukanov.allModulesCompile : AllModulesCompile
+Mukanov.MeasurePrepareMatrices.measurement_uncertainty_psd (Phi : GaussianChannel1) (hCP : Phi.Physical)
+  (hEB : Phi.GaussianEBScalar) :
+  Matrix.PosSemidef
+    (complexify2 (measurementNoise Phi.toOneModeGaussianData) -
+      (Complex.I / 2) • complexify2 (Phi.X * Mat2.omega * Phi.X.transpose))
+Mukanov.MeasurePrepareMatrices.preparation_uncertainty_psd (Phi : GaussianChannel1) (hCP : Phi.Physical)
+  (hEB : Phi.GaussianEBScalar) :
+  Matrix.PosSemidef
+    (complexify2 (preparationNoise Phi.toOneModeGaussianData) + (Complex.I / 2) • complexify2 Mat2.omega)
+Mukanov.PaperConstructionSpec.constructedCovariancePhysical_checked :
+  PaperConstructionSpec.ConstructedCovariancePhysical
+Mukanov.PaperConstructionSpec.initialValueIdentification_checked : PaperConstructionSpec.InitialValueIdentification
+Mukanov.PaperConstructionSpec.surfaceConsistency_checked : PaperConstructionSpec.SurfaceConsistency
+Mukanov.PaperSpecV12.stationaryDeterminantMargin_checked : PaperSpecV12.StationaryDeterminantMargin
+Mukanov.PaperSpecV13.concreteMSBDTail_checked : PaperSpecV13.ConcreteMSBDTail
+Mukanov.PaperSpecV13.concreteMSBoundaryExists_checked : PaperSpecV13.ConcreteMSBoundaryExists
+Mukanov.PaperSpecV13.concreteMSKernel_checked : PaperSpecV13.ConcreteMSKernel
+Mukanov.PaperSpecV13.qsiStationaryLimit_checked : PaperSpecV13.QSIStationaryLimit
+Mukanov.PaperSpecV14.actualQSIUniqueOnset_checked : PaperSpecV14.ActualQSIUniqueOnset
+Mukanov.PaperSpecV14.concreteMSPositiveStateChannel_checked : PaperSpecV14.ConcreteMSPositiveStateChannel
+Mukanov.PaperSpecV14.rawMSBoundaryExistence_checked : PaperSpecV14.RawMSBoundaryExistence
+Mukanov.PaperSpecV14.rawMSBoundaryUniqueness_checked : PaperSpecV14.RawMSBoundaryUniqueness
+Mukanov.PaperSpecV15.globalMSBoundary_checked : PaperSpecV15.GlobalMSBoundary
+Mukanov.PaperSpecV18.actualCoherentReverseCertificate_checked : PaperSpecV18.ActualCoherentReverseCertificate
+Mukanov.PaperSpecV18.actualSourceAccuracy_checked : PaperSpecV18.ActualSourceAccuracy
+Mukanov.PaperSpecV19.bivariateBuresIdentity_checked : PaperSpecV19.BivariateBuresIdentity
+Mukanov.PaperSpecV19.finiteProtocolCertificate_checked.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+  PaperSpecV19.FiniteProtocolCertificate
+Mukanov.PaperSpecV19.gaussianReplacement_checked.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+  PaperSpecV19.GaussianReplacement
+Mukanov.PaperSpecV19.sourceCoincidentNormalization_checked : PaperSpecV19.SourceCoincidentNormalization
+Mukanov.PaperSpecV19.sourceTwoTimeCompatibility_checked : PaperSpecV19.SourceTwoTimeCompatibility
+Mukanov.PaperSpecV20.actualBenchmarkOrders_checked : PaperSpecV20.ActualBenchmarkOrders
+Mukanov.PaperSpecV20.actualCrossResolvent_checked : PaperSpecV20.ActualCrossResolvent
+Mukanov.PaperSpecV20.actualHankelFixedTime_checked : PaperSpecV20.ActualHankelFixedTime
+Mukanov.PaperSpecV20.actualHankelInputIntervals_checked : PaperSpecV20.ActualHankelInputIntervals
+Mukanov.PaperSpecV20.actualHankelNormalization_checked : PaperSpecV20.ActualHankelNormalization
+Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked : PaperSpecV20.ActualPhysicalOpenOrders
+Mukanov.PaperSpecV20.physicalResolventInvertible_checked : PaperSpecV20.PhysicalResolventInvertible
+Mukanov.PaperSpecV21.actualRetainedEnvironment_checked : PaperSpecV21.ActualRetainedEnvironment
+Mukanov.PaperSpecV21.conditionalPrimitiveRegularity_checked : PaperSpecV21.ConditionalPrimitiveRegularity
+Mukanov.PaperSpecV21.originalNormalizedUniqueness_checked : PaperSpecV21.OriginalNormalizedUniqueness
+Mukanov.PaperSpecV21.originalTheoremTwoL1_checked : PaperSpecV21.OriginalTheoremTwoL1
+Mukanov.PaperSpecV22.finiteRawL1Propagation_checked : PaperSpecV22.FiniteRawL1Propagation
+Mukanov.PaperSpecV22.originalSharpOscillatoryTail_checked : PaperSpecV22.OriginalSharpOscillatoryTail
+Mukanov.PaperSpecV22.originalUniformStateChannel_checked : PaperSpecV22.OriginalUniformStateChannel
+Mukanov.PaperSpecV9.actualQSICP_checked : PaperSpecV9.ActualQSICP
+Mukanov.PaperSpecV9.actualQSINoiseComposition_checked : PaperSpecV9.ActualQSINoiseComposition
+Mukanov.PaperSpecV9.arbitraryUncertainty_checked : PaperSpecV9.ArbitraryUncertainty
+Mukanov.PaperSpecV9.continuousStateChannel_checked : PaperSpecV9.ContinuousStateChannel
+Mukanov.PaperSpecV9.determinantContinuity_checked : PaperSpecV9.DeterminantContinuity
+Mukanov.PaperSpecV9.localFreeDeterminant_checked : PaperSpecV9.LocalFreeDeterminant
+Mukanov.PaperSpecV9.phasePeriodicity_checked : PaperSpecV9.PhasePeriodicity
+Mukanov.UVHypotheses.epsUV_antitone {d : UVKernelData} {xMin cK : ℝ} (h : UVHypotheses d xMin cK) :
+  AntitoneOn d.epsUV (Set.Ici xMin)
+Mukanov.UVHypotheses.turnTail_integrable {d : UVKernelData} {xMin cK x : ℝ} (h : UVHypotheses d xMin cK)
+  (hx : xMin ≤ x) : MeasureTheory.IntegrableOn (fun u => |d.r u - d.rInf| / u) (Set.Ici x) MeasureTheory.volume
+Mukanov.ac_normalized_symplectic {F K : ℝ → Mat4} {a : ℝ} (hF : LocallyACMatrixOnIoi F a)
+  (hdF : ∀ᵐ (t : ℝ), a < t → HasDerivAt F (K t * F t) t)
+  (hK : ∀ᵐ (t : ℝ), a < t → Matrix.transpose (K t) * omega4 + omega4 * K t = 0)
+  (hf : Filter.Tendsto F Filter.atTop (nhds 1)) (x : ℝ) : x > a → IsPaperSymplectic (F x)
+Mukanov.dressedFundamental_cutoff_independent (a b : ℝ) (P Ko Kr : ℝ → Mat4)
+  (ha :
+    MeasureTheory.IntegrableOn (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x)) (Set.Ioi a) MeasureTheory.volume)
+  (hb :
+    MeasureTheory.IntegrableOn (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x)) (Set.Ioi b) MeasureTheory.volume)
+  (hca : ContinuousOn (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x)) (Set.Ioi a))
+  (hcb : ContinuousOn (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x)) (Set.Ioi b))
+  (hpa : ∀ x ∈ Set.Ioi a, ‖P x‖ ≤ 1 / 2) (hpb : ∀ x ∈ Set.Ioi b, ‖P x‖ ≤ 1 / 2)
+  (hda : ∀ x ∈ Set.Ioi a, HasDerivAt P (-Ko x) x) (hdb : ∀ x ∈ Set.Ioi b, HasDerivAt P (-Ko x) x)
+  (ht : Filter.Tendsto P Filter.atTop (nhds 0))
+  (hK : ∀ x ∈ Set.Ioi a, Matrix.transpose (Ko x + Kr x) * omega4 + omega4 * (Ko x + Kr x) = 0) (x : ℝ) :
+  x ∈ Set.Ioi (max a b) → dressedFundamental a P Ko Kr ha x = dressedFundamental b P Ko Kr hb x
+Mukanov.dressedFundamental_symplectic (a : ℝ) (P Ko Kr : ℝ → Mat4)
+  (hL :
+    MeasureTheory.IntegrableOn (fun u => nearIdentityGenerator (P u) (Ko u) (Kr u)) (Set.Ioi a) MeasureTheory.volume)
+  (hc : ContinuousOn (fun u => nearIdentityGenerator (P u) (Ko u) (Kr u)) (Set.Ioi a))
+  (hP : ∀ x ∈ Set.Ioi a, ‖P x‖ ≤ 1 / 2) (hdP : ∀ x ∈ Set.Ioi a, HasDerivAt P (-Ko x) x)
+  (htP : Filter.Tendsto P Filter.atTop (nhds 0))
+  (hK : ∀ x ∈ Set.Ioi a, Matrix.transpose (Ko x + Kr x) * omega4 + omega4 * (Ko x + Kr x) = 0) (x : ℝ) :
+  x ∈ Set.Ioi a → IsPaperSymplectic (dressedFundamental a P Ko Kr hL x)
+Mukanov.dressedFundamental_tail_bound (a : ℝ) (P Ko Kr : ℝ → Mat4)
+  (hL :
+    MeasureTheory.IntegrableOn (fun u => nearIdentityGenerator (P u) (Ko u) (Kr u)) (Set.Ioi a) MeasureTheory.volume)
+  {x : ℝ} (hx : a ≤ x) :
+  ‖dressedFundamental a P Ko Kr hL x - 1‖ ≤
+    ‖P x‖ + (1 + ‖P x‖) * (Real.exp (∫ (u : ℝ) in Set.Ioi x, ‖nearIdentityGenerator (P u) (Ko u) (Kr u)‖) - 1)
+Mukanov.ebFirst_region_open.{u_1} {α : Type u_1} [TopologicalSpace α] (Nacc NEB : α → ℝ) (hacc : Continuous Nacc)
+  (heb : Continuous NEB) : IsOpen {p | NEB p < Nacc p}
+Mukanov.finiteTurn_covariant_entropy_mass_dimensionless {mBare H r : ℝ} (hH : H ≠ 0) :
+  covariantEntropyMassSq (finitePotentialV2 mBare H r) (turnAngularFrequency H r) / H ^ 2 = (mBare / H) ^ 2 + r ^ 2
+Mukanov.finite_interval_fundamental {a b y : ℝ} (hab : a ≤ b) {K : ℝ → Mat4} (hc : ContinuousOn K (Set.Icc a b))
+  (hK : ∀ t ∈ Set.Icc a b, Matrix.transpose (K t) * omega4 + omega4 * K t = 0) :
+  ∃ H, Continuous H ∧ H y = 1 ∧ (∀ t ∈ Set.Ioo a b, HasDerivAt H (K t * H t) t) ∧ ∀ (t : ℝ), IsPaperSymplectic (H t)
+Mukanov.gamma_benchmark_truncation {a : ℝ} (ha : 1 / 2 ≤ a) (ha2 : a ≤ 2) :
+  |Real.Gamma a - gammaFiniteApprox 32 128 a| ≤ 1 / 100000000000
+Mukanov.gaussianReal_wasserstein_exact (m n : ℝ) (v w : NNReal) :
+  (wasserstein2Sq (ProbabilityTheory.gaussianReal m v) (ProbabilityTheory.gaussianReal n w)).toReal =
+    (m - n) ^ 2 + (√↑v - √↑w) ^ 2
+Mukanov.hamiltonian_L1_global_fundamental {F K : ℝ → Mat4} {a : ℝ} (ha : 0 < a)
+  (hKloc : ∀ b > 0, ∀ c > 0, IntervalIntegrable K MeasureTheory.volume b c)
+  (hK : ∀ᵐ (t : ℝ), 0 < t → Matrix.transpose (K t) * omega4 + omega4 * K t = 0) (hFAC : LocallyACMatrixOnIoi F a)
+  (hF : ∀ᵐ (t : ℝ), a < t → HasDerivAt F (K t * F t) t) (hsF : ∀ t > a, IsPaperSymplectic (F t)) :
+  ∃ W,
+    LocallyACMatrixOnIoi W 0 ∧
+      (∀ᵐ (t : ℝ), 0 < t → HasDerivAt W (K t * W t) t) ∧ (∀ t > 0, IsPaperSymplectic (W t)) ∧ ∀ t > a, W t = F t
+Mukanov.hamiltonian_fundamental_extend {F K : ℝ → Mat4} {ell c a b : ℝ} (hlc : ell < c) (hca : c ≤ a) (hab : a < b)
+  (hcK : ContinuousOn K (Set.Ioi ell)) (hK : ∀ x ∈ Set.Ioi ell, Matrix.transpose (K x) * omega4 + omega4 * K x = 0)
+  (hF : ∀ x ∈ Set.Ioi a, HasDerivAt F (K x * F x) x) (hsF : ∀ x ∈ Set.Ioi a, IsPaperSymplectic (F x)) :
+  ∃ E,
+    (∀ x ∈ Set.Ioi c, HasDerivAt E (K x * E x) x) ∧
+      (∀ x ∈ Set.Ioi c, IsPaperSymplectic (E x)) ∧ ∀ x ∈ Set.Ioi a, E x = F x
+Mukanov.msCanonicalF_spec {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) :
+  have d := msUVData r m2 xStar ell;
+  have F := msCanonicalF hr he hs;
+  Filter.Tendsto F Filter.atTop (nhds 1) ∧
+    (∀ x > msTailCutoff r ell, HasDerivAt F ((d.KoscRot x + d.KremRot x) * F x) x) ∧
+      (∀ x > msTailCutoff r ell, IsPaperSymplectic (F x)) ∧
+        ∃ b ≥ msTailCutoff r ell,
+          ∀ x ≥ b,
+            ‖F x - 1‖ ≤ uvLinearConstant (msMultiplierConstant r m2 ell) * (d.epsOsc x + d.epsRem x) ∧
+              ‖(F x)⁻¹ - 1‖ ≤ uvLinearConstant (msMultiplierConstant r m2 ell) * (d.epsOsc x + d.epsRem x)
+Mukanov.msChannelNoise_y_identity {A B sigmaE : Mat2} (hAB : TopLeftSymplecticIdentity A B) :
+  √(Matrix.det (msChannelNoise B sigmaE)) = environmentSymplecticEigenvalue sigmaE * |1 - Matrix.det A|
+Mukanov.msGenerator_omega_identity (x r m2 : ℝ) :
+  msGenerator x r m2 * omega4 + omega4 * Matrix.transpose (msGenerator x r m2) = 0
+Mukanov.ms_actual_retained_BD_periodicity {r massRatio xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) :
+  ∃ W N,
+    RawPositiveFrequencyBoundary r (massRatio ^ 2 + r ^ 2) xStar ell 0 N ∧
+      (∀ x > 0, HasDerivAt W (msGenerator x r (massRatio ^ 2 + r ^ 2) * W x) x) ∧
+        (∀ (M : ℝ → PositiveModes),
+            RawPositiveFrequencyBoundary r (massRatio ^ 2 + r ^ 2) xStar ell 0 M → ∀ x > 0, M x = N x) ∧
+          (∀ x > 0,
+              ∀ t > 0,
+                IsQuantumCovariance (modeEnvironment N t) ∧
+                  Matrix.PosSemidef
+                    (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t)) (environmentBlock (fundamentalFlow W x t))
+                      (modeEnvironment N t))) ∧
+            (modeEnvironmentPeriodError N r =O[Filter.atTop] fun t => t⁻¹) ∧
+              (∀ x > 0,
+                  ∃ C,
+                    0 ≤ C ∧
+                      ∀ᶠ (t : ℝ) in Filter.atTop,
+                        |flowResponse W x (periodShift r t) - flowResponse W x t| +
+                            |modeEnvironmentNoiseY W N x (periodShift r t) - modeEnvironmentNoiseY W N x t| ≤
+                          C * ((msPhysicalUVData r massRatio xStar ell).epsUV t + modeEnvironmentPeriodError N r t)) ∧
+                ∀ x > 0,
+                  Filter.Tendsto
+                    (fun t =>
+                      |flowResponse W x (periodShift r t) - flowResponse W x t| +
+                        |modeEnvironmentNoiseY W N x (periodShift r t) - modeEnvironmentNoiseY W N x t|)
+                    Filter.atTop (nhds 0)
+Mukanov.ms_correlated_system_covariance (A B C D sigmaS Cse sigmaE : Mat2) :
+  block11 (fromBlocks A B C D * msJointCovariance sigmaS Cse sigmaE * Matrix.transpose (fromBlocks A B C D)) =
+    A * sigmaS * A.transpose + B * sigmaE * B.transpose + msInitialCrossContribution A B Cse
+Mukanov.ms_exact_surface_transport {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) {x y : ℝ}
+  (hy : msTailCutoff r ell < y) :
+  have W := msCanonicalW hr he hs;
+  fundamentalFlow W x y * symplecticVacuumCovariance (W y) * Matrix.transpose (fundamentalFlow W x y) =
+    symplecticVacuumCovariance (W x)
+Mukanov.ms_global_state_bound {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) {W : ℝ → Mat4}
+  (hd : ∀ x > 0, HasDerivAt W (msGenerator x r m2 * W x) x) (hsy : ∀ x > 0, IsPaperSymplectic (W x))
+  (ht : ∀ x > msTailCutoff r ell, W x = msCanonicalW hr he hs x) {N : ℝ → PositiveModes}
+  (hN : RawPositiveFrequencyBoundary r m2 xStar ell 0 N) (Sigma : ℝ → Mat4) (eps : ℝ → ℝ)
+  (hIn : ∀ t ≥ ell, ‖Sigma t - (1 / 2) • 1‖ ≤ eps t) (hEps : Filter.Tendsto eps Filter.atTop (nhds 0)) (x : ℝ)
+  (hx : 0 < x) :
+  ∃ C b,
+    0 ≤ C ∧
+      0 < b ∧
+        (∀ t ≥ b,
+            ‖fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (N x)‖ ≤
+              C * ((msUVData r m2 xStar ell).epsUV t + eps t)) ∧
+          Filter.Tendsto (fun t => fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t))
+            Filter.atTop (nhds (modeCovariance (N x)))
+Mukanov.ms_oscillatory_tail (r : ℝ) {xStar X : ℝ} (hs : 0 < xStar) (hX : 0 < X) :
+  ImproperIntegrableAtTop (msDressedOscillation r xStar) X ∧
+    improperIntegralAtTop (msDressedOscillation r xStar) X =
+        -msBoundaryTerm r xStar X - ∫ (u : ℝ) in Set.Ioi X, msDifferentiatedRemainder r xStar u ∧
+      ‖improperIntegralAtTop (msDressedOscillation r xStar) X‖ ≤ msFastConstant r * (2 + |r|) / X
+Mukanov.ms_positive_modes_raw_ode {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) {x : ℝ}
+  (hx : msTailCutoff r ell < x) :
+  have W := msCanonicalW hr he hs;
+  ∀ (i : Phase) (j : Mode),
+    HasDerivAt (fun t => (complexify4 (W t) * positiveFrequencyFrame) i j)
+      ((complexify4 (msGenerator x r m2) * (complexify4 (W x) * positiveFrequencyFrame)) i j) x
+Mukanov.ms_positive_scale_extensions_agree {r m2 a c e : ℝ} {W V T : ℝ → Mat4}
+  (hW : ∀ x > c, HasDerivAt W (msGenerator x r m2 * W x) x) (hV : ∀ x > e, HasDerivAt V (msGenerator x r m2 * V x) x)
+  (hsW : ∀ x > c, IsPaperSymplectic (W x)) (hWT : ∀ x > a, W x = T x) (hVT : ∀ x > a, V x = T x) (x : ℝ) :
+  x > max c e → W x = V x
+Mukanov.ms_product_replacement_system_covariance (A B C D sigmaS sigmaE : Mat2) :
+  block11 (fromBlocks A B C D * msJointCovariance sigmaS 0 sigmaE * Matrix.transpose (fromBlocks A B C D)) =
+    msOutputCovariance A B sigmaS sigmaE
+Mukanov.ms_retained_environment_period_isBigO {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar)
+  {W : ℝ → Mat4} (ht : ∀ t > msTailCutoff r ell, W t = msCanonicalW hr he hs t) :
+  retainedEnvironmentPeriodError W r =O[Filter.atTop] fun t => t⁻¹
+Mukanov.ms_two_subsequences_independent_bd {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) :
+  have d := msUVData r m2 xStar ell;
+  have W := msCanonicalW hr he hs;
+  ∃ x > msTailCutoff r ell,
+    ∃ L0 L1,
+      L0 ≠ L1 ∧
+        Filter.Tendsto (fun j => flowResponse W x (preparationSubsequence x r 0 j)) Filter.atTop (nhds L0) ∧
+          Filter.Tendsto (fun j => flowResponse W x (preparationSubsequence x r (Real.pi / 2) j)) Filter.atTop
+              (nhds L1) ∧
+            ∀ (M : ℝ → PositiveModes),
+              PositiveFrequencyBoundary (fun t => d.KoscRot t + d.KremRot t) (msTailCutoff r ell) M →
+                ∀ (phi : ℝ),
+                  Filter.Tendsto
+                    (fun j =>
+                      fundamentalFlow W x (preparationSubsequence x r phi j) * (1 / 2) • 1 *
+                        Matrix.transpose (fundamentalFlow W x (preparationSubsequence x r phi j)))
+                    Filter.atTop (nhds (modeCovariance (complexify4 (d.rawFrame x) * M x)))
+Mukanov.multivariateGaussian_map_select.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι]
+  [Nonempty ι] [Fintype κ] [DecidableEq κ] [Nonempty κ] (m : EuclideanSpace ℝ ι) {C : Matrix ι ι ℝ} (hC : C.PosSemidef)
+  (sel : κ → ι) :
+  MeasureTheory.Measure.map (⇑(gaussianSelectCLM sel)) (ProbabilityTheory.multivariateGaussian m C) =
+    ProbabilityTheory.multivariateGaussian ((gaussianSelectCLM sel) m) (C.submatrix sel sel)
+Mukanov.nearIdentity_generator_integrableOn {P Ko Kr : ℝ → Mat4} {g : ℝ → ℝ} {a : ℝ}
+  (hP : ∀ x ∈ Set.Ici a, ‖P x‖ ≤ 1 / 2) (hg : ∀ x ∈ Set.Ici a, ‖P x‖ * (‖Ko x‖ + ‖Kr x‖) ≤ g x)
+  (hgi : MeasureTheory.IntegrableOn g (Set.Ici a) MeasureTheory.volume)
+  (hri : MeasureTheory.IntegrableOn Kr (Set.Ici a) MeasureTheory.volume)
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x))
+      (MeasureTheory.volume.restrict (Set.Ici a))) :
+  MeasureTheory.IntegrableOn (fun x => nearIdentityGenerator (P x) (Ko x) (Kr x)) (Set.Ici a) MeasureTheory.volume
+Mukanov.negativeNoise_not_physical : ¬negativeNoiseExample.Physical
+Mukanov.one_div_not_improperIntegrableAtTop : ¬ImproperIntegrableAtTop (fun u => 1 / u) 1
+Mukanov.paperDilation_coarse_not_gaussianEB {S : Mat4} {sigmaE : Mat2} (hS : IsPaperSymplectic S)
+  (hE : Matrix.IsSymm sigmaE) (hQ : IsQuantumCovariance sigmaE) (htlo : 3 / 10 ≤ Matrix.det (systemBlock S))
+  (hthi : Matrix.det (systemBlock S) ≤ 8 / 25) (helo : 1 / 4 ≤ Matrix.det sigmaE)
+  (hehi : Matrix.det sigmaE ≤ 251 / 1000) :
+  ¬(msOneModeGaussianData (systemBlock S) (environmentBlock S) sigmaE hE).GaussianEBScalar
+Mukanov.paperSymplectic_inverse_error_norm {S : Mat4} (hS : IsPaperSymplectic S) : ‖S⁻¹ - 1‖ = ‖S - 1‖
+Mukanov.paper_dilation_noise_difference_bounds {S T : Mat4} {VE : Mat2} {M : ℝ} (hS : IsPaperSymplectic S)
+  (hT : IsPaperSymplectic T) (hE : Matrix.PosSemidef VE) (hA : |Matrix.det (systemBlock S)| ≤ M)
+  (hB : |Matrix.det (systemBlock T)| ≤ M) :
+  |Matrix.det (msChannelNoise (environmentBlock T) VE) - Matrix.det (msChannelNoise (environmentBlock S) VE)| ≤
+      2 * Matrix.det VE * (1 + M) * |Matrix.det (systemBlock T) - Matrix.det (systemBlock S)| ∧
+    |√(Matrix.det (msChannelNoise (environmentBlock T) VE)) - √(Matrix.det (msChannelNoise (environmentBlock S) VE))| ≤
+      environmentSymplecticEigenvalue VE * |Matrix.det (systemBlock T) - Matrix.det (systemBlock S)|
+Mukanov.phase_conjugating_physical_implies_gaussianEB (Φ : GaussianChannel1) (hCP : Φ.Physical) (hτ : Φ.tau ≤ 0) :
+  Φ.GaussianEBScalar
+Mukanov.pure_environment_quadratic_tail_bound (VS C VE : Mat2) (hE : Matrix.IsSymm VE) (hQ : IsQuantumCovariance VE)
+  (hp : msJointCovariance VS C VE * omega4 * msJointCovariance VS C VE = (1 / 4) • omega4) :
+  0 ≤ environmentSymplecticEigenvalue VE - 1 / 2 ∧
+    environmentSymplecticEigenvalue VE - 1 / 2 ≤ ‖msJointCovariance VS C VE - (1 / 2) • 1‖ ^ 2
+Mukanov.qsiActualSlowUpperSq_eq {mu V : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (hV : V ≠ 0) (n a b c t : ℝ) :
+  qsiActualSlowUpperSq mu n a b c V t =
+    slowUpperSq (qsiLambdaFast mu) ((2 * n + 1) * ‖qsiFastVector mu‖ ^ 2 / V)
+      (mu * qsiEigenDiffusion mu a b c 1 1 / (-2 * qsiLambdaFast mu * V)) t
+Mukanov.qsiBoundaryBenchmark_enclosures (s q : ℝ) (hs : RationalBound (46579622 / 100000) (46579623 / 100000) s)
+  (hq : RationalBound (-10956191 / 1000000) (-10956190 / 1000000) q) :
+  have a := 3 * s;
+  have b := 3 * q;
+  have c := 3 * (q ^ 2 + 1 / 4) / s;
+  have V := qsiStationaryFieldVariance (1 / 5) a b c;
+  0 < V ∧
+    1 / 5 * qsiEigenDiffusion (1 / 5) a b c 1 1 / (-2 * qsiLambdaFast (1 / 5) * V) ≤
+        3 * ‖qsiFastVector (1 / 5)‖ ^ 2 / V ∧
+      qsiActualSlowUpperSq (1 / 5) 1 a b c V (1 / 10) ≤ 3 / 4 * (1 / 1000000) ∧
+        29 / 10 ≤ qsiEBWitness (1 / 5) a b c (1 / 10) ∧
+          qsiEBWitness (1 / 5) a b c (3 / 10) ≤ -(2 / 5) ∧
+            7 / 5 * (1 / 1000000) ≤
+              20 * ‖qsiFastVector (1 / 5)‖ ^ 2 * Real.exp (2 * qsiLambdaFast (1 / 5) * (3 / 10)) / V
+Mukanov.qsiBoundaryFixedTimeBounds (s q : ℝ) (hs : RationalBound (46579622 / 100000) (46579623 / 100000) s)
+  (hq : RationalBound (-10956191 / 1000000) (-10956190 / 1000000) q) :
+  QSIReviewFixedTimeBounds (3 * s) (3 * q) (3 * (q ^ 2 + 1 / 4) / s)
+Mukanov.qsiBoundary_auxiliary_rational_instance :
+  QSIReviewFixedTimeBounds (3 * (93159245 / 200000)) (3 * (-21912381 / 2000000))
+    (3 * ((-21912381 / 2000000) ^ 2 + 1 / 4) / (93159245 / 200000))
+Mukanov.qsiFiniteFieldLaw_select.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  [Fintype κ] [DecidableEq κ] [Nonempty κ] (mu : ℝ) (p : QSIProtocol3) (times : ι → ℝ) {T : ℝ} (hT : 0 ≤ T)
+  (d : EuclideanSpace ℝ Quad) {C D : Mat2} (hC : Matrix.PosSemidef C) (hD : Matrix.PosSemidef D) (side : Quad)
+  (sel : κ → ι) :
+  MeasureTheory.Measure.map (⇑(gaussianSelectCLM sel)) (qsiFiniteFieldLaw mu p times T d C D side) =
+    qsiFiniteFieldLaw mu p (times ∘ sel) T d C D side
+Mukanov.qsiFiniteJointLaw_marginal.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (mu : ℝ)
+  (p : QSIProtocol3) (times : ι → ℝ) {T : ℝ} (hT : 0 ≤ T) (d : EuclideanSpace ℝ Quad) {C D : Mat2}
+  (hC : Matrix.PosSemidef C) (hD : Matrix.PosSemidef D) (side : Quad) :
+  MeasureTheory.Measure.map (⇑(gaussianSelectCLM (comparisonSelect side))) (qsiFiniteJointLaw mu p times T d C D) =
+    qsiFiniteFieldLaw mu p times T d C D side
+Mukanov.qsiHankelSQ_physical_continuousAt {p : ℝ × ℝ} (hp : p ∈ QSIHankelPhysicalChart) :
+  ContinuousAt (fun x => qsiHankelS (qsiHankelOrder x.1) x.2) p ∧
+    ContinuousAt (fun x => qsiHankelQ (qsiHankelOrder x.1) x.2) p
+Mukanov.qsiNoise_det_two_scalar {mu : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (a b c t : ℝ) :
+  Matrix.det (qsiNoise mu t (qsiDiffusionMatrix a b c)) =
+    Matrix.det (qsiDiffusionMatrix a b c) * qsiH (2 * qsiLambdaSlow mu) t * qsiH (2 * qsiLambdaFast mu) t +
+      (c + mu ^ 2 * a + 3 * b) ^ 2 / qsiGap mu ^ 2 *
+        (qsiH (2 * qsiLambdaSlow mu) t * qsiH (2 * qsiLambdaFast mu) t - qsiH (-3) t ^ 2)
+Mukanov.qsiNoise_semigroup (mu N h : ℝ) (D : Mat2) :
+  qsiNoise mu (N + h) D = qsiNoise mu h D + qsiXMatrix mu h * qsiNoise mu N D * (qsiXMatrix mu h).transpose
+Mukanov.qsiPatchGaussianData_cp (mu N : ℝ) (D : Mat2) (hD : Matrix.IsSymm D) (hN : 0 ≤ N)
+  (hCP : Matrix.PosSemidef (qsiInfinitesimalCP D)) : IsGaussianCP (qsiPatchGaussianData mu N D hD)
+Mukanov.qsiSlowClock_interior {lam a b M eta : ℝ} (hlam : lam < 0) (he : 0 ≤ eta) (hb : b < eta ^ 2) (ha : eta ^ 2 < a)
+  (hCM : slowAccuracyTime lam a b eta ≤ M) :
+  qsiCertifiedAccuracyTime (qsiSlowUpper lam a b) M eta = ENNReal.ofReal (slowAccuracyTime lam a b eta)
+Mukanov.qsiStationaryFieldVariance_limit {mu : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (a b c : ℝ) :
+  Filter.Tendsto (fun t => mu * qsiNoise mu t (qsiDiffusionMatrix a b c) 0 0) Filter.atTop
+    (nhds (qsiStationaryFieldVariance mu a b c))
+Mukanov.qsiTwoTimeFieldLaw_source_exact (mu : ℝ) {u h : ℝ} (hu : 0 ≤ u) (hh : 0 ≤ h) (d : EuclideanSpace ℝ Quad)
+  (C : Mat2) {D : Mat2} (hD : Matrix.PosSemidef D) (hmu : 0 ≤ mu) :
+  qsiTwoTimeFieldLaw mu u h d C D 0 =
+    ProbabilityTheory.multivariateGaussian ((gaussianSelectCLM (qsiProtocolSelect 0)) (qsiTwoTimeMean mu u h d))
+      ((qsiTwoTimeResponse mu u h).submatrix (qsiProtocolSelect 0) id * C *
+          ((qsiTwoTimeResponse mu u h).submatrix (qsiProtocolSelect 0) id).transpose +
+        qsiSourceExactNoise mu u h D)
+Mukanov.qsiTwoTimeFieldLaw_source_slow {mu u h a b c : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (hu : 0 ≤ u) (hh : 0 ≤ h)
+  (d : EuclideanSpace ℝ Quad) (C : Mat2) (hD : Matrix.PosSemidef (qsiDiffusionMatrix a b c)) :
+  qsiTwoTimeFieldLaw mu u h d C (qsiDiffusionMatrix a b c) 1 =
+    ProbabilityTheory.multivariateGaussian ((gaussianSelectCLM (qsiProtocolSelect 1)) (qsiTwoTimeMean mu u h d))
+      ((qsiTwoTimeResponse mu u h).submatrix (qsiProtocolSelect 1) id * C *
+          ((qsiTwoTimeResponse mu u h).submatrix (qsiProtocolSelect 1) id).transpose +
+        qsiSourceSlowNoise mu a b c u h)
+Mukanov.qsiXMatrix_det (mu N : ℝ) : Matrix.det (qsiXMatrix mu N) = Real.exp (-3 * N)
+Mukanov.qsi_actual_hankel_clock_orderings :
+  have a := qsiShellQQ qsiBenchmarkPhi;
+  have b := qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum;
+  have c := qsiShellPP qsiBenchmarkMomentum;
+  have V := qsiStationaryFieldVariance (1 / 5) a b c;
+  ∃ T > 0,
+    qsiEBWitness (1 / 5) a b c T = 0 ∧
+      qsiSourceAccuracyTime (1 / 5) 1 a b c V 15 (1 / 1000) ≤ ENNReal.ofReal (1 / 10) ∧
+        1 / 10 < T ∧ T < 3 / 10 ∧ ENNReal.ofReal (3 / 10) ≤ qsiSourceAccuracyTime (1 / 5) 10 a b c V 15 (1 / 1000)
+Mukanov.qsi_actual_hankel_diffusion_chart :
+  qsiShellDiffusion qsiBenchmarkPhi qsiBenchmarkMomentum =
+    qsiBoundaryDiffusion (qsiHankelS (qsiHankelOrder (1 / 5)) (1 / 10)) (qsiHankelQ (qsiHankelOrder (1 / 5)) (1 / 10))
+Mukanov.qsi_actual_hankel_fixed_time :
+  QSIReviewFixedTimeBounds (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+    (qsiShellPP qsiBenchmarkMomentum)
+Mukanov.qsi_actual_hankel_open_ordering_region :
+  ∃ U, IsOpen U ∧ (1 / 5, 1 / 10) ∈ U ∧ U ⊆ QSIHankelPhysicalChart ∧ ∀ p ∈ U, QSIOriginalHankelClockOrderings p
+Mukanov.qsi_bivariate_bures_formula (mu : ℝ) {u h : ℝ} (hu : 0 ≤ u) (hh : 0 ≤ h) (d : EuclideanSpace ℝ Quad)
+  {C D : Mat2} (hC : Matrix.PosSemidef C) (hD : Matrix.PosSemidef D) :
+  (wasserstein2Sq (qsiTwoTimeFieldLaw mu u h d C D 0) (qsiTwoTimeFieldLaw mu u h d C D 1)).toReal =
+    ‖qsiObservedMean mu u h d 0 - qsiObservedMean mu u h d 1‖ ^ 2 +
+      Matrix.trace
+        (qsiObservedCovariance mu u h C D 0 + qsiObservedCovariance mu u h C D 1 -
+          2 •
+            CFC.sqrt
+              (CFC.sqrt (qsiObservedCovariance mu u h C D 1) * qsiObservedCovariance mu u h C D 0 *
+                CFC.sqrt (qsiObservedCovariance mu u h C D 1)))
+Mukanov.qsi_finite_protocol_transport.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (mu : ℝ)
+  (p : QSIProtocol3) (times : ι → ℝ) {T n : ℝ} (ht : ∀ (i : ι), times i ∈ Set.Icc 0 T) {d : EuclideanSpace ℝ Quad}
+  {C D : Mat2} (hin : QSIInputAdmissible n d C) (hD : Matrix.PosSemidef D) :
+  (wasserstein2Sq (qsiFiniteFieldLaw mu p times T d C D 0) (qsiFiniteFieldLaw mu p times T d C D 1)).toReal ≤
+    (2 * n + 1) * ‖observationMatrixCLM (comparisonResponse (qsiFiniteResponse mu p times))‖ ^ 2 +
+      ∑ i, qsiProtocolNoiseError mu p D (times i)
+Mukanov.qsi_finite_stationary_window_bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] {mu a b c : ℝ}
+  (hmu : 0 < mu) (hl : mu < 3 / 2) (hCP : Matrix.PosSemidef (qsiInfinitesimalCP (qsiDiffusionMatrix a b c)))
+  (p : QSIProtocol3) (times : ι → ℝ) {N M n : ℝ} (hN : 0 ≤ N) (hNM : N ≤ M) (ht : ∀ (i : ι), times i ∈ Set.Icc N M)
+  (hn : 0 ≤ n) {d : EuclideanSpace ℝ Quad} {C : Mat2} (hin : QSIInputAdmissible n d C) :
+  √(wasserstein2Sq (qsiFiniteFieldLaw mu p times M d C (qsiDiffusionMatrix a b c) 0)
+          (qsiFiniteFieldLaw mu p times M d C (qsiDiffusionMatrix a b c) 1)).toReal ≤
+    √(↑(Fintype.card ι) * qsiStationaryFieldVariance mu a b c) *
+      sSup (qsiProtocolUpper mu n (qsiStationaryFieldVariance mu a b c) p (qsiDiffusionMatrix a b c) '' Set.Icc N M)
+Mukanov.qsi_gaussianCP_integral (mu N : ℝ) (D : Mat2) (hD : Matrix.IsSymm D) :
+  gaussianCPMatrix (qsiPatchGaussianData mu N D hD) = ∫ (s : ℝ) in 0..N, qsiCPKernel mu D s
+Mukanov.qsi_gaussianEB_times {mu a b c : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2)
+  (hCP : Matrix.PosSemidef (qsiInfinitesimalCP (qsiDiffusionMatrix a b c))) :
+  ∃ T > 0,
+    {N | 0 ≤ N ∧ (qsiPatchGaussianData mu N (qsiDiffusionMatrix a b c) ⋯).GaussianEBScalar} = Set.Ici T ∧
+      sInf {N | 0 ≤ N ∧ (qsiPatchGaussianData mu N (qsiDiffusionMatrix a b c) ⋯).GaussianEBScalar} = T
+Mukanov.qsi_one_time_coherent_lower {mu n : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (hn : 0 ≤ n) (t a b c : ℝ) :
+  2 * n * ‖qsiFastVector mu‖ ^ 2 * Real.exp (2 * qsiLambdaFast mu * t) ≤
+    (wasserstein2Sq (qsiExactFieldLaw mu t (qsiCoherentVector mu n) vacuumCovariance (qsiDiffusionMatrix a b c))
+        (qsiSlowFieldLaw mu t (qsiCoherentVector mu n) vacuumCovariance (qsiDiffusionMatrix a b c))).toReal
+Mukanov.qsi_slow_response_error_exact {mu : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (t : ℝ) :
+  qsiExactResponseRow mu t - qsiSlowResponseRow mu t = Real.exp (t * qsiLambdaFast mu) • qsiFastRow mu
+Mukanov.qsi_true_discrepancy_le_source_sup {mu n N M a b c : ℝ} (hmu : 0 < mu) (hl : mu < 3 / 2) (hn : 0 ≤ n)
+  (hN : 0 ≤ N) (hNM : N ≤ M) (hCP : Matrix.PosSemidef (qsiInfinitesimalCP (qsiDiffusionMatrix a b c))) :
+  qsiTrueDiscrepancy mu n a b c (qsiStationaryFieldVariance mu a b c) N M ≤
+    sSup
+      (qsiSlowUpper (qsiLambdaFast mu) (qsiSlowA mu n (qsiStationaryFieldVariance mu a b c))
+          (qsiSlowB mu a b c (qsiStationaryFieldVariance mu a b c)) ''
+        Set.Icc N M)
+Mukanov.raw_extensions_agree {W V K : ℝ → Mat4} {c e a : ℝ} (hW : ∀ x > c, HasDerivAt W (K x * W x) x)
+  (hV : ∀ x > e, HasDerivAt V (K x * V x) x) (hs : ∀ x > c, IsPaperSymplectic (W x))
+  (hK : ∀ x > c, Matrix.transpose (K x) * omega4 + omega4 * K x = 0) (htail : ∀ x > a, W x = V x) (x : ℝ) :
+  x > max c e → W x = V x
+Mukanov.real0F1_truncation {a x : ℝ} (ha : -1 / 2 ≤ a) (hx : |x| ≤ 1 / 2) {N : ℕ} (hN : 1 ≤ N) :
+  |real0F1 a x - ∑ k ∈ Finset.range N, real0F1Term a x k| ≤ 2 * |real0F1Term a x N|
+Mukanov.reductionFirst_region_open.{u_1} {α : Type u_1} [TopologicalSpace α] (Nacc NEB : α → ℝ) (hacc : Continuous Nacc)
+  (heb : Continuous NEB) : IsOpen {p | Nacc p < NEB p}
+Mukanov.restoredFlow_covariance_identity (U F : ℝ → Mat4) (x y : ℝ) (Sigma : Mat4)
+  (hU : Matrix.transpose (U y) * U y = 1) :
+  restoredFlow U F x y * Sigma * Matrix.transpose (restoredFlow U F x y) =
+    restoredFundamental U F x * (F y)⁻¹ * ((1 / 2) • 1 + restoredInitializationError (U y) Sigma) *
+        Matrix.transpose (F y)⁻¹ *
+      Matrix.transpose (restoredFundamental U F x)
+Mukanov.symplectic_covariance_linear_error_bound (W F E : Mat4) (hF : IsPaperSymplectic F) (hsmall : ‖F - 1‖ ≤ 1)
+  {eps : ℝ} (hE : ‖E‖ ≤ eps) :
+  ‖W * F⁻¹ * ((1 / 2) • 1 + E) * Matrix.transpose F⁻¹ * Matrix.transpose W - (1 / 2) • (W * Matrix.transpose W)‖ ≤
+    ‖W‖ ^ 2 * (3 / 2 * ‖F - 1‖ + 4 * eps)
+Mukanov.tmsvOutputPTUncertainty_det (Phi : OneModeGaussianData) {n : ℝ} (hn : 0 < n) :
+  (tmsvOutputPTUncertainty Phi n).det = ↑(-(n * (n + 1) / 4) * gaussianWitness Phi)
+Mukanov.tmsvOutputPTUncertainty_psd_iff_gaussianEB (Phi : GaussianChannel1) (hCP : Phi.Physical) {n : ℝ} (hn : 0 < n) :
+  (tmsvOutputPTUncertainty Phi.toOneModeGaussianData n).PosSemidef ↔ Phi.GaussianEBScalar
+Mukanov.uv_L1_raw_tail {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK) (ha : xMin ≤ a)
+  (hsmall : ∀ t ∈ Set.Ici a, ‖d.P t‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun t => nearIdentityGenerator (d.P t) (d.KoscRot t) (d.KremRot t))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hK :
+    ∀ᵐ (t : ℝ),
+      a < t → Matrix.transpose (d.KoscRot t + d.KremRot t) * omega4 + omega4 * (d.KoscRot t + d.KremRot t) = 0) :
+  have hL := ⋯;
+  have F := dressedFundamental a d.P d.KoscRot d.KremRot hL;
+  LocallyACMatrixOnIoi (restoredFundamental d.rawFrame F) a ∧
+    (∀ᵐ (t : ℝ),
+        a < t →
+          HasDerivAt (restoredFundamental d.rawFrame F) (d.rawGenerator t * restoredFundamental d.rawFrame F t) t) ∧
+      ∀ t > a, IsPaperSymplectic (restoredFundamental d.rawFrame F t)
+Mukanov.uv_L1_tail_exists {d : UVKernelData} {xMin cK : ℝ} (h : UVHypotheses d xMin cK)
+  (hG : ∀ᵐ (t : ℝ), 0 < t → Matrix.transpose (d.rawGenerator t) * omega4 + omega4 * d.rawGenerator t = 0) :
+  ∃ a > xMin,
+    ∃ F,
+      LocallyACMatrixOnIoi F a ∧
+        (∀ᵐ (t : ℝ), a < t → HasDerivAt F ((d.KoscRot t + d.KremRot t) * F t) t) ∧
+          (∀ t > a, IsPaperSymplectic (F t)) ∧
+            Filter.Tendsto F Filter.atTop (nhds 1) ∧
+              (∃ b ≥ a,
+                  ∀ t ≥ b,
+                    ‖F t - 1‖ ≤ uvLinearConstant cK * (d.epsOsc t + d.epsRem t) ∧
+                      ‖(F t)⁻¹ - 1‖ ≤ uvLinearConstant cK * (d.epsOsc t + d.epsRem t)) ∧
+                LocallyACMatrixOnIoi (restoredFundamental d.rawFrame F) a ∧
+                  (∀ᵐ (t : ℝ),
+                      a < t →
+                        HasDerivAt (restoredFundamental d.rawFrame F)
+                          (d.rawGenerator t * restoredFundamental d.rawFrame F t) t) ∧
+                    ∀ t > a, IsPaperSymplectic (restoredFundamental d.rawFrame F t)
+Mukanov.uv_canonical_quantitative_construction {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK)
+  (ha : xMin ≤ a) (hsmall : ∀ x ∈ Set.Ici a, ‖d.P x‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x)) (Set.Ioi a))
+  (hK :
+    ∀ x ∈ Set.Ioi a, Matrix.transpose (d.KoscRot x + d.KremRot x) * omega4 + omega4 * (d.KoscRot x + d.KremRot x) = 0) :
+  have hL := ⋯;
+  have F := dressedFundamental a d.P d.KoscRot d.KremRot hL;
+  Filter.Tendsto F Filter.atTop (nhds 1) ∧
+    (∀ x ∈ Set.Ioi a, HasDerivAt F ((d.KoscRot x + d.KremRot x) * F x) x) ∧
+      (∀ x ∈ Set.Ioi a, IsPaperSymplectic (F x)) ∧
+        ∃ b ≥ a,
+          ∀ x ≥ b,
+            ‖F x - 1‖ ≤ uvLinearConstant cK * (d.epsOsc x + d.epsRem x) ∧
+              ‖(F x)⁻¹ - 1‖ ≤ uvLinearConstant cK * (d.epsOsc x + d.epsRem x)
+Mukanov.uv_canonical_raw_state {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK) (ha : xMin ≤ a)
+  (hsmall : ∀ x ∈ Set.Ici a, ‖d.P x‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x)) (Set.Ioi a))
+  (hK :
+    ∀ x ∈ Set.Ioi a, Matrix.transpose (d.KoscRot x + d.KremRot x) * omega4 + omega4 * (d.KoscRot x + d.KremRot x) = 0)
+  (hTheta : ContinuousOn (fun u => d.r u / u) (Set.Ioi xMin)) (Sigma : ℝ → Mat4) (eps : ℝ → ℝ)
+  (hIn : ∀ t ≥ xMin, ‖Sigma t - (1 / 2) • 1‖ ≤ eps t) (hEps : Filter.Tendsto eps Filter.atTop (nhds 0)) :
+  have hL := ⋯;
+  have F := dressedFundamental a d.P d.KoscRot d.KremRot hL;
+  (∀ x ∈ Set.Ioi a,
+      HasDerivAt (restoredFundamental d.rawFrame F) (d.rawGenerator x * restoredFundamental d.rawFrame F x) x) ∧
+    (∀ x ∈ Set.Ioi a,
+        Matrix.PosSemidef (covariance4Uncertainty (symplecticVacuumCovariance (restoredFundamental d.rawFrame F x)))) ∧
+      ∀ x ∈ Set.Ioi a,
+        ∃ C b,
+          0 ≤ C ∧
+            a < b ∧
+              (∀ t ≥ b,
+                  ‖restoredFlow d.rawFrame F x t * Sigma t * Matrix.transpose (restoredFlow d.rawFrame F x t) -
+                        symplecticVacuumCovariance (restoredFundamental d.rawFrame F x)‖ ≤
+                    C * (d.epsUV t + eps t)) ∧
+                Filter.Tendsto
+                  (fun t => restoredFlow d.rawFrame F x t * Sigma t * Matrix.transpose (restoredFlow d.rawFrame F x t))
+                  Filter.atTop (nhds (symplecticVacuumCovariance (restoredFundamental d.rawFrame F x)))
+Mukanov.uv_canonical_raw_state_positive_scale {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK)
+  (ha : xMin ≤ a) (hsmall : ∀ x ∈ Set.Ici a, ‖d.P x‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x)) (Set.Ioi a))
+  (hK :
+    ∀ x ∈ Set.Ioi a, Matrix.transpose (d.KoscRot x + d.KremRot x) * omega4 + omega4 * (d.KoscRot x + d.KremRot x) = 0)
+  (hTheta : ContinuousOn (fun u => d.r u / u) (Set.Ioi xMin)) (hcRaw : ContinuousOn d.rawGenerator (Set.Ioi 0))
+  (hRaw : ∀ x ∈ Set.Ioi 0, Matrix.transpose (d.rawGenerator x) * omega4 + omega4 * d.rawGenerator x = 0)
+  (Sigma : ℝ → Mat4) (eps : ℝ → ℝ) (hIn : ∀ t ≥ xMin, ‖Sigma t - (1 / 2) • 1‖ ≤ eps t)
+  (hEps : Filter.Tendsto eps Filter.atTop (nhds 0)) :
+  have hL := ⋯;
+  have F := dressedFundamental a d.P d.KoscRot d.KremRot hL;
+  ∀ x > 0,
+    ∃ c W,
+      0 < c ∧
+        c < x ∧
+          c ≤ a ∧
+            (∀ u ∈ Set.Ioi c, HasDerivAt W (d.rawGenerator u * W u) u) ∧
+              (∀ u ∈ Set.Ioi c, IsPaperSymplectic (W u)) ∧
+                (∀ u ∈ Set.Ioi a, W u = restoredFundamental d.rawFrame F u) ∧
+                  Matrix.PosSemidef (covariance4Uncertainty (symplecticVacuumCovariance (W x))) ∧
+                    ∃ C b,
+                      0 ≤ C ∧
+                        x < b ∧
+                          (∀ t ≥ b,
+                              ‖fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t) -
+                                    symplecticVacuumCovariance (W x)‖ ≤
+                                C * (d.epsUV t + eps t)) ∧
+                            Filter.Tendsto
+                              (fun t => fundamentalFlow W x t * Sigma t * Matrix.transpose (fundamentalFlow W x t))
+                              Filter.atTop (nhds (symplecticVacuumCovariance (W x)))
+Mukanov.uv_constructed_evolution_and_covariance {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK)
+  (ha : xMin ≤ a) (hsmall : ∀ x ∈ Set.Ici a, ‖d.P x‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x)) (Set.Ioi a))
+  (hK :
+    ∀ x ∈ Set.Ioi a, Matrix.transpose (d.KoscRot x + d.KremRot x) * omega4 + omega4 * (d.KoscRot x + d.KremRot x) = 0) :
+  ∃ F,
+    Filter.Tendsto F Filter.atTop (nhds 1) ∧
+      (∀ x ∈ Set.Ioi a, HasDerivAt F ((d.KoscRot x + d.KremRot x) * F x) x) ∧
+        (∀ x ∈ Set.Ioi a, IsPaperSymplectic (F x)) ∧
+          (∀ y ∈ Set.Ioi a,
+              fundamentalFlow F y y = 1 ∧
+                (∀ x ∈ Set.Ioi a,
+                    HasDerivAt (fun z => fundamentalFlow F z y) ((d.KoscRot x + d.KremRot x) * fundamentalFlow F x y)
+                      x) ∧
+                  ∀ (G : ℝ → Mat4),
+                    (∀ x ∈ Set.Ioi a, HasDerivAt G ((d.KoscRot x + d.KremRot x) * G x) x) →
+                      G y = 1 → ∀ x ∈ Set.Ioi a, G x = fundamentalFlow F x y) ∧
+            (∀ x ∈ Set.Ioi a,
+                Matrix.PosSemidef (symplecticVacuumCovariance (F x)) ∧
+                  Matrix.PosSemidef (covariance4Uncertainty (symplecticVacuumCovariance (F x))) ∧
+                    symplecticVacuumCovariance (F x) * omega4 * symplecticVacuumCovariance (F x) = (1 / 4) • omega4) ∧
+              ∀ x ∈ Set.Ioi a,
+                ∀ y ∈ Set.Ioi a,
+                  fundamentalFlow F x y * symplecticVacuumCovariance (F y) * Matrix.transpose (fundamentalFlow F x y) =
+                    symplecticVacuumCovariance (F x)
+Mukanov.uv_constructed_normalized_fundamental {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK)
+  (ha : xMin ≤ a) (hsmall : ∀ x ∈ Set.Ici a, ‖d.P x‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun x => nearIdentityGenerator (d.P x) (d.KoscRot x) (d.KremRot x)) (Set.Ioi a))
+  (hK :
+    ∀ x ∈ Set.Ioi a, Matrix.transpose (d.KoscRot x + d.KremRot x) * omega4 + omega4 * (d.KoscRot x + d.KremRot x) = 0) :
+  ∃ F,
+    Filter.Tendsto F Filter.atTop (nhds 1) ∧
+      (∀ x ∈ Set.Ioi a, HasDerivAt F ((d.KoscRot x + d.KremRot x) * F x) x) ∧
+        (∀ x ∈ Set.Ioi a, IsPaperSymplectic (F x)) ∧ ∀ x ∈ Set.Ioi a, ‖(F x)⁻¹ - 1‖ = ‖F x - 1‖
+Mukanov.uv_physical_state_channel {d : UVKernelData} {xMin cK a : ℝ} (h : UVHypotheses d xMin cK) (ha : xMin ≤ a)
+  (hsmall : ∀ t ∈ Set.Ici a, ‖d.P t‖ ≤ 1 / 2)
+  (hr : MeasureTheory.AEStronglyMeasurable d.KremRot (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hm :
+    MeasureTheory.AEStronglyMeasurable (fun t => nearIdentityGenerator (d.P t) (d.KoscRot t) (d.KremRot t))
+      (MeasureTheory.volume.restrict (Set.Ici a)))
+  (hco : ContinuousOn d.KoscRot (Set.Ioi xMin))
+  (hcL : ContinuousOn (fun t => nearIdentityGenerator (d.P t) (d.KoscRot t) (d.KremRot t)) (Set.Ioi a))
+  (hK : ∀ t > a, Matrix.transpose (d.KoscRot t + d.KremRot t) * omega4 + omega4 * (d.KoscRot t + d.KremRot t) = 0)
+  (hTheta : ContinuousOn (fun u => d.r u / u) (Set.Ioi xMin)) (hcRaw : ContinuousOn d.rawGenerator (Set.Ioi 0))
+  (hRaw : ∀ t > 0, Matrix.transpose (d.rawGenerator t) * omega4 + omega4 * d.rawGenerator t = 0) (Sigma : ℝ → Mat4)
+  (eps : ℝ → ℝ) (hIn : ∀ t ≥ xMin, ‖Sigma t - (1 / 2) • 1‖ ≤ eps t) (hEps : Filter.Tendsto eps Filter.atTop (nhds 0))
+  (VE : Mat2) (hsVE : Matrix.IsSymm VE) (hqVE : IsQuantumCovariance VE) (x : ℝ) (hx : 0 < x) :
+  have hL := ⋯;
+  have F := dressedFundamental a d.P d.KoscRot d.KremRot hL;
+  ∃ c W,
+    0 < c ∧
+      c < x ∧
+        c ≤ a ∧
+          (∀ u > c, HasDerivAt W (d.rawGenerator u * W u) u) ∧
+            (∀ u > c, IsPaperSymplectic (W u)) ∧
+              (∀ u > a, W u = restoredFundamental d.rawFrame F u) ∧
+                UVStateChannelConclusion d (constructedUVData W Sigma VE eps) x ∧
+                  Matrix.PosSemidef (covariance4Uncertainty (symplecticVacuumCovariance (W x))) ∧
+                    (∀ t > c,
+                        Matrix.PosSemidef (covariance4Uncertainty (Sigma t)) →
+                          Matrix.PosSemidef
+                            (covariance4Uncertainty ((constructedUVData W Sigma VE eps).covariance x t))) ∧
+                      Filter.Tendsto (fun t => (constructedUVData W Sigma VE eps).covariance x t) Filter.atTop
+                          (nhds (symplecticVacuumCovariance (W x))) ∧
+                        (∀ᶠ (t : ℝ) in Filter.atTop,
+                            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) -
+                                  √(Matrix.det (flowNoise W VE x t))| ≤
+                              environmentSymplecticEigenvalue VE * (8 * uvLinearConstant cK * ‖W x‖ ^ 2) * d.epsUV t) ∧
+                          ∀ t > c,
+                            Matrix.PosSemidef
+                              (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t))
+                                (environmentBlock (fundamentalFlow W x t)) VE)
+Mukanov.uv_rawFrame_hasDerivAt {d : UVKernelData} {xMin cK x : ℝ} (h : UVHypotheses d xMin cK)
+  (hc : ContinuousOn (fun u => d.r u / u) (Set.Ioi xMin)) (hx : xMin < x) :
+  HasDerivAt d.rawFrame (d.rawGenerator x * d.rawFrame x - d.rawFrame x * (d.KoscRot x + d.KremRot x)) x
+Mukanov.volterraSeries_ac_and_ae (L : ℝ → Mat4) (hL : MeasureTheory.Integrable L MeasureTheory.volume) :
+  (∀ (a b : ℝ), AbsolutelyContinuousOnInterval (fun x => (volterraSeries L hL) x) a b) ∧
+    ∀ᵐ (x : ℝ), HasDerivAt (fun y => (volterraSeries L hL) y) (L x * (volterraSeries L hL) x) x
+Mukanov.volterraSeries_sharp_tail (L : ℝ → Mat4) (hL : MeasureTheory.Integrable L MeasureTheory.volume) (x : ℝ) :
+  ‖(volterraSeries L hL) x - 1‖ ≤ Real.exp (volterraTail L x) - 1
+Mukanov.volterra_halfLine_unique {a : ℝ} {L : ℝ → Mat4}
+  (hL : MeasureTheory.IntegrableOn L (Set.Ioi a) MeasureTheory.volume) (Z W : MatrixBCF)
+  (hZ : ∀ x ≥ a, Z x = 1 - ∫ (u : ℝ) in Set.Ioi x, L u * Z u)
+  (hW : ∀ x ≥ a, W x = 1 - ∫ (u : ℝ) in Set.Ioi x, L u * W u) (x : ℝ) : x ≥ a → Z x = W x
+Mukanov.volterra_normalized_exists_unique (L : ℝ → Mat4) (hL : MeasureTheory.Integrable L MeasureTheory.volume) :
+  ∃! Z,
+    (∀ (x : ℝ), Z x = 1 - ∫ (u : ℝ) in Set.Ioi x, L u * Z u) ∧
+      Filter.Tendsto (fun x => Z x) Filter.atTop (nhds 1) ∧ ∀ (x : ℝ), ‖Z x - 1‖ ≤ Real.exp (volterraTail L x) - 1
+Mukanov.wasserstein2Sq_block_covariance_reduction.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (m n : EuclideanSpace ℝ ι) {C D : Matrix ι ι ℝ} (hC : C.PosSemidef) (hD : D.PosSemidef) :
+  wasserstein2Sq (ProbabilityTheory.multivariateGaussian m C) (ProbabilityTheory.multivariateGaussian n D) =
+    ⨅ K, ENNReal.ofReal (‖m - n‖ ^ 2 + C.trace + D.trace - 2 * (↑K).trace)
+Mukanov.wasserstein2Sq_diagonal (μ ν : MeasureTheory.Measure ℝ) :
+  wasserstein2Sq (MeasureTheory.Measure.map (⇑diagonalObservation) μ)
+      (MeasureTheory.Measure.map (⇑diagonalObservation) ν) =
+    2 * wasserstein2Sq μ ν
+Mukanov.wasserstein2Sq_synchronous_upper.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {Ω : Type u_2} [MeasurableSpace Ω]
+  (ρ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ρ] (X Y : Ω → E) (hX : Measurable X)
+  (hY : Measurable Y) (hX2 : MeasureTheory.MemLp X 2 ρ) (hY2 : MeasureTheory.MemLp Y 2 ρ) :
+  (wasserstein2Sq (MeasureTheory.Measure.map X ρ) (MeasureTheory.Measure.map Y ρ)).toReal ≤
+    ∫ (z : Ω), ‖X z - Y z‖ ^ 2 ∂ρ
+Mukanov.wasserstein2Sq_toReal_mean_lower.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {μ ν : MeasureTheory.Measure E}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]
+  (hμ : MeasureTheory.MemLp (fun x => x) 2 μ) (hν : MeasureTheory.MemLp (fun x => x) 2 ν) :
+  ‖∫ (x : E), x ∂μ - ∫ (y : E), y ∂ν‖ ^ 2 ≤ (wasserstein2Sq μ ν).toReal
+AXIOM_AUDIT_BEGIN
+'Mukanov.Mat2.two_by_two_symplectic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_cp_defect_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.GaussianChannel1.physical_implies_noisePSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.GaussianChannel1.physical_implies_CPScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.GaussianChannel1.physical_iff_noisePSD_and_CPScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phase_conjugating_physical_implies_gaussianEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_measure_prepare_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvC_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hermitian_fin2_posSemidef_of_trace_det_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.GaussianChannel1.physical_iff_CPScalar_of_noisePSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.plusDefectPSD_iff_PPTScalar_of_noisePSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsv_reference_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsv_ppt_schur_eq_plusDefectMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finite_energy_tmsv_schur_psd_iff_gaussianEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.coupledMS_legendre_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msGenerator_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msGenerator_omega_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_covariance_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_topLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_gaussian_cp_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_gaussian_cp_of_paperSymplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_block_det_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dilation_response_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.BS4.kBS_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.BS4.toMat4_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.BS4.toMat4_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.BS4.rotation4_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.sqrt_regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.improperIntegralAtTop_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hasDerivAt_improperIntegralAtTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvError_tends_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.preparationSubsequence_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteTurn_covariant_entropy_mass_dimensionless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.globalMetricFactor_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ChannelCalculus.eb_revival_excludes_cpDivisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_drift_omega_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.slowUpperSq_le_endpointMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.negativeNoise_scalarCriterion_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.negativeNoise_not_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.one_div_not_improperIntegrableAtTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.UVHypotheses.turnTail_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.UVHypotheses.epsUV_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msChannelNoise_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msChannelNoise_y_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryCovariance_lyapunov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.witness_add_cpMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.physical_iff_noisePSD_and_cpPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.physical_gaussianEB_iff_witness_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.physical_not_gaussianEB_iff_witness_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperDilation_coarse_not_gaussianEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.oneEnvPolynomial_coarse_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvOutputPTUncertainty_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvReferenceBlock_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvOutputPTUncertainty_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvOutputPTUncertainty_not_psd_of_witness_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvOutputPTUncertainty_psd_iff_gaussianEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.tmsvOutputPTUncertainty_psd_iff_witness_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_correlated_system_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_product_replacement_system_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpec.fullOutputTMSVDeterminant_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpec.fullOutputTMSVPPT_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpec.mixedEnvironmentCertificate_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.improperIntegralAtTop_sub_on_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hasDerivAt_improperIntegralAtTop_on_Ici' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.UVHypotheses.xStar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.oscillatoryPrimitive_halfLine_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.oscillatoryPrimitive_derivative_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressingAngle_derivative_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpec.halfLinePrimitiveDerivative_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpec.dressingPhaseDerivative_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.eb_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.measurement_uncertainty_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.noiseDefect_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.noiseDefect_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.noiseDefect_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.MeasurePrepareMatrices.preparation_uncertainty_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.actualQSIDeterminant_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.covarianceLinearError_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.measurementPSD_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.normalizedVolterra_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.preparationPSD_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.pureEnvironmentQuadratic_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV7.symplecticInverseError_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.abs_det_le_opNorm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.block12_eq_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.block12_opNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance_congruence_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance_near_identity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.environment_eigenvalue_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.environment_pair_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.integrable_matrix_tail_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.integrable_tail_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2_det_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2_exp_omega_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2_exp_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2_trace_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrixBCF_const_one_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_generator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_generator_integrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_generator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_generator_norm_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_generator_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_inverse_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.nearIdentity_product_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalizedHalfLine_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalizedHalfLine_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalizedHalfLine_sharp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalizedHalfLine_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalized_fundamental_preserves_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalized_fundamental_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.omega2_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.omega4_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.omega4_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.opNorm_omega4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.opNorm_omega4_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.opNorm_transpose4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inverse_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inverse_error_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inverse_error_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inverse_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_of_transpose_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.pure_environment_inverse_square_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.pure_environment_quadratic_cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.pure_environment_quadratic_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.pure_joint_environment_det_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_absolutelyContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_ae_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_le_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_pow_absolutelyContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_power_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_power_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.realTail_weight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_conjTranspose4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_conjTranspose_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_opNorm_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rotateKernel_opNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.selectMode_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.selectMode_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_covariance_linear_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_covariance_perturbation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.transpose4CLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_constructed_normalized_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_eventual_small_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rotated_remainder_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_transformed_generator_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraCutoff_equation_on_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraCutoff_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraCutoff_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraCutoff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraIntegral_norm_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraIntegral_norm_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraIter_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraIter_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraIter_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraOperator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraOperator_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraOperator_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraPicard_contracting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_sharp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraTail_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraTail_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_eventual_halfLine_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_halfLine_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_integral_solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_normalized_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_product_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_small_mass_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_small_mass_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_solution_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_solution_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterra_solution_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_transpose_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_inverse_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_eq_of_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalized_fundamental_initial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complexify4_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complexify4_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complexify4_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complexify4_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplecticVacuumCovariance_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.vacuum4_uncertainty_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplecticVacuum_uncertainty_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplecticVacuum_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplecticVacuum_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_covariance_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.constructed_covariance_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperConstructionSpec.constructedCovariancePhysical_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperConstructionSpec.initialValueIdentification_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperConstructionSpec.surfaceConsistency_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_constructed_evolution_and_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.orthogonal4_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.orthogonal4_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.orthogonal4_inverse_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFlow_eq_fundamentalFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFundamental_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFundamental_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFlow_eq_of_raw_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredInitializationError_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredInitializationError_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFlow_covariance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredFlow_covariance_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.restoredLimit_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalized_fundamental_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.exp_sub_one_le_exp_one_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_transformed_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_canonical_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_canonical_quantitative_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_cutoff_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_scalar_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.kBS4_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.kBS4_commutes_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeRotation4_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeRotation4_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeRotation4_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeRotation4_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_freeFrame_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawFrame_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawFrame_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rotation_kernel_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawFrame_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawGenerator_eq_of_interaction_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_restoredFundamental_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_state_bound_of_normalized_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_canonical_raw_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_inverse_hasDerivAt_on_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamental_solutions_eq_on_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paperSymplectic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.intervalClamp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.intervalClamp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.intervalPlateau_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.intervalPlateau_compactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteCoefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteCoefficient_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteCoefficient_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteCoefficient_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finite_interval_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian_fundamental_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_state_at_positive_scale_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_canonical_raw_state_positive_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_extensions_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.one_environment_noise_polynomial_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.one_environment_noise_amplitude_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.paper_dilation_noise_difference_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV8.cutoffIndependence_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV8.rawFrameDerivative_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV8.finiteContinuation_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV8.noiseAmplitudeContinuity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV8.positiveScaleVacuum_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.omega2_cross_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.det2_difference_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_eq_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_opNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemDet_antiperiodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeRotation2_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_mul_freeRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemDet_mul_freeRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.kBS4_opNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_add_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_sub_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.logPreparationPeriod_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.periodShift_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.turnHalfPeriod_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.theta_interval_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.theta_interval_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.theta_interval_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.theta_onePeriod_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_add_halfPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_inverse_onePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.preparationReducedFlow_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.preparationReducedFlow_systemDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.norm_le_two_of_unit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ordered_rotation_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.preparationReducedFlow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_channel_periodic_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance4_uncertainty_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_continuous_state_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2_integral_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoiseKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoiseKernel_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complexMatrix_interval_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCPKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCPKernel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_decay_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_gaussianCP_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiPatchGaussianData_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.determinantContinuity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.phasePeriodicity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.continuousStateChannel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.localFreeDeterminant_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.arbitraryUncertainty_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.actualQSINoiseComposition_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV9.actualQSICP_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.quantum_covariance_real_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_physical_state_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_square_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_square_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.conditional_tail_from_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.conditional_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.orthogonal_covariance_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_bd_covariance_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_free_interaction_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.freeMSGenerator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_interaction_generator_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_from_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msInteractionRemainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian4_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.orthogonal_conjugate_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msOscillatoryKernel_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.massMSGenerator_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rotateKernel_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_kernel_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_theta_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_remainder_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msTailCutoff_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_primitive_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix_inv_continuousAt_of_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_transformed_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_positive_modes_raw_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_response_phase_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_two_subsequences_independent_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_remainder_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msCanonicalF_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msCanonicalW_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msCanonicalW_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msCanonical_positiveFrequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_boundary_raw_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_exact_surface_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_state_channel_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msOscillatoryKernel_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msFastPrimitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msFastPrimitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msOscillatoryKernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msConstantPhase_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.kBS4_commutes_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rotateKernel_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msBoundaryTerm_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msBoundaryTerm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msDifferentiatedRemainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msFastConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msDressedOscillation_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msDifferentiatedRemainder_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msBoundaryTerm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msDifferentiatedRemainder_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_oscillatory_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.sqrt_two_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeRealification_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeRealification_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modes_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeRealification_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeRealificationCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modesOfRealCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_realified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_boundary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_sqrt_sq_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_inv_sqrt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeCovariance_realification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_sesquilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_transport_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positiveFrequency_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_square_envelope_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_square_envelope_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msRemainder_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix_inverse_square_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix_inverse_square_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_oscillation_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positive_continuous_locally_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_kernel_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUV_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msPrimitiveConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msMultiplierConstant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_envelope_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.inverse_envelope_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_rawGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_error_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msUVData_primitive_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msPhysicalUVData_rawGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msPhysicalUVData_primitive_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.actualResponseLimit_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.actualResponseNonlimit_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.concreteInteraction_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.phaseGap_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.conditionalTail_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.stationaryNoise_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.stationaryDeterminantMargin_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV12.inverseNormalization_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.concreteMSKernel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.concreteMSBoundaryExists_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.concreteMSBoundaryCovariance_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.concreteMSNonconvergence_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.qsiStationaryLimit_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV13.concreteMSBDTail_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemDet_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_add_sign_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemDet_bs_nat_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.constant_theta_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.constant_theta_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.constant_turn_response_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_mul_freeRotation_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemDet_mul_freeRotation_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.constant_turn_response_nonlimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_constant_turn_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation4_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_zero_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.systemBlock_mul_bs_neg_halfPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_halfPi_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.environmentBlock_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_determinant_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_block_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.phaseOrbit_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGap_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenvalue_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenbasis_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenbasis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenbasis_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiDiagonal_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_tendsto_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_hasDerivAt_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_eq_lyapunov_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_stationary_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryCovariance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiInfinitesimalCP_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_diffusion_det_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_stationary_det_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCPPair_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance_physical_of_cp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationary_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalized_symplectic_inverse_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msGenerator_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.msGenerator_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_physical_state_channel_positive_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_positive_scale_extensions_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.modeRealification_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_mode_extension_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_mode_extension_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_positive_scale_independent_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_mode_dressed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_raw_boundary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_eventually_gaussianEB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_gaussian_threshold_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV14.rawMSBoundaryExistence_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV14.rawMSBoundaryUniqueness_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV14.concreteMSPositiveStateChannel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV14.actualQSIOnset_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_psd_trace_mul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_fin2_det_add_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_det_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_gaussian_threshold_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV14.actualQSIUniqueOnset_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_gaussianEB_iff_after_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_gaussianEB_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian_global_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian_global_fundamental_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_global_fundamental_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.fundamentalFlow_vacuum_covariance_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_global_boundary_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_global_raw_boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_global_state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.complex_shell_gram_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShellDiffusion_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShellDiffusion_det_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShellDiffusion_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShellDiffusion_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_finite_time_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_stationary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_unique_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_eb_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV15.globalMSBoundary_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV15.shellQSI_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.quantum_covariance_entropy_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenvalue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenvalue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_lambda_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenPInv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiExactResponseRow_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_slow_response_error_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFastRow_left_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.coupling_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.quadraticCouplingCost_eq_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.norm_integral_sq_le_integral_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.quadraticCouplingCost_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_toReal_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.multivariateGaussian_wasserstein_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiH_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiPInv_mul_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiP_mul_PInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigen_noise_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_in_eigenbasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenPInv_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenDiffusion_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenDiffusion_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenDiffusion_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_det_two_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFastVector_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.vacuumCovariance_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.vacuumCovariance_quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherentVector_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherentVector_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherentVector_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_field_mean_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_coherent_mean_difference_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_coherent_gaussian_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowErrorStack_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherent_common_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiUpperSuffix_iff_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCertifiedAccuracyTime_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCertifiedAccuracyTime_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCertifiedAccuracyTime_ge_of_true_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCertifiedAccuracyTime_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.slowUpperSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowUpper_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowUpper_suffix_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowUpper_suffix_iff_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_fixed_forward_region_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_fixed_reverse_region_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCertifiedAccuracyTime_terminal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowClock_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.slowUpperSq_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.slowAccuracyTime_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowClock_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoiseDifferenceRow_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSynchronousNoiseError_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSynchronousNoiseError_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowResponse_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiActualSlowUpperSq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryFieldVariance_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.synchronousCoupling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_synchronous_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_wasserstein_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteJointCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_coordinate_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_coordinate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteJointLaw_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_coordinate_difference_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_marginals_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.quantumCovariance_real_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_covariance_trace_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rowCovariance_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.row_input_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianSelect_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianSelect_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.multivariateGaussian_map_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianSelect_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianSelect_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteMatrix_integral_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteMatrixSubmatrixCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance_congruence_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_kernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_submatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_zero_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeNoiseKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covarianceDifference_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeKernel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeNoise_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeNoise_exact_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeJointLaw_exact_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeJointLaw_slow_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeCovariance_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_response_mean_difference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_one_time_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_one_time_normalized_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_one_time_coherent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeEarlyKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeLateKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeResponse_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeEarlyKernel_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeEarlyKernel_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeLateKernel_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeLateKernel_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_one_time_common_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeJointLaw_protocol_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiObservationTime_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_two_time_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_two_time_normalized_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoiseCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_cross_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix2RightEntryCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeKernel_exact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_exact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeKernel_slow_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_slow_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeKernel_slow_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeNoise_slow_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowFieldNoise_source_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeNoise_source_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeFieldLaw_source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeFieldLaw_source_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeDistance_source_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeDistance_source_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTime_transport_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTime_transport_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiOneTimeDistance_le_slowUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeDistance_le_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_distances_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiDiscrepancyValues_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiDiscrepancyValues_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_true_discrepancy_le_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_source_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherentLower_le_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_source_accuracy_lower_from_coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_true_discrepancy_coherent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_diffusion_real_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryFieldVariance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_stationary_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_shell_accuracy_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_pos_iff_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_neg_iff_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_fixed_reverse_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_review_fixed_time_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowUpper_sup_eq_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_true_discrepancy_le_source_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV18.actualBivariateTransport_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV18.actualSourceAccuracy_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV18.actualCoherentReverseCertificate_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV18.conditionalReviewOrdering_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_normSq_pos_of_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShell_momentum_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShellDiffusion_eq_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_real_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_cp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryDiffusion_lower_pp_not_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observation_difference_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observation_selection_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.covariance_sq_le_variance_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_wasserstein_stddev_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_coupling_cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_wasserstein_stddev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_wasserstein_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianReal_wasserstein_exact_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.couplingObservation_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_observation_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_mean_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_mean_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_covariance_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_covariance_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCouplingReplacement_isGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCouplingReplacement_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCouplingReplacement_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_couplings_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_covariance_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.couplingCrossCovariance_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianCoupling_cost_crossCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianBlockCoupling_isGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianBlockCoupling_crossCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_block_covariance_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_inv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.exp_eq_half_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFastVector_norm_sq_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEigenDiffusion_fast_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiH_neg_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryBenchmark_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_wedge_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_wedge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_gram_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_skew_trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_trace_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_gram_trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrix_select_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_block_gram_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_cross_trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianBlockFeasible_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_sqrt_trace_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_fidelity_trace_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_polar_scalar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.buresRotation_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.buresRotation_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_cross_trace_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bures_cross_trace_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianBlock_difference_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussianBlock_cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_bures_two_ennreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_bures_two_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_bures_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gaussian_bures_two_optimal_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonalObservation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonalObservation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonalObservation_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonalCoupling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonal_restore_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.diagonalPullCoupling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.wasserstein2Sq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_bivariate_bures_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_bivariate_bures_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_one_time_wasserstein_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryFixedTimeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundaryBox_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSignedShell_fixedTimeBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBoundary_auxiliary_rational_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeResponse_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeEarlyKernel_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeCovariance_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeMean_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeJointLaw_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_protocol_repeat_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiTwoTimeFieldLaw_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_two_time_wasserstein_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_normalized_distances_coincident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrixCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrixCLM_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrix_gram_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrix_input_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrix_covariance_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrix_admissible_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.observationMatrixCLM_le_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.comparisonCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.comparisonNoiseCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.comparison_gaussian_cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteObservation_transport_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteObservation_transport_row_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteObservationJointLaw_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.finiteNoiseGram_submatrix_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalGramEntry_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalObservationKernel_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalObservation_gram_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.continuous_indicator_intervalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalObservation_gram_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalNoiseCovariance_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalNoiseCovariance_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.causalNoiseCovariance_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiExactLagKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiReducedLagKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolResponse_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolResponse_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteLagKernel_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteNoise_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteNoise_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_finite_protocol_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_finite_protocol_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteNoise_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteResponse_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteCovariance_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteFieldLaw_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteNoise_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteFieldLaw_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolNoiseDifference_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolNoiseError_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteResponse_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowErrorStack_opNorm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteJointLaw_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteLagKernel_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCausalKernel_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCausalKernel_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteNoise_slow_twoTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteResponse_slow_twoTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteMean_slow_twoTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiFiniteFieldLaw_slow_twoTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolNoiseError_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolUpperSq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolNoiseError_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolUpper_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_finite_protocol_sum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_finite_protocol_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_finite_stationary_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.scalarGaussianIdentity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.bivariateBuresIdentity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.diagonalTransportIdentity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.sourceCoincidentNormalization_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.normalizedBoxCertificate_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.signedShellCertificate_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.gaussianReplacement_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.finiteProtocolCertificate_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV19.sourceTwoTimeCompatibility_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualHankelNormalization_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualHankelInputIntervals_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualHankelFixedTime_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualBenchmarkOrders_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.actualCrossResolvent_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV20.physicalResolventInvertible_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_tail_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_wronskian_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselJ_cross_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBessel_cross_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolRate_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolShiftedDrift_invertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_slow_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolCrossIntegral_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolScalarVariance_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiExactNoiseIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiProtocolNoiseError_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrixExp_integral_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiShiftedDrift_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCrossNoiseIntegral_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gammaExpPolynomial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_rpow_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gammaFiniteApprox_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_linear_exp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_weighted_polynomial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_finite_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_exp_one_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_exp_minus32_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma_benchmark_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_actual_benchmark_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelBenchmark_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselNegNu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselNu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselNuMinusOne_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselOneMinusNu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_div_shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_div_shift_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gammaPartial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gammaPartial_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gammaFiniteApprox_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.besselPartial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.besselPartial_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_initial_Gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_Gamma_reciprocal_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real_reciprocal_Gamma_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1Term_joint_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_zero_add_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselJ_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiBesselY_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelSQ_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialNu32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialNu64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialNu96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialNu128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaNu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialTwoMinusNu32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialTwoMinusNu64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialTwoMinusNu96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaPartialTwoMinusNu128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiGammaTwoMinusNu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelPhase_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelPhi_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_product_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_signed_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelOrder_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelChart_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelPhysicalV_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelPhysical_evaluations_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelOrderingRegion_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiActualSlowUpperSq_antitone_of_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelChart_benchmark_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelOrderingRegion_contains_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_region_clock_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_region_original_clock_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_open_ordering_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelPhysicalChart_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelOrder_local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankel_local_sin_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelOrder_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelSQ_physical_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelS_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelMomentum_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelChart_original_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiHankelChart_entries_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_signed_wronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_fixed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_diffusion_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_clock_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_microscopic_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsi_actual_hankel_finite_time_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_inv_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_of_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.rationalBound_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.log_thirtytwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.log_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positive_rpow_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.trigTaylor7_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.sin_order_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.cos_order_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.one_twentieth_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.trigTaylor7_error_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_series_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_series_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1Coeff_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1Coeff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.gamma0F1Coeff_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.real0F1_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryCovariance_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiStationaryFieldVariance_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiXMatrix_continuousAt_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiNoise_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiEBWitness_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiSlowCoefficients_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiActualSlowUpperSq_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.qsiCoherentLowerSq_continuousAt_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_linear_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_congr_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_matrix_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_matrix_of_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_matrix_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_matrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.locallyACMatrix_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.integrable_matrix_tail_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.integrable_matrix_tail_ae_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_ac_and_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.normalizedHalfLine_ac_and_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_pair_form_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.positive_of_mem_uIcc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_normalized_pair_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_normalized_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.symplectic_pair_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_normalized_solution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.volterraSeries_hamiltonian_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.matrixIntervalPrimitive_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.improperMatrixPrimitive_locallyAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.improperMatrixPrimitive_ae_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_hamiltonian_initial_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatchLower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatchLower_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatch_anchor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatch_mem_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatch_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatch_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatch_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatchCoefficient_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.acPatchCoefficient_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian_L1_global_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.dressedFundamental_ac_and_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_canonical_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_canonical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.scalarPrimitive_locallyAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.scalarPrimitive_ae_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_comp_dist_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.bsRotation_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_theta_ac_and_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_freeFrame_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawFrame_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rawFrame_ae_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_raw_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.localIntervalL1_locallyIntegrableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_tail_measurability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.hamiltonian_from_frame_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_rotated_hamiltonian_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_tail_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_state_bound_from_global_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_global_state_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_pair_form_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_pair_eq_dressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_L1_normalized_global_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.block22_opNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.block22_vacuum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.retainedBDEnvironment_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.retainedBDEnvironment_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.sqrt_deviation_from_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.environment_nu_vacuum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.periodShift_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_retained_nu_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_retained_environment_period_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.varying_environment_amplitude_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.retainedFlowY_period_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_global_response_period_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_retained_environment_periodicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_retained_periodic_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ms_actual_retained_BD_periodicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV21.conditionalPrimitiveRegularity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV21.originalTheoremTwoL1_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV21.originalNormalizedUniqueness_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV21.actualRetainedEnvironment_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.conditional_tail_from_primitive_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscPhase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscPhase_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_one_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_two_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_inverse_cube_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_inverse_cube_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_three_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscTerm_three_integral_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOsc_corrected_primitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOsc_corrected_primitive_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscThirdRemainder_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscThirdRemainder_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOsc_tail_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOscThirdRemainder_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOsc_order_factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvOsc_tail_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvSourceOscKernel_eq_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.conditional_tail_congr_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvSourceOsc_tail_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uvLinearConstant_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_L1_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_normalization_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_hamiltonian_interval_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_L1_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.ac_hamiltonian_family_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_L1_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.raw_channel_periodic_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.uv_uniform_L1_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV22.originalSharpOscillatoryTail_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV22.finiteRawL1Propagation_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV22.originalUniformStateChannel_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM_AUDIT_END

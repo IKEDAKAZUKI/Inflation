@@ -1,0 +1,13 @@
+[
+  "Mukanov/Bosonic/CoherentAnalysisKernel.lean",
+  "Mukanov/Bosonic/CoherentAnalysis.lean",
+  "Mukanov/Bosonic/CoherentL2Multiplier.lean",
+  "Mukanov/Bosonic/CoherentEffects.lean",
+  "Mukanov/Bosonic/CoherentFourier.lean",
+  "Mukanov/Bosonic/UnitaryChannelInverse.lean",
+  "Mukanov/Bosonic/QSIPreparedDynamics.lean",
+  "Mukanov/Bosonic/VacuumOutputEnergy.lean",
+  "Mukanov/Bosonic/ThermalPreparation.lean",
+  "Mukanov/Bosonic/BochnerSeries.lean",
+  "Mukanov/Paper/ReviewV38Spec.lean"
+]

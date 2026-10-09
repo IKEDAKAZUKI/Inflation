@@ -1,0 +1,49 @@
+name: One-shot PR3 v33 local proof cache
+on:
+  pull_request:
+    types: [synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: v33-local-cache-once
+  cancel-in-progress: false
+jobs:
+  export:
+    if: github.event.pull_request.number == 3 && github.event.before == '2ff6c9b047e652e43e862ae696f2b55226ac8b6e' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: ${{ runner.os }}-${{ runner.arch }}-inflation-project-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          fail-on-cache-miss: true
+      - name: Export only the already verified project proof objects
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 2ff6c9b047e652e43e862ae696f2b55226ac8b6e
+          test -f .lake/build/lib/lean/Mukanov.olean
+          test -f .lake/build/lib/lean/Mukanov/Paper/ReviewV33Spec.olean
+          mkdir "$RUNNER_TEMP/export"
+          git rev-parse HEAD > "$RUNNER_TEMP/export/SOURCE_COMMIT"
+          sha256sum lean-toolchain lake-manifest.json lakefile.toml > "$RUNNER_TEMP/export/INPUT_PINS.sha256"
+          tar -I 'zstd -T2 -3' -cf "$RUNNER_TEMP/export/project-proof-cache.tar.zst" .lake/build/lib/lean
+          test "$(stat -c%s "$RUNNER_TEMP/export/project-proof-cache.tar.zst")" -lt 500000000
+          cd "$RUNNER_TEMP/export"
+          sha256sum project-proof-cache.tar.zst SOURCE_COMMIT INPUT_PINS.sha256 > SHA256SUMS
+          cat SHA256SUMS
+          echo 'Existing CI42 proof objects only. No Lean compilation or mathematical audit in this export.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v33-project-proof-cache
+          path: ${{ runner.temp }}/export/*
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error

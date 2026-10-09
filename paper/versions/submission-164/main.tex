@@ -1,0 +1,1622 @@
+\documentclass[aps,prx,reprint,superscriptaddress,nofootinbib,floatfix,raggedbottom]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalize]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  pdftitle={No Unique Quantum-to-Classical Limit for Inflationary Perturbations},
+  pdfauthor={Kazuki Ikeda},
+  pdfsubject={Quantum information and the classicalization of inflationary perturbations},
+  pdfkeywords={inflation; Mukhanov--Sasaki modes; Gaussian channels; entanglement breaking; stochastic inflation}
+}
+\graphicspath{{figures/}}
+
+\newcommand{\R}{\bm R}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\order}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\transpose}{\mathsf T}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\pure}{\mathrm{pure}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\title{No Unique Quantum-to-Classical Transition for Inflationary Perturbations}
+
+\author{Kazuki Ikeda}
+\affiliation{Department of Physics, University of Massachusetts Boston, Boston, Massachusetts 02125, USA}
+\affiliation{Center for Nuclear Theory, Department of Physics and Astronomy, Stony Brook University, Stony Brook, New York 11794, USA}
+
+\author{Yaron Oz}
+\affiliation{School of Physics and Astronomy, Tel-Aviv University, Tel-Aviv 69978, Israel}
+\date{}
+\makeatletter
+\def\@date{}
+\makeatother
+
+\begin{abstract}
+Inflationary perturbations are commonly assigned a quantum-to-classical transition, but distinct criteria for classicality need not agree. We formulate the evolution of one curvature mode as a Gaussian quantum channel derived directly from the propagator of the coupled curvature and entropy Mukhanov--Sasaki equations. With persistent curvature--entropy coupling, vacuum covariances prepared on progressively earlier hypersurfaces converge to the coupled Bunch--Davies covariance, while the curvature response determinant $\tau=\det X$ retains an asymptotically periodic dependence on the logarithm of the preparation scale. Thus convergence of the prepared-state covariance does not imply convergence of the corresponding dynamical channel. During a finite turn, $\tau$ becomes nonpositive, which together with complete positivity makes the channel entanglement breaking. After $\tau$ becomes positive again, the reduced curvature channel with the reference entropy marginal fixed can once more transmit entanglement from a finite-energy input, even as the curvature marginal of the continuously evolved reference state continues to lose purity. In quantum stochastic inflation, a scalar stochastic reduction can satisfy a prescribed Wasserstein error bound either before or after the full patch channel becomes entanglement breaking. State covariance, entanglement breaking of the dynamical channel, and the accuracy of a stochastic reduction therefore do not define a unique quantum-to-classical transition for inflationary perturbations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Inflationary perturbations begin in a quantum state, yet their late-time correlations are usually interpreted as those of a classical random field.  Squeezing, decoherence, growing-mode dominance, and stochastic coarse graining all contribute to this picture, but they answer different questions.  A state trajectory, an effective probability model, and a channel acting on arbitrary inputs are distinct objects \cite{Mukhanov:1981xt,Mukhanov:1992tj,Albrecht:1993hk,Polarski:1995jg,Kiefer:1998qe,Kiefer:1998jk,Martin:2015qta,Martin:2021znx}.  Previous work has likewise shown that discord, Bell violation, and nonseparability need not agree even for Gaussian states under decoherence \cite{Martin:2023criteria}.  Here we compare state criteria and stochastic approximations with a property of the dynamical channel that is independent of the input.
+
+In the persistent-coupling and finite-turn models, the coupled Mukhanov--Sasaki propagator supplies the curvature response $X$ and, after the entropy mode is traced out, the added noise $Y$.  An isolated mode instead evolves unitarily, so squeezing alone cannot make its channel entanglement breaking.
+
+We ask whether this channel is entanglement breaking (EB), meaning that
+\begin{equation}
+ (\Phi\otimes\id_R)(\rho_{SR})\quad\text{is separable}
+ \label{eq:eb_definition}
+\end{equation}
+for every external reference system $R$ and every input $\rho_{SR}$.  This is a condition on the map for all inputs, rather than on the purity of one selected trajectory.  Gaussian channels have also been used to study communication between localized probes in expanding spacetimes \cite{Lapponi:2025communication}.  Here the system is a gauge-invariant primordial curvature perturbation rather than a localized probe.
+
+Write $\tau$ for the curvature response determinant, $\gamma_S$ for the curvature-marginal purity, and $\Delta_{\rm S}$ and $\overline{\Delta}_{\rm S}$ for the normalized Wasserstein discrepancy and its upper bound introduced below.  The following implications all fail:
+\begin{equation}
+ \begin{gathered}
+  \sigma(x;x_0)\to\sigma_{\rm BD}(x)
+  \ \nRightarrow\ 
+  \tau(x;x_0)\ \text{converges},\\
+  \gamma_S(N)\ \text{decreases}
+  \ \nRightarrow\ 
+  \text{the reduced channel is EB},\\
+  \overline{\Delta}_{\rm S}\leq\eta_W
+  \ \nRightarrow\ 
+  \text{the patch channel is EB},\\
+  \text{the patch channel is EB}
+  \ \nRightarrow\ 
+  \Delta_{\rm S}\leq\eta_W.
+ \end{gathered}
+ \label{eq:main_nonimplications}
+\end{equation}
+The first line concerns centered Gaussian preparation covariances.  In the stochastic-inflation comparison, both orderings of the Wasserstein tolerance crossing and entanglement breaking persist over open parameter regions.
+
+\section{Mukhanov--Sasaki curvature modes as Gaussian channels}
+\label{sec:operational}
+
+\subsection{A discrete mode and its response}
+
+Place the perturbations in a periodic comoving box of volume $V_c=L^3$, where $L$ is the comoving side length and $\bm x$ denotes comoving position.  For $\bm n\in\mathbb Z^3\setminus\{\bm 0\}$, let $\bm k=2\pi\bm n/L$ and $k=|\bm k|$.  A normalized real standing wave is
+\begin{equation}
+ f_{\bm k}(\bm x)=\sqrt{\frac{2}{V_c}}\cos(\bm k\cdot\bm x).
+ \label{eq:box_mode}
+\end{equation}
+Smearing the gauge-invariant curvature and entropy canonical fields with \cref{eq:box_mode} selects one real Fourier sector.  At quadratic order this sector is a pair of canonical oscillators.  We denote the curvature sector by $S$ and the entropy sector by $E$ and write
+\begin{equation}
+ \R=(q_S,p_S,q_E,p_E)^\transpose,
+ \qquad [R_j,R_\ell]=\ii(\Omega\oplus\Omega)_{j\ell}.
+ \label{eq:R_vector}
+\end{equation}
+Here $j,\ell\in\{1,2,3,4\}$ label the components of $\R$, and $\oplus$ denotes the direct sum.  We use
+\begin{equation}
+ \begin{aligned}
+  \Omega&=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\\
+  \R_S&=(q_S,p_S)^\transpose,
+  \qquad \R_E=(q_E,p_E)^\transpose.
+ \end{aligned}
+ \label{eq:one_mode_symplectic_form}
+\end{equation}
+Thus $[q_S,p_S]=[q_E,p_E]=\ii$, while all cross-sector commutators vanish.  The coordinates $(q_S,p_S)$ and $(q_E,p_E)$ are generic canonical quadratures at this stage.  In the cosmological realization below, the $S$ pair is the curvature (adiabatic) Mukhanov--Sasaki mode and its conjugate momentum, whereas the $E$ pair is the corresponding entropy (isocurvature) mode and its conjugate momentum.  The label $E$ does not denote an external bath: the curvature--entropy pair is a closed quantum system at quadratic order.  The entropy sector acts as an environment only after the curvature sector is selected as the subsystem of interest and the entropy degrees of freedom are traced out.  The sine standing-wave sector obeys the same equations, so the complex $(\bm k,-\bm k)$ sector is the tensor product of the cosine and sine sectors.
+
+We use the number of e-folds $N$ as a time coordinate when discussing the reduced channel, with
+$N-N_*=\ln(a/a_*)$, where $N_*$ is a fixed reference e-fold and $a_*=a(N_*)$.  The symbol $N_\Lambda$ denotes the hypersurface on which the curvature input and entropy state used to define the channel are prepared.  For a state with finite second moments, let
+$\bm d=\langle\R\rangle=(\bm d_S,\bm d_E)^\transpose$ be the mean vector, with $\bm d_S=\langle\R_S\rangle$ and $\bm d_E=\langle\R_E\rangle$.  Our covariance convention is
+\begin{equation}
+ \sigma_{ij}=\frac12\left\langle
+ \{\Delta R_i,\Delta R_j\}\right\rangle,
+ \qquad \Delta\R=\R-\bm d,
+ \label{eq:covariance_convention}
+\end{equation}
+where $\{A,B\}=AB+BA$.  In the $S\oplus E$ decomposition we write, when needed,
+\[
+ \sigma=\begin{pmatrix}
+  \sigma_S&C_{SE}\\
+  C_{SE}^\transpose&\sigma_E
+ \end{pmatrix},
+\]
+where $\sigma_S$ and $\sigma_E$ are the curvature and entropy covariance matrices and $C_{SE}$ is their cross covariance.  We use $\|\cdot\|_2$ for the matrix spectral norm and the Euclidean vector norm, and $\|\cdot\|_F$ for the Frobenius norm.  Canonical transformations acting only within the curvature sector, including the transformation between the Mukhanov--Sasaki variable $v_\zeta$ and the curvature perturbation $\zeta$, do not change whether the reduced channel is entanglement breaking.  Transformations that mix the curvature and entropy sectors change the subsystem decomposition and therefore define a different reduced channel.
+
+To identify the curvature response independently of a particular input state, apply at $N_\Lambda$ an impulsive displacement to the curvature sector,
+\begin{equation}
+ \delta H_{\rm imp}(N)=+\delta(N-N_\Lambda)
+ \bm J^\transpose\Omega\R_S,
+ \label{eq:impulse}
+\end{equation}
+where $\delta$ is the Dirac delta distribution and $\bm J\in\mathbb R^2$ is the displacement source.  Hamilton's equation integrates across the impulse to $\Delta\R_S=\bm J$.  Between the preparation and final hypersurfaces, a quadratic Hamiltonian generates a linear symplectic evolution,
+\begin{equation}
+ \R(N)=\mathsf S_{N,N_\Lambda}\R(N_\Lambda),
+ \qquad
+ \mathsf S_{N,N_\Lambda}=\begin{pmatrix}A&B\\C&D\end{pmatrix},
+ \label{eq:symplectic_blocks}
+\end{equation}
+where $A,B,C,D$ are real $2\times2$ blocks.  Symplecticity means
+\[
+ \mathsf S_{N,N_\Lambda}(\Omega\oplus\Omega)
+ \mathsf S_{N,N_\Lambda}^\transpose=\Omega\oplus\Omega.
+\]
+The curvature output therefore has the Heisenberg form
+\[
+ \R_S(N)=A\R_S(N_\Lambda)+B\R_E(N_\Lambda).
+\]
+The linear curvature response matrix is
+\begin{align}
+ X(N,N_\Lambda)
+ &\equiv
+ \left.\frac{\delta\langle\R_S(N)\rangle}
+ {\delta\bm J^\transpose(N_\Lambda)}\right|_{\bm J=0}
+ \nonumber\\
+ &=-\ii\left\langle
+ [\R_S(N),\R_S^\transpose(N_\Lambda)]
+ \right\rangle\Omega^{-1}=A.
+ \label{eq:response_identity}
+\end{align}
+The commutator matrix is state independent for this linear system.  Hence $X=A$ is the retarded response of the two curvature quadratures, whereas the block $B$ measures how the initial entropy quadratures contribute to the final curvature quadratures.
+
+\subsection{From the Mukhanov--Sasaki equation to the channel}
+\label{sec:ms_to_channel}
+
+We now identify the generic canonical variables above with the curvature and entropy perturbations of multifield inflation.  Let $a(\eta)$ be the scale factor as a function of conformal time $\eta$; a prime denotes $\dd/\dd\eta$ and a dot denotes a derivative with respect to cosmic time $t$.  We define the conformal and cosmic Hubble rates by $\mathcal H=a'/a$ and $H=\mathcal H/a=\dot a/a$, and the first slow-roll parameter by $\epsilon=-\dot H/H^2$.  The gauge-invariant curvature perturbation for comoving wavenumber $k$ is $\zeta_k$, and its canonically normalized Mukhanov--Sasaki variable is
+\begin{equation}
+ v_{\zeta,k}=z\zeta_k,
+ \qquad z=a\sqrt{2\epsilon}\,M_{\rm Pl},
+ \label{eq:ms_variable}
+\end{equation}
+where $M_{\rm Pl}$ is the reduced Planck mass.  For one real Fourier sector, the single-field quadratic action is
+\begin{equation}
+ S_{\zeta}^{(2)}=\frac12\int\!\dd\eta\,
+ \left[(v_{\zeta,k}')^2-
+ \left(k^2-\frac{z''}{z}\right)v_{\zeta,k}^2\right],
+ \label{eq:single_ms_action}
+\end{equation}
+and its Euler--Lagrange equation is the Mukhanov--Sasaki equation
+\begin{equation}
+ v_{\zeta,k}''+\left(k^2-\frac{z''}{z}\right)v_{\zeta,k}=0.
+ \label{eq:standard_ms_equation}
+\end{equation}
+The associated complex positive-frequency mode function, from which the cosine and sine standing-wave sectors are constructed, obeys the Bunch--Davies condition
+\begin{equation}
+ v_{\zeta,k}(\eta)\longrightarrow\frac{\e^{-\ii k\eta}}{\sqrt{2k}}
+ \qquad (-k\eta\longrightarrow\infty).
+ \label{eq:bd_condition}
+\end{equation}
+The dimensionless canonical rescaling used in Sec.~\ref{sec:uv} maps this ultraviolet vacuum to covariance $\Id_2/2$.
+
+For two fields, let $Q_{s,k}$ denote the gauge-invariant entropy perturbation, i.e. the perturbation orthogonal to the background field-space trajectory, and define its canonical variable by $v_{s,k}=aQ_{s,k}$.  We suppress the fixed mode label $k$ in the remainder of this subsection.  The background turn rate is denoted by $\omega_{\rm turn}$, and we write $\varrho=2\omega_{\rm turn}$.  The quantity $M_s$ is the effective mass of the canonically normalized entropy perturbation.  On the constant-$\epsilon$ backgrounds used below, $z'/z=\mathcal H$, and the coupled adiabatic--entropy action is \cite{Mukhanov:1992tj,Colas:2022hlq}
+\begin{align}
+ S_2=\frac12\int\!\dd\eta\,\big[&
+ (v_\zeta'-\mathcal H v_\zeta+a\varrho v_s)^2
+ +(v_s'-\mathcal H v_s)^2
+ \nonumber\\
+ &-k^2v_\zeta^2-(k^2+a^2M_s^2)v_s^2\big].
+ \label{eq:coupled_ms_action}
+\end{align}
+The canonical conjugate momenta are therefore
+\begin{equation}
+ \pi_\zeta\equiv\frac{\partial L_2}{\partial v_\zeta'}
+ =v_\zeta'-\mathcal H v_\zeta+a\varrho v_s,
+ \qquad
+ \pi_s\equiv\frac{\partial L_2}{\partial v_s'}
+ =v_s'-\mathcal H v_s,
+ \label{eq:ms_canonical_momenta}
+\end{equation}
+where $L_2$ is the conformal-time Lagrangian appearing in $S_2=\int\dd\eta\,L_2$.  The Legendre transform gives
+\begin{align}
+ H_2={}&\frac12(\pi_\zeta^2+\pi_s^2)
+ +\mathcal H(v_\zeta \pi_\zeta+v_s\pi_s)-a\varrho v_s\pi_\zeta
+ \nonumber\\
+ &+\frac12k^2v_\zeta^2+\frac12(k^2+a^2M_s^2)v_s^2.
+ \label{eq:coupled_ms_hamiltonian}
+\end{align}
+Coordinate--momentum products in the quantum Hamiltonian are symmetrically ordered.  A concrete dimensionful realization of the generic variables in \cref{eq:R_vector} is therefore
+\[
+ (q_S,p_S)=(v_{\zeta,k},\pi_{\zeta,k}),
+ \qquad
+ (q_E,p_E)=(v_{s,k},\pi_{s,k}).
+\]
+Thus $q_S$ and $q_E$ are the canonical amplitudes of the curvature and entropy perturbations, while $p_S$ and $p_E$ are their conjugate momenta.  In particular, the curvature momentum contains the turn-induced coupling $a\varrho v_s$ explicitly.  For the ultraviolet calculations below we use the symplectically equivalent dimensionless variables $q_\zeta=\sqrt{k}\,v_\zeta$, $p_\zeta=\pi_\zeta/\sqrt{k}$, $q_s=\sqrt{k}\,v_s$, and $p_s=\pi_s/\sqrt{k}$; in that basis $(q_S,p_S)$ corresponds to $(q_\zeta,p_\zeta)$ and $(q_E,p_E)$ to $(q_s,p_s)$.
+
+Define the concrete phase-space vector
+\begin{equation}
+ \R_k=(v_{\zeta,k},\pi_{\zeta,k},v_{s,k},\pi_{s,k})^\transpose,
+ \qquad \Omega_4=\Omega\oplus\Omega.
+ \label{eq:ms_quadrature_vector}
+\end{equation}
+Because $H_2$ is quadratic, there is a real symmetric $4\times4$ matrix $\mathsf H_k(\eta)$ such that $H_2=\R_k^\transpose\mathsf H_k\R_k/2$.  The coupled Mukhanov--Sasaki equations are equivalently the first-order Hamiltonian system
+\begin{equation}
+ \R_k'(\eta)=\Omega_4\mathsf H_k(\eta)\R_k(\eta).
+ \label{eq:ms_first_order_system}
+\end{equation}
+Since $\mathsf H_k$ is real symmetric, the evolution preserves the canonical commutators.  Its fundamental solution is the symplectic propagator
+\begin{equation}
+ \R_k(\eta)=\mathsf S_k(\eta,\eta_0)\R_k(\eta_0),
+ \qquad \mathsf S_k=\begin{pmatrix}A_k&B_k\\ C_k&D_k\end{pmatrix},
+ \label{eq:ms_fundamental_solution}
+\end{equation}
+where $\eta_0$ is an arbitrary initial conformal time.  When this propagator defines the channel prepared at $N_\Lambda$, we take $\eta_0=\eta_\Lambda\equiv\eta(N_\Lambda)$.  The block decomposition is the concrete Mukhanov--Sasaki realization of \cref{eq:symplectic_blocks}: $A_k$ propagates initial curvature quadratures into final curvature quadratures, while $B_k$ propagates initial entropy quadratures into final curvature quadratures.
+
+For an initially factorized state $\rho_S\otimes\rho_E$, the initial cross covariance vanishes and the final curvature covariance is
+\begin{equation}
+ \sigma_{\zeta,k}^{\rm out}=A_k\sigma_{\zeta,k}^{\rm in}A_k^\transpose
+ +B_k\sigma_{s,k}B_k^\transpose.
+ \label{eq:ms_covariance_decomposition}
+\end{equation}
+Here $\sigma_{\zeta,k}^{\rm in}$ is the initial curvature covariance and $\sigma_{s,k}$ is the entropy covariance on the same preparation hypersurface.  The first term carries the chosen curvature input through the Mukhanov--Sasaki response; the second is the covariance transferred from the entropy sector into the curvature sector.  Once the entropy mode is traced out, this transferred covariance is the added noise of the reduced curvature channel.  It is therefore not introduced phenomenologically: it is fixed by the same Mukhanov--Sasaki propagator that determines the curvature response.
+
+If instead the initial joint state is correlated, define its curvature--entropy cross covariance by
+$C_{SE,k}=\frac12\langle\{\Delta\R_{S,k},\Delta\R_{E,k}^\transpose\}\rangle$.  The final curvature covariance then contains the additional contribution
+\begin{equation}
+ A_k C_{SE,k}B_k^\transpose+B_k C_{SE,k}^\transpose A_k^\transpose.
+ \label{eq:initial_cross_covariance}
+\end{equation}
+The reduced channel considered below is defined by preparing the entropy state independently of the new curvature input; the term in \cref{eq:initial_cross_covariance} is therefore absent from that channel.  Retaining initial system--environment correlations would require a more general process-tensor description.
+
+The resulting dictionary between the perturbation equations and the Gaussian channel is
+\begin{equation}
+ \begin{array}{ccl}
+ A_k&\longleftrightarrow&X_k\quad\text{(curvature response)},\\[1mm]
+ B_k\sigma_{s,k}B_k^\transpose&\longleftrightarrow&Y_k
+ \quad\text{(entropy-induced added noise)}.
+ \end{array}
+ \label{eq:ms_channel_dictionary}
+\end{equation}
+When $\varrho=0$, the curvature and entropy sectors decouple, so $B_k=0$.  Eliminating $\pi_\zeta$ from \cref{eq:ms_first_order_system} then gives
+\begin{equation}
+ v_{\zeta,k}''+\left[k^2-(\mathcal H'+\mathcal H^2)\right]v_{\zeta,k}=0.
+ \label{eq:ms_single_field_check}
+\end{equation}
+For constant $\epsilon$, $z'/z=\mathcal H$ and therefore $z''/z=\mathcal H'+\mathcal H^2$, so \cref{eq:ms_single_field_check} reduces exactly to \cref{eq:standard_ms_equation}.  Writing $a\propto(-\eta)^{-\alpha}$ with $\alpha=(1-\epsilon)^{-1}$ gives $z''/z=\alpha(\alpha+1)/\eta^2$.  The persistent-coupling calculation below keeps the leading de Sitter value $2/\eta^2$ and neglects corrections of order $\epsilon$.
+
+\subsection{Environment preparation and channel criteria}
+
+A reduced channel acting on arbitrary curvature inputs is not specified by the propagator alone: the entropy state at the preparation hypersurface must also be fixed independently of the curvature input.  Let $\rho_{SE}^{\rm ref}(N)$ denote a chosen Gaussian reference evolution of the coupled curvature--entropy system, and define the entropy marginal retained at $N_\Lambda$ by
+\begin{equation}
+ \rho_E^{\rm marg}(N_\Lambda)
+ =\Tr_S\rho_{SE}^{\rm ref}(N_\Lambda).
+ \label{eq:entropy_marginal_definition}
+\end{equation}
+Its covariance and mean are denoted by $\sigma_E^{\rm marg}(N_\Lambda)$ and $\bm d_E^{\rm marg}(N_\Lambda)$.  We use the exact coupled Bunch--Davies reference evolution in Sec.~\ref{sec:uv} and the finite-surface reference evolution specified in Sec.~\ref{sec:finite_turn}.
+
+Let $U_{N,N_\Lambda}$ be the Gaussian unitary that implements the same symplectic evolution as $\mathsf S_k(\eta(N),\eta_\Lambda)$ in the Heisenberg picture.  We consider two environment preparations:
+\begin{align}
+ \Phi^{\rep}_{N,N_\Lambda}(\rho_S)
+ &=\Tr_E\!\left[U_{N,N_\Lambda}
+ (\rho_S\otimes\rho_E^{\rm marg})U_{N,N_\Lambda}^\dagger\right],
+ \label{eq:replacement_channel}\\
+ \Phi^{\pure}_{N,N_\Lambda}(\rho_S)
+ &=\Tr_E\!\left[U_{N,N_\Lambda}
+ (\rho_S\otimes|0_E\rangle\langle0_E|)U_{N,N_\Lambda}^\dagger\right].
+ \label{eq:pure_channel}
+\end{align}
+Here $\rho_S$ is an arbitrary curvature input state.  The first map replaces only the curvature part of the reference state at $N_\Lambda$ while retaining its entropy marginal; we call it the replacement channel below.  The second uses a pure one-mode Gaussian entropy vacuum $|0_E\rangle$ in the same preparation quadratures.  Both preparations are product states at $N_\Lambda$, so the entropy state is independent of the curvature input.  If one instead keeps the initial curvature--entropy correlations of $\rho_{SE}^{\rm ref}$, the reduced evolution is not described by a channel on arbitrary curvature inputs without additional process information \cite{Pollock:2018operational,Pollock:2018process,Milz:2019cp}.
+
+For a centered Gaussian entropy state, $\bm d_E=0$, with covariance $\sigma_E$, define the Weyl characteristic function of a curvature state $\rho$ by
+\begin{equation}
+ \chi_\rho(\bm\xi)=\Tr[\rho\,\e^{\ii\bm\xi^\transpose\R_S}],
+ \qquad \bm\xi\in\mathbb R^2.
+ \label{eq:channel_characteristic_definition}
+\end{equation}
+Using $\R_S^{\rm out}=A\R_S^{\rm in}+B\R_E^{\rm in}$, the commutation of the two sectors, and the factorized preparation gives
+\begin{equation}
+ \chi_{\Phi(\rho)}(\bm\xi)
+ =\chi_\rho(A^\transpose\bm\xi)
+   \exp\!\left[-\frac12\bm\xi^\transpose B\sigma_E B^\transpose\bm\xi\right].
+ \label{eq:ms_channel_characteristic}
+\end{equation}
+This equation defines the reduced map on every curvature density operator, including non-Gaussian inputs \cite{Weedbrook:2011fla}.  For inputs with finite second moments, let $\bm d_S=\Tr(\rho\R_S)$ and $\sigma_S$ be the corresponding covariance.  Their transformation is
+\begin{equation}
+ \bm d_S\longmapsto X\bm d_S,
+ \qquad
+ \sigma_S\longmapsto X\sigma_SX^\transpose+Y,
+ \label{eq:gaussian_channel}
+\end{equation}
+with
+\[
+ \boxed{X=A,\qquad Y=B\sigma_EB^\transpose.}
+\]
+For a noncentered entropy state, the output mean acquires the additional displacement $B\bm d_E$, while $X$ and $Y$ are unchanged.  Thus $X$ is the curvature response inherited from the Mukhanov--Sasaki propagator, and $Y$ is the entropy covariance transferred into curvature and rendered as added noise by tracing out the entropy sector.
+
+The map is completely positive because the symplectic block identity
+$A\Omega A^\transpose+B\Omega B^\transpose=\Omega$ and the entropy uncertainty relation $\sigma_E+\ii\Omega/2\succeq0$ imply
+\begin{equation}
+ \begin{aligned}
+ Y+\frac{\ii}{2}(\Omega-X\Omega X^\transpose)
+ &=B\left(\sigma_E+\frac{\ii}{2}\Omega\right)B^\transpose\succeq0.
+ \end{aligned}
+ \label{eq:ms_channel_cp_factorization}
+\end{equation}
+Here $\succeq0$ denotes positive semidefiniteness.  Trace preservation follows from the unitary dilation and the partial trace.  Hence the subsystem split, preparation hypersurface, input-independent Gaussian entropy state, and Mukhanov--Sasaki propagator determine a unique completely positive trace-preserving (CPTP) map on the curvature mode.  If the entropy mode decouples, $B=0$ and $A$ is symplectic, so $Y=0$ and the curvature channel is Gaussian unitary rather than entanglement breaking.
+
+In the covariance convention $\sigma_{\rm vac}=\Id_2/2$, where $\Id_2$ is the $2\times2$ identity matrix, define the response determinant and invariant noise scalar
+\begin{equation}
+ \tau\equiv\det X,
+ \qquad y\equiv\sqrt{\det Y}.
+ \label{eq:invariants}
+\end{equation}
+The sign of $\tau$ records the orientation of the phase-space response: $\tau>0$ preserves orientation, while $\tau<0$ is phase conjugating.  Since $Y\succeq0$, $y\geq0$.  For a physical one-mode Gaussian channel, complete positivity and entanglement breaking are equivalent to, respectively,
+\begin{equation}
+ y\geq\frac{|1-\tau|}{2},
+ \qquad
+ y\geq\frac{1+|\tau|}{2}.
+ \label{eq:cp_eb_scalar}
+\end{equation}
+
+\begin{theorem}
+\label{thm:phase_conjugating_eb}
+Let $\Phi=(X,Y)$ be a physical one-mode Gaussian channel and let $\tau=\det X$.  If $\tau\leq0$, then $\Phi$ is entanglement breaking.
+\end{theorem}
+\begin{proof}
+For $\tau\leq0$, $|1-\tau|=1+|\tau|$, so the complete-positivity and entanglement-breaking bounds in \cref{eq:cp_eb_scalar} coincide.
+\end{proof}
+Entanglement breaking means that $(\Phi\otimes\id_R)(\rho_{SR})$ is separable for every joint input state $\rho_{SR}$ of the curvature mode and an external reference system $R$, where $\id_R$ denotes the identity channel on that reference.  It also has a constructive characterization: there exist a POVM $M(\dd\lambda)$ on the curvature input, with $\int M(\dd\lambda)=\Id_S$, and output states $\rho_\lambda$ such that \cite{Holevo:2008eb}
+\begin{equation}
+ \Phi(\rho)=\int \Tr[\rho M(\dd\lambda)]\,\rho_\lambda.
+ \label{eq:measure_prepare}
+\end{equation}
+The variable $\lambda$ is a classical measurement outcome.  For any final POVM $\{E_j\}$,
+\begin{equation}
+ p(j\mid\rho)=\int\Tr[\rho M(\dd\lambda)]\Tr[\rho_\lambda E_j].
+ \label{eq:classical_intermediate_statistics}
+\end{equation}
+Thus an entanglement-breaking channel transmits all input--output information through a classical intermediate record, even though the prepared states $\rho_\lambda$ themselves may retain quantum coherence or squeezing.  Appendix~\ref{app:gaussian} gives a Gaussian realization directly from $X$ and $Y$.
+
+For a one-mode Gaussian dilation, the entropy covariance has symplectic eigenvalue $\nu_E=\sqrt{\det\sigma_E}\geq1/2$.  Symplecticity implies
+\begin{equation}
+ y=\nu_E|1-\tau|,
+ \qquad \nu_E=\sqrt{\det\sigma_E}.
+ \label{eq:dilation_identity}
+\end{equation}
+For a pure one-mode Gaussian environment, $\nu_E=1/2$ and hence
+\begin{equation}
+ \Phi^{\pure}\text{ is EB}
+ \quad\Longleftrightarrow\quad \tau\leq0.
+ \label{eq:pure_eb}
+\end{equation}
+The identity in \cref{eq:dilation_identity} follows from $A\Omega A^\transpose+B\Omega B^\transpose=\Omega$, which for real $2\times2$ blocks gives $\det B=1-\det A$ \cite{Holevo:2008eb,Caruso:2006am,Weedbrook:2011fla}.  A mixed entropy state can add more noise and may therefore extend the entanglement-breaking region into $\tau>0$.
+
+For later estimates involving $y$, we call a connected region on which the ranks of $X$ and $Y$ are fixed and $\det Y>0$ a regular channel stratum.  On such a stratum, $(\tau,y)$ specifies the one-mode Gaussian equivalence class under Gaussian unitary transformations acting only on the curvature input and output.  At $\tau=0$ or $1$, rank information must also be retained; Appendix~\ref{app:gaussian} summarizes these singular strata.
+
+Finally, to formulate a finite-energy entanglement test, choose a positive reference Hamiltonian used only to define the curvature input-energy constraint,
+$H_S=\R_S^\transpose h_S\R_S/2$, where $h_S$ is a real symmetric positive-definite $2\times2$ matrix.  Define
+\begin{equation}
+ \omega_S\equiv\sqrt{\det h_S},
+ \qquad E_0\equiv\frac{\omega_S}{2},
+ \label{eq:hamiltonian_frequency}
+\end{equation}
+where $\omega_S$ is the one-mode symplectic frequency and $E_0$ is the ground-state energy.  Let $\mathcal E\geq0$ be an excitation-energy bound and set $n\equiv\mathcal E/\omega_S$, so that allowed curvature inputs satisfy $\Tr(H_S\rho_S)-E_0\leq\mathcal E$.  In canonical coordinates in which $H_S=\omega_S(q_S^2+p_S^2)/2$, let $\rho_{\rm TMSV}(n)$ be a two-mode squeezed vacuum whose curvature-mode marginal has excitation energy $n\omega_S$; its second mode is an external reference system.  For the resulting two-mode Gaussian output, define the logarithmic negativity by
+\begin{equation}
+ E_{\mathcal N}=\max\{0,-\ln(2\widetilde\nu_-)\},
+ \label{eq:logarithmic_negativity}
+\end{equation}
+where $\widetilde\nu_-$ is the smallest symplectic eigenvalue of the covariance matrix after partial transposition of the reference mode.  For every physical one-mode Gaussian channel and any fixed $0<n<\infty$,
+\begin{equation}
+ \boxed{\begin{gathered}
+ \Phi\ \text{is EB}\\
+ \Longleftrightarrow\quad
+ E_{\mathcal N}\!\left((\Phi\otimes\id_R)[\rho_{\rm TMSV}(n)]\right)=0.
+ \end{gathered}}
+ \label{eq:finite_energy_eb_equivalence}
+\end{equation}
+For this one-mode--one-mode Gaussian output, positive partial transpose (PPT) is equivalent to separability \cite{Simon:2000ppt}.  The finite-energy statement in \cref{eq:finite_energy_eb_equivalence} is a special case of the one-sided Gaussian-channel separability criterion of Hoelscher-Obermaier and van Loock \cite{HoelscherObermaier:2010separability}, together with the Gaussian entanglement-breaking condition \cite{Holevo:2008eb}.  Appendix~\ref{app:gaussian} gives a direct Schur-complement derivation in the present covariance convention.  No infinite-squeezing limit is required.  The exact equivalence does not imply a uniform nonzero detection margin near the entanglement-breaking boundary or as $n\to0$.
+
+\section{Ultraviolet covariance convergence and periodic channel response}
+\label{sec:uv}
+
+\subsection{Mukhanov--Sasaki dynamics with persistent coupling}
+\label{sec:constant_turn_ms}
+
+Working at leading order in the de Sitter approximation to a constant-$\epsilon$ slow-roll background, use the conformal-time momenta $\pi_\zeta$ and $\pi_s$ defined in \cref{eq:ms_canonical_momenta}.  Introduce dimensionless quadratures by
+\begin{equation}
+ \begin{aligned}
+ q_\zeta&=\sqrt{k}v_\zeta,
+ &p_\zeta&=\frac{\pi_\zeta}{\sqrt{k}},\\
+ q_s&=\sqrt{k}v_s,
+ &p_s&=\frac{\pi_s}{\sqrt{k}}.
+ \end{aligned}
+ \label{eq:uv_quadrature_rescaling}
+\end{equation}
+This canonical rescaling maps the ultraviolet vacuum covariance to $\Id_4/2$.  With $x=-k\eta$ and $\R=(q_\zeta,p_\zeta,q_s,p_s)^\transpose$, the Hamiltonian system \cref{eq:ms_first_order_system} becomes
+\begin{equation}
+ \begin{aligned}
+ \frac{\dd\R}{\dd x}&=\mathsf G(x)\R,\\[-0.2ex]
+ \mathsf G(x)&=
+ \left(
+ \begin{smallmatrix}
+ -x^{-1}&-1&r x^{-1}&0\\
+ 1&x^{-1}&0&0\\
+ 0&0&-x^{-1}&-1\\
+ 0&-r x^{-1}&1+(M_s^2/H^2)x^{-2}&x^{-1}
+ \end{smallmatrix}
+ \right).
+ \end{aligned}
+ \label{eq:ms_generator}
+\end{equation}
+Here $r=\varrho/H=2\omega_{\rm turn}/H$ is the dimensionless turn coupling, and $m_{\rm bare}$ is the entropy mass before the contribution induced by the turn, so $M_s^2/H^2=(m_{\rm bare}/H)^2+r^2$.  Eliminating the momenta gives
+\begin{align}
+ \frac{\dd^2q_\zeta}{\dd x^2}+\left(1-\frac{2}{x^2}\right)q_\zeta
+ &=\frac{r}{x}\frac{\dd q_s}{\dd x}-\frac{2r}{x^2}q_s,
+ \nonumber\\
+ \frac{\dd^2q_s}{\dd x^2}
+ +\left[1+\frac{m_{\rm bare}^2/H^2-2}{x^2}\right]q_s
+ &=-\frac{r}{x}\frac{\dd q_\zeta}{\dd x}-\frac{r}{x^2}q_\zeta.
+ \label{eq:coupled_ms_second_order}
+\end{align}
+Setting $r=0$ recovers the leading de Sitter Mukhanov--Sasaki equation.  The coefficients receive slow-roll corrections of order $\epsilon$, but the accumulated ultraviolet phase must use the corrected frequency given in Appendix~\ref{app:uv}.  The finite turn calculation retains the constant-$\epsilon$ factors throughout.
+
+Let $x_0=-k\eta_0$ be the preparation scale and hold the final $x=-k\eta$ fixed.  We abbreviate $\tau(x;x_0)$ as $\tau(x_0)$ at fixed final $x$.  The compact beam splitter generator is
+\begin{equation}
+ \mathsf K_{\rm BS}=\begin{pmatrix}0&\Id_2\\-\Id_2&0\end{pmatrix}.
+ \label{eq:beam_splitter_generator}
+\end{equation}
+The free-phase average in \cref{eq:resonant_average} shows that the sole nonintegrable resonant component of \cref{eq:ms_generator} is $(r/2x)\mathsf K_{\rm BS}$.  Hence
+\begin{align}
+ \Theta(x_0;x_*)&=\frac r2\ln\frac{x_0}{x_*},
+ \nonumber\\
+ \tau(x_0)&=a_0+a_c\cos(r\ln x_0)
+ \nonumber\\[-0.3ex]
+ &\quad+a_s\sin(r\ln x_0)+\order(x_0^{-1}).
+ \label{eq:tau_cycle}
+\end{align}
+Here $x_*$ fixes the interaction-picture reference, and $a_0$, $a_c$, and $a_s$ depend on the final $x$ and background parameters but not on $x_0$.  The scale $x_{\rm ref}$ in \cref{fig:state_process} fixes only the plotted phase origin.  A nonzero pair $(a_c,a_s)$ produces a response without an ultraviolet limit.  Theorem~\ref{thm:uv_state_channel} controls the asymptotic remainder.  Its normalized limiting propagator also implies the existence of nontrivial periodic response orbits, as shown below.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=\textwidth]{fig1_state_process.pdf}
+ \caption{Persistent-coupling benchmark at fixed final $x=10$, with $r=2$ and $m_{\rm bare}/H=0.3$.  (a) Each finite preparation has $\sigma_{\rm in}(x_0)=\Id_4/2$.  The affine-invariant distance to the reference covariance at $x_0=12000$, used as a numerical proxy for the ultraviolet limit, decreases approximately as $x_0^{-1}$ over $30\leq x_0\leq1200$.  (b) The response is approximately periodic in $\ln x_0$ over the displayed range.  We use $\varphi=r_\infty\ln(x_0/x_{\rm ref})\pmod{2\pi}$ with $x_{\rm ref}=30$.  Circles mark sign-changing zeros, and the shaded region has $\tau<0$.  The fitted oscillation amplitude is $A_{\rm fit}\simeq0.50$.  (c) The orbit in the plane of channel invariants.  Diamonds mark successive preparation phases, and the arrow gives their orientation.  Solid and dashed curves are the CP and EB boundaries.  Dotted lines mark $\tau=0,1$, and the trajectory with a pure environment lies on the CP boundary.}
+ \label{fig:state_process}
+\end{figure*}
+
+\subsection{Asymptotic bounds}
+
+Let $\mathsf G_{\rm raw}(x)$ be the generator before removal of the free ultraviolet evolution.  For the benchmark, $\mathsf G_{\rm raw}=\mathsf G$ in \cref{eq:ms_generator}.  Its free-interaction-picture form is $\widetilde{\mathsf G}$.  The matrix $\mathsf U_0$ solves
+\begin{equation}
+ \frac{\dd\mathsf U_0}{\dd x}=\mathsf G_0\mathsf U_0,
+ \qquad \mathsf U_0(x_*)=\Id_4,
+ \qquad \mathsf G_0=\lim_{x\to\infty}\mathsf G_{\rm raw}(x).
+ \label{eq:free_uv_propagator}
+\end{equation}
+Throughout this ultraviolet family, $\mathsf G_0=-\Omega_4$, so $\mathsf U_0$ consists of independent orthogonal rotations on curvature and entropy.  Removing the free ultraviolet evolution gives
+\begin{equation}
+ \widetilde{\mathsf G}(x)=
+ \mathsf U_0^{-1}(x)
+ [\mathsf G_{\rm raw}(x)-\mathsf G_0]
+ \mathsf U_0(x).
+ \label{eq:interaction_picture_definition}
+\end{equation}
+The benchmark uses constant $r$.  The theorem also allows profiles with $r(x)\to r_\infty$.  We assume the ultraviolet form
+\begin{equation}
+ \widetilde{\mathsf G}(x)=
+ \frac{r(x)}{2x}\mathsf K_{\rm BS}
+ +\frac{\mathsf K_{\rm osc}(x)}{x}
+ +\mathsf K_{\rm rem}(x).
+ \label{eq:interaction_generator}
+\end{equation}
+Here $\mathsf K_{\rm osc}$ collects the oscillatory terms of order $x^{-1}$, while $\mathsf K_{\rm rem}$ is the remaining integrable ultraviolet remainder.  Let $\epsilon_{\rm UV}$ denote the combined ultraviolet tail defined in \cref{eq:tail_functions}.  Let $r_\infty=\lim_{x\to\infty}r(x)\neq0$ and $T=2\pi/|r_\infty|$.  For the fixed-environment family, $\sigma_E$ is independent of $x_0$.
+
+Unless barred, covariances in this section are expressed in the original rescaled quadratures.  A bar denotes the free interaction picture.  We write $\sigma_{\rm in}(x_0)$ for a family of joint $4\times4$ preparation covariances and reserve $\sigma_{\rm BD}(x)$ for the exact coupled Bunch--Davies trajectory.  The nonnegative function $\epsilon_{\rm in}(x_0)$ bounds the preparation family's distance from the free vacuum covariance.
+
+\begin{theorem}
+\label{thm:uv_state_channel}
+Consider the symplectic dynamics with the local free rotations specified above.  Assume that $r(x)\to r_\infty\neq0$ and that the beam splitter term in \cref{eq:interaction_generator} is the only nonintegrable resonant contribution.  Assume also that $\epsilon_{\rm UV}(x_0)\to0$ and that the integrability bound in \cref{eq:uv_multiplier_tail} holds.  At fixed final $x$, the response determinant $\tau$ is asymptotically $T$-periodic in $\ln x_0$.  For a fixed environment, the channel invariants are also asymptotically $T$-periodic and
+\begin{equation}
+ \begin{aligned}
+ &|\tau(x;x_0\e^T)-\tau(x;x_0)|\\[-0.3ex]
+ &\quad+|\det Y(x;x_0\e^T)-\det Y(x;x_0)|
+ \leq C\epsilon_{\rm UV}(x_0).
+ \end{aligned}
+ \label{eq:uv_one_period_main}
+\end{equation}
+On compact subsets of a regular rank stratum, the bound also holds with $\det Y$ replaced by $y=\sqrt{\det Y}$.  If
+\begin{equation}
+ \left\|\sigma_{\rm in}(x_0)-\frac{\Id_4}{2}\right\|_2
+ \leq\epsilon_{\rm in}(x_0),
+ \qquad \epsilon_{\rm in}(x_0)\longrightarrow0,
+ \label{eq:initialization_tail}
+\end{equation}
+then the evolved covariances $\sigma(x;x_0)=\mathsf S(x,x_0)\sigma_{\rm in}(x_0)\mathsf S(x,x_0)^\transpose$ converge to the unique coupled Bunch--Davies covariance $\sigma_\infty(x)=\sigma_{\rm BD}(x)$.  Moreover,
+\begin{equation}
+ \|\sigma(x;x_0)-\sigma_\infty(x)\|_2
+ \leq C_\sigma
+ [\epsilon_{\rm UV}(x_0)+\epsilon_{\rm in}(x_0)].
+ \label{eq:state_uv_bound}
+\end{equation}
+The constants $C$ and $C_\sigma$ are independent of $x_0$ for fixed final $x$ and fixed background parameters.
+\end{theorem}
+
+The proof of the theorem is given in Appendix~\ref{app:uv}.
+
+The convergence concerns a family of ultraviolet preparations.  In contrast, propagating the same exact Bunch--Davies state from any preparation surface gives
+\begin{equation}
+ \mathsf S(x,x_0)\sigma_{\rm BD}(x_0)\mathsf S(x,x_0)^\transpose
+ =\sigma_{\rm BD}(x).
+ \label{eq:exact_bd_surface_consistency}
+\end{equation}
+This is an exact trajectory identity, proved below from the normalized fundamental matrix.  The limit $x_0\to\infty$ moves the preparation into the past while keeping the final surface fixed.  It is distinct from late-time evolution at fixed preparation.
+
+For the constant-coupling Mukhanov--Sasaki family, nontrivial periodic response orbits exist analytically.  Let $F(x)=\widehat{\mathsf S}_\infty(x)$ denote the dressed fundamental matrix normalized by $F(x)\to\Id_4$ as $x\to\infty$, and set $d(x)=\|F(x)-\Id_4\|_2$.  The asymptotic curvature response block $A_x(\phi)$, defined in \cref{eq:asymptotic_phase_family}, obeys
+\begin{equation}
+ \det A_x(0)-\det A_x(\pi/2)\geq1-2d(x)>0
+ \label{eq:nontrivial_orbit_main}
+\end{equation}
+whenever $d(x)<1/2$.  Such finite final scales exist because $F(x)\to\Id_4$.  Choose one and hold it fixed.  Sending $x_0\to\infty$ along two preparation-phase subsequences then gives different limiting response determinants, while the covariance converges to the same Bunch--Davies value.  Appendix~\ref{app:uv} proves \cref{eq:nontrivial_orbit_main}.  This establishes the first nonimplication in \cref{eq:main_nonimplications}.
+
+For $\Phi^{\rm marg}$, the fixed environment is the entropy marginal of the Bunch--Davies evolution.  Let $\nu_E^{\rm marg}(x_0)=\sqrt{\det\sigma_E^{\rm marg}(x_0)}$.  The invariant noise of $\Phi^{\rm marg}$ is
+\begin{equation}
+ y^{\rm marg}(x;x_0)
+ =\nu_E^{\rm marg}(x_0)|1-\tau(x;x_0)|.
+ \label{eq:marginal_environment_invariant}
+\end{equation}
+For the retained entropy marginal, define the difference over one logarithmic period by
+\begin{equation}
+ \epsilon_E(x_0)
+ =|\nu_E^{\rm marg}(x_0\e^T)-\nu_E^{\rm marg}(x_0)|.
+ \label{eq:physical_environment_tail_main}
+\end{equation}
+The channel $\Phi^{\rm marg}$ obeys
+\begin{equation}
+ \begin{aligned}
+ &|\tau(x;x_0\e^T)-\tau(x;x_0)|\\[-0.3ex]
+ &\quad+|y^{\rm marg}(x;x_0\e^T)-y^{\rm marg}(x;x_0)|\\[-0.3ex]
+ &\qquad\leq C'[\epsilon_{\rm UV}(x_0)+\epsilon_E(x_0)],
+ \end{aligned}
+ \label{eq:uv_marginal_environment_main}
+\end{equation}
+where $C'$ is independent of $x_0$.  The invariants of $\Phi^{\rm marg}$ are asymptotically $T$-periodic if $\epsilon_E(x_0)\to0$.
+
+For the Mukhanov--Sasaki generator, Appendix~\ref{app:uv} proves $\epsilon_{\rm UV}=\order(x_0^{-1})$ and the exact Bunch--Davies preparation tail $\epsilon_{\rm BD}=\order(x_0^{-1})$.  The latter gives $\epsilon_E=\order(x_0^{-1})$ through \cref{eq:preparation_entropy_tail}.  The state bound has this rate for preparations with $\epsilon_{\rm in}=\order(x_0^{-1})$, including the free-vacuum initialization $\epsilon_{\rm in}=0$.  The fixed-environment and Bunch--Davies $\Phi^{\rm marg}$ bounds have the same rate.
+
+A compact rotation between curvature and entropy produces the separation.  In the model with persistent coupling,
+\begin{equation}
+ \mathsf U_{\rm BS}(x_0)=\exp[+\Theta(x_0;x_*)\mathsf K_{\rm BS}].
+ \label{eq:beam_splitter_rotation_main}
+\end{equation}
+This rotation leaves the isotropic ultraviolet vacuum covariance invariant,
+\begin{equation}
+ \mathsf U_{\rm BS}^{-1}(x_0)\frac{\Id_4}{2}
+ \mathsf U_{\rm BS}^{-\transpose}(x_0)=\frac{\Id_4}{2},
+ \label{eq:vacuum_invariance}
+\end{equation}
+but changes a generic prepared curvature input.  Convergence of the preparation family to the Bunch--Davies covariance therefore does not determine a limit of the channel response.
+
+\subsection{Benchmark parameters}
+
+The parameters used in Fig.~\ref{fig:state_process} are
+\begin{equation}
+ r=2,\qquad m_{\rm bare}/H=0.3,\qquad x=10.
+ \label{eq:persistent_benchmark}
+\end{equation}
+At each finite preparation scale, we reset the rescaled quadratures to $\sigma_{\rm in}(x_0)=\Id_4/2$.  Panel (a) uses $30\leq x_0\leq1200$ and the covariance at $x_0=12000$ as a numerical reference.  For positive-definite covariances we use the affine-invariant distance
+\begin{equation}
+ d_{\rm AI}(\sigma_1,\sigma_2)
+ =\left\|\log\!\left(\sigma_1^{-1/2}\sigma_2\sigma_1^{-1/2}\right)\right\|_{F}.
+ \label{eq:affine_invariant_distance}
+\end{equation}
+The response cycle uses $x_{\rm ref}=30$ and one logarithmic period $30\leq x_0\leq30\e^{\pi}$.  A finite-window least-squares fit on the basis $1,\cos\varphi,\sin\varphi,x_0^{-1}$ gives the numerical amplitude
+\begin{equation}
+ A_{\rm fit}\simeq0.50.
+ \label{eq:persistent_nonzero_amplitude}
+\end{equation}
+Shifting the cycle origin to $x_{\rm ref}=300$ leaves the fitted amplitude close to $0.50$ and reduces the fit residual.  These finite-window calculations illustrate the periodic response at $x=10$ and complement the analytic existence result \eqref{eq:nontrivial_orbit_main}.
+
+\FloatBarrier
+\section{Entanglement loss and recovery with a finite turn}
+\label{sec:finite_turn}
+
+For the benchmark below, the curvature purity decreases monotonically while the channel loses and later recovers entanglement transmission.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=\textwidth]{fig2_finite_turn.pdf}
+ \caption{Entanglement loss and recovery in a coupled Mukhanov--Sasaki system with a finite turn.  (a) Dimensionless turn coupling $r=2\omega_{\rm turn}/H$ and entropy mass.  (b) Response determinant $\tau=\det X$ on the left axis and purity $\gamma_S$ of the curvature marginal of the continuously evolved reference state on the right axis.  (c) TMSV output logarithmic negativity at three input energies.  In panels (b) and (c), shading marks the $\tau\leq0$ interval in which \cref{thm:phase_conjugating_eb} guarantees entanglement breaking.  Panel (d) shows the late-time TMSV output negativity for $\mathcal E/\omega_S=1$ at $N_f=6$.  The solid contour shows $\tau(N_f)=0$.  The dashed contour shows $E_{\mathcal N}=0.1$.  Hatching identifies points without two sampled sign changes of $\tau$.  The star gives the parameters used in panels (a)--(c).}
+ \label{fig:finite_turn}
+\end{figure*}
+
+\subsection{Background and dynamics}
+
+We use tubular coordinates $(\phi_\parallel,s)$ around a plane curve,
+\begin{equation}
+ \dd\ell^2=[1-\kappa(\phi_\parallel)s]^2\dd\phi_\parallel^2+\dd s^2.
+ \label{eq:tubular_metric}
+\end{equation}
+Here $\phi_\parallel$ is tangent to the background trajectory and $s$ is the normal entropy coordinate.  Along $s=0$, choose a constant field-space speed and a constant-$\epsilon$ Hubble history,
+\begin{equation}
+ \frac{\dd\phi_\parallel}{\dd N}=u=\sqrt{2\epsilon}\,M_{\rm Pl},
+ \qquad H(N)=H_*\e^{-\epsilon N}.
+ \label{eq:background_trajectory}
+\end{equation}
+Here $u$ is the field-space speed per e-fold, and we choose $N_*=0$.  With $\epsilon=10^{-4}$, the dimensionless coupling profile is
+\begin{equation}
+ r(N)=\frac{r_0}{2}
+ \left[
+ \tanh\frac{N-N_{\rm on}}w-
+ \tanh\frac{N-N_{\rm off}}w
+ \right].
+ \label{eq:finite_turn_profile}
+\end{equation}
+The parameters $N_{\rm on}$ and $N_{\rm off}$ locate the beginning and end of the turn, and $w$ controls its width.  The signed curvature of the background trajectory in field space is $\kappa=r/(2u)$.  We reconstruct locally
+\begin{equation}
+ V=V_0(\phi_\parallel)+V_1(\phi_\parallel)s+\frac12V_2(\phi_\parallel)s^2,
+ \label{eq:local_potential}
+\end{equation}
+with
+\begin{align}
+ V_0&=(3-\epsilon)M_{\rm Pl}^2H^2,
+ &V_1&=-\frac12uH^2r,
+ \nonumber\\
+ V_2&=m_{\rm bare}^2+\frac{H^2r^2}{4}
+ \nonumber\\[-0.3ex]
+ &=H^2\left[\left(\frac{m_{\rm bare}}H\right)^2+\frac{r^2}{4}\right].
+ \label{eq:potential_coefficients}
+\end{align}
+The reconstructed metric and potential satisfy the background equations and imply
+\begin{equation}
+ \omega_{\rm turn}/H=r/2,
+ \qquad M_s^2/H^2=(m_{\rm bare}/H)^2+r^2.
+ \label{eq:mass_identity}
+\end{equation}
+Appendix~\ref{app:covariant_action} constructs a smooth global completion of this local model.
+
+The perturbations obey the coupled Mukhanov--Sasaki action \cref{eq:coupled_ms_action}.  After the canonical rescaling in \cref{eq:uv_quadrature_rescaling}, set $\R=(q_\zeta,p_\zeta,q_s,p_s)^\transpose$, $c=[(1-\epsilon)x]^{-1}$, and $x=-k\eta$.  The dimensionless Hamiltonian matrix defined by $\dd\R/\dd x=\Omega_4\mathsf H_x\R$ is
+\begin{equation}
+ \mathsf H_x=-
+ \begin{pmatrix}
+ 1&c&0&0\\
+ c&1&-rc&0\\
+ 0&-rc&1+M_s^2c^2/H^2&c\\
+ 0&0&c&1
+ \end{pmatrix}.
+ \label{eq:finite_turn_hamiltonian}
+\end{equation}
+Eliminating the momenta generates the derivatives of $r(N)$ in the second-order equations.  The constant-turn and de Sitter limits recover \cref{eq:ms_generator}.
+
+\subsection{Entanglement breaking and recovery}
+
+Set the e-fold origin by $k=a_*H_*$ at $N_*=0$.  For constant $\epsilon$,
+\begin{equation}
+ x(N)=\frac{\exp[-(1-\epsilon)N]}{1-\epsilon}.
+ \label{eq:x_of_n_finite}
+\end{equation}
+The preparation hypersurface for $\Phi^{\rm marg}$ is $x_\Lambda=20$.  The reference state is initialized with joint covariance $\Id_4/2$ at $x_i=250$ and then evolved continuously.  Its entropy marginal is retained at $x_\Lambda$, and its curvature marginal gives the plotted purity.  The final time is $N_f=6$.
+
+For $r_0=1.2$, $m_{\rm bare}/H=0.5$, and $(N_{\rm on},N_{\rm off},w)=(-2.5,1.5,0.3)$, the response crosses $\tau=0$ at
+\begin{equation}
+ N_1\simeq-0.28,
+ \qquad N_2\simeq1.
+ \label{eq:finite_roots}
+\end{equation}
+Between the two roots, $\tau<0$, so Theorem~\ref{thm:phase_conjugating_eb} implies that the channel is entanglement breaking throughout this interval.
+
+The finite-turn inputs use the positive free-oscillator reference Hamiltonian
+\begin{equation}
+ H_S=\frac{\omega_S}{2}(q_\zeta^2+p_\zeta^2),
+ \qquad h_S=\omega_S\Id_2,
+ \label{eq:finite_energy_reference}
+\end{equation}
+with $\omega_S=k$ in conformal-time units.  This is an energy convention, not the instantaneous coupled Hamiltonian in \cref{eq:finite_turn_hamiltonian}.  At $N_f=6$, a TMSV input with $n=\mathcal E/\omega_S=0.2$ gives $E_{\mathcal N}\simeq0.07>0$, proving that $\Phi^{\rm marg}$ is no longer entanglement breaking.
+
+Write $\Phi_N\equiv\Phi^{\rm marg}_{N,N_\Lambda}$.  The family is CP divisible if, for every $N_b\geq N_a\geq N_\Lambda$, there exists a CPTP map $\mathcal V_{N_b,N_a}$ such that $\Phi_{N_b}=\mathcal V_{N_b,N_a}\circ\Phi_{N_a}$.  Since CPTP post-processing preserves the entanglement-breaking property, this revival rules out CP divisibility.
+
+In contrast, let $\sigma_S^{\rm ref}(N)$ denote the curvature marginal of the continuously evolved reference state.  Its purity is
+\begin{equation}
+ \gamma_S(N)=\frac{1}{2\sqrt{\det\sigma_S^{\rm ref}(N)}}.
+ \label{eq:curvature_purity}
+\end{equation}
+It decreases to $\gamma_S(N_f)\simeq0.4$ without a purity revival.  The channel $\Phi^{\rm marg}$ therefore again transmits entanglement for a finite-energy input while the curvature marginal of the continuously evolved reference state continues to lose purity, unlike reduced-state recoherence after an interaction is switched off \cite{Kranas:2025recoherence}.
+
+\section{Stochastic reduction versus entanglement breaking}
+\label{sec:qsi}
+
+Quantum stochastic inflation (QSI) provides a third model to which we apply the same channel criteria.  We use the Gaussian spectator-field patch channel of Ref.~\cite{Christie:2026qsi}, rather than the curvature--entropy mode pair of the preceding sections.  It acts on the coarse-grained field and total momentum of a patch with fixed physical size.  We compare entanglement breaking with three scalar stochastic reductions over a Gaussian input class with bounded energy.  Here
+\begin{equation}
+ \mu\equiv m/H,
+ \qquad k_{\sigma_c}\equiv\sigma_c aH
+ \label{eq:qsi_mass_coarse_graining}
+\end{equation}
+define the dimensionless mass and coarse-graining scale, with $m$ the mass of the spectator field.  We work in the light-field range $0<\mu<3/2$.  The symbol $\Phi_N^{\rm patch}$ denotes the Gaussian channel with matrices $X(N)$ and $Y(N)$ given in \cref{eq:qsi_channel}.  We denote its first entanglement-breaking time by
+\begin{equation}
+ N_{\rm EB}\equiv
+ \inf\{N\geq0:\Phi_N^{\rm patch}\ \text{is entanglement breaking}\}.
+ \label{eq:qsi_eb_time}
+\end{equation}
+Since $\det X(N)=\e^{-3N}>0$, entanglement breaking is driven by noise generated by modes crossing the coarse-graining shell $k_{\sigma_c}=\sigma_c aH$, rather than by phase conjugation.  The leading and matched protocols, together with the slow protocol that projects both drift and diffusion, are defined in Appendix~\ref{app:qsi}.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=\textwidth]{fig3_qsi.pdf}
+ \caption{Wasserstein accuracy of the scalar reduction and entanglement breaking in quantum stochastic inflation.  Here $\mu=m/H$, $k_{\sigma_c}=\sigma_c aH$, $n=\mathcal E/\omega_S$, and $\eta_W$ is the normalized Wasserstein tolerance.  The Wasserstein comparison concerns Gaussian inputs with bounded energy over $0\leq N\leq15$, whereas $N_{\rm EB}$ is independent of the input.  (a) Ordering in the $(n,\eta_W)$ plane at $\mu=0.2$, $\sigma_c=0.1$.  (b) Analytic upper bound and lower bound from explicit Gaussian probes for $n=1$, $\eta_W=10^{-3}$.  Dash-dotted, dotted, and dashed vertical lines mark $N_{\rm acc}$, $N_{\rm TMSV}$ for $\delta=10^{-2}$, and $N_{\rm EB}$.  (c,d) Ordering in $(\mu,\sigma_c)$ at $\eta_W=10^{-3}$ for both panels, with fixed $n=1$ and fixed $\mathcal E/H=0.2$, respectively.  The slow upper bound uses the exact endpoint maximum \eqref{eq:qsi_slow_endpoint_max}.  Parameter grids and boundaries are evaluated numerically.  Solid and dashed curves mark reduction-first and EB-first boundaries, with black markers at sampled boundary points.  Gray denotes unresolved points.  Hatching distinguishes the categories without relying on color.}
+ \label{fig:qsi}
+\end{figure*}
+
+We constrain the initial Gaussian state by the same energy ratio $n=\mathcal E/\omega_S$.  The pair $(\bm d,\Sigma_{\rm in})$ denotes the mean vector and input covariance matrix in quadratures normalized by this Hamiltonian.  Vector norms are Euclidean.  In these variables, the allowed inputs form
+\begin{align}
+ \mathcal G_n={}&\left\{(\bm d,\Sigma_{\rm in}):
+ \Sigma_{\rm in}+\frac{\ii}{2}\Omega\succeq0,\right.\nonumber\\[-1mm]
+ &\left.\hspace{17mm}\|\bm d\|_2^2+\Tr\Sigma_{\rm in}\leq2n+1\right\}.
+ \label{eq:qsi_gaussian_energy_set}
+\end{align}
+For these Gaussian inputs, the full phase-space dynamics already has an Ornstein--Uhlenbeck representation.  We ask when the chosen scalar slow reduction satisfies a prescribed bound on its normalized Wasserstein error.  Its difference from the full patch dynamics is carried entirely by the fast mode.  We compare one- and two-time marginal distributions of the field over the observation window $[N,N_{\max}]$.  With stationary normalization, synchronous coupling bounds the largest one- and two-time Wasserstein error over $\mathcal G_n$ by a function whose square is
+\begin{equation}
+ \boxed{U_{\mathrm S}^2(N)=b+(a_n-b)\e^{2\lambda_fN}.}
+ \label{eq:qsi_slow_single_exponential}
+\end{equation}
+Here $\lambda_f=(-3-\sqrt{9-4\mu^2})/2<0$ is the fast exponent, $a_n=U_{\mathrm S}^2(0)$ is the initial squared bound, and $b=\lim_{N\to\infty}U_{\mathrm S}^2(N)$ is the asymptotic value of the squared upper bound.  Their explicit coefficients and derivation are in \cref{eq:qsi_slow_coefficients}.  Monotonicity gives the continuous-time maximum exactly,
+\begin{equation}
+ \overline{\Delta}_{\mathrm S}^{\,2}(N;N_{\max})
+ =\max\{U_{\mathrm S}^2(N),U_{\mathrm S}^2(N_{\max})\}.
+ \label{eq:qsi_slow_endpoint_max}
+\end{equation}
+Here $W_2$ is the 2-Wasserstein distance.  The true worst-input discrepancy satisfies
+$\Delta_{\mathrm S}(N;N_{\max})\leq\overline\Delta_{\mathrm S}(N;N_{\max})$.
+We define $N_{\rm acc}$ as the first $N\in[0,N_{\max}]$ at which this upper bound is at or below the prescribed normalized tolerance $\eta_W$. Thus $N_{\rm acc}$ is a sufficient time at which the reduction meets the stated tolerance; it is not obtained by optimizing the true Wasserstein error.  Appendix~\ref{app:qsi} defines the relevant Gaussian distributions and gives the crossing formula \eqref{eq:qsi_slow_accuracy_time}.
+
+Thus $N_{\rm acc}$ is controlled by fast-mode decay and the asymptotic value of the Wasserstein upper bound, whereas $N_{\rm EB}$ is controlled by the full-channel noise and response.  If $N_{\rm acc}<N_{\rm EB}$, the scalar reduction meets the prescribed Wasserstein tolerance before the channel becomes entanglement breaking.  An explicit coherent or squeezed probe with normalized error above $\eta_W$ at $N_{\rm EB}$ establishes the reverse order.  Points for which neither inequality applies remain unresolved.
+
+For the TMSV diagnostic, let $N_{\rm TMSV}$ be the first time after which the negativity remains below $\delta=10^{-2}$ until $N_{\max}$.  For Fig.~\ref{fig:qsi}(b), evaluating the analytic accuracy time and the numerical TMSV and EB roots with $N_{\max}=15$ gives
+\begin{equation}
+ N_{\rm acc}\simeq0.05,
+ \qquad N_{\rm TMSV}\simeq0.27,
+ \qquad N_{\rm EB}\simeq0.28.
+ \label{eq:qsi_light_hierarchy}
+\end{equation}
+This difference is due to the positive detection threshold $\delta$.  By \cref{eq:finite_energy_eb_equivalence} and the semigroup property established below, the first exact zero of the TMSV output negativity coincides with $N_{\rm EB}$ for every fixed $n>0$.  Conversely, at $n=10$ the largest normalized $W_2$ error among the explicit coherent and squeezed probes at $N_{\rm EB}$ is $1.3\times10^{-3}$, which exceeds $\eta_W=10^{-3}$.  Entanglement breaking therefore occurs first.  The parameter maps indicate broad regions with both orderings.  Strict classifying inequalities are stable under small parameter changes by continuity.  Fixing $n$ and fixing $\mathcal E/H$ impose different constraints on the input energy.
+
+\FloatBarrier
+
+\section{Discussion}
+\label{sec:discussion}
+
+For the preparation family in Sec.~\ref{sec:uv}, a compact rotation survives in the response while its action on the leading isotropic vacuum covariance cancels.  This explains how initialization dependence can disappear from a state covariance without disappearing from the channel.
+
+Environmental memory distinguishes the finite-turn dynamics from the QSI semigroup.  Label three chronologically ordered hypersurfaces by $0,1,2$, and let $\mathsf S_{ba}$ propagate from slice $a$ to slice $b$.  The full composition law $\mathsf S_{20}=\mathsf S_{21}\mathsf S_{10}$ gives
+\begin{equation}
+ A_{20}=A_{21}A_{10}+B_{21}C_{10}.
+ \label{eq:response_memory_path}
+\end{equation}
+The second term carries a response from curvature into entropy and back into curvature.  The reduced evolution also retains the corresponding noise and intermediate system--environment correlations.  For a channel ending at an EB time, the curvature output is separable from every external input reference, but correlations involving entropy need not vanish.  Subsequent coupling can return that information to curvature.  This recovery is not classical post-processing of the intermediate curvature state and is consistent with the failure of CP divisibility.
+
+The QSI model instead has constant drift and diffusion.  Its channel matrices satisfy
+\begin{align}
+ X(N+h)&=X(h)X(N),\\
+ Y(N+h)&=Y(h)+X(h)Y(N)X(h)^\transpose,
+ \label{eq:qsi_semigroup_matrices}
+\end{align}
+for $N,h\geq0$.  Complete positivity, established in \cref{eq:qsi_channel_cp_integral}, therefore makes $\Phi_{N+h}^{\rm patch}=\Phi_h^{\rm patch}\circ\Phi_N^{\rm patch}$ a CPTP semigroup.  Once this channel becomes EB, it stays EB.  Noise accumulation sets the entanglement-breaking transition, whereas fast-mode decay and the chosen Wasserstein upper bound set $N_{\rm acc}$.
+
+Equation~\eqref{eq:ms_channel_characteristic} determines the map on arbitrary curvature inputs once the environment preparation is fixed.  Equations~\eqref{eq:cp_eb_scalar} and \eqref{eq:measure_prepare} then decide whether its input--output action can be implemented through classical data.  This does not require its output states to be classical, and squeezing alone does not suffice.  In these examples, horizon crossing selects none of these criteria.  The Mukhanov--Sasaki propagator makes the loss and recovery of curvature entanglement transmission directly calculable.  The curvature-marginal purity and the normalized Wasserstein error of a scalar reduction need not track that behavior.
+
+\section*{Acknowledgments}
+The work of KI was supported by the U.S. Department of Energy, Office of Science, under Contract No.DE-SC0026415 and in part by the NSF under Grant No. OSI-2328774 in particular, on the connection between quantum fundamentals and quantum systems. The work of YO was supported by the Israeli Science Foundation Excellence Center, the US-Israel Binational Science Foundation, the Israel Ministry of Science.
+
+\section*{Data availability}
+
+
+\appendix
+
+\section{Gaussian criteria and singular strata}
+\label{app:gaussian}
+
+Complete positivity of \cref{eq:gaussian_channel} is
+\begin{equation}
+ Y+\frac\ii2(\Omega-X\Omega X^\transpose)\geq0.
+\end{equation}
+A real $2\times2$ matrix satisfies $X\Omega X^\transpose=(\det X)\Omega$, which gives the first inequality in \cref{eq:cp_eb_scalar}.  The Holevo decomposition of an EB Gaussian channel gives the second \cite{Holevo:2008eb}.  The symplectic block identity $\det B=1-\det A$ gives \cref{eq:dilation_identity}.  At $\tau=0$, $\det B=1$, so $Y$ is full rank and a generic $X$ has rank one.  For a dilation with one environment mode, $\tau=1$ implies that $B$ and $Y$ have rank zero or one.  This rank restriction does not apply to a general Gaussian channel with $\tau=1$.  These strata are included as limits of the adjacent regular strata \cite{Caruso:2006am,Caruso:2008multi,Weedbrook:2011fla}.
+
+For the EB case, the one-mode criterion also gives a concrete Gaussian implementation of \cref{eq:measure_prepare}.  Split the noise as
+\begin{equation}
+ Y_{\rm P}=\frac{Y}{1+|\tau|},\qquad
+ Y_{\rm M}=\frac{|\tau|Y}{1+|\tau|},\qquad Y=Y_{\rm P}+Y_{\rm M}.
+ \label{eq:gaussian_measure_prepare_split}
+\end{equation}
+The threshold $y\geq(1+|\tau|)/2$ implies $Y_{\rm P}+\ii\Omega/2\succeq0$ and $Y_{\rm M}-\ii X\Omega X^\transpose/2\succeq0$.  The first is a state covariance condition.  The second is the Gaussian-observable condition \cite{Holevo:2008eb}, so it defines a POVM with operator characteristic function
+\begin{equation}
+ \int_{\mathbb R^2}\e^{\ii\bm\xi^\transpose\bm\lambda}M(\dd^2\bm\lambda)
+ =\e^{\ii\bm\xi^\transpose X\R_S}
+  \e^{-\bm\xi^\transpose Y_{\rm M}\bm\xi/2}.
+ \label{eq:gaussian_measurement_characteristic}
+\end{equation}
+On outcome $\bm\lambda$, prepare the Gaussian state of mean $\bm\lambda$ and covariance $Y_{\rm P}$.  Its characteristic function, averaged over outcomes, is precisely \cref{eq:ms_channel_characteristic}.  At $\tau=0$, $Y_{\rm M}=0$ and the components of $X\R_S$ commute, so the measurement is their joint spectral measure.
+
+The TMSV input used as a witness, with squeezing parameter $s_T$, has covariance
+\begin{equation}
+ \begin{aligned}
+ \sigma_{\rm TMSV}(s_T)
+ &=\frac{\cosh(2s_T)}{2}\Id_4\\
+ &\quad+\frac{\sinh(2s_T)}{2}
+ \begin{pmatrix}
+  0&\diag(1,-1)\\
+  \diag(1,-1)&0
+ \end{pmatrix}.
+ \end{aligned}
+ \label{eq:tmsv_covariance}
+\end{equation}
+The input energy ratio is $n=\mathcal E/\omega_S=\sinh^2s_T$ for the system mode.
+
+
+We rederive the TMSV case of the one-sided separability criterion \cite{HoelscherObermaier:2010separability}, with its channel matrices $f=X$ and $g=Y$.  Fix $0<n<\infty$ and put $v=n+1/2$, $c=\sqrt{n(n+1)}$, so $c^2=v^2-1/4$.  Use input coordinates in which this reference Hamiltonian is isotropic.  Let $V$ be the covariance after applying $\Phi=(X,Y)$ to the system half of \cref{eq:tmsv_covariance}, and let $\Gamma$ denote partial transposition on the reference.  Since this operation reverses the reference momentum,
+\begin{equation}
+ V^\Gamma+\frac{\ii}{2}\Omega_4
+ =\begin{pmatrix}
+  vXX^\transpose+Y+\ii\Omega/2 & cX\\
+  cX^\transpose & v\Id_2+\ii\Omega/2
+ \end{pmatrix}.
+ \label{eq:tmsv_ppt_block}
+\end{equation}
+The lower diagonal block has eigenvalues $n$ and $n+1$, and
+\begin{equation}
+ \left(v\Id_2+\frac{\ii}{2}\Omega\right)^{-1}
+ =\frac{v\Id_2-\ii\Omega/2}{c^2}.
+ \label{eq:tmsv_reference_inverse}
+\end{equation}
+Its Schur complement is therefore
+\begin{align}
+ &vXX^\transpose+Y+\frac{\ii}{2}\Omega
+ -c^2X\left(v\Id_2+\frac{\ii}{2}\Omega\right)^{-1}X^\transpose
+ \nonumber\\
+ &\hspace{8mm}=Y+\frac{\ii}{2}(\Omega+X\Omega X^\transpose)
+ =Y+\frac{\ii}{2}(1+\tau)\Omega.
+ \label{eq:tmsv_schur_complement}
+\end{align}
+Because $Y\succeq0$, the output is PPT precisely when $y\geq|1+\tau|/2$.  Together with complete positivity, this is equivalent to
+\begin{equation}
+ y\geq\frac12\max\{|1-\tau|,|1+\tau|\}
+ =\frac{1+|\tau|}{2}.
+ \label{eq:tmsv_ppt_eb_threshold}
+\end{equation}
+PPT is equivalent to separability for a Gaussian state of one system and one reference mode \cite{Simon:2000ppt}.  Equation~\eqref{eq:cp_eb_scalar} now proves \cref{eq:finite_energy_eb_equivalence}.  This argument uses no inverse of $X$, so it includes rank-deficient channels.  It excludes $n=0$, for which the TMSV input is a product vacuum and the reference block in \cref{eq:tmsv_ppt_block} is singular.  Input-independent displacements do not affect separability.
+
+\section{Proof of Theorem~\ref{thm:uv_state_channel}}
+\label{app:uv}
+
+The proof removes the nonintegrable compact beam splitter rotation and estimates the dressed propagator uniformly in the preparation scale.  For the explicit generator, let
+\begin{equation}
+ \mathsf G_1(r_\infty)
+ \equiv\lim_{x\to\infty}x[\mathsf G(x)-\mathsf G_0].
+\end{equation}
+Averaging over one free phase gives
+\begin{equation}
+ \frac{1}{2\pi}\int_0^{2\pi}\!\dd\theta\,
+ \e^{-\theta\mathsf G_0}\mathsf G_1(r_\infty)
+ \e^{\theta\mathsf G_0}
+ =\frac{r_\infty}{2}\mathsf K_{\rm BS}.
+ \label{eq:resonant_average}
+\end{equation}
+Thus the beam splitter term is the only nonintegrable resonant average in this model.  For a channel invariant $f$, write
+\begin{equation}
+ \Delta_T f(x;x_0)\equiv f(x;x_0\e^T)-f(x;x_0).
+ \label{eq:one_period_difference}
+\end{equation}
+Define the dressing and tail functions associated with \cref{eq:interaction_generator} by
+\begin{align}
+ \Theta(u)&=\frac12\int_{x_*}^{u}r(v)\,\dd\ln v,
+ \nonumber\\
+ \mathsf U_{\rm BS}(u)&=\e^{+\Theta(u)\mathsf K_{\rm BS}},
+ \label{eq:uv_dressing}\\
+ \mathsf K_{\rm osc}^{\rm rot}(u)&=
+ \frac{1}{u}\mathsf U_{\rm BS}^{-1}(u)
+ \mathsf K_{\rm osc}(u)\mathsf U_{\rm BS}(u),
+ \nonumber\\
+ \epsilon_{\rm osc}(x_0)&=
+ \sup_{Z\geq x_0}\left\|\int_Z^\infty
+ \mathsf K_{\rm osc}^{\rm rot}(u)\,\dd u\right\|_2,
+ \nonumber\\
+ \epsilon_{\rm rem}(x_0)&=\int_{x_0}^\infty\!\|\mathsf K_{\rm rem}(u)\|_2\,\dd u,
+ \nonumber\\
+ \epsilon_{\rm turn}(x_0)&=\int_{x_0}^\infty\!\frac{|r(u)-r_\infty|}{u}\,\dd u,
+ \nonumber\\
+ \epsilon_{\rm UV}(x_0)&=\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)+\epsilon_{\rm turn}(x_0).
+ \label{eq:tail_functions}
+\end{align}
+We prove \cref{eq:uv_one_period_main} uniformly on compact intervals $I$ of final $x$ values and compact parameter sets $K$ where the theorem's assumptions hold uniformly.
+
+
+Let $\mathsf S_{\rm raw}(x,x_0)$ denote the fundamental solution generated by $\mathsf G_{\rm raw}$, with $\mathsf S_{\rm raw}(x_0,x_0)=\Id_4$.  Its form in the free interaction picture is
+\begin{equation}
+ \widetilde{\mathsf S}(x,x_0)
+ =\mathsf U_0^{-1}(x)\mathsf S_{\rm raw}(x,x_0)\mathsf U_0(x_0),
+ \label{eq:raw_to_interaction}
+\end{equation}
+Conjugating by the resonant dressing gives
+\begin{equation}
+ \widehat{\mathsf S}(x,x_0)
+ =\mathsf U_{\rm BS}^{-1}(x)\widetilde{\mathsf S}(x,x_0)\mathsf U_{\rm BS}(x_0).
+ \label{eq:dressed_propagator}
+\end{equation}
+To distinguish covariance pictures, define
+\begin{align}
+ \bar\sigma_{\rm in}(x_0)
+ &=\mathsf U_0^{-1}(x_0)\sigma_{\rm in}(x_0)
+   \mathsf U_0^{-\transpose}(x_0),
+ \nonumber\\
+ \bar\sigma(x;x_0)
+ &=\mathsf U_0^{-1}(x)\sigma(x;x_0)
+   \mathsf U_0^{-\transpose}(x).
+ \label{eq:covariance_pictures}
+\end{align}
+The barred covariances are in the free interaction picture.  Unbarred covariances are in the original rescaled quadratures.  The positive sign in $\mathsf U_{\rm BS}=\exp(\Theta\mathsf K_{\rm BS})$ gives
+\begin{equation}
+ \partial_x\widehat{\mathsf S}
+ =\left[\mathsf U_{\rm BS}^{-1}\widetilde{\mathsf G}\mathsf U_{\rm BS}
+       -\frac{r(x)}{2x}\mathsf K_{\rm BS}\right]\widehat{\mathsf S}.
+ \label{eq:dressing_cancellation}
+\end{equation}
+Thus the resonant term cancels.  If the oscillatory and remainder terms vanish, $\widehat{\mathsf S}(x,x_0)=\Id_4$.  In general the dressed generator is
+\begin{equation}
+ \mathsf K_{\rm rot}(u)=\mathsf K_{\rm osc}^{\rm rot}(u)+\mathsf K_{\rm rem}^{\rm rot}(u),
+ \label{eq:dressed_kernel}
+\end{equation}
+where $\mathsf K_{\rm osc}^{\rm rot}$ is defined in \cref{eq:tail_functions} and
+\begin{equation}
+ \mathsf K_{\rm rem}^{\rm rot}(u)
+ =\mathsf U_{\rm BS}^{-1}(u)\mathsf K_{\rm rem}(u)\mathsf U_{\rm BS}(u).
+ \label{eq:rotated_remainder}
+\end{equation}
+For the explicit free generator, $\mathsf G_0^\transpose=-\mathsf G_0$, while $\mathsf K_{\rm BS}^\transpose=-\mathsf K_{\rm BS}$.  Their fundamental solutions $\mathsf U_0$ and $\mathsf U_{\rm BS}$ are therefore real orthogonal matrices and have unit Euclidean operator norm.
+
+When $x<x_0$, the propagator obeys the Volterra equation
+\begin{equation}
+ \widehat{\mathsf S}(x,x_0)
+ =\Id_4-\int_x^{x_0}\!\dd u\,
+ \mathsf K_{\rm rot}(u)\widehat{\mathsf S}(u,x_0).
+ \label{eq:volterra_finite}
+\end{equation}
+Define the dressed primitive by
+\begin{align}
+ \mathsf P_{\rm rot}(Z)
+ &=\int_Z^\infty\!\dd u\,\mathsf K_{\rm osc}^{\rm rot}(u),
+ \nonumber\\
+ \sup_{Z\ge x_0}\|\mathsf P_{\rm rot}(Z)\|_2
+ &=\epsilon_{\rm osc}(x_0).
+ \label{eq:dressed_primitive}
+\end{align}
+Fix a compact interval $I$ of final $x$ values and a compact parameter set $K$, and set $x_{\min}=\inf I$.  Assume that a nonnegative envelope $g_K\in L^1([x_{\min},\infty))$ and a constant $c_K$ satisfy, uniformly on $K$,
+\begin{align}
+ &\|\mathsf P_{\rm rot}(u)\|_2
+ \bigl(\|\mathsf K_{\rm osc}^{\rm rot}(u)\|_2
+       +\|\mathsf K_{\rm rem}^{\rm rot}(u)\|_2\bigr)
+ \leq g_K(u),
+ \nonumber\\[-0.3ex]
+ &\int_{x_0}^{\infty}g_K(u)\,\dd u
+ \leq c_K[\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)].
+ \label{eq:uv_multiplier_tail}
+\end{align}
+
+The limit $\epsilon_{\rm osc}(x)\to0$ allows us to choose $x_L>\sup I$ such that $\|\mathsf P_{\rm rot}(u)\|_2\leq1/2$ for $u\geq x_L$, uniformly on $K$.  Hence $\Id_4-\mathsf P_{\rm rot}(u)$ is invertible there.  For $x_L\leq x\leq x_0$, factor
+\begin{equation}
+ \widehat{\mathsf S}(x,x_0)
+ =[\Id_4-\mathsf P_{\rm rot}(x)]\mathsf Z(x,x_0).
+ \label{eq:near_identity_factorization}
+\end{equation}
+Since $\mathsf P_{\rm rot}'=-\mathsf K_{\rm osc}^{\rm rot}$, the transformed propagator satisfies
+\begin{align}
+ \mathsf Z'&=\mathsf L\mathsf Z,
+ \nonumber\\[-0.3ex]
+ \mathsf L={}&[\Id_4-\mathsf P_{\rm rot}]^{-1}
+ \bigl[-\mathsf K_{\rm osc}^{\rm rot}\mathsf P_{\rm rot}
+ +\mathsf K_{\rm rem}^{\rm rot}(\Id_4-\mathsf P_{\rm rot})\bigr],
+ \label{eq:near_identity_generator}
+\end{align}
+with terminal value $\mathsf Z(x_0,x_0)=[\Id_4-\mathsf P_{\rm rot}(x_0)]^{-1}$.  The inverse has norm at most $2$, and
+\begin{equation}
+ \|\mathsf L(u)\|_2
+ \leq2g_K(u)+3\|\mathsf K_{\rm rem}^{\rm rot}(u)\|_2.
+ \label{eq:near_identity_integrability}
+\end{equation}
+Thus $\mathsf L\in L^1([x_L,\infty))$ uniformly on $K$.  Its normalized fundamental matrix is the unique solution
+\begin{equation}
+ \mathsf Z_\infty(x)=\Id_4-\int_x^\infty
+ \mathsf L(u)\mathsf Z_\infty(u)\,\dd u.
+ \label{eq:normalized_integrable_solution}
+\end{equation}
+Volterra--Gronwall bounds $\mathsf Z_\infty$ and its inverse.  In particular,
+\begin{equation}
+ \|\mathsf Z_\infty(x)-\Id_4\|_2
+ \leq\exp\!\left[\int_x^\infty\|\mathsf L(u)\|_2\,\dd u\right]-1.
+ \label{eq:integrable_tail_estimate}
+\end{equation}
+Set $F(x)=(\Id_4-\mathsf P_{\rm rot}(x))\mathsf Z_\infty(x)$ for $x\geq x_L$ and extend it by the differential equation to $I$.  It solves $F'=\mathsf K_{\rm rot}F$, is invertible, and satisfies $F(x)\to\Id_4$ as $x\to\infty$.  Uniqueness of the fundamental solution gives the exact identity
+\begin{equation}
+ \widehat{\mathsf S}(x,x_0)=F(x)F(x_0)^{-1}.
+ \label{eq:normalized_fundamental_factorization}
+\end{equation}
+Equations~\eqref{eq:uv_multiplier_tail}, \eqref{eq:near_identity_integrability}, and \eqref{eq:integrable_tail_estimate} imply
+\begin{equation}
+ \|F(x_0)-\Id_4\|_2
+ \leq C_K[\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)].
+ \label{eq:normalized_fundamental_tail}
+\end{equation}
+For sufficiently large $x_0$, the inverse estimate
+$\|F(x_0)^{-1}-\Id_4\|_2\leq2\|F(x_0)-\Id_4\|_2$
+therefore yields
+\begin{equation}
+ \begin{aligned}
+ \|\widehat{\mathsf S}(x,x_0)-F(x)\|_2
+ &\leq\|F(x)\|_2\|F(x_0)^{-1}-\Id_4\|_2\\
+ &\leq C_{I,K}[\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)].
+ \end{aligned}
+ \label{eq:dressed_convergence}
+\end{equation}
+Thus $F=\widehat{\mathsf S}_\infty$ is the uniform finite-preparation limit on $I\times K$.  It is symplectic, being the limit of symplectic propagators, and also solves
+\begin{equation}
+ F(x)=\Id_4-\int_x^\infty\mathsf K_{\rm rot}(u)F(u)\,\dd u,
+ \label{eq:volterra_infinite}
+\end{equation}
+with the oscillatory integral interpreted as an improper integral.  
+
+Over one logarithmic period $T=2\pi/|r_\infty|$, replacing the accumulated angle of $r(u)$ by that of $r_\infty$ changes the dressing by at most $C_{I,K}\epsilon_{\rm turn}(x_0)$.  The limiting compact factor is
+\begin{equation}
+ \exp[+\pi\,\sgn(r_\infty)\mathsf K_{\rm BS}]=-\Id_4.
+\end{equation}
+This matrix represents separate phase flips on the curvature and entropy modes and leaves the one-mode canonical channel invariants unchanged.  Together with \cref{eq:dressed_convergence}, this estimate yields the bound on the propagator blocks used in \cref{eq:uv_one_period_main}.
+
+If the Gaussian environment covariance $\sigma_E$ is independent of the preparation scale, the maps $\mathsf S\mapsto\det A$ and $\mathsf S\mapsto\det(B\sigma_EB^\transpose)$ are polynomial and hence locally Lipschitz on the bounded set under consideration.  On compact subsets of a regular rank stratum, the same estimate controls $|\Delta_T\tau|+|\Delta_T y|$.  At rank-changing points we use continuity in the usual matrix topology and track the ranks separately.  A pure one-mode environment has $y=|1-\tau|/2$, which provides the continuous extension directly.
+
+Define the limiting covariance first in the free interaction picture and then in the original rescaled quadratures by
+\begin{align}
+ \bar\sigma_\infty(x)
+ &\equiv\mathsf U_{\rm BS}(x)\widehat{\mathsf S}_\infty(x)
+ \frac{\Id_4}{2}
+ \widehat{\mathsf S}_\infty^\transpose(x)\mathsf U_{\rm BS}^\transpose(x),
+ \nonumber\\
+ \sigma_\infty(x)
+ &\equiv\mathsf U_0(x)\bar\sigma_\infty(x)\mathsf U_0^\transpose(x).
+ \label{eq:state_uv_limit}
+\end{align}
+Write $\bar\sigma_{\rm in}(x_0)=\Id_4/2+\delta\bar\sigma_{\rm in}(x_0)$.  The factorization in \cref{eq:dressed_propagator,eq:covariance_pictures} gives
+\begin{align}
+ \bar\sigma(x;x_0)={}&
+ \mathsf U_{\rm BS}(x)\widehat{\mathsf S}(x,x_0)\mathsf U_{\rm BS}^{-1}(x_0)
+ \nonumber\\[-1mm]
+ &\times
+ \left(\frac{\Id_4}{2}+\delta\bar\sigma_{\rm in}(x_0)\right)
+ \mathsf U_{\rm BS}^{-\transpose}(x_0)
+ \nonumber\\[-1mm]
+ &\times
+ \widehat{\mathsf S}^{\transpose}(x,x_0)\mathsf U_{\rm BS}^{\transpose}(x).
+ \label{eq:state_factorization_proof}
+\end{align}
+Orthogonality of the beam splitter dressing leaves $\Id_4/2$ invariant.  Add and subtract \cref{eq:state_uv_limit}, apply \cref{eq:dressed_convergence}, and bound the remaining quadratic products uniformly over the bounded propagator family on $I\times K$.  This proves the estimate in the free interaction picture.  Orthogonal conjugation by the fixed matrix $\mathsf U_0(x)$ gives the bound in the original rescaled quadratures in \cref{eq:state_uv_bound}.  For the retained entropy marginal of the exact Bunch--Davies trajectory, set $\epsilon_{\rm BD}(x_0)=\|\sigma_{\rm BD}(x_0)-\Id_4/2\|_2$ and restrict this exact preparation covariance to its entropy principal submatrix.  Its uncertainty relation gives $\nu_E^{\rm marg}\geq1/2$, and its largest ordinary eigenvalue is at most $1/2+\epsilon_{\rm BD}(x_0)$.  Consequently,
+\begin{align}
+ |\nu_E^{\rm marg}(x_0)-1/2|&\leq \epsilon_{\rm BD}(x_0),\\
+ \epsilon_E(x_0)&\leq \epsilon_{\rm BD}(x_0)+\epsilon_{\rm BD}(x_0\e^T).
+ \label{eq:preparation_entropy_tail}
+\end{align}
+
+Applying $y=\nu_E|1-\tau|$ at the two preparation scales gives the estimate for $\Phi^{\rm marg}$.  At $x_1=x_0$ and $x_2=x_0\e^T$, write $\tau_j=\tau(x;x_j)$ and $\nu_j=\nu_E^{\rm marg}(x_j)$.  Then
+\begin{equation}
+ \left|\nu_2|1-\tau_2|-\nu_1|1-\tau_1|\right|
+ \leq \nu_2|\tau_2-\tau_1|
+ +|1-\tau_1||\nu_2-\nu_1|.
+ \label{eq:physical_tail_proof}
+\end{equation}
+Boundedness of $\nu_j$ and $\tau_j$, together with \cref{eq:uv_one_period_main,eq:physical_environment_tail_main}, proves \cref{eq:uv_marginal_environment_main}.  This estimate uses the single-mode identity and does not extend in this form to a generic multimode environment.
+
+For the Mukhanov--Sasaki generator, the dressed oscillatory entries reduce to finite sums of
+\begin{equation}
+ \frac{\e^{\pm2\ii u}u^{\ii\beta}}{u}
+ \label{eq:ms_oscillatory_tail}
+\end{equation}
+with real $\beta$ uniformly bounded on $K$.  Integration by parts gives
+\begin{equation}
+ \int_{x_0}^{\infty}\e^{\pm2\ii u}u^{\ii\beta-1}\,\dd u
+ =-\frac{\e^{\pm2\ii x_0}x_0^{\ii\beta-1}}{\pm2\ii}
+ +\order(x_0^{-2}),
+ \label{eq:oscillatory_boundary_sign}
+\end{equation}
+uniformly for $\beta$ in a bounded set.  Thus $\epsilon_{\rm osc}(x_0)=\order(x_0^{-1})$ uniformly.
+
+The nonoscillatory remainder is $\order(u^{-2})$, while $r(u)-r_\infty=\order(u^{-1})$.  These estimates control $\epsilon_{\rm rem}$ and $\epsilon_{\rm turn}$.
+
+Moreover, $\mathsf P_{\rm rot}(u)=\order(u^{-1})$, $\mathsf K_{\rm osc}^{\rm rot}(u)=\order(u^{-1})$, and $\mathsf K_{\rm rem}^{\rm rot}(u)=\order(u^{-2})$.  Hence \cref{eq:uv_multiplier_tail} holds with an envelope $g_K(u)=\order(u^{-2})$ whose tail is $\order(x_0^{-1})$.  Consequently $\epsilon_{\rm UV}(x_0)=\order(x_0^{-1})$ for the Mukhanov--Sasaki generator.
+
+
+Let $\mathsf F_{\rm BD}(x)$ be the $4\times2$ matrix of positive-frequency solutions of \cref{eq:ms_generator}.  We use the symplectic normalization
+\begin{equation}
+ \mathsf F_{\rm BD}^{\dagger}\Omega_4\mathsf F_{\rm BD}=-\ii\Id_2,
+ \qquad
+ \mathsf F_{\rm BD}^{\transpose}\Omega_4\mathsf F_{\rm BD}=0.
+ \label{eq:bd_symplectic_normalization}
+\end{equation}
+Define
+\begin{equation}
+ \widehat{\mathsf F}_{\rm BD}(x)
+ =\mathsf U_{\rm BS}^{-1}(x)\mathsf U_0^{-1}(x)
+  \mathsf F_{\rm BD}(x).
+ \label{eq:bd_dressed_mode_matrix}
+\end{equation}
+At $x=\infty$, the positive-frequency condition fixes
+\begin{equation}
+ \mathsf F_+=\frac1{\sqrt2}
+ \begin{pmatrix}
+  1&0\\[-0.3ex]
+  -\ii&0\\[-0.3ex]
+  0&1\\[-0.3ex]
+  0&-\ii
+ \end{pmatrix},
+ \qquad
+ \operatorname{Re}(\mathsf F_+\mathsf F_+^\dagger)=\frac12\Id_4,
+ \label{eq:free_positive_frequency_matrix}
+\end{equation}
+The normalized solution constructed above gives
+\begin{equation}
+ \widehat{\mathsf F}_{\rm BD}(x_0)=F(x_0)\mathsf F_+.
+ \label{eq:bd_mode_volterra}
+\end{equation}
+The Mukhanov--Sasaki tail estimate \eqref{eq:normalized_fundamental_tail} therefore implies
+\begin{equation}
+ \left\|\widehat{\mathsf F}_{\rm BD}(x_0)-\mathsf F_+\right\|_2
+ \leq\frac{C_F}{x_0}
+ \label{eq:bd_mode_rate}
+\end{equation}
+for sufficiently large $x_0$, uniformly on the compact parameter set.  The orthogonality of $\mathsf U_0$ and $\mathsf U_{\rm BS}$ then implies
+\begin{align}
+ \left\|\sigma_{\rm BD}(x_0)-\frac12\Id_4\right\|_2
+ &=\left\|\operatorname{Re}\!
+ [\widehat{\mathsf F}_{\rm BD}(x_0)
+  \widehat{\mathsf F}_{\rm BD}^\dagger(x_0)]
+  -\frac12\Id_4\right\|_2
+ \nonumber\\[-0.3ex]
+ &\leq\frac{C_{\rm BD}}{x_0}.
+ \label{eq:bd_tail_rate_proof}
+\end{align}
+Thus $\epsilon_{\rm BD}(x_0)=\order(x_0^{-1})$, and \cref{eq:preparation_entropy_tail} gives $\epsilon_E(x_0)=\order(x_0^{-1})$.
+The exact covariance is
+\begin{equation}
+ \sigma_{\rm BD}(x)=\operatorname{Re}
+ [\mathsf F_{\rm BD}(x)\mathsf F_{\rm BD}(x)^\dagger]
+ =\sigma_\infty(x).
+ \label{eq:exact_bd_covariance}
+\end{equation}
+Indeed, \cref{eq:bd_mode_volterra,eq:normalized_fundamental_factorization} imply $\mathsf S(x,x_0)\mathsf F_{\rm BD}(x_0)=\mathsf F_{\rm BD}(x)$ after restoring the free and beam splitter rotations.  Taking the real covariance proves \cref{eq:exact_bd_surface_consistency}.  The preparation family $\sigma_{\rm in}(x_0)=\Id_4/2$ differs from this exact trajectory at finite $x_0$ and converges to it by \cref{eq:state_uv_bound}.
+
+The factor $\mathsf U_0(x_0)$ in \cref{eq:raw_to_interaction} may retain free ultraviolet rotations as $x_0\to\infty$.  Local curvature and entropy rotations leave $(\tau,y)$ unchanged even when raw propagator entries do not converge.  The channel periodicity statement concerns the invariants in the free interaction picture, or equivalently their Gaussian equivalence class under transformations that act only on curvature.  Unbarred and barred covariances are related by the orthogonal conjugations in \cref{eq:covariance_pictures}.
+
+
+Fix any nonzero constant coupling $r$ and a finite bare mass ratio in \cref{eq:ms_generator}.  The estimates above hold for this family and give $d(x)=\|F(x)-\Id_4\|_2\to0$.  Write $\phi=\Theta(x_0)-\Theta(x)$ for the preparation angle relative to the final surface.  After removing local free rotations, the asymptotic phase family is
+\begin{equation}
+ \mathsf M_x(\phi)
+ =\e^{\Theta(x)\mathsf K_{\rm BS}}F(x)
+  \e^{-[\Theta(x)+\phi]\mathsf K_{\rm BS}}.
+ \label{eq:asymptotic_phase_family}
+\end{equation}
+Orthogonality gives, uniformly in $\phi$,
+\begin{equation}
+ \|\mathsf M_x(\phi)-\e^{-\phi\mathsf K_{\rm BS}}\|_2\leq d(x).
+ \label{eq:phase_family_comparison}
+\end{equation}
+The upper-left block of $\e^{-\phi\mathsf K_{\rm BS}}$ is $\cos\phi\,\Id_2$.  Thus the curvature block $A_x(0)$ differs from $\Id_2$ by norm at most $d(x)$, while $\|A_x(\pi/2)\|_2\leq d(x)$.  If $d(x)<1$, the straight path from $\Id_2$ to $A_x(0)$ is nonsingular, so its determinant is positive and its singular values are at least $1-d(x)$.  Hence
+\begin{equation}
+ \det A_x(0)\geq[1-d(x)]^2,\qquad
+ |\det A_x(\pi/2)|\leq d(x)^2.
+ \label{eq:phase_determinant_bounds}
+\end{equation}
+Choose a finite final $x$ with $d(x)<1/2$ and keep it fixed.  Subtraction proves \cref{eq:nontrivial_orbit_main}.  To make the two preparation subsequences explicit, set
+\begin{equation}
+ x_{0,j}^{(\phi)}
+ =x\exp\!\left[\frac{2}{r}
+       \bigl(\phi+j\pi\,\sgn r\bigr)\right],
+ \qquad \phi\in\{0,\pi/2\}.
+ \label{eq:phase_subsequences}
+\end{equation}
+For sufficiently large integers $j$, both are valid preparation scales and tend to infinity as $j\to\infty$.  The possible factor $(-1)^j$ in the response block leaves its determinant invariant.  Equation~\eqref{eq:dressed_convergence} therefore makes $\tau(x;x_{0,j}^{(\phi)})$ tend to $\det A_x(\phi)$, with two distinct limits.  Since these are distinct invariants of the characteristic-function map \eqref{eq:ms_channel_characteristic}, there is no common Gaussian-channel limit.  In contrast, \cref{eq:state_uv_bound} gives the same limiting state covariance on both subsequences.  The angle $\phi$ is a beam splitter angle, so the invariant period is $\pi$.  The plotted phase $\varphi$ in Fig.~\ref{fig:state_process} is twice this angle up to a fixed origin.
+
+This is an existence result within the stated Mukhanov--Sasaki family.  It fixes the final surface before the preparation limit and does not require a quantitative bound on $d(10)$.  The benchmark at $x=10$ remains a separate, fully specified numerical realization.
+
+
+At fixed constant $0\leq\epsilon<1$, $\mathcal H=-\alpha/\eta$ with $\alpha=(1-\epsilon)^{-1}$.  Thus $x^{-1}\mapsto\alpha x^{-1}$ and $(M_s^2/H^2)x^{-2}\mapsto\alpha^2(M_s^2/H^2)x^{-2}$.  For constant nonzero $r$, the resonant phase and invariant period become
+\begin{equation}
+ \Theta_\epsilon(x_0;x)=\frac{\alpha r}{2}\ln\frac{x_0}{x},
+ \qquad T_\epsilon=\frac{2\pi}{\alpha|r|}=(1-\epsilon)T_0,
+ \label{eq:slow_roll_resonant_phase}
+\end{equation}
+where $T_0=2\pi/|r|$.  The difference from the de Sitter phase is
+\begin{equation}
+ \Theta_\epsilon-\Theta_0
+ =\frac{(\alpha-1)r}{2}\ln\frac{x_0}{x}.
+ \label{eq:slow_roll_phase_difference}
+\end{equation}
+It is not uniformly of order $\epsilon$ over an unbounded ultraviolet interval.  Using the full corrected phase removes this secular difference.  The oscillatory and integrable tails retain their decay rates for fixed $\epsilon$, so Theorem~\ref{thm:uv_state_channel} applies with effective resonant coupling $\alpha r$ and period $T_\epsilon$.
+
+\FloatBarrier
+
+\section{Covariant derivation of the coupled Mukhanov--Sasaki action}
+\label{app:covariant_action}
+
+Solving the lapse and shift constraints for two canonical fields in a flat target space and decomposing into adiabatic and entropic perturbations yields, for each real Fourier sector,
+\begin{align}
+ S_2=\frac12\int\!\dd\eta\,\bigg\{&z^2
+ \left(\zeta'+\frac{a\varrho}{\sqrt{2\epsilon}M_{\rm Pl}}Q_s\right)^2
+ -z^2k^2\zeta^2
+ \nonumber\\
+ &+a^2\left[(Q_s')^2-(k^2+a^2M_s^2)Q_s^2\right]\bigg\},
+ \label{eq:covariant_reduced_action}
+\end{align}
+where $z=a\sqrt{2\epsilon}M_{\rm Pl}$ and $\varrho=2\omega_{\rm turn}$ in our convention.  Constant $\epsilon$ implies $z'/z=\mathcal H$.  Here $M_s^2=m_{\rm bare}^2+\varrho^2$ is the mass outside the completed square.  Expanding that square adds $a^4\varrho^2Q_s^2$, leaving the bare mass combination $M_s^2-\varrho^2=m_{\rm bare}^2$.  Substituting $v_\zeta=z\zeta$ and $v_s=aQ_s$ therefore gives \cref{eq:coupled_ms_action}.  Setting $\varrho=0$ and $Q_s=0$ gives the single-field Mukhanov--Sasaki action \cref{eq:single_ms_action} after integrating by parts.
+
+Differentiation of this action gives the momenta in \cref{eq:ms_canonical_momenta}, and the Legendre transform gives \cref{eq:coupled_ms_hamiltonian}.
+First apply $q_\zeta=\sqrt{k}v_\zeta$, $p_\zeta=\pi_\zeta/\sqrt{k}$ and the same rescaling to the entropy pair.  Then $\dd/\dd x=-k^{-1}\dd/\dd\eta$, $aH/k=[(1-\epsilon)x]^{-1}$, and $a\varrho/k=r[(1-\epsilon)x]^{-1}$ give precisely the dimensionless generator $\Omega_4\mathsf H_x$ in \cref{eq:finite_turn_hamiltonian}.  Differentiating the algebraic momenta in \cref{eq:ms_canonical_momenta} generates the required $r'$ and $\mathcal H'$ terms in the second-order equations.
+
+\subsection{Smooth global completion}
+
+The local reconstruction in \cref{eq:tubular_metric,eq:local_potential} can be embedded in a globally regular model without changing the background or linear perturbations on the interval used in the calculation.  Choose a tubular neighborhood $U_{\rm in}$ whose closure is contained in a larger neighborhood $U_{\rm out}$ around the finite trajectory segment, and a smooth bump function $\chi$ that equals one on $U_{\rm in}$ and vanishes outside $U_{\rm out}$.  Replace the metric factor by
+\begin{equation}
+ A_{\rm gl}(\phi_\parallel,s)=1-\chi(\phi_\parallel,s)\kappa(\phi_\parallel)s
+ \label{eq:global_metric_completion}
+\end{equation}
+and blend \cref{eq:local_potential} with a smooth potential bounded from below outside $U_{\rm out}$.  The tube can be chosen so that $A_{\rm gl}>1/2$.  Since the completion agrees with the local metric and potential, including the derivatives entering the quadratic action, in a neighborhood of the trajectory, the background and its linear perturbations are unchanged.
+
+
+For the metric \cref{eq:tubular_metric}, the Christoffel symbol satisfies $\Gamma^s_{\phi_\parallel\phi_\parallel}=\kappa$ on $s=0$.  The normal acceleration $\kappa u^2H^2$ is canceled by $V_1$, while $V_{0,\phi_\parallel}=-u(3-\epsilon)H^2$ solves the tangential equation.  Substitution verifies the reconstructed background equations.
+
+\section{Stochastic-inflation channel and numerical bounds}
+\label{app:qsi}
+
+Write $\R_{\rm patch}=(Q,P)^\transpose$ and denote its covariance matrix by $\Sigma_{\rm patch}$.  All time arguments in this appendix are e-fold values, with $u$ and $v$ denoting observation e-folds.  The full patch moments obey
+\begin{align}
+ \frac{\dd\langle\R_{\rm patch}\rangle}{\dd N}
+ &=\mathsf A\langle\R_{\rm patch}\rangle,
+ \\[-0.3ex]
+ \frac{\dd\Sigma_{\rm patch}}{\dd N}
+ &=\mathsf A\Sigma_{\rm patch}
+ +\Sigma_{\rm patch}\mathsf A^\transpose+\mathsf D,
+ \nonumber\\[-0.3ex]
+ \mathsf A&=\begin{pmatrix}0&1\\-\mu^2&-3\end{pmatrix}.
+ \label{eq:qsi_lyapunov}
+\end{align}
+Here $m$ is the spectator field mass, $\mu=m/H$, and $\mathsf D$ is the diffusion matrix generated by modes crossing the coarse-graining shell.  The Gaussian channel has matrices
+\begin{equation}
+ X(N)=\e^{\mathsf A N},
+ \qquad
+ Y(N)=\int_0^N\!\dd s\,\e^{\mathsf A s}\mathsf D\e^{\mathsf A^\transpose s}.
+ \label{eq:qsi_channel}
+\end{equation}
+We restrict the comparison to $0<\mu<3/2$, the range used in the analysis and figures.  In this range, the slow and fast exponents and the normalized left eigenvector associated with the slow exponent are
+\begin{equation}
+ \lambda_{s,f}=\frac{-3\pm\sqrt{9-4\mu^2}}{2},
+ \qquad
+ \bm\ell_s^\transpose=\frac{(-\lambda_f,1)}{\lambda_s-\lambda_f}.
+ \label{eq:qsi_slow_projector}
+\end{equation}
+The upper sign gives $\lambda_s$, and the lower sign gives $\lambda_f$.  Quadratures normalized by the Hamiltonian are
+\begin{equation}
+ \bm z=(z_q,z_p)^\transpose
+ =(\sqrt\mu\,Q,P/\sqrt\mu)^\transpose.
+ \label{eq:qsi_hamiltonian_quadratures}
+\end{equation}
+They give
+\begin{equation}
+ H_{\rm patch}=\frac{\mu}{2}(z_q^2+z_p^2),
+ \qquad \omega_S=\mu,
+ \label{eq:qsi_patch_hamiltonian}
+\end{equation}
+which leads to the energy set in \cref{eq:qsi_gaussian_energy_set}.  The TMSV diagnostic applies the full patch channel at time $u$ to the system half of an input with $\mathcal E/\omega_S=n$.  The time $N_{\rm TMSV}$ is defined in the main text.
+
+Working in Hubble units with $H=1$, define $k_{\sigma_c}=\sigma_c aH$.  The symbol $H_\nu^{(1)}$ denotes the Hankel function of the first kind.  The field mode function and its canonical momentum at the coarse-graining boundary are
+\begin{align}
+ \phi_{k_{\sigma_c}}
+ &=\frac{\sqrt\pi}{2}\e^{\ii\pi(2\nu+1)/4}H_\nu^{(1)}(\sigma_c),
+ \nonumber\\
+ \pi_{k_{\sigma_c}}
+ &=-\frac{\sqrt\pi}{2}\e^{\ii\pi(2\nu+1)/4}
+ \nonumber\\[-1mm]
+ &\quad\times\left[\sigma_c H_{\nu-1}^{(1)}(\sigma_c)
+ +(3/2-\nu)H_\nu^{(1)}(\sigma_c)\right],
+\end{align}
+where $\nu=\sqrt{9/4-\mu^2}$.  Thus $\phi_{k_{\sigma_c}}$ and $\pi_{k_{\sigma_c}}$ are evaluated when the mode crosses the coarse-graining boundary.  Write $\phi\equiv\phi_{k_{\sigma_c}}$ and $\pi\equiv\pi_{k_{\sigma_c}}$.
+
+Before constructing the diffusion matrix, rescale locally by $\diag(\sqrt{V_{\rm phys}},1/\sqrt{V_{\rm phys}})$.  In the rescaled variables, the diffusion matrix is
+\begin{equation}
+ \mathsf D=3
+ \begin{pmatrix}
+ |\phi|^2&\operatorname{Re}(\phi^*\pi)\\
+ \operatorname{Re}(\phi^*\pi)&|\pi|^2
+ \end{pmatrix}.
+ \label{eq:qsi_conditioned_diffusion}
+\end{equation}
+
+With $V_{\rm phys}=6\pi^2/(\sigma_c^3H^3)$, the rescaling relates $\mathsf D$ to the covariance in the unrescaled variables that retain this volume factor.  The Wronskian gives $\det(\mathsf D/3)=1/4$, and the rescaling leaves $\det X$, $\det Y$, and EB unchanged.  Since $\mathsf A\Omega+\Omega\mathsf A^\transpose=-3\Omega$, these relations imply $\mathsf D+3\ii\Omega/2\succeq0$.  Integration gives
+\begin{equation}
+ \begin{aligned}
+ Y(N)&+\frac{\ii}{2}[\Omega-X(N)\Omega X(N)^\transpose]\\
+ &=\int_0^N\e^{\mathsf A s}
+ \left(\mathsf D+\frac{3\ii}{2}\Omega\right)
+ \e^{\mathsf A^\transpose s}\,\dd s\succeq0.
+ \end{aligned}
+ \label{eq:qsi_channel_cp_integral}
+\end{equation}
+Thus the diffusion inherited from the quantum modes makes the full patch evolution completely positive for every $N\geq0$.
+
+The vector $\bm e_q=(1,0)^\transpose$ selects the field quadrature.  The entry $Y_{QQ}$ is the $QQ$ component of the noise matrix of the patch channel.  The stationary field variance of the full model is
+\begin{equation}
+ V_\infty\equiv\lim_{N\to\infty}\mu Y_{QQ}(N).
+ \label{eq:qsi_stationary_variance}
+\end{equation}
+Let $\bm z_0\equiv\bm z(N=0)$.  The symplectic matrix $\mathsf S_H=\diag(\mu^{-1/2},\mu^{1/2})$ maps this Hamiltonian-normalized input vector to $(Q_0,P_0)$.  The subscript ${\rm ex}$ denotes the exact two-dimensional patch dynamics.  Its response row for the field is
+\begin{equation}
+ \bm r_{\rm ex}(N)^\transpose
+ =\sqrt\mu\,\bm e_q^\transpose\e^{\mathsf A N}\mathsf S_H.
+ \label{eq:qsi_exact_response}
+\end{equation}
+For $p\in\{\mathrm L,\mathrm M,\mathrm S\}$, the scalar reduction is
+\begin{equation}
+ \dd q_p=\lambda_p q_p\,\dd N+\bm c_p^\transpose\mathsf L\,\dd\bm W,
+ \qquad \mathsf D=\mathsf L\mathsf L^\transpose.
+ \label{eq:qsi_scalar_reduction}
+\end{equation}
+The initial condition is $q_p(0)=\bm r_p(0)^\transpose\bm z_0$.  Here $q_p$ is the scalar field variable of protocol $p$, $\bm W$ is a standard two-component Wiener process, and $\mathsf L$ is any matrix satisfying $\mathsf D=\mathsf L\mathsf L^\transpose$.  The protocol parameters are
+\begin{subequations}
+\label{eq:qsi_protocols}
+\begin{align}
+ \text{leading:}\quad
+ &(\lambda_{\mathrm L},\bm r_{\mathrm L}(0)^\transpose)=(-\mu^2/3,(1,0)),
+ \nonumber\\[-1mm]
+ &\bm c_{\mathrm L}^\transpose=\sqrt\mu(1,0),\\
+ \text{matched:}\quad
+ &(\lambda_{\mathrm M},\bm r_{\mathrm M}(0)^\transpose)
+ =(\lambda_s,\sqrt\mu\,\bm\ell_s^\transpose\mathsf S_H),
+ \nonumber\\[-1mm]
+ &\bm c_{\mathrm M}^\transpose=\sqrt\mu(1,0),\\
+ \text{slow:}\quad
+ &(\lambda_{\mathrm S},\bm r_{\mathrm S}(0)^\transpose)
+ =(\lambda_s,\sqrt\mu\,\bm\ell_s^\transpose\mathsf S_H),
+ \nonumber\\[-1mm]
+ &\bm c_{\mathrm S}^\transpose=\sqrt\mu\,\bm\ell_s^\transpose.
+\end{align}
+\end{subequations}
+Here $Q_0$ and $P_0$ are the initial field and momentum.  The matched protocol keeps the slow initial response, and the slow protocol also projects the diffusion.  The reduced response row and its difference from the exact response are
+\begin{align}
+ \bm r_p(N)^\transpose
+ &=\e^{\lambda_p N}\bm r_p(0)^\transpose,
+ \\[-0.3ex]
+ \delta\bm r_p(N)
+ &=\bm r_{\rm ex}(N)-\bm r_p(N).
+ \label{eq:qsi_response_difference}
+\end{align}
+
+Fix $N\leq u\leq v\leq N_{\max}$.  In this paragraph we suppress the pair $(u,v)$.  The full and reduced bivariate response matrices are
+\begin{equation}
+ \mathsf M_{\rm ex}
+ =\begin{pmatrix}\bm r_{\rm ex}(u)^\transpose\\
+                  \bm r_{\rm ex}(v)^\transpose\end{pmatrix},
+ \qquad
+ \mathsf M_p
+ =\begin{pmatrix}\bm r_p(u)^\transpose\\
+                  \bm r_p(v)^\transpose\end{pmatrix}.
+ \label{eq:qsi_two_time_response_matrices}
+\end{equation}
+For the exact dynamics, the noise covariance has diagonal entries $\mu Y_{QQ}(u)$ and $\mu Y_{QQ}(v)$ and off-diagonal entry
+\begin{equation}
+ [\mathsf K_{\rm ex}]_{12}
+ =\mu\,\bm e_q^\transpose Y(u)\e^{\mathsf A^\transpose(v-u)}\bm e_q.
+ \label{eq:qsi_exact_two_time}
+\end{equation}
+The scalar reduction instead has
+\begin{equation}
+ \begin{aligned}
+ [\mathsf K_p]_{11}&=Y_p(u),
+ & [\mathsf K_p]_{22}&=Y_p(v),\\
+ [\mathsf K_p]_{12}&=Y_p(u)\e^{\lambda_p(v-u)},
+ &Y_p(u)&=D_p\frac{1-\e^{2\lambda_p u}}{-2\lambda_p},
+ \end{aligned}
+ \label{eq:qsi_reduced_two_time}
+\end{equation}
+where $D_p=\bm c_p^\transpose\mathsf D\bm c_p$.  Denote the Gaussian law with mean $\bm m$ and covariance $C$ by $\mathcal N(\bm m,C)$.  An input $(\bm d,\Sigma_{\rm in})\in\mathcal G_n$ produces the bivariate laws
+\begin{align}
+ \mathbb P_{\rm ex}(u,v)
+ &=\mathcal N\!\left(\mathsf M_{\rm ex}\bm d,
+ \mathsf M_{\rm ex}\Sigma_{\rm in}\mathsf M_{\rm ex}^\transpose
+ +\mathsf K_{\rm ex}\right),
+ \nonumber\\
+ \mathbb P_p(u,v)
+ &=\mathcal N\!\left(\mathsf M_p\bm d,
+ \mathsf M_p\Sigma_{\rm in}\mathsf M_p^\transpose
+ +\mathsf K_p\right).
+ \label{eq:qsi_bivariate_laws}
+\end{align}
+The multi-time laws are those of the Ornstein--Uhlenbeck process associated with the Wigner Fokker--Planck equation.  Their one-time marginals are $\mathbb P_{\rm ex}(u)$ and $\mathbb P_p(u)$.  Using $V_\infty$ from \cref{eq:qsi_stationary_variance}, the normalized distances are
+\begin{equation}
+ \begin{aligned}
+ \mathcal D_{1,p}(u)
+ &=\frac{W_2(\mathbb P_{\rm ex}(u),\mathbb P_p(u))}{\sqrt{V_\infty}},\\
+ \mathcal D_{2,p}(u,v)
+ &=\frac{W_2(\mathbb P_{\rm ex}(u,v),\mathbb P_p(u,v))}{\sqrt{2V_\infty}},
+ \end{aligned}
+ \label{eq:qsi_normalized_distances}
+\end{equation}
+and
+\begin{align}
+ \Delta_p(N;N_{\max})={}&
+ \sup_{(\bm d,\Sigma_{\rm in})\in\mathcal G_n}
+ \sup_{N\leq u\leq v\leq N_{\max}}
+ \nonumber\\[-1mm]
+ &\max\{\mathcal D_{1,p}(u),\mathcal D_{2,p}(u,v)\}.
+ \label{eq:qsi_true_discrepancy}
+\end{align}
+
+Gaussian distributions $\mathcal N(\bm m_i,C_i)$ obey the standard Bures--Wasserstein formula \cite{Dowson:1982frechet,Gelbrich:1990wasserstein}
+\begin{align}
+ W_2^2={}&\|\bm m_1-\bm m_2\|_2^2
+ +\Tr\!\left[C_1+C_2\right.
+ \nonumber\\[-1mm]
+ &\left.\qquad-2(C_2^{1/2}C_1C_2^{1/2})^{1/2}\right].
+ \label{eq:qsi_bivariate_wasserstein}
+\end{align}
+
+To control the supremum over $\mathcal G_n$, synchronously couple the full and reduced noises with the same $\dd\bm W$.  Their noise error variance at one time is
+\begin{align}
+ I_p(N)={}&\mu Y_{QQ}(N)+Y_p(N)-2J_p(N),
+ \nonumber\\
+ J_p(N)={}&\sqrt\mu\,\bm e_q^\transpose
+ (\mathsf A+\lambda_p\Id_2)^{-1}
+ [\e^{(\mathsf A+\lambda_p\Id_2)N}-\Id_2]
+ \mathsf D\bm c_p.
+ \label{eq:qsi_coupling_error}
+\end{align}
+Every $(\bm d,\Sigma_{\rm in})\in\mathcal G_n$ has total second moment bounded by $\mathcal B_n=2n+1$.  Synchronous coupling therefore yields
+\begin{align}
+ &W_2^2\!\left(\mathbb P_{\rm ex}(u,v),\mathbb P_p(u,v)\right)
+ \nonumber\\[-0.3ex]
+ &\quad\leq \mathcal B_n\left\|
+ \begin{pmatrix}\delta\bm r_p(u)^\transpose\\\delta\bm r_p(v)^\transpose\end{pmatrix}
+ \right\|_2^2+I_p(u)+I_p(v).
+ \label{eq:qsi_w2_certificate}
+\end{align}
+Here $\delta\bm r_p$ is defined in \cref{eq:qsi_response_difference}.  This bound remains regular as $u\to v$ and directly controls the bivariate Gaussian law.  Define the upper bound at one time by
+\begin{equation}
+ U_p^2(N)=
+ \frac{\mathcal B_n\|\delta\bm r_p(N)\|_2^2+I_p(N)}{V_\infty}.
+ \label{eq:qsi_one_time_upper}
+\end{equation}
+Dividing \cref{eq:qsi_w2_certificate} by $2V_\infty$ gives
+\begin{align}
+ \mathcal D_{2,p}^2(u,v)
+ &\leq\frac{U_p^2(u)+U_p^2(v)}2
+ \nonumber\\[-1mm]
+ &\leq\max\{U_p^2(u),U_p^2(v)\}.
+ \label{eq:qsi_u2_reduction}
+\end{align}
+Define the continuous-time upper discrepancy by
+\begin{equation}
+ \overline{\Delta}_p(N;N_{\max})
+ \equiv\sup_{u\in[N,N_{\max}]}U_p(u).
+ \label{eq:qsi_generic_upper_discrepancy}
+\end{equation}
+For protocol $p$, define
+\begin{equation}
+ N_p=\inf\bigl\{N\in[0,N_{\max}]:
+ \overline{\Delta}_p(N;N_{\max})\leq\eta_W\bigr\}.
+ \label{eq:qsi_accuracy_time_definition}
+\end{equation}
+We take $\inf\varnothing=+\infty$.  Setting $p=\mathrm S$ gives the bound used in \cref{eq:qsi_slow_endpoint_max}, with $N_{\rm acc}=N_{\mathrm S}$.  The definition applies to all three protocols.
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\columnwidth]{fig4_qsi_normalization.pdf}
+ \caption{Normalization dependence of the one-time upper bound for the slow protocol at $\mu=0.2$, $\sigma_c=0.1$, $n=1$, and $N_{\max}=15$.  Stationary and instantaneous noise-rms normalization give $\eta_W=10^{-3}$ crossing times near $0.05$ and $2.03$ e-folds.  The former uses \cref{eq:qsi_slow_accuracy_time}, and the latter a numerical suffix scan.}
+ \label{fig:qsi_normalization}
+\end{figure}
+
+
+The complementary left vector
+\begin{equation}
+ \bm\ell_f^\transpose=\bm e_q^\transpose-\bm\ell_s^\transpose
+ =\frac{(\lambda_s,-1)}{\lambda_s-\lambda_f}
+ \label{eq:qsi_fast_left}
+\end{equation}
+gives $\bm e_q^\transpose\e^{\mathsf A N}=\e^{\lambda_sN}\bm\ell_s^\transpose+\e^{\lambda_fN}\bm\ell_f^\transpose$.  For the slow protocol, both the response difference and the synchronously coupled noise difference contain only the fast mode.  Hence
+\begin{align}
+ \delta\bm r_{\mathrm S}(N)^\transpose
+ &=\sqrt\mu\,\e^{\lambda_fN}\bm\ell_f^\transpose\mathsf S_H,
+ \nonumber\\
+ I_{\mathrm S}(N)
+ &=\frac{\mu\bm\ell_f^\transpose\mathsf D\bm\ell_f}{-2\lambda_f}
+ (1-\e^{2\lambda_fN}).
+ \label{eq:qsi_fast_error}
+\end{align}
+Define the nonnegative coefficients
+\begin{align}
+ a_n&=\frac{(2n+1)\mu\|\bm\ell_f^\transpose\mathsf S_H\|_2^2}{V_\infty},
+ \nonumber\\
+ b&=\frac{\mu\bm\ell_f^\transpose\mathsf D\bm\ell_f}{-2\lambda_f V_\infty}.
+ \label{eq:qsi_slow_coefficients}
+\end{align}
+Substitution into \cref{eq:qsi_one_time_upper} gives \cref{eq:qsi_slow_single_exponential}.  Its derivative has the constant sign of $\lambda_f(a_n-b)$, including the constant case $a_n=b$, so the endpoint identity \eqref{eq:qsi_slow_endpoint_max} follows.
+If $U_{\mathrm S}^2(N_{\max})>\eta_W^2$, the admissible set is empty.  If both squared endpoint values at $0$ and $N_{\max}$ are at or below $\eta_W^2$, $N_{\rm acc}=0$.  Otherwise the bound is decreasing and its crossing within the observation window is
+\begin{equation}
+ N_{\rm acc}=\frac{1}{2\lambda_f}
+ \log\frac{\eta_W^2-b}{a_n-b},
+ \qquad b<\eta_W^2<a_n.
+ \label{eq:qsi_slow_accuracy_time}
+\end{equation}
+The equality at $N_{\max}$ is included.  The stationary-normalized slow protocol therefore needs no time-grid maximization.
+
+
+
+To certify that entanglement breaking occurs before the reduction meets the prescribed Wasserstein tolerance, we evaluate the distributions at the single times $N$, $\min(N+1,N_{\max})$, and $N_{\max}$, together with the joint distribution at $(N,N_{\max})$.  For each distribution, $\Delta\mathsf M_p$ denotes the difference between the exact and reduced response matrices.  Choose a unit right singular vector $\bm v_*$ from the distribution with the largest $\|\Delta\mathsf M_p\|_2$ and define the coherent probe
+\begin{equation}
+ \bm d_{\rm coh}=\sqrt{2n}\,\bm v_*,
+ \qquad \Sigma_{\rm coh}=\frac12\Id_2.
+ \label{eq:qsi_coherent_probe}
+\end{equation}
+The squeezed probes have zero mean and
+\begin{equation}
+ \begin{aligned}
+ \Sigma_\theta&=\frac12\mathsf O(\theta)
+ \diag(\e^{2s_n},\e^{-2s_n})\mathsf O(\theta)^\transpose,\\
+ s_n&=\frac12\operatorname{arccosh}(2n+1),
+ \qquad
+ \theta\in\left\{0,\frac\pi4,\frac\pi2,\frac{3\pi}4\right\},
+ \end{aligned}
+ \label{eq:qsi_squeezed_probes}
+\end{equation}
+where
+\begin{equation}
+ \mathsf O(\theta)=
+ \begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+ \label{eq:qsi_probe_rotation}
+\end{equation}
+
+Each probe pair $(\bm d_{\rm probe},\Sigma_{\rm probe})$ saturates $\|\bm d_{\rm probe}\|_2^2+\Tr\Sigma_{\rm probe}=2n+1$.  We use the largest normalized $W_2$ value over these five probes and the four laws specified above as a lower bound.  For the $n=10$ benchmark, the coherent probe selected by this prescription gives the value quoted in the main text.
+
+Fix $J$ observation e-folds with $N\leq N_1\leq\cdots\leq N_J\leq N_{\max}$.  The corresponding finite-dimensional joint distributions are $\mathbb P_{\rm ex}(N_1,\ldots,N_J)$ for the full process and $\mathbb P_p(N_1,\ldots,N_J)$ for reduction $p$.  Stack the response differences into $\Delta\mathsf M_p^{(J)}$ and drive all components with the same underlying Wiener process.  The coupling cost satisfies
+\begin{align}
+ &W_2^2\!\left(\mathbb P_{\rm ex}(N_1,\ldots,N_J),
+                  \mathbb P_p(N_1,\ldots,N_J)\right)
+ \nonumber\\
+ &\quad\leq \mathcal B_n\|\Delta\mathsf M_p^{(J)}\|_2^2
+ +\sum_{j=1}^J I_p(N_j)
+ \nonumber\\
+ &\quad\leq\sum_{j=1}^J
+ [\mathcal B_n\|\delta\bm r_p(N_j)\|_2^2+I_p(N_j)]
+ \nonumber\\
+ &\quad\leq JV_\infty
+ \sup_{u\in[N,N_{\max}]}U_p^2(u),
+ \label{eq:qsi_mtime_proof}
+\end{align}
+where $\|\Delta\mathsf M_p^{(J)}\|_2^2\leq
+\|\Delta\mathsf M_p^{(J)}\|_F^2$ was used.  Hence
+\begin{align}
+ &W_2\!\left(\mathbb P_{\rm ex}(N_1,\ldots,N_J),
+              \mathbb P_p(N_1,\ldots,N_J)\right)
+ \nonumber\\[-0.3ex]
+ &\quad\leq \sqrt{JV_\infty}\,
+ \sup_{u\in[N,N_{\max}]}U_p(u).
+ \label{eq:qsi_mtime_bound}
+\end{align}
+Because the unnormalized $J$-time bound grows as $\sqrt J$, this estimate does not imply convergence of the process on path space.
+
+For the leading and matched protocols, $U_p^2$ is a finite sum of exponentials.  Continuous-time bounds can be obtained by interval enclosures of those terms.  The displayed maps instead use the exact endpoint maximum \cref{eq:qsi_slow_endpoint_max} for the slow protocol, evaluated on a finite parameter grid.
+
+Figure~\ref{fig:qsi_normalization} compares the two normalizations.  In the parameter maps, we use the stationary root mean square (rms) from \cref{eq:qsi_normalized_distances}.  For comparison, the instantaneous noise variance is
+\begin{equation}
+ V_{\rm ex}(N)\equiv\mu Y_{QQ}(N).
+ \label{eq:qsi_instantaneous_variance}
+\end{equation}
+This excludes the input contribution $\bm r_{\rm ex}^\transpose\Sigma_{\rm in}\bm r_{\rm ex}$ to the total variance.  Normalize the one- and two-time distances by $\sqrt{V_{\rm ex}(u)}$ and $\sqrt{V_{\rm ex}(u)+V_{\rm ex}(v)}$, respectively.  The one-time bound has the numerator of \cref{eq:qsi_one_time_upper} and denominator $V_{\rm ex}(N)$.  We use this convention for $N>0$ and set its bound at $N=0$ to $+\infty$, since the added-noise variance vanishes there.  The corresponding crossing time is estimated numerically.
+
+\FloatBarrier
+\renewcommand{\bibsection}{\section*{References}}
+\bibliography{references}
+
+\end{document}

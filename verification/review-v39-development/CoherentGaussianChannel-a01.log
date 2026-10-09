@@ -1,0 +1,13 @@
+Mukanov/Bosonic/CoherentGaussianChannel.lean:53:6: error: 'change' tactic failed, pattern
+  star ((coherentCoefficient p) y) *
+      ((coherentCoefficient p) x *
+        ⟪normalizedCoherent (planeAmplitude (linearOutcome F p)),
+          (weyl xi) (normalizedCoherent (planeAmplitude (linearOutcome F p)))⟫_ℂ) =
+    ?m.170
+is not definitionally equal to target
+  (coherentCoefficient p) x *
+      ((starRingEnd ℂ) ((coherentCoefficient p) y) *
+        ⟪linearCoherentOutput F p, (weyl xi) (linearCoherentOutput F p)⟫_ℂ) =
+    Complex.exp ↑(-‖xi‖ ^ 2 / 4) *
+      (star ((coherentCoefficient p) y) *
+        (coherentPhase (weylAmplitude (oneWeylPullback F xi)) p * (coherentCoefficient p) x))

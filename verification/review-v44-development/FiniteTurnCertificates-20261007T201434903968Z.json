@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T20:14:34.945580+00:00",
+  "finished_at_utc": "2026-10-07T20:14:43.910561+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Bosonic/.FiniteTurnCertificates-eij52slr.olean",
+    "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v44-0b_1v_8p/source",
+  "source": "/private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/Bosonic/FiniteTurnCertificates.lean",
+  "source_sha256_before": "5a5eb3fbf4a9bd37c4de6c026ed9d30573d30d818211384db33649fd4e779c4e",
+  "source_sha256_after": "5a5eb3fbf4a9bd37c4de6c026ed9d30573d30d818211384db33649fd4e779c4e",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 8.965,
+  "log": "/private/tmp/inflation-v44-0b_1v_8p/source/verification/review-v44-development/FiniteTurnCertificates-20261007T201434903968Z.log",
+  "log_sha256": "6a1b56b03798f4e2fc4519ffd1c72e48972f973996eb7891d29d9aa2865fe108",
+  "output": "/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/Bosonic/FiniteTurnCertificates.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

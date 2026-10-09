@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:55:32.852454+00:00",
+  "finished_at_utc": "2026-10-04T14:56:05.154520+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.MixedPreparedQuadratures-rbw8wn_w.olean",
+    "Mukanov/Bosonic/MixedPreparedQuadratures.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/MixedPreparedQuadratures.lean",
+  "source_sha256_before": "58b381cf839c5357b015e95ab254dd7e5eb829094b251baf5d5ed26bf8107947",
+  "source_sha256_after": "58b381cf839c5357b015e95ab254dd7e5eb829094b251baf5d5ed26bf8107947",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 32.301,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-final-local/MixedPreparedQuadratures.lean.log",
+  "log_sha256": "bcad513a8125a00c1c424fded7821f3e06b222167cceadf0460c9cd464593c44",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/MixedPreparedQuadratures.olean",
+  "previous_output_sha256": "191974dae58f1d49c13c8d8f6ced37902ff36457a1e59ae0deb894e8a2fd3e21",
+  "output_sha256_after": "191974dae58f1d49c13c8d8f6ced37902ff36457a1e59ae0deb894e8a2fd3e21",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

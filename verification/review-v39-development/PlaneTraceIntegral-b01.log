@@ -1,0 +1,41 @@
+Mukanov/Bosonic/PlaneTraceIntegral.lean:46:64: error: Type mismatch: After simplification, term
+  hz
+ has type
+  u i = 0 ∨ v i = 0
+but is expected to have type
+  fockTraceNorm (((rankOne ℂ) (u i)) (v i)) = 0
+Mukanov/Bosonic/PlaneTraceIntegral.lean:91:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (planeFrameTerm A p) T
+in the target expression
+  (fun a => ‖(planeFrameTerm A a) T‖) p ≤ G p
+
+ι : Type u_1
+μ : Type u_2
+κ : Type u_3
+inst✝ : Countable κ
+A : PlaneFrame ι μ
+T : FockTraceClass ι
+u v : κ → ↥(FockSpace ι)
+hs : Summable fun i => ‖u i‖ * ‖v i‖
+ht : HasSum (fun i => rankOneOp (u i) (v i)) T
+F : κ → ℝ × ℝ → FockTraceClass μ := fun i p => rankOneOp ((A.op p) (u i)) ((A.op p) (v i))
+hF : ∀ (i : κ), Integrable (F i) volume
+hB : ∀ (i : κ), ∫ (p : ℝ × ℝ), ‖F i p‖ ≤ ‖u i‖ * ‖v i‖
+hN : Summable fun i => ∫ (p : ℝ × ℝ), ‖F i p‖
+hS : ∀ (p : ℝ × ℝ), HasSum (fun i => F i p) ((planeFrameTerm A p) T)
+hI : Integrable (fun x => (planeFrameTerm A x) T) volume
+hPN : ∀ (p : ℝ × ℝ), Summable fun i => ‖F i p‖
+G : ℝ × ℝ → ℝ := fun p => ∑' (i : κ), ‖F i p‖
+hGN : Summable fun i => ∫ (p : ℝ × ℝ), ‖‖F i p‖‖
+hGI : Integrable G volume
+hGS : HasSum (fun i => ∫ (a : ℝ × ℝ), ‖F i a‖) (∫ (a : ℝ × ℝ), G a)
+p : ℝ × ℝ
+⊢ (fun a => ‖(planeFrameTerm A a) T‖) p ≤ G p
+Mukanov/Bosonic/PlaneTraceIntegral.lean:103:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

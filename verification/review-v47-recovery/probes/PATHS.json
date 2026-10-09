@@ -1,0 +1,170 @@
+[
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch00.lean",
+    "sha256": "abf20439ea13cd7a790e1931edbea8817000c82bca69d040d859d4d2637e7d7b",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch01.lean",
+    "sha256": "bd6ae8c422e58cff2189e5e8071332d1fa99df5731f805b9c0cd9957f66eaec8",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch02.lean",
+    "sha256": "651d665fa74719abd4d5401242f2c0de4a3b2bd6a80bde9622b8335a82cb84db",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch03.lean",
+    "sha256": "721d48b529bb6e10eef84900e9d25b68d00ad58ef85a7764b93c759f5b340749",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch04.lean",
+    "sha256": "97e9bf67b389682143d981c2ec8b42e77fa719caab8c1bf3b004b246795527c3",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch05.lean",
+    "sha256": "6c53633cbd10496352ffd3e37325126469fa13eab3b0afd1a805f6b66065f2ca",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch06.lean",
+    "sha256": "1f539a95633b2cb74a5a282928064798c636c6789d4e74f9120e100295b2b6d4",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch07.lean",
+    "sha256": "c402a8959b33751c7b314a9714d4c0b50b5a8c8d9478886caced979e896a9478",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch08.lean",
+    "sha256": "09c107378a97bf6871f1bf792423dc8b9ce271d2674873dab592bba4d460909c",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch09.lean",
+    "sha256": "f08be4e3beea5cbc4fe653afb1aa0b5a4d1575033c7965f9153809db32932f6e",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch10.lean",
+    "sha256": "817fd33af8af9a34fea1f80b9ccc681ab7d2c0d606d1df68d8b8ce6ee60a8376",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch11.lean",
+    "sha256": "4cd38d241ce10b0a34d6cb1bae29d9f05a469521ccd89e961a8f6bc0b51b156d",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch12.lean",
+    "sha256": "4d75166e00e3a13ab0f51afc1c8540ca402a4c00b18b206ad1b9662e14160aa0",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch13.lean",
+    "sha256": "65fb6ea7504f0d016d779cebb7bddcd53455738e360b7d7e2490ffce9329ad6a",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch14.lean",
+    "sha256": "40ea7d3850bd4bb770a1fc865f059f5aaf2f0471fbe9d1c796b1d9d70c6bc65e",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch15.lean",
+    "sha256": "fec16bfaabd07a8f1729478d4b4db514ab2192ac25da16a24f403ced585d3ccc",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch16.lean",
+    "sha256": "bb873b621671dab45a8c0f79aa19f3c42f64f204328f7bc4bf13a29bb68dd51d",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch17.lean",
+    "sha256": "1621ee7e9fadf7d94cc80f080e5b654e895050d02d054243d7779590e17e51f9",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch18.lean",
+    "sha256": "048741ea13c6a64fd3d23c17213b06ed35b1d34af6c3db3af5dd0bcc2b51cfa0",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch19.lean",
+    "sha256": "65045da52be888091a64cb5692a9d78144e676ae5f78085b64f735b1afa30289",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch20.lean",
+    "sha256": "178d0ebd90436816cf2ed175aa341e683b4963c3cc5e9f17c9ee2743e0278dd6",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch21.lean",
+    "sha256": "7be91effd1564fa75d11ed6d2f2b4b3995579fce5b591592e9ba15e65d99e68c",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch22.lean",
+    "sha256": "df59b52c95d43f78e4cc0d94d653914aea671d84454bb459b620f7a0bde5e304",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch23.lean",
+    "sha256": "5974c3758626ff383744f335ddc36dba460239d094c1d2c062b56c59066b93f7",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/Observation/Batch24.lean",
+    "sha256": "a959d55608997534eb6fab277c63241fa9937a78f7de9c8dbcbd9e125d6a5354",
+    "accepted_release_module": false,
+    "archive_subfolder": "Observation"
+  },
+  {
+    "original_path": "Mukanov/FiniteTurn/ObservationStaged/Cell0473.lean",
+    "sha256": "84a8ac75b912e6870723610d7317877a7588b9a6ce80142cf4023a108fd59063",
+    "accepted_release_module": false,
+    "archive_subfolder": "ObservationStaged"
+  },
+  {
+    "original_path": "Mukanov/Bosonic/ObservationStagingTest.lean",
+    "sha256": "39adfb25de07835d5c83313907b7548cb75260cc3e77b91f91e05255eaa36308",
+    "accepted_release_module": false,
+    "archive_subfolder": "ObservationStagingTest.lean"
+  },
+  {
+    "original_path": "Mukanov/Bosonic/IntegerObservationSample.lean",
+    "sha256": "d2a8d37813d6c1c2952b3c76d462ef24a6b592147042101a67c2b3fa6739c020",
+    "accepted_release_module": false,
+    "archive_subfolder": "IntegerObservationSample.lean"
+  }
+]

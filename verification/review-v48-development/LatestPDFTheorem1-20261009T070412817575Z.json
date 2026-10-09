@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-09T07:04:12.869550+00:00",
+  "finished_at_utc": "2026-10-09T07:04:21.231618+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Bosonic/.LatestPDFTheorem1-qvc84f_n.olean",
+    "Mukanov/Bosonic/LatestPDFTheorem1.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v48-osw40f8p/source",
+  "source": "/private/tmp/inflation-v48-osw40f8p/source/Mukanov/Bosonic/LatestPDFTheorem1.lean",
+  "source_sha256_before": "1cb665daf5a9ea3c7bc89c822ff6355ae09591b1f86106bdd3db8980dd059d60",
+  "source_sha256_after": "1cb665daf5a9ea3c7bc89c822ff6355ae09591b1f86106bdd3db8980dd059d60",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 8.362,
+  "log": "/private/tmp/inflation-v48-osw40f8p/source/verification/review-v48-development/LatestPDFTheorem1-20261009T070412817575Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Bosonic/LatestPDFTheorem1.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "b6bb6e5a4c1683b5a6dac7eb0d7d9c8cbdda75a27ad6c601314d4c6e824bc42a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

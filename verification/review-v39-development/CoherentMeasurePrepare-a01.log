@@ -1,0 +1,49 @@
+Mukanov/Bosonic/CoherentMeasurePrepare.lean:31:67: error(lean.unknownIdentifier): Unknown identifier `innerSL_apply`
+Mukanov/Bosonic/CoherentMeasurePrepare.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?x, ?y⟫_?m.91
+in the target expression
+  fockProduct (((↑√Real.pi)⁻¹ • ((innerSL ℂ) (normalizedCoherent (planeAmplitude p))) (ket i)) • out p) (ket r) =
+    ((↑√Real.pi)⁻¹ * star (↑(normalizedCoherent (planeAmplitude p)) i)) • fockProduct (out p) (ket r)
+
+κ : Type u_1
+out : ℝ × ℝ → ↥(FockSpace ℕ)
+p : ℝ × ℝ
+x : ↥(FockSpace (ℕ × κ))
+i : ℕ
+r : κ
+⊢ fockProduct (((↑√Real.pi)⁻¹ • ((innerSL ℂ) (normalizedCoherent (planeAmplitude p))) (ket i)) • out p) (ket r) =
+    ((↑√Real.pi)⁻¹ * star (↑(normalizedCoherent (planeAmplitude p)) i)) • fockProduct (out p) (ket r)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x => x ∈ lp (fun x => ℂ) 2
+  has type
+    (PreLp fun x => ℂ) → Prop
+  but is expected to have type
+    (ℕ → ℂ) → Prop
+  in the application
+    @Subtype.val (ℕ → ℂ) fun x => x ∈ lp (fun x => ℂ) 2
+Mukanov/Bosonic/CoherentMeasurePrepare.lean:74:23: error(lean.unknownIdentifier): Unknown identifier `fock_product_zero_right`
+Mukanov/Bosonic/CoherentMeasurePrepare.lean:71:49: error: unsolved goals
+out : ℝ × ℝ → ↥(FockSpace ℕ)
+hout : Continuous out
+hn : ∀ (p : ℝ × ℝ), ‖out p‖ = 1
+κ : Type
+T : FockTraceClass (ℕ × κ)
+hT : T.IsDensity
+x : ↥(FockSpace (ℕ × κ))
+hx : ‖x‖ = 1
+A : PlaneFrame (ℕ × κ) (ℕ × κ) := amplifiedPlaneFrame (coherentPlaneFrame out hout hn) κ
+p : ℝ × ℝ
+hp : rankOneOp ((A.op p) x) ((A.op p) x) ≠ 0
+he : (A.op p) x = fockProduct (out p) (coherentReferenceVector p x)
+hz : coherentReferenceVector p x = 0
+⊢ rankOneOp (fockProduct (out p) 0) (fockProduct (out p) 0) = 0
+Mukanov/Bosonic/CoherentMeasurePrepare.lean:74:47: warning: This simp argument is unused:
+  rankOneOp_zero_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, hz, fock_product_zero_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

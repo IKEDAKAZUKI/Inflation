@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T18:32:05.326211+00:00",
+  "finished_at_utc": "2026-10-08T18:33:36.364796+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/.ObservationPolynomial-_0kx8i4z.olean",
+    "Mukanov/Bosonic/ObservationPolynomial.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Bosonic/ObservationPolynomial.lean",
+  "source_sha256_before": "f865de2127100d335810fd47face0265ae7056cfbb8094d6fb45f136eaa2d133",
+  "source_sha256_after": "f865de2127100d335810fd47face0265ae7056cfbb8094d6fb45f136eaa2d133",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 91.037,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/ObservationPolynomial-20261008T183205289312Z.log",
+  "log_sha256": "79074050513fee5381c4b85bf2e71e1e05db89071dd1d15d9524a52062d2c157",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/ObservationPolynomial.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

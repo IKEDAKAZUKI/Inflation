@@ -1,0 +1,52 @@
+Mukanov/Analysis/IntegerInterval.lean:39:24: warning: This simp argument is unused:
+  Interval.Contains
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exactInt, Int.cast_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:43:24: warning: This simp argument is unused:
+  Interval.Contains
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coefficient, mul_div_cancel₀, hd, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:43:73: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Interval.Contains, coefficient, mul_div_cancel₀, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:64:38: warning: This simp argument is unused:
+  min_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cornerLo, cornerHi, le_max_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:64:49: warning: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cornerLo, cornerHi, min_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:86:11: error: invalid 'by' tactic, expected type has not been provided
+Mukanov/Analysis/IntegerInterval.lean:90:41: error: Application type mismatch: The argument
+  hx.left
+has type
+  ↑I.lo ≤ ↑denominator * x
+but is expected to have type
+  ↑I.lo ≤ x * ↑denominator
+in the application
+  LT.lt.trans_le hl hx.left
+Mukanov/Analysis/IntegerInterval.lean:94:28: error: Application type mismatch: The argument
+  LE.le.trans_lt hx.right hu
+has type
+  ↑denominator * x < 0
+but is expected to have type
+  x * ↑denominator < 0
+in the application
+  neg_of_mul_neg_left (LE.le.trans_lt hx.right hu)

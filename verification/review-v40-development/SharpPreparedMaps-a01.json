@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:20:47.849288+00:00",
+  "finished_at_utc": "2026-10-05T19:20:52.329067+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.SharpPreparedMaps-7asbgkbl.olean",
+    "Mukanov/Bosonic/SharpPreparedMaps.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/SharpPreparedMaps.lean",
+  "source_sha256_before": "2f16f76ebc0aec8f801c9bf1879825d735bf17576297910020cd5b9727e2cef8",
+  "source_sha256_after": "2f16f76ebc0aec8f801c9bf1879825d735bf17576297910020cd5b9727e2cef8",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.48,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/SharpPreparedMaps-a01.log",
+  "log_sha256": "8e96c2c0f671e6131f585a48cd37aa60eeb2274e3ad3860f99151be496666ed0",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/SharpPreparedMaps.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

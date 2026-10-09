@@ -1,0 +1,7 @@
+Mukanov/Bosonic/TMSVCharacteristic.lean:46:17: warning: This simp argument is unused:
+  Complex.ofReal_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_mul, neg_mul, Complex.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

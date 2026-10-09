@@ -1,0 +1,14 @@
+Mukanov/Bosonic/JointImplementation.lean:80:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/JointImplementation.lean:80:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

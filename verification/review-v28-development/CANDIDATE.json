@@ -1,0 +1,18 @@
+{
+  "baseline": "351aefde356c35140e2ea1660aea6d66ea8ef95c",
+  "candidate_path": "/private/tmp/Inflation-v28-release-FKuP9RbZ",
+  "candidate_inputs": {
+    "Mukanov/Bosonic/LadderMomentChart.lean": "0b657679cf779303d453bce94eeb13cbd2baa58e0ae7dbb95f51e5421a4b6a54",
+    "Mukanov/Bosonic/PartialTransposeCovariance.lean": "c1117e17078f01a654883aa7040beaa0b7baaefc673084eea7e9540d6fa6f72d",
+    "Mukanov/Bosonic/PartialTransposeMoments.lean": "c8ce924876255e494bac2acae6f2609e2f8b60e770d23b86a977e8649ca0dfba",
+    "Mukanov/Bosonic/PureLossCovariance.lean": "3b0343402be916a8a2e615302b589fc01081bcefdff623a1cdfbd874bdf13fd8",
+    "Mukanov/Bosonic/PureLossLadderMoments.lean": "6fda70b031aba25c7833d1a117b50815c1ac81e2e0f615ef844dc15024233200",
+    "Mukanov/Bosonic/PureLossMomentTransport.lean": "703e1acbb290f42e333e3db617c3d5cd802ac0344fa29f4bdeedbdbdc261bf72",
+    "Mukanov/Bosonic/PureLossMomentWeights.lean": "43f4da42f7ea28c4dc68b2d019e9e10311fdbb2a9d51869f9cda2918ed72aff5",
+    "Mukanov/Bosonic/QuadratureMomentChart.lean": "725293a8fe5e4ad158405c9922a6efaa3bfbd0a1633fa2fb8dd685f113f5bfe6",
+    "Mukanov/Bosonic/QuantumUncertainty.lean": "06733a6275ee3f870b1eb01ff5f44d040b76174d661e0b4d240f26f1312c74a8",
+    "Mukanov/Bosonic/WeakCCR.lean": "71089473c712f8f72934fdb166ded4ca97a03bb1d13927beb7f6ddf1a2530981",
+    "Mukanov/Bosonic/WeakLadderForms.lean": "dfcb7c99c883d1eba1d82ef4dbd17d9571182c910b347518beed9de2848d08a8"
+  },
+  "baseline_inputs_match": 340
+}

@@ -1,0 +1,52 @@
+{
+  "version": "v39",
+  "external_review": "v29",
+  "parent_commit": "32b164fed1d7c9bb64958a05674247f8af1cd5e1",
+  "review_archive_sha256": "3cb296ad1b480f490d0ad97e431ca2a5d16d753bdfd711efd177e00ad867e996",
+  "drive_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "implemented_original_obligations": {
+    "all_complex_trace_class_coherent_Kraus_Bochner_integral": true,
+    "all_reference_continuous_mixture_closed_separability": true,
+    "selective_CP_instrument_and_original_coherent_effect_trace": true,
+    "invertible_both_signs_normalized_original_noise_split": true,
+    "original_measurement_and_prepared_state_characteristic_functions": true,
+    "same_channel_invertible_actual_EB_sufficiency_including_equality": true,
+    "rank_zero_actual_Gaussian_reset_and_all_reference_EB": true,
+    "anisotropic_QSI_actual_EB_threshold_equivalence": true,
+    "same_raw_and_energy_prepared_output_exact_zero_equivalence": true,
+    "exact_event_sets_extended_clocks_and_light_field_finite_transition": true,
+    "actual_Hankel_EB_first_and_stochastic_first_energy_aligned_orderings": true
+  },
+  "remaining_original_obligations": {
+    "nonzero_rank_one_sharp_quadrature_PVM": false,
+    "all_rank_general_gaussian_EB_iff_and_same_output_zero_test": false,
+    "general_MS_two_mode_Fock_implementer_and_actual_reference_dynamics": false,
+    "BD_and_finite_surface_density_and_retained_marginal": false,
+    "general_positive_hS_preparation_and_energy_bound": false,
+    "quantitative_Williamson_logarithmic_negativity": false,
+    "remaining_maximal_generator_domains": false,
+    "integer_Hankel_orders": false,
+    "finite_turn_geometry_and_jets": false,
+    "remaining_original_ODE_root_purity_and_numerical_figure_certificates": false
+  },
+  "new_modules": 28,
+  "independent_propositions": 21,
+  "audit_counts": [
+    1971,
+    106,
+    103,
+    102,
+    103,
+    55,
+    41,
+    199,
+    90,
+    103,
+    233
+  ],
+  "guard_suites": 38,
+  "full_paper_complete": false,
+  "counts_are_paper_completion_percentages": false,
+  "axiom_audit_is_independent_alternative_kernel_replay": false,
+  "evidence_rule": "Only completed immutable exact-source receipts and matching-head CI establish successful verification."
+}

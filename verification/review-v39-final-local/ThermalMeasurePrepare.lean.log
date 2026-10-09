@@ -1,0 +1,8 @@
+Mukanov/Bosonic/ThermalMeasurePrepare.lean:48:25: warning: This simp argument is unused:
+  Matrix.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hF, Matrix.transpose_smul, Matrix.transpose_one,
+    smul_smul, ← add_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

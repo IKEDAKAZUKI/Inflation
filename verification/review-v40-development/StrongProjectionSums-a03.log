@@ -1,0 +1,54 @@
+Mukanov/Bosonic/StrongProjectionSums.lean:47:14: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.sub ℝ (Finset ι) PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun x => ?m.337) (Complex.re ∘ fun s => ∑ b ∈ s, (fun i => ⟪y, f i⟫_ℂ) b)
+    (SummationFilter.unconditional ι).filter ?m.337 (⟪y, y⟫_ℂ).re tendsto_const_nhds
+    (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_re)) hw)
+context:
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+f : ι → E
+y : E
+ho : Pairwise fun i j => ⟪f i, f j⟫_ℂ = 0
+hp : ∀ (i : ι), ⟪y, f i⟫_ℂ = ⟪f i, f i⟫_ℂ
+hw : HasSum (fun i => ⟪y, f i⟫_ℂ) ⟪y, y⟫_ℂ
+hs : ∀ (s : Finset ι), ⟪∑ i ∈ s, f i, ∑ i ∈ s, f i⟫_ℂ = ∑ i ∈ s, ⟪y, f i⟫_ℂ
+hreal : ∀ (i : ι), (⟪f i, y⟫_ℂ).re = (⟪y, f i⟫_ℂ).re
+hnorm : ∀ (s : Finset ι), ‖∑ i ∈ s, f i - y‖ ^ 2 = (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+⊢ ℝ
+Mukanov/Bosonic/StrongProjectionSums.lean:47:14: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.sub ℝ (Finset ι) PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun x => ?m.337) (Complex.re ∘ fun s => ∑ b ∈ s, (fun i => ⟪y, f i⟫_ℂ) b)
+    (SummationFilter.unconditional ι).filter ?m.337 (⟪y, y⟫_ℂ).re tendsto_const_nhds
+    (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt Complex.continuous_re)) hw)
+context:
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+f : ι → E
+y : E
+ho : Pairwise fun i j => ⟪f i, f j⟫_ℂ = 0
+hp : ∀ (i : ι), ⟪y, f i⟫_ℂ = ⟪f i, f i⟫_ℂ
+hw : HasSum (fun i => ⟪y, f i⟫_ℂ) ⟪y, y⟫_ℂ
+hs : ∀ (s : Finset ι), ⟪∑ i ∈ s, f i, ∑ i ∈ s, f i⟫_ℂ = ∑ i ∈ s, ⟪y, f i⟫_ℂ
+hreal : ∀ (i : ι), (⟪f i, y⟫_ℂ).re = (⟪y, f i⟫_ℂ).re
+hnorm : ∀ (s : Finset ι), ‖∑ i ∈ s, f i - y‖ ^ 2 = (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+⊢ Finset ι → ℝ
+Mukanov/Bosonic/StrongProjectionSums.lean:47:33: error: don't know how to synthesize placeholder
+context:
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+f : ι → E
+y : E
+ho : Pairwise fun i j => ⟪f i, f j⟫_ℂ = 0
+hp : ∀ (i : ι), ⟪y, f i⟫_ℂ = ⟪f i, f i⟫_ℂ
+hw : HasSum (fun i => ⟪y, f i⟫_ℂ) ⟪y, y⟫_ℂ
+hs : ∀ (s : Finset ι), ⟪∑ i ∈ s, f i, ∑ i ∈ s, f i⟫_ℂ = ∑ i ∈ s, ⟪y, f i⟫_ℂ
+hreal : ∀ (i : ι), (⟪f i, y⟫_ℂ).re = (⟪y, f i⟫_ℂ).re
+hnorm : ∀ (s : Finset ι), ‖∑ i ∈ s, f i - y‖ ^ 2 = (⟪y, y⟫_ℂ).re - (∑ i ∈ s, ⟪y, f i⟫_ℂ).re
+⊢ ℝ
+Mukanov/Bosonic/StrongProjectionSums.lean:47:9: error: failed to infer `have` declaration type

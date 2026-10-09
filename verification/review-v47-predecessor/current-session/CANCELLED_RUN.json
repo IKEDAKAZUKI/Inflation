@@ -1,0 +1,142 @@
+{
+  "observed_at_utc": "2026-10-08T20:14:20.573356+00:00",
+  "head": "b4d9c967b7ec9c33d25ddd44ff5f3361438d4550",
+  "previous_PR_title": "Review v46: original roots, revival and purity | local verification passed",
+  "previous_PR_head": "b4d9c967b7ec9c33d25ddd44ff5f3361438d4550",
+  "actual_run": {
+    "id": 37737389161,
+    "name": "Lean finite-cell certificate",
+    "head_sha": "b4d9c967b7ec9c33d25ddd44ff5f3361438d4550",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "run_attempt": 1,
+    "html_url": "https://github.com/IKEDAKAZUKI/Inflation/actions/runs/37737389161"
+  },
+  "jobs": [
+    {
+      "id": 113179938201,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-10-08T06:24:05Z",
+      "completed_at": "2026-10-08T07:54:38Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-10-08T06:24:07Z",
+          "completed_at": "2026-10-08T06:24:09Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-10-08T06:24:09Z",
+          "completed_at": "2026-10-08T06:24:11Z"
+        },
+        {
+          "name": "Prepare disposable runner disk",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-10-08T06:24:11Z",
+          "completed_at": "2026-10-08T06:26:14Z"
+        },
+        {
+          "name": "Verify additive workflow and exact source contract",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-10-08T06:26:14Z",
+          "completed_at": "2026-10-08T06:26:19Z"
+        },
+        {
+          "name": "Reject proof escapes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-10-08T06:26:19Z",
+          "completed_at": "2026-10-08T06:26:22Z"
+        },
+        {
+          "name": "Verify manuscript provenance and coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-10-08T06:26:22Z",
+          "completed_at": "2026-10-08T06:26:27Z"
+        },
+        {
+          "name": "Restore project-only Lean build cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-10-08T06:26:27Z",
+          "completed_at": "2026-10-08T06:26:40Z"
+        },
+        {
+          "name": "Run leanprover/lean-action@v1",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 8,
+          "started_at": "2026-10-08T06:26:40Z",
+          "completed_at": "2026-10-08T07:54:32Z"
+        },
+        {
+          "name": "Verify exact revision and all theorem audit targets",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-10-08T07:54:32Z",
+          "completed_at": "2026-10-08T07:54:32Z"
+        },
+        {
+          "name": "Preserve verification log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-10-08T07:54:32Z",
+          "completed_at": "2026-10-08T07:54:34Z"
+        },
+        {
+          "name": "Preserve disposable runner disk report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-10-08T07:54:34Z",
+          "completed_at": "2026-10-08T07:54:35Z"
+        },
+        {
+          "name": "Post Restore project-only Lean build cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-10-08T07:54:35Z",
+          "completed_at": "2026-10-08T07:54:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-10-08T07:54:35Z",
+          "completed_at": "2026-10-08T07:54:36Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-10-08T07:54:36Z",
+          "completed_at": "2026-10-08T07:54:36Z"
+        }
+      ]
+    }
+  ],
+  "full_hosted_audit_succeeded": false,
+  "new_workflow_requests": 0,
+  "earlier_reported_run_id": 37739626094
+}

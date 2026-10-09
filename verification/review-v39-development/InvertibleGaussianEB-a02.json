@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:26:00.536790+00:00",
+  "finished_at_utc": "2026-10-05T02:26:07.847545+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.InvertibleGaussianEB-zmavu1rj.olean",
+    "Mukanov/Bosonic/InvertibleGaussianEB.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/InvertibleGaussianEB.lean",
+  "source_sha256_before": "7c6e6329ef11712d491acea5b326acaff6b5cbcbc3ad295670e58961af6070a9",
+  "source_sha256_after": "7c6e6329ef11712d491acea5b326acaff6b5cbcbc3ad295670e58961af6070a9",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.311,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/InvertibleGaussianEB-a02.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/InvertibleGaussianEB.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "72761df15a53329de10d5aace7ab6e3624141b7b8c4d1af4cf1df45f7a403c8a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,224 @@
+[
+  {
+    "name": "module_0",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_0",
+      "Mukanov/Bosonic/FiniteEnergyConverse.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 42.286,
+    "log": "final_module_0.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "module_1",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_1",
+      "Mukanov/Bosonic/UnitaryQuadratureTransport.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 68.684,
+    "log": "final_module_1.log",
+    "log_sha256": "1d356af861d72c1dcab440e6d09b53c07f1035432f645afa20564869d53101de"
+  },
+  {
+    "name": "module_2",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_2",
+      "Mukanov/Bosonic/AffineCovarianceTransport.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 51.313,
+    "log": "final_module_2.log",
+    "log_sha256": "819738b33c83ca72d30c2c87d99b3ab4a6c83273ed2ead3c09001c7e3599c6c9"
+  },
+  {
+    "name": "module_3",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_3",
+      "Mukanov/Bosonic/PurificationEnergy.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 56.177,
+    "log": "final_module_3.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "module_4",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_4",
+      "Mukanov/Bosonic/PurificationCovariance.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 53.364,
+    "log": "final_module_4.log",
+    "log_sha256": "979646a5edbaf60e184dc2f3b3a88244b30a99e6dd3d988587b3db5d4e8c1bd7"
+  },
+  {
+    "name": "module_5",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_5",
+      "Mukanov/Bosonic/SameSourceOutputMoments.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 52.155,
+    "log": "final_module_5.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "module_6",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_module_6",
+      "Mukanov/Paper/ReviewV34Spec.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 44.883,
+    "log": "final_module_6.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "check_imports",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_imports.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.117,
+    "log": "final_check_imports.log",
+    "log_sha256": "9578f35b7a1d95d8d908dcf623eebd9aee35c50ec455a335286fd1ff029f1603"
+  },
+  {
+    "name": "check_proof_escapes",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_proof_escapes.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.019,
+    "log": "final_check_proof_escapes.log",
+    "log_sha256": "71b8fb9368405c9fac465c0f9dae667b2ac467bd676ac603b42960f437d70e63"
+  },
+  {
+    "name": "test_audit_guards",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/test_audit_guards.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.979,
+    "log": "final_test_audit_guards.log",
+    "log_sha256": "5bbb551bad9689cb198fc113cf8508c1f74b7669c39dd5337dba317f08347063"
+  },
+  {
+    "name": "test_claim_guards",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/test_claim_guards.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.721,
+    "log": "final_test_claim_guards.log",
+    "log_sha256": "c9543f19f2f73242a3f75ad700f7e0ced3aaecfe127e53b07bbd34d16837aae0"
+  },
+  {
+    "name": "test_source_version_guards",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/test_source_version_guards.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.834,
+    "log": "final_test_source_version_guards.log",
+    "log_sha256": "14bc3af78d21f0f6a4e5146cf5a061772d227dac638eb8274aa113e2385f15e2"
+  },
+  {
+    "name": "check_coverage",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_coverage.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.668,
+    "log": "final_check_coverage.log",
+    "log_sha256": "fa5748e49aed64d53879a21ebe54564725e515e5fb1ded02bc76c8135dd74a64"
+  },
+  {
+    "name": "check_source_versions",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_source_versions.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.716,
+    "log": "final_check_source_versions.log",
+    "log_sha256": "a4ca99f6386d67c9105b7f2bcaba5cbd17934a621f516f23ee7b98cf48e3160a"
+  },
+  {
+    "name": "check_claims",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_claims.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.72,
+    "log": "final_check_claims.log",
+    "log_sha256": "be38c8ff1c52594d29627d11d53d4ec04b69b88ca4018cb7f29562a412313043"
+  },
+  {
+    "name": "check_v34_contracts",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/check_v34_contracts.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.87,
+    "log": "final_check_v34_contracts.log",
+    "log_sha256": "e84e6bd888a98bb91c40cdf976109cfd21f099c7e6ef0de0955cab370a182ab8"
+  },
+  {
+    "name": "prepare_release_audit",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "scripts/prepare_release_audit.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 24.573,
+    "log": "final_prepare_release_audit.log",
+    "log_sha256": "b2305eaab58117e975d5ef97b559ce315aa6c54c9173941950eb04a7416c605e"
+  },
+  {
+    "name": "root",
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "/mnt/data/work_v34/check_one.py",
+      "final_root",
+      "Mukanov.lean",
+      "--export"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 360.931,
+    "log": "final_root.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,12 @@
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:74:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul JointPhaseMatrix (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) ?m.24
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:77:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul JointPhaseMatrix (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) ?m.35
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Mukanov/Bosonic/IntrinsicWeylMoments.lean:101:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul JointPhaseMatrix (Fin 2 × Fin 2 → Fin 2 × Fin 2 → ℝ) ?m.30
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

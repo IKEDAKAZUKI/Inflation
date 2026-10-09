@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:35:00.628365+00:00",
+  "finished_at_utc": "2026-10-07T16:37:28.850557+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Symplectic/.SpectrumInvariants-ayk2uj83.olean",
+    "Mukanov/Symplectic/SpectrumInvariants.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Symplectic/SpectrumInvariants.lean",
+  "source_sha256_before": "788aae1876564430b36dbb7f14ec969d8bb30b1750cbbe23866fdbbdc18b2211",
+  "source_sha256_after": "788aae1876564430b36dbb7f14ec969d8bb30b1750cbbe23866fdbbdc18b2211",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 148.22,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-final-local-r1/SpectrumInvariants.lean.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Symplectic/SpectrumInvariants.olean",
+  "previous_output_sha256": "ca1a025f9a15a22a2912933a36be6678d8fa4c0a11f273e37e661250e714420e",
+  "output_sha256_after": "ca1a025f9a15a22a2912933a36be6678d8fa4c0a11f273e37e661250e714420e",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T03:08:47.945427+00:00",
+  "finished_at_utc": "2026-10-08T03:09:48.310638+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.ExponentialPolynomial-jzeq5uk1.olean",
+    "Mukanov/Analysis/ExponentialPolynomial.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/ExponentialPolynomial.lean",
+  "source_sha256_before": "aae4e226c1e2cb23e95645e02f78f988dec2506643f4c4162d4cea64547ea483",
+  "source_sha256_after": "aae4e226c1e2cb23e95645e02f78f988dec2506643f4c4162d4cea64547ea483",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 60.364,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/ExponentialPolynomial-20261008T030847897928Z.log",
+  "log_sha256": "385cc9afbe00bb4d82380e9e1dc84c9c11941a88b6e9abcbfd13e8cae5342955",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/ExponentialPolynomial.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "ec6c67821f2ea5543c3800f198a39c319970ce956989ed9c559a5a2c13a9b47c",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

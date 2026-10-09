@@ -1,0 +1,36 @@
+Mukanov/Bosonic/WeylHilbertSchmidt.lean:34:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑?r).re
+in the target expression
+  fockHSSquare A = (↑‖hsColumns A hA‖ ^ 2).re
+
+ι : Type u_1
+κ : Type u_2
+A : ↥(FockSpace ι) →L[ℂ] ↥(FockSpace κ)
+hA : IsFockHilbertSchmidt A
+⊢ fockHSSquare A = (↑‖hsColumns A hA‖ ^ 2).re
+Mukanov/Bosonic/WeylHilbertSchmidt.lean:48:26: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylHilbertSchmidt.lean:68:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (↑‖densityWeylHS rho a‖ ^ 2).re = 1
+but is expected to have type
+  ‖densityWeylHS rho a‖ ^ 2 = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/WeylHilbertSchmidt.lean:76:96: error: unsolved goals
+rho : FockDensity (ℕ × ℕ)
+a : JointQuadratureDirection
+⊢ 2 - RCLike.re (densityWeylCharacteristic rho a) * 2 = 2 - (densityWeylCharacteristic rho a).re * 2
+Mukanov/Bosonic/WeylHilbertSchmidt.lean:109:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖densityWeylHS ?rho ?a‖ ^ 2
+in the target expression
+  ↑‖densityWeylHS rho 0‖ ^ 2 = 1
+
+rho : FockDensity (ℕ × ℕ)
+⊢ ↑‖densityWeylHS rho 0‖ ^ 2 = 1

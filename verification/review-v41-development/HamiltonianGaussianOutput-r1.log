@@ -1,0 +1,15 @@
+Mukanov/Bosonic/HamiltonianGaussianOutput.lean:45:2: error: Tactic `apply` failed: could not unify the conclusion of `GaussianChannel1.noisePSD_CPScalar_implies_physical Phi
+  (GaussianChannel1.physical_implies_noisePSD Phi hCP)`
+  Phi.Physical
+with the goal
+  (hamiltonianInputGaussianData Phi h).Physical
+
+Note: The full type of `GaussianChannel1.noisePSD_CPScalar_implies_physical Phi
+  (GaussianChannel1.physical_implies_noisePSD Phi hCP)` is
+  Phi.CPScalar → Phi.Physical
+
+Phi : GaussianChannel1
+hCP : Phi.Physical
+h : Mat2
+hh : Matrix.PosDef h
+⊢ (hamiltonianInputGaussianData Phi h).Physical

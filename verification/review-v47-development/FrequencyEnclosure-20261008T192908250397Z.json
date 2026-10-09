@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:29:08.648721+00:00",
+  "finished_at_utc": "2026-10-08T19:33:08.779516+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Symplectic/.FrequencyEnclosure-r8wg0o1z.olean",
+    "Mukanov/Symplectic/FrequencyEnclosure.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Symplectic/FrequencyEnclosure.lean",
+  "source_sha256_before": "0f5318ba794a069f9053d77b3181bf2f10e71f847998357cb223c41945c7dd15",
+  "source_sha256_after": "0f5318ba794a069f9053d77b3181bf2f10e71f847998357cb223c41945c7dd15",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 240.13,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/FrequencyEnclosure-20261008T192908250397Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Symplectic/FrequencyEnclosure.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "0a3aa7aa50dbbb386038c5ca22b32bccdc3a7d6021c909c47a51cc2a82afa5d9",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

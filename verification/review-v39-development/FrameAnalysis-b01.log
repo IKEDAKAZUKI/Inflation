@@ -1,0 +1,39 @@
+Mukanov/Bosonic/FrameAnalysis.lean:32:8: error: 'change' tactic failed, pattern
+  ∫ (p : ℝ × ℝ), ↑(‖(A.op p) x‖ ^ 2) = ∫ (p : ℝ × ℝ), ↑‖(A.op p) x‖ ^ 2
+is not definitionally equal to target
+  ∫ (x_1 : ℝ × ℝ), Complex.ofRealCLM (‖(A.op x_1) x‖ ^ 2) = Complex.ofRealCLM (∫ (x_1 : ℝ × ℝ), ‖(A.op x_1) x‖ ^ 2)
+Mukanov/Bosonic/FrameAnalysis.lean:37:2: error: linarith failed to find a contradiction
+case h1
+ι : Type u_1
+μ : Type u_2
+A : PlaneFrame ι μ
+x : ↥(FockSpace ι)
+he : ⟪planeFrameL2 A x, planeFrameL2 A x⟫_ℂ = ↑(‖x‖ ^ 2)
+hn : (↑‖planeFrameL2 A x‖ ^ 2).re = ‖x‖ ^ 2
+a✝ : ‖planeFrameL2 A x‖ < ‖x‖
+⊢ False
+failed
+Mukanov/Bosonic/FrameAnalysis.lean:36:40: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_self_eq_norm_sq_to_K, Complex.ofReal_re] at hn
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/FrameAnalysis.lean:56:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑(c • planeFrameL2 A x) p
+in the target expression
+  (A.op p) (c • x) = ↑↑((RingHom.id ℂ) c • planeFrameL2 A x) p
+
+ι : Type u_1
+μ : Type u_2
+A : PlaneFrame ι μ
+c : ℂ
+x : ↥(FockSpace ι)
+p : ℝ × ℝ
+h : ↑↑(planeFrameL2 A (c • x)) p = (A.op p) (c • x)
+h1 : ↑↑(planeFrameL2 A x) p = (A.op p) x
+h2 : ↑↑(c • planeFrameL2 A x) p = c • ↑↑(planeFrameL2 A x) p
+⊢ (A.op p) (c • x) = ↑↑((RingHom.id ℂ) c • planeFrameL2 A x) p

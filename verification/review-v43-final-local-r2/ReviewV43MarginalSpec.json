@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Paper/ReviewV43MarginalSpec.lean",
+  "source_sha256_before": "35c9d0e047e47fac33d61d1c829acf2fd7ea312e1e9af02a3066c412903edc8f",
+  "source_sha256_after": "35c9d0e047e47fac33d61d1c829acf2fd7ea312e1e9af02a3066c412903edc8f",
+  "artifact": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Paper/ReviewV43MarginalSpec.olean",
+  "artifact_absent_before_invocation": true,
+  "artifact_sha256": "73fc6540db52d32fe2bb63ad1aa4727c77f5edc7039c19a77faa33fa58cccee8",
+  "compiler_command_in_verbose_lake_log": true,
+  "passed": true,
+  "output_verified_this_invocation": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "log": "fresh_ReviewV43MarginalSpec.log",
+  "log_sha256": "412d7ca854522655eb07349b94d0f629ba7a5920ba0cc9441bb8431868d59abb"
+}

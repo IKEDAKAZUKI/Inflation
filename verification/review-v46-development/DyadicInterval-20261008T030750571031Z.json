@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T03:07:50.608980+00:00",
+  "finished_at_utc": "2026-10-08T03:08:47.888673+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.DyadicInterval-7o4p2mcs.olean",
+    "Mukanov/Analysis/DyadicInterval.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/DyadicInterval.lean",
+  "source_sha256_before": "73207d0e4959fb2370ec90bae848f74d2f473c94aefa4b7d1bbd243c3e56bc4b",
+  "source_sha256_after": "73207d0e4959fb2370ec90bae848f74d2f473c94aefa4b7d1bbd243c3e56bc4b",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 57.279,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/DyadicInterval-20261008T030750571031Z.log",
+  "log_sha256": "39c05da160b8e4f6d3729afd22b4adf215bd024538d565f1b38d3dde0da7ecc5",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/DyadicInterval.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "653a0f0be4a3347254096a81babdfc5e44f8825fc6142769f8bee3f84ca7e8d9",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

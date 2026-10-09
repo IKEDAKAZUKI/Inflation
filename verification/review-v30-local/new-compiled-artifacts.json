@@ -1,0 +1,74 @@
+[
+  {
+    "source": "Mukanov/Bosonic/Displacement.lean",
+    "source_sha256": "5206ce0755f221f44897dcd4a6bbe881bc0fac58afeba96f831cb8b5e0635a93",
+    "olean_sha256": "4db4c3d054ac38f5b67a8f6dfa16eced1d63712450395f839efffe7373ec739f",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/DisplacementContinuity.lean",
+    "source_sha256": "2d04617bdd617175c007275161deacae3daa037d2c43be4632dcb5bd52842cd7",
+    "olean_sha256": "fb20e5fbcff1cc29e45f17e3762ede98dd91d3eba2b943770b5ec2465e5fb836",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/DisplacementLaws.lean",
+    "source_sha256": "62df3d3e0a6ca54ad96d65e9e43ecca0abd6e13f2511dff12b47d8330cadcf92",
+    "olean_sha256": "c8c387d7bc360aedbdacaedbc4ffe60a7d0e887ee638f1d44ad3a0d39a5fa49d",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/ExponentialTotality.lean",
+    "source_sha256": "9660a22cc35754ffdd90fa3e02c4dbcf6d5584b2df1e92e4bab0d5f6f353ef13",
+    "olean_sha256": "f0234647bdb002c637fa780282dcb90407f24ebe6c92314fc4ee87cc934ecf3b",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/ExponentialTraceDensity.lean",
+    "source_sha256": "bbb57d0998df052bf93fef9643b0b4fbfb97be09fa416f258f5e167bf3a5cf7e",
+    "olean_sha256": "96b6f8f3996e8a04b53f56f17eb544a828a811634369d12918078243c65b73be",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/ExponentialVectors.lean",
+    "source_sha256": "3d82157dcd1dcd732e7fc7a9ae6190d739dcac9a9e35dc3f59f0d93d40c07c81",
+    "olean_sha256": "f61957734c753da596c0739dce1434fdde97c95addcf0ff22df80c4fd85d0f8d",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/PhysicalTimeDivisibility.lean",
+    "source_sha256": "1f34a41f6004aaf75d16c82e900b658c220776bda0b0c43f5f627758a025f497",
+    "olean_sha256": "b8dd4f779522b55655b4cea2ab602d212c52e2c29c43d43f65c6f2dea7fff34f",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/PureLossExponential.lean",
+    "source_sha256": "613ec5284eb5193f1d1b3996bf32f46563190ff69b05451edb6f76fe852cd9f9",
+    "olean_sha256": "7eb38cda351f11db3c172663df650a6bd8b2c9585433a7a468b421ed90d083a7",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/PureLossExponentialCoefficients.lean",
+    "source_sha256": "3d12f98d4e45fbd958c98070e8cc87d3922c64abacf271c3b1aee524d1270f40",
+    "olean_sha256": "93ef4866d5e78fa95b4d79deb9ade504c312aee12eb4dd1ee5c3172acf760544",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/PureLossWeyl.lean",
+    "source_sha256": "b6ff70220a013b6d87a93eca736da4f5468c1b8fb44b322fc353b162a47beea5",
+    "olean_sha256": "621bed193a2eb2b95aa910d43af8ad04bc61c8f94594992fb470fd6fa284518c",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Bosonic/Weyl.lean",
+    "source_sha256": "1811f1b6bf79d3a90d6e979cea8c0bbce6f3b5bdb5b3aaaf143e0076be4c0186",
+    "olean_sha256": "9e4f20d8f9647601af72b70cb897e4e219bdceda9b5140702cb135b5f6ab4ae5",
+    "olean_newer_than_source": true
+  },
+  {
+    "source": "Mukanov/Paper/ReviewV30Spec.lean",
+    "source_sha256": "65ccd4bfb085e16e6b643eb819fab84067372c6808f9ab58f07f48d3c91c6c2e",
+    "olean_sha256": "56deff5c2f9eaba6a4e5bbc5684ae8b89475b6c8bef5ca3a3738750c24ee9dce",
+    "olean_newer_than_source": true
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T05:22:26.640531+00:00",
+  "finished_at_utc": "2026-10-07T05:25:15.792875+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/.SkewNormalForm-wo5uvgfn.olean",
+    "Mukanov/Symplectic/SkewNormalForm.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "source": "/private/tmp/inflation-v43-verified-2zc0hofl/source/Mukanov/Symplectic/SkewNormalForm.lean",
+  "source_sha256_before": "7f07d788129e9403b98f3792c651f755eea5227c77bdad5a3a4c072f397dba39",
+  "source_sha256_after": "7f07d788129e9403b98f3792c651f755eea5227c77bdad5a3a4c072f397dba39",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 169.153,
+  "log": "/private/tmp/inflation-v43-verified-2zc0hofl/source/verification/review-v43-development/SkewNormalForm-20261007T052226533769Z.log",
+  "log_sha256": "4ca060b30ae2692d4ac058755b4ead26790f929b34bb2d8684b5363f70cdf748",
+  "output": "/private/tmp/inflation-v43-verified-2zc0hofl/source/.lake/build/lib/lean/Mukanov/Symplectic/SkewNormalForm.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

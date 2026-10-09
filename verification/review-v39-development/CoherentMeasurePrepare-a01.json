@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:12:38.163773+00:00",
+  "finished_at_utc": "2026-10-05T02:12:42.731407+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.CoherentMeasurePrepare-mx8nyjes.olean",
+    "Mukanov/Bosonic/CoherentMeasurePrepare.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/CoherentMeasurePrepare.lean",
+  "source_sha256_before": "d879b908d9d74a15351ca4da709e2a7af2ec46a712ac9eb38253bdf9ed70bc7b",
+  "source_sha256_after": "d879b908d9d74a15351ca4da709e2a7af2ec46a712ac9eb38253bdf9ed70bc7b",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.568,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/CoherentMeasurePrepare-a01.log",
+  "log_sha256": "8b654f54c4411bf872788a5f5b2f8fc64c88261e8eb8dcf24252a6d18245f2cc",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/CoherentMeasurePrepare.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

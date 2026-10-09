@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:11:30.362371+00:00",
+  "finished_at_utc": "2026-10-05T03:13:47.887172+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/.OriginalNoiseSplitIntegral-6l9457qs.olean",
+    "Mukanov/Bosonic/OriginalNoiseSplitIntegral.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Bosonic/OriginalNoiseSplitIntegral.lean",
+  "source_sha256_before": "50e7357e874112335aebcbe2895037a4b6d3b5b6f961e05643dbe556bdb4e76e",
+  "source_sha256_after": "50e7357e874112335aebcbe2895037a4b6d3b5b6f961e05643dbe556bdb4e76e",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 137.522,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/OriginalNoiseSplitIntegral-b01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Bosonic/OriginalNoiseSplitIntegral.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "cd9eff524ed5f82f5e99d1502815ea092111732a6cef4d055ddff3b41cabd62a",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

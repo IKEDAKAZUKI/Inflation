@@ -1,0 +1,12 @@
+Mukanov/FiniteTurn/FirstOriginalCell.lean:42:66: error: Tactic `decide` failed for proposition
+  firstOriginalCell.Valid
+because its `Decidable` instance
+  instDecidableValid firstOriginalCell
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `Bool.decEq`, `Int.decLt`, `Int.decNonneg`, `instDecidableValid`, `Nat.decLe`, and `Rat.instDecidableLe`, reduction got stuck at the `Decidable` instance
+  match firstOriginalCell.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

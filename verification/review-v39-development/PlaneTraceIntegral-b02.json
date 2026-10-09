@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:02:10.573321+00:00",
+  "finished_at_utc": "2026-10-05T02:02:14.737692+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.PlaneTraceIntegral-bxmkxkxi.olean",
+    "Mukanov/Bosonic/PlaneTraceIntegral.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/PlaneTraceIntegral.lean",
+  "source_sha256_before": "d106cd4ea88bf2e6c03172bc1adbf6315169bf5d22e2282b2d456de65bda5d6a",
+  "source_sha256_after": "d106cd4ea88bf2e6c03172bc1adbf6315169bf5d22e2282b2d456de65bda5d6a",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 4.164,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/PlaneTraceIntegral-b02.log",
+  "log_sha256": "0bdedf9e9b434dff9c70a50951e460c1a7e3388533c041b0f38f239d4411be19",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/PlaneTraceIntegral.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "93cd14641f00c5b19a6d9fb1c7e6170a6fe682e952f7b9fbc0ab004cb1210027",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T14:16:56.246648+00:00",
+  "finished_at_utc": "2026-10-04T14:21:20.984878+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/.QSIEnergyPreparation-qltgzq7e.olean",
+    "Mukanov/Bosonic/QSIEnergyPreparation.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-verified-w6d3sscr/source",
+  "source": "/private/tmp/inflation-v37-verified-w6d3sscr/source/Mukanov/Bosonic/QSIEnergyPreparation.lean",
+  "source_sha256_before": "c7b5f9aa00abf34ecd51cb83c81b4b852bb52a1486ebd8e979e1435b2c0e327b",
+  "source_sha256_after": "c7b5f9aa00abf34ecd51cb83c81b4b852bb52a1486ebd8e979e1435b2c0e327b",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 264.741,
+  "log": "/private/tmp/inflation-v37-verified-w6d3sscr/source/verification/review-v37-development/QSIEnergyPreparation-01.log",
+  "log_sha256": "d6f4b8a73c81a37f2c144fad54c93e589e3e44da345ecf03e3d03e8d049b5b09",
+  "output": "/private/tmp/inflation-v37-verified-w6d3sscr/source/.lake/build/lib/lean/Mukanov/Bosonic/QSIEnergyPreparation.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

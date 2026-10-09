@@ -1,0 +1,11 @@
+{
+  "authoritative_pdf_sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+  "new_modules": 9,
+  "analytic_project_modules": 317,
+  "full_type_specifications": 26,
+  "axiom_targets": 132,
+  "printed_type_targets": 50,
+  "protected_parent_files": 5366,
+  "numerical_branches_built": false,
+  "old_source_registries_preserved": true
+}

@@ -1,0 +1,27 @@
+Mukanov/Bosonic/TwoModeGaussianStates.lean:44:4: error: Type mismatch: After simplification, term
+  hW a
+ has type
+  densityWeylCharacteristic rho a = Complex.exp (-↑(jointQuadraticForm V a) / 2)
+but is expected to have type
+  densityWeylCharacteristic rho a =
+    Complex.exp (-↑(jointQuadraticForm V a) / 2) * densityWeylCharacteristic jointNumberVacuum (jointWeylPullback 0 a)
+Mukanov/Bosonic/TwoModeGaussianStates.lean:58:35: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [symplecticVacuumCovariance, Matrix.smul_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/TwoModeGaussianStates.lean:58:51: warning: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [symplecticVacuumCovariance, Matrix.mul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/TwoModeGaussianStates.lean:68:4: error: Type mismatch
+  Matrix.IsSymm.apply hs i j
+has type
+  symplecticVacuumCovariance S j i = symplecticVacuumCovariance S i j
+but is expected to have type
+  symplecticVacuumCovariance S i j = symplecticVacuumCovariance S j i

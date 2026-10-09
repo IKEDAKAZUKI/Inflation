@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-04T07:53:20.909140+00:00",
+  "finished_at_utc": "2026-10-04T07:54:12.824165+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/.OneModePhase-a1n8ocd7.olean",
+    "Mukanov/Bosonic/OneModePhase.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v37-p1mgmbnb/source",
+  "source": "/private/tmp/inflation-v37-p1mgmbnb/source/Mukanov/Bosonic/OneModePhase.lean",
+  "source_sha256_before": "03782f329a0390d66e4335f1dc6992807bc6baf45671df7304aef528a49efaa3",
+  "source_sha256_after": "03782f329a0390d66e4335f1dc6992807bc6baf45671df7304aef528a49efaa3",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 51.915,
+  "log": "/private/tmp/inflation-v37-p1mgmbnb/source/verification/review-v37-development/OneModePhase-02.log",
+  "log_sha256": "cd00f2a96de285e2fa00e44b5e97dbd0fe2e090fbf7a17fa47a5b45da959c97e",
+  "output": "/private/tmp/inflation-v37-p1mgmbnb/source/.lake/build/lib/lean/Mukanov/Bosonic/OneModePhase.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T03:22:12.817987+00:00",
+  "finished_at_utc": "2026-10-08T03:22:51.587219+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/.IntegerMatrixPolynomial-y4hx433d.olean",
+    "Mukanov/Analysis/IntegerMatrixPolynomial.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/Analysis/IntegerMatrixPolynomial.lean",
+  "source_sha256_before": "3fd6d977fd15d56365aded74edb1b489cdcd9170acf7315e93e6554dedee921a",
+  "source_sha256_after": "3fd6d977fd15d56365aded74edb1b489cdcd9170acf7315e93e6554dedee921a",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 38.769,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/IntegerMatrixPolynomial-20261008T032212588176Z.log",
+  "log_sha256": "73a519a9dd471f2e9e67d23c3730e7dcd84233ff93d31901fd9f26b1a8cc0604",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/Analysis/IntegerMatrixPolynomial.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "46f011d6b2d4d14b414a66418e7c89d37f4c6a049e5c02dae991af482fee8916",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

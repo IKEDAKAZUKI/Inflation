@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T19:02:27.279899+00:00",
+  "finished_at_utc": "2026-10-05T19:02:31.863116+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.RealL2Dyads-4nah79uy.olean",
+    "Mukanov/Bosonic/RealL2Dyads.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/RealL2Dyads.lean",
+  "source_sha256_before": "d594e22fb1ea8c46f0bbc4dce195d34395862b45f33e913a4f3b7d1f69ddaac7",
+  "source_sha256_after": "d594e22fb1ea8c46f0bbc4dce195d34395862b45f33e913a4f3b7d1f69ddaac7",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.583,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/RealL2Dyads-a01.log",
+  "log_sha256": "872b89de9c6f8d55563896047828b7c05ecb4e10183a0c2c30de2e7e824e7b79",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/RealL2Dyads.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

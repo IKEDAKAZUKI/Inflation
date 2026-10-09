@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T16:45:50.281546+00:00",
+  "finished_at_utc": "2026-10-06T16:49:10.911630+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.SourceCovarianceGeometry-00g3jr03.olean",
+    "Mukanov/Bosonic/SourceCovarianceGeometry.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/SourceCovarianceGeometry.lean",
+  "source_sha256_before": "a7c64bf9cdc02e173d9408267b54f59e8af2aed611c4c80b2ecb8c8c46499580",
+  "source_sha256_after": "a7c64bf9cdc02e173d9408267b54f59e8af2aed611c4c80b2ecb8c8c46499580",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 200.633,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-development/SourceCovarianceGeometry-r1.log",
+  "log_sha256": "90eda41f14181f3d7c78b3bf54a5491e29c28ac991666efde48abb180c68d22f",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/SourceCovarianceGeometry.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

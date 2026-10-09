@@ -1,0 +1,132 @@
+V32_KERNEL_AUDIT_BEGIN
+'Mukanov.Bosonic.FockChannel.source_tmsv_joint_weyl_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockChannel.source_tmsv_output_eq_of_joint_weyl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockChannel.tensor_weyl_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.densityInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.densityReferenceInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_insertion_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_insertion_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_insertion_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_insertion_tensor_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_insertion_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_reference_insertion_hasSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_reference_insertion_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_reference_insertion_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_reference_insertion_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.density_reference_insertion_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.environmentColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.environment_column_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.isometry_push_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.isometry_push_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.partial_trace_product_dyad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.referenceInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.referencePartialTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.reference_insertion_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.reference_insertion_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.reference_insertion_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.reference_insertion_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.reference_partial_trace_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.retainedEnvironment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.retained_environment_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.right_product_map_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.right_product_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.swapFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.swap_factors_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.tensor_pairing_cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.weightedReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.weighted_reference_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.FockTraceClass.weighted_reference_product_dyad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.Bosonic.actual_weyl_characteristic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.eq_zero_of_joint_weyl_characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.exchangeEnvironmentReference' does not depend on any axioms
+'Mukanov.Bosonic.exchange_environment_reference_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockAmplifyIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockAmplifyMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockReferenceOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockReindexVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fockTensorOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_isometry_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_isometry_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_map_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_map_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_amplify_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_product_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_reference_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_reindex_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_reindex_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_reindex_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_reindex_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_slice_amplify_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_slice_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_swap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_swap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_swap_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_swap_symm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_tensor_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_tensor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.fock_tensor_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.isometryFockChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.isometry_push_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.jointWeylCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_displacement_dyad_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_weighted_displacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_weighted_displacement_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_weyl_characteristic_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_weyl_characteristic_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.joint_weyl_weighted_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.partialTraceFockChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.prepareEnvironmentFockChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.preparedDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.prepared_dilation_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.prepared_dilation_weyl_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.reference_block_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.retainedDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.retained_dilation_source_tmsv_joint_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.retained_dilation_weyl_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.tensor_displacement_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.Bosonic.weylPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalIsometryAllReferenceChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalJointChannelLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalJointStrongIntegralPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalJointWeylInjectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalMixedEnvironmentPreparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalRetainedEnvironmentDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.OriginalRetainedSourceTMSVJointLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.originalIsometryAllReferenceChannel_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV32.originalJointChannelLaw_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.originalJointStrongIntegralPairing_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV32.originalJointWeylInjectivity_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mukanov.PaperSpecV32.originalMixedEnvironmentPreparation_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV32.originalRetainedEnvironmentDilation_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Mukanov.PaperSpecV32.originalRetainedSourceTMSVJointLaw_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+V32_KERNEL_AUDIT_END

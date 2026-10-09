@@ -1,0 +1,66 @@
+Mukanov/Bosonic/PositionKernel.lean:37:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑positionNormalization * ?b * ?c
+in the target expression
+  Complex.exp ((starRingEnd ℂ) (-↑q ^ 2 / 2) + ↑√2 * (starRingEnd ℂ) w * ↑q - (starRingEnd ℂ) (w ^ 2 / 2)) *
+          ↑positionNormalization *
+        ↑positionNormalization *
+      Complex.exp (-↑q ^ 2 / 2 + ↑√2 * z * ↑q - z ^ 2 / 2) =
+    ↑(positionNormalization ^ 2) *
+      Complex.exp (-↑q ^ 2 + ↑√2 * ((starRingEnd ℂ) w + z) * ↑q - ((starRingEnd ℂ) w ^ 2 + z ^ 2) / 2)
+
+w z : ℂ
+q : ℝ
+⊢ Complex.exp ((starRingEnd ℂ) (-↑q ^ 2 / 2) + ↑√2 * (starRingEnd ℂ) w * ↑q - (starRingEnd ℂ) (w ^ 2 / 2)) *
+          ↑positionNormalization *
+        ↑positionNormalization *
+      Complex.exp (-↑q ^ 2 / 2 + ↑√2 * z * ↑q - z ^ 2 / 2) =
+    ↑(positionNormalization ^ 2) *
+      Complex.exp (-↑q ^ 2 + ↑√2 * ((starRingEnd ℂ) w + z) * ↑q - ((starRingEnd ℂ) w ^ 2 + z ^ 2) / 2)
+Mukanov/Bosonic/PositionKernel.lean:36:20: warning: This simp argument is unused:
+  map_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positionKernel, star_mul, ← Complex.exp_conj, Complex.star_def, map_sub, map_add, map_mul, map_pow,
+    Complex.conj_ofReal, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:36:36: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positionKernel, star_mul, ← Complex.exp_conj, Complex.star_def, map_sub, map_add, map_div, map_mul,
+    Complex.conj_ofReal, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:36:64: warning: This simp argument is unused:
+  map_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [positionKernel, star_mul, ← Complex.exp_conj, Complex.star_def, map_sub, map_add, map_div, map_mul,
+    map_pow, Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/PositionKernel.lean:47:2: error: Type mismatch: After simplification, term
+  Integrable.const_mul h ↑(positionNormalization ^ 2)
+ has type
+  Integrable
+    (fun x =>
+      ↑(positionNormalization ^ 2) * Complex.exp (-↑x ^ 2 + ↑√2 * (star w + z) * ↑x + -(star w ^ 2 + z ^ 2) / 2))
+    volume
+but is expected to have type
+  Integrable
+    (fun q =>
+      ↑(positionNormalization ^ 2) * Complex.exp (-↑q ^ 2 + ↑√2 * (star w + z) * ↑q + -((star w ^ 2 + z ^ 2) / 2)))
+    volume
+Mukanov/Bosonic/PositionKernel.lean:53:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Integrable (fun x => RCLike.re ((starRingEnd ℂ) (positionKernel z x) * positionKernel z x)) volume
+but is expected to have type
+  Integrable (fun x => ‖positionKernel z x‖ * ‖positionKernel z x‖) volume
+Mukanov/Bosonic/PositionKernel.lean:64:6: error: Type mismatch
+  fun q => Complex.exp (-(star w ^ 2 + z ^ 2) / 2) * Complex.exp (-1 * q ^ 2 + ↑√2 * (star w + z) * q)
+has type
+  ℂ → ℂ
+but is expected to have type
+  ℝ → ℂ

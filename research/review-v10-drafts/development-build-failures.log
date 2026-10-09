@@ -1,0 +1,250 @@
+⚠ [8704/8721] Replayed Mukanov.Analysis.VolterraScalar
+warning: Mukanov/Analysis/VolterraScalar.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/VolterraScalar.lean:61:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8712/8746] Replayed Mukanov.Persistent.BeamSplitter
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/BeamSplitter.lean:85:51: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8717/8746] Replayed Mukanov.Gaussian.Invariants
+warning: Mukanov/Gaussian/Invariants.lean:14:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Gaussian/Invariants.lean:22:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8725/8746] Replayed Mukanov.Analysis.VolterraConstruction
+warning: Mukanov/Analysis/VolterraConstruction.lean:87:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8726/8746] Replayed Mukanov.Analysis.DressedFundamental
+warning: Mukanov/Analysis/DressedFundamental.lean:20:77: This simp argument is unused:
+  dressedFundamental
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/DressedFundamental.lean:20:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/DressedFundamental.lean:32:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8729/8746] Replayed Mukanov.MS.ChannelDictionary
+warning: Mukanov/MS/ChannelDictionary.lean:32:52: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.transpose_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:4: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:33:28: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply, Matrix.transpose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:53:4: This simp argument is unused:
+  Matrix.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [msJointCovariance, msInitialCrossContribution, Matrix.add_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/MS/ChannelDictionary.lean:167:6: This simp argument is unused:
+  Matrix.conjTranspose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8733/8746] Replayed Mukanov.Gaussian.PureEnvironmentTail
+warning: Mukanov/Gaussian/PureEnvironmentTail.lean:125:50: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [block12, msJointCovariance, fromBlocks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8735/8746] Replayed Mukanov.MS.GeneratorDecomposition
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/MS/GeneratorDecomposition.lean:38:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8741/8746] Replayed Mukanov.Persistent.ChannelPeriodicity
+warning: Mukanov/Persistent/ChannelPeriodicity.lean:83:69: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/Persistent/ChannelPeriodicity.lean:83:69: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✖ [8743/8746] Building Mukanov.MS.PositiveFrequency (330s)
+trace: .> LEAN_PATH=/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean /Users/kazukilkeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/Inflation-v7-release-20260914/Mukanov/MS/PositiveFrequency.lean -o /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/MS/PositiveFrequency.olean -i /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/MS/PositiveFrequency.ilean -c /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/MS/PositiveFrequency.c --setup /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/MS/PositiveFrequency.setup.json --json
+error: Mukanov/MS/PositiveFrequency.lean:34:2: Type mismatch: After simplification, term
+  hh
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => ∑ i_1, ((fun t => ↑(F t i i_1)) * fun t => M t i_1 j) y)
+    (∑ x_1, ↑(F' i x_1) * M x x_1 j + ∑ x_1, ↑(F x i x_1) * M' x_1 j) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => ∑ j_1, ↑(F t i j_1) * M t j_1 j) (∑ j_1, ↑(F' i j_1) * M x j_1 j + ∑ j_1, ↑(F x i j_1) * M' j_1 j) x
+error: Mukanov/MS/PositiveFrequency.lean:43:13: don't know how to synthesize implicit argument `a`
+  @Tendsto.mul (Matrix Phase Phase ℝ) instTopologicalSpaceMatrix Matrix.instMulOfFintypeOfAddCommMonoid
+    instContinuousMulMatrixOfContinuousAdd ℝ (fun x => ?m.91 * Matrix.transpose (F x)) (fun x => omega4) atTop
+    (?m.91 * 1) omega4 (Tendsto.mul tendsto_const_nhds htr) tendsto_const_nhds
+context:
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ Matrix Phase Phase ℝ
+error: Mukanov/MS/PositiveFrequency.lean:43:13: don't know how to synthesize implicit argument `f`
+  @Tendsto.mul (Matrix Phase Phase ℝ) instTopologicalSpaceMatrix Matrix.instMulOfFintypeOfAddCommMonoid
+    instContinuousMulMatrixOfContinuousAdd ℝ (fun x => ?m.91 * Matrix.transpose (F x)) (fun x => omega4) atTop
+    (?m.91 * 1) omega4 (Tendsto.mul tendsto_const_nhds htr) tendsto_const_nhds
+context:
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ ℝ → Matrix Phase Phase ℝ
+error: Mukanov/MS/PositiveFrequency.lean:43:14: don't know how to synthesize implicit argument `a`
+  @Tendsto.mul (Matrix Phase Phase ℝ) instTopologicalSpaceMatrix Matrix.instMulOfFintypeOfAddCommMonoid
+    instContinuousMulMatrixOfContinuousAdd ℝ (fun x => ?m.91) (fun x => Matrix.transpose (F x)) atTop ?m.91 1
+    tendsto_const_nhds htr
+context:
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ Matrix Phase Phase ℝ
+error: Mukanov/MS/PositiveFrequency.lean:43:14: don't know how to synthesize implicit argument `f`
+  @Tendsto.mul (Matrix Phase Phase ℝ) instTopologicalSpaceMatrix Matrix.instMulOfFintypeOfAddCommMonoid
+    instContinuousMulMatrixOfContinuousAdd ℝ (fun x => ?m.91) (fun x => Matrix.transpose (F x)) atTop ?m.91 1
+    tendsto_const_nhds htr
+context:
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ ℝ → Matrix Phase Phase ℝ
+error: Mukanov/MS/PositiveFrequency.lean:43:33: don't know how to synthesize placeholder
+context:
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ Matrix Phase Phase ℝ
+error: Mukanov/MS/PositiveFrequency.lean:43:7: failed to infer `have` declaration type
+error: Mukanov/MS/PositiveFrequency.lean:39:53: unsolved goals
+F : ℝ → Mat4
+a : ℝ
+hs : ∀ x > a, IsPaperSymplectic (F x)
+ht : Tendsto F atTop (𝓝 1)
+htr : Tendsto (fun x => Matrix.transpose (F x)) atTop (𝓝 1)
+⊢ Tendsto (fun x => (F x)⁻¹) atTop (𝓝 1)
+error: Mukanov/MS/PositiveFrequency.lean:75:29: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?a * ?b
+in the target expression
+  -(complexify4 (F x)⁻¹ * complexify4 (K x)) * M x + complexify4 (F x)⁻¹ * (complexify4 (K x) * M x) = 0
+
+F K : ℝ → Mat4
+a : ℝ
+hF : ∀ x > a, HasDerivAt F (K x * F x) x
+hK : ∀ x > a, Matrix.transpose (K x) * omega4 + omega4 * K x = 0
+htF : Tendsto F atTop (𝓝 1)
+M : ℝ → PositiveModes
+hM : PositiveFrequencyBoundary K a M
+hs : ∀ x ∈ Ioi a, IsPaperSymplectic (F x)
+hi : Tendsto (fun x => (F x)⁻¹) atTop (𝓝 1)
+H : ℝ → PositiveModes := fun x => complexify4 (F x)⁻¹ * M x
+x : ℝ
+hx : x > a
+i : Phase
+j : Mode
+hp :
+  HasDerivAt (fun t => (complexify4 (F t)⁻¹ * M t) i j)
+    ((complexify4 (-((F x)⁻¹ * K x)) * M x + complexify4 (F x)⁻¹ * (complexify4 (K x) * M x)) i j) x
+hn : ∀ (A : Mat4), complexify4 (-A) = -complexify4 A
+⊢ -(complexify4 (F x)⁻¹ * complexify4 (K x)) * M x + complexify4 (F x)⁻¹ * (complexify4 (K x) * M x) = 0
+warning: Mukanov/MS/PositiveFrequency.lean:83:17: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+error: Mukanov/MS/PositiveFrequency.lean:84:4: Type mismatch: After simplification, term
+  hsum
+ has type
+  Tendsto (fun b => ∑ x, ↑((matrix4EntryCLM i x) (F b)⁻¹) * M b x j) atTop
+    (𝓝 (∑ c, ↑((matrix4EntryCLM i c) 1) * positiveFrequencyFrame c j))
+but is expected to have type
+  Tendsto (fun t => ∑ j_1, ↑((F t)⁻¹ i j_1) * M t j_1 j) atTop (𝓝 (positiveFrequencyFrame i j))
+error: Lean exited with code 1
+✖ [8744/8746] Building Mukanov.MS.InteractionKernel (334s)
+trace: .> LEAN_PATH=/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean /Users/kazukilkeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/Inflation-v7-release-20260914/Mukanov/MS/InteractionKernel.lean -o /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/MS/InteractionKernel.olean -i /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/MS/InteractionKernel.ilean -c /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/MS/InteractionKernel.c --setup /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/MS/InteractionKernel.setup.json --json
+error: Mukanov/MS/InteractionKernel.lean:28:28: linarith failed to find a contradiction
+case «0».«1».«1».«1».h1
+r t : ℝ
+a✝ : Real.sin t * r * Real.sin t < r / 2 + -r / 2 * (2 * Real.cos t ^ 2 - 1)
+⊢ False
+failed
+error: Mukanov/MS/InteractionKernel.lean:28:28: linarith failed to find a contradiction
+case «1».«0».«0».«0».h1
+r t : ℝ
+a✝ : -(Real.sin t * r * Real.sin t) < -(r / 2) + -r / 2 * (1 - 2 * Real.cos t ^ 2)
+⊢ False
+failed
+error: Lean exited with code 1
+✖ [8745/8746] Building Mukanov.Persistent.PhaseSeparation (306s)
+trace: .> LEAN_PATH=/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/Inflation-formalize-chatgpt/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean /Users/kazukilkeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/Inflation-v7-release-20260914/Mukanov/Persistent/PhaseSeparation.lean -o /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/Persistent/PhaseSeparation.olean -i /private/tmp/Inflation-v7-release-20260914/.lake/build/lib/lean/Mukanov/Persistent/PhaseSeparation.ilean -c /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/Persistent/PhaseSeparation.c --setup /private/tmp/Inflation-v7-release-20260914/.lake/build/ir/Mukanov/Persistent/PhaseSeparation.setup.json --json
+error: Mukanov/Persistent/PhaseSeparation.lean:16:70: unsolved goals
+theta : ℝ
+F : Mat4
+phi : ℝ
+⊢ bsRotation4 theta * (F * (bsRotation4 (-theta) * bsRotation4 (-phi))) =
+    bsRotation4 theta * (F * (bsRotation4 (-theta) * (bsRotation4 (-0) * bsRotation4 (-phi))))
+warning: Mukanov/Persistent/PhaseSeparation.lean:17:24: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phaseOrbit, sub_eq_add_neg, bsRotation4_add, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Persistent/PhaseSeparation.lean:47:25: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [environmentBlock]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+✔ [8746/8746] Built Mukanov.Persistent.PhysicalUV (305s)
+Some required targets logged failures:
+- Mukanov.MS.PositiveFrequency
+- Mukanov.MS.InteractionKernel
+- Mukanov.Persistent.PhaseSeparation
+error: build failed

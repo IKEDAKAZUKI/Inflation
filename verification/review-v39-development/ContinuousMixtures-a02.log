@@ -1,0 +1,33 @@
+Mukanov/Bosonic/ContinuousMixtures.lean:24:8: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.withDensity_apply`
+Mukanov/Bosonic/ContinuousMixtures.lean:29:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Bosonic/ContinuousMixtures.lean:18:30: error: unsolved goals
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : CompleteSpace E
+C : Set E
+hc : Convex ℝ C
+hclosed : IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] C
+f : ℝ × ℝ → E
+hf : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f
+hI : Integrable f volume
+hweight : ∫ (p : ℝ × ℝ), ‖f p‖ = 1
+hC : ∀ (p : ℝ × ℝ), f p ≠ 0 → ‖f p‖⁻¹ • f p ∈ C
+w : ℝ × ℝ → ℝ≥0 := fun p => ‖f p‖₊
+hw : Measurable w
+nu : Measure (ℝ × ℝ) := volume.withDensity fun p => ↑(w p)
+hmass : nu Set.univ = 1
+this : IsProbabilityMeasure nu := { measure_univ := hmass }
+g : ℝ × ℝ → E := fun p => ‖f p‖⁻¹ • f p
+hfg : (fun p => w p • g p) = f
+hg : Integrable g nu
+hmem : ∀ᵐ (p : ℝ × ℝ) ∂nu, g p ∈ C
+hi : ∫ (x : ℝ × ℝ), g x ∂nu ∈ C
+⊢ ∫ (p : ℝ × ℝ), f p ∈ C

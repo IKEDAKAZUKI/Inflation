@@ -1,0 +1,82 @@
+Mukanov/Bosonic/SpectatorQuadratures.lean:48:16: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureCoefficient, annihilationCoefficient, creationCoefficient, ite_true, Prod.snd,
+    fock_slice_apply, prepared_joint_component]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:48:26: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadratureCoefficient, annihilationCoefficient, creationCoefficient, ite_true, Prod.fst,
+    fock_slice_apply, prepared_joint_component]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:72:21: warning: This simp argument is unused:
+  lp.coeFn_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadratureCoefficient, annihilationCoefficient, creationCoefficient, referenceQuadratureSlice,
+    referenceAnnihilationSlice, referenceCreationSlice, lp.coeFn_smul, lp.coeFn_sub, fock_slice_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:72:35: warning: This simp argument is unused:
+  lp.coeFn_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadratureCoefficient, annihilationCoefficient, creationCoefficient, referenceQuadratureSlice,
+    referenceAnnihilationSlice, referenceCreationSlice, lp.coeFn_smul, lp.coeFn_add, fock_slice_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:72:67: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:86:24: warning: This simp argument is unused:
+  prepared_fiber_component
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quadratureCoefficient, annihilationCoefficient, creationCoefficient, referenceQuadratureSlice,
+    referenceAnnihilationSlice, referenceCreationSlice, fock_slice_apply, map_smul, map_add, map_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:88:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:125:4: warning: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fock_slice_apply, preparedSystemQuadrature, lp.coeFn_add, Pi.add_apply, Finset.sum_apply,
+    lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, prepared_joint_component, Fintype.sum_prod_type, Fin.sum_univ_two, Y,
+    Prod.fst, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:125:18: warning: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fock_slice_apply, preparedSystemQuadrature, lp.coeFn_add, Pi.add_apply, lp.coeFn_sum,
+    lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, prepared_joint_component, Fintype.sum_prod_type, Fin.sum_univ_two, Y,
+    Prod.fst, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:127:7: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fock_slice_apply, preparedSystemQuadrature, lp.coeFn_add, Pi.add_apply, lp.coeFn_sum,
+    Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, prepared_joint_component, Fintype.sum_prod_type,
+    Fin.sum_univ_two, Y, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SpectatorQuadratures.lean:127:17: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fock_slice_apply, preparedSystemQuadrature, lp.coeFn_add, Pi.add_apply, lp.coeFn_sum,
+    Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, prepared_joint_component, Fintype.sum_prod_type,
+    Fin.sum_univ_two, Y, Prod.fst, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,110 @@
+{
+  "version": "v43",
+  "external_review": "v32",
+  "parent_commit": "06931740cbb4e594e249d26fd3deb12cb36a8b2a",
+  "fresh_drive_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "new_modules": 29,
+  "independent_propositions": 46,
+  "audit_counts": [
+    1971,
+    106,
+    103,
+    102,
+    103,
+    55,
+    41,
+    199,
+    90,
+    103,
+    233,
+    412,
+    102,
+    276,
+    351
+  ],
+  "preserved_guard_suites": 47,
+  "additional_guard_suites": 3,
+  "total_guard_suites": 50,
+  "implemented_original_obligations": {
+    "arbitrary_original_Sp4_finite_word_actual_Fock_implementer": true,
+    "exact_common_frame_two_time_composition_and_phase_independent_density_action": true,
+    "positive_original_four_dimensional_Williamson_including_repeated_frequencies": true,
+    "same_trace_class_operator_signed_Williamson_diagonalization": true,
+    "same_original_source_PT_quantitative_log_negativity_all_ranks": true,
+    "original_positive_hamiltonian_prepared_quantitative_log_negativity": true,
+    "original_invariant_sqrt_frequency_formula_and_physical_determinant_lower_bound": true,
+    "actual_density_square_trace_purity_formula": true,
+    "original_MS_tail_Hilbert_propagator_BD_and_finite_surface_density_moments": true,
+    "original_global_locally_L1_UV_Hilbert_frame_and_actual_densities": true,
+    "original_retained_entropy_marginal_finite_energy_and_Gaussian_characteristic": true,
+    "original_MS_replacement_and_pure_environment_full_trace_class_Weyl_laws": true,
+    "identity_repeated_vacuum_edge_singular_noise_quantitative_regressions": true,
+    "actual_one_mode_density_operator_purity": true,
+    "same_reference_curvature_and_retained_entropy_operator_purity": true,
+    "original_MS_BD_and_finite_surface_marginal_purity": true
+  },
+  "remaining_original_obligations": {
+    "global_strongly_continuous_metaplectic_lift_and_Schrodinger_generator_domain": false,
+    "remaining_maximal_quadrature_generator_domains": false,
+    "integer_Hankel_order_continuation": false,
+    "full_finite_turn_action_geometry_and_jets": false,
+    "original_ODE_roots_whole_interval_purity_values_and_figure_certificates": false,
+    "finite_turn_specific_background_instantiation_of_global_Hilbert_reference": false
+  },
+  "full_paper_complete": false,
+  "counts_are_paper_completion_percentages": false,
+  "axiom_audit_is_independent_alternative_kernel_replay": false,
+  "output_moments_assumed": false,
+  "output_spectrum_assumed": false,
+  "general_implementer_assumed": false,
+  "global_trace_class_PT_boundedness_assumed": false,
+  "rank_restriction_added": false,
+  "spectral_gap_or_simple_frequency_assumed": false,
+  "subvacuum_signed_operator_treated_as_positive": false,
+  "selected_pointwise_frame_continuity_claimed": false,
+  "Theorem2_state_limit_promoted_to_trace_norm": false,
+  "quantitative_log_negativity_formula_claimed": true,
+  "general_two_mode_implementer_claimed": true,
+  "operator_purity_formula_claimed": true,
+  "certified_paper_figures_claimed": false,
+  "external_review_mapping": {
+    "P1_P2": {
+      "status": "all_v42_sources_guards_and_selected_audit_targets_preserved"
+    },
+    "A_Sp4": {
+      "status": "proved_original_arbitrary_symplectic_matrix",
+      "final_theorem": "exists_original_two_mode_implementer",
+      "chart_set": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "B_same_PT_Williamson": {
+      "status": "proved_original_operator_and_invariant_formula",
+      "final_theorem": "actual_gaussian_source_log_negativity_formula",
+      "repeated_frequencies_included": true
+    },
+    "B_purity": {
+      "status": "proved_actual_trace_of_square",
+      "final_theorem": "actual_gaussian_source_purity",
+      "numeric_figure_certification": "remaining",
+      "same_reference_one_mode_trace_formula": "proved",
+      "original_MS_curvature_reference": "ms_original_reference_curvature_purity",
+      "original_MS_finite_surface_reference": "ms_finite_surface_reference_curvature_purity"
+    },
+    "C_MS_BD": {
+      "status": "original_MS_tail_and_generic_global_L1_actual_construction_proved",
+      "strong_continuity_and_generator_domain": "remaining"
+    },
+    "N1_G1": {
+      "status": "remaining_original_certification"
+    },
+    "V1": {
+      "status": "requires_completed_immutable_exact_source_local_and_matching_head_hosted_receipts"
+    }
+  },
+  "evidence_rule": "Completed immutable exact-source local receipts and matching-head hosted CI establish release verification. Development logs and symbolic design checks are not release evidence.",
+  "actual_reference_marginal_purity_formula_claimed": true,
+  "local_release_verification": "Completed immutable R1 for 26 unchanged proof modules plus R2 fresh builds of three marginal-purity modules, then full current-source build, all guards and all 4247 audit targets."
+}

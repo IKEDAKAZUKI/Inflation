@@ -1,0 +1,1542 @@
+{
+  "schema_version": 1,
+  "manuscript_sha256": "1b9fa81649b3823ca70ec3594360074f25dc40699ba4369c2700b69f47fd7521",
+  "categories": [
+    "THEOREM",
+    "PROSE_MATHEMATICAL",
+    "NUMERICAL",
+    "FIGURE",
+    "PROPOSITION",
+    "COROLLARY",
+    "LEMMA"
+  ],
+  "statuses": [
+    "DERIVED",
+    "ALGEBRAIC_CORE",
+    "DEFINED",
+    "NUMERICAL_PENDING",
+    "PENDING"
+  ],
+  "claims": [
+    {
+      "id": "thm:phase_conjugating_eb",
+      "category": "THEOREM",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.phase_conjugating_physical_implies_gaussianEB"
+    },
+    {
+      "id": "thm:uv_state_channel",
+      "category": "THEOREM",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.originalTheoremTwoL1_checked",
+      "scope": "Original local-L1/locally-AC global theorem is preserved, including covariance-level CP. The v22 abstract common-envelope theorem remains unchanged. ReviewV23Spec separately derives those common analytic inputs for the bounded physical constant-turn MS family and proves uniform state/fixed-environment and actual varying retained-BD noise bounds on the same globally normalized solution."
+    },
+    {
+      "id": "prose:measure_prepare_implies_eb",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:finite_energy_ppt_separable",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null,
+      "scope": "The general Gaussian source statement remains pending. v26 proves the full trace-norm-closed separable-to-existing-PT implication and all-reference/zero equivalence for the constructed pure-loss family, not arbitrary Gaussian MS/QSI output or PPT-to-separable Gaussian sufficiency."
+    },
+    {
+      "id": "prose:volterra_normalized_existence_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterra_normalized_exists_unique",
+      "scope": "Integrable transformed matrix coefficient; bounded continuous solution class. Physical half-line uniqueness is proved separately. Not full MS Theorem 2."
+    },
+    {
+      "id": "prose:normalized_F_symplectic",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:normalized_F_invertible",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:bd_equals_uv_limit",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": "Mukanov.ms_global_state_bound",
+      "scope": "Independent raw BD boundary modes identify the quantitative covariance limit on the SAME global physical MS family, now uniformly in bounded physical parameters and positive compact final-time intervals. This covariance-level statement is complete; general bosonic realization of the MS Gaussian evolution remains separate, so the whole operator-state prose claim is not marked closed."
+    },
+    {
+      "id": "prose:state_converges_response_nonconverges",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:global_completion_preserves_linearized_dynamics",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:qsi_channel_semigroup",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiNoise_semigroup",
+      "scope": "Actual response and noise composition identities are derived. Operator-level semigroup semantics remains separate."
+    },
+    {
+      "id": "prose:qsi_complete_positivity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiPatchGaussianData_cp",
+      "scope": "Actual response/noise and nonnegative-time matrix CP are proved. The v20 canonical noninteger Hankel construction derives the signed Wronskian for the actual benchmark. Normal bosonic channel semantics remains separate."
+    },
+    {
+      "id": "prose:qsi_wasserstein_synchronous_coupling",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_finite_protocol_transport",
+      "scope": "Actual finite shared Gaussian laws and their source causal kernels give the literal spectral-norm Wasserstein certificate for all three protocols and every finite observation family. This extends the already proved v18 slow one/two-time theorem."
+    },
+    {
+      "id": "numerical:persistent_uv_rate",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "numerical:finite_turn_eb_roots",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "numerical:qsi_onset_ordering",
+      "category": "NUMERICAL",
+      "status": "NUMERICAL_PENDING",
+      "target": "Mukanov.qsi_actual_hankel_clock_orderings",
+      "scope": "The original fixed-time Gaussian ordering witness is kernel-certified. The published approximate onset values, probe value at the unknown threshold, and operator N_EB interpretation remain unverified as numerical/operator claims."
+    },
+    {
+      "id": "fig:state_process",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:finite_turn",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:qsi",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "fig:qsi_normalization",
+      "category": "FIGURE",
+      "status": "NUMERICAL_PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:qsi_reduction_first_region_open",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.reductionFirst_region_open",
+      "scope": "Generic function-level topology under the displayed continuity assumptions; no physical benchmark, coefficient continuity or nonempty physical region is certified by this target."
+    },
+    {
+      "id": "prose:qsi_eb_first_region_open",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ebFirst_region_open",
+      "scope": "Generic function-level topology under the displayed continuity assumptions; no physical benchmark, coefficient continuity or nonempty physical region is certified by this target."
+    },
+    {
+      "id": "prose:qsi_ordering_regions_nonempty",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_open_ordering_region",
+      "scope": "Nonempty open regions in the original physical parameter plane are now proved for the actual Gaussian threshold and source clocks. The operator-level T_G=N_EB theorem is not yet proved."
+    },
+    {
+      "id": "prose:constant_turn_recovers_persistent_model",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:finite_turn_covariant_mass_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.finiteTurn_covariant_entropy_mass_dimensionless"
+    },
+    {
+      "id": "audit:negative_noise_rejected",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.negativeNoise_not_physical"
+    },
+    {
+      "id": "audit:one_over_u_not_improper",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.one_div_not_improperIntegrableAtTop"
+    },
+    {
+      "id": "prose:uv_turn_tail_integrable",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.UVHypotheses.turnTail_integrable"
+    },
+    {
+      "id": "prose:uv_error_antitone",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.UVHypotheses.epsUV_antitone"
+    },
+    {
+      "id": "prose:one_environment_noise_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.msChannelNoise_y_identity"
+    },
+    {
+      "id": "prose:ms_generator_infinitesimal_symplectic",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.msGenerator_omega_identity"
+    },
+    {
+      "id": "prop:ms_gaussian_cptp",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:one_mode_cp_eb",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:finite_energy_eb",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null,
+      "scope": "The general Gaussian source statement remains pending. v26 proves the full trace-norm-closed separable-to-existing-PT implication and all-reference/zero equivalence for the constructed pure-loss family, not arbitrary Gaussian MS/QSI output or PPT-to-separable Gaussian sufficiency."
+    },
+    {
+      "id": "prop:ms_uv_hypotheses",
+      "category": "PROPOSITION",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSKernel_checked",
+      "scope": "Concrete constant-turn MS coefficients including m2=massRatio^2+r^2. UV hypotheses follow from parameters and explicit majorants. Compact-parameter uniformity and the separate oscillatory leading-term lemma are not inferred."
+    },
+    {
+      "id": "prop:bd_identification",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": "Mukanov.PaperSpecV15.globalMSBoundary_checked",
+      "scope": "Actual constant-turn raw positive-frequency modes exist uniquely on the positive half-line. ReviewV23Spec identifies the modeCovariance with one uniform raw W family and proves exact surface transport and physical retained-noise estimates. Original general local-L1 dynamics and concrete bounded-family uniformity are complete; bosonic realization of this full MS Gaussian state/channel evolution remains separate."
+    },
+    {
+      "id": "thm:state_channel_nonconvergence",
+      "category": "THEOREM",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_two_subsequences_independent_bd",
+      "scope": "Concrete nonzero constant-turn MS model: finite final scale, explicit preparation sequences, distinct response determinants and common independently identified covariance. Boundary existence is checked separately. No raw matrix limit or operator EB claim."
+    },
+    {
+      "id": "prop:marginal_environment_periodicity",
+      "category": "PROPOSITION",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.actualRetainedEnvironment_checked",
+      "scope": "Independent global BD modes define the actual preparation-dependent entropy marginal. Its scalar variation epsilon_E is O(1/x0); the SAME global W and two distinct marginals give the source tau+y bound and periodic limit. The physical coefficient is massRatio^2+r^2, not a changed mass convention."
+    },
+    {
+      "id": "prop:eb_revival_cp_indivisible",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:qsi_semigroup",
+      "category": "PROPOSITION",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsiPatchGaussianData_cp",
+      "scope": "Actual X/Y composition and nonnegative-time matrix CP are proved. ShellDiffusion derives the infinitesimal CP input from complex mode amplitudes and a normalized Wronskian. Deriving that normalization for actual Hankel functions and normal bosonic channel semantics remain open."
+    },
+    {
+      "id": "cor:qsi_eb_persistence",
+      "category": "COROLLARY",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_gaussianEB_times",
+      "scope": "Exact persistence interval and infimum for the actual Gaussian matrix criterion. The all-reference normal-channel interpretation remains open."
+    },
+    {
+      "id": "prop:qsi_slow_bound",
+      "category": "PROPOSITION",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_true_discrepancy_le_source_sup",
+      "scope": "Actual exact/slow one- and two-time laws, source cross covariance, microscopic CP, physical stationary normalization, full Gaussian input supremum and the continuous-window endpoint supremum are connected. This does not assert a Bures closed form or numerically certified Hankel inputs."
+    },
+    {
+      "id": "cor:qsi_accuracy_time",
+      "category": "COROLLARY",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.actualSourceAccuracy_checked",
+      "scope": "The infimum-defined upper-certified ENNReal clock now has its actual probability-law interpretation. Existing empty/zero/interior logarithmic cases are retained. Benchmark enclosures and operator EB are separate."
+    },
+    {
+      "id": "prop:qsi_opposite_orderings",
+      "category": "PROPOSITION",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_clock_orderings",
+      "scope": "The actual canonical Hankel Gaussian-clock benchmark is now proved, not merely a normalized chart witness. The proposition as written still includes operator N_EB semantics and the quoted 1.3e-3 probe value, neither closed here."
+    },
+    {
+      "id": "cor:qsi_open_orderings",
+      "category": "COROLLARY",
+      "status": "ALGEBRAIC_CORE",
+      "target": "Mukanov.qsi_actual_hankel_open_ordering_region",
+      "scope": "An actual nonempty physical neighborhood of the certified benchmark is proved. The source all-points statement and operator-level EB interpretation remain separate; do not promote this narrower verified scope to full semantic closure."
+    },
+    {
+      "id": "cor:main_nonimplications",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "lem:two_by_two_symplectic_identity",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "lem:beam_splitter_algebra",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:normalized_fundamental",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": "Mukanov.msCanonicalF_spec",
+      "scope": "Concrete MS normalization, ODE, symplecticity and quantitative tail are derived. Original locally-integrable coefficient generality remains separately tracked."
+    },
+    {
+      "id": "lem:oscillatory_tail",
+      "category": "LEMMA",
+      "status": "PENDING",
+      "target": "Mukanov.ms_oscillatory_tail",
+      "scope": "The actual conditional primitive and inverse-scale bound are derived. The separate leading term with inverse-square remainder remains pending."
+    },
+    {
+      "id": "prop:slow_roll_period",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prop:global_completion",
+      "category": "PROPOSITION",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "cor:completion_preserves_linearized_dynamics",
+      "category": "COROLLARY",
+      "status": "PENDING",
+      "target": null
+    },
+    {
+      "id": "prose:full_tmsv_output_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.tmsvOutputPTUncertainty_det"
+    },
+    {
+      "id": "prose:full_tmsv_output_ppt_matrix",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.tmsvOutputPTUncertainty_psd_iff_gaussianEB"
+    },
+    {
+      "id": "prose:mixed_environment_conditional_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paperDilation_coarse_not_gaussianEB"
+    },
+    {
+      "id": "prose:correlated_trajectory_block",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_correlated_system_covariance"
+    },
+    {
+      "id": "prose:product_replacement_block",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_product_replacement_system_covariance"
+    },
+    {
+      "id": "prose:measure_prepare_preparation_psd",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.MeasurePrepareMatrices.preparation_uncertainty_psd",
+      "scope": "Matrix PSD only; bosonic state and POVM realization remain open."
+    },
+    {
+      "id": "prose:measure_prepare_measurement_psd",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.MeasurePrepareMatrices.measurement_uncertainty_psd",
+      "scope": "Includes singular response matrices."
+    },
+    {
+      "id": "prose:symplectic_inverse_exact_error",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paperSymplectic_inverse_error_norm",
+      "scope": "Symplectic matrices only, in Euclidean operator norm."
+    },
+    {
+      "id": "prose:covariance_initialization_error",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.symplectic_covariance_linear_error_bound",
+      "scope": "Matrix bound; not construction of the physical limiting state."
+    },
+    {
+      "id": "prose:pure_environment_quadratic_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.pure_environment_quadratic_tail_bound",
+      "scope": "Exact joint purity and environmental uncertainty required; not BD identification."
+    },
+    {
+      "id": "prose:volterra_variable_exponential_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterraSeries_sharp_tail",
+      "scope": "Actual ordered series, variable L1 norm tail, no small total mass."
+    },
+    {
+      "id": "prose:volterra_halfline_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterra_halfLine_unique",
+      "scope": "Competing bounded continuous functions need satisfy the equation only on the physical half-line."
+    },
+    {
+      "id": "prose:near_identity_generator_integrability",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.nearIdentity_generator_integrableOn",
+      "scope": "Derived by domination of the actual ordered generator."
+    },
+    {
+      "id": "prose:dressed_fundamental_construction",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_symplectic",
+      "scope": "Constructed F on the continuous Hamiltonian-kernel half-line."
+    },
+    {
+      "id": "prose:dressed_fundamental_tail_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_tail_bound",
+      "scope": "Quantitative estimate for the constructed F."
+    },
+    {
+      "id": "prose:uv_constructed_fundamental_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_constructed_normalized_fundamental",
+      "scope": "Actual improper primitive; explicit kernel regularity and Hamiltonian hypotheses. No earlier-time continuation or compact-parameter uniformity yet."
+    },
+    {
+      "id": "prose:qsi_actual_response_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiXMatrix_det",
+      "scope": "Determinant of the actual response exponential, not postulated scalar data."
+    },
+    {
+      "id": "prose:constructed_initial_value_identification",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.initialValueIdentification_checked",
+      "scope": "Classical Hamiltonian ODE on the constructed open half-line. No concrete MS hypothesis discharge or extension to earlier times."
+    },
+    {
+      "id": "prose:constructed_covariance_uncertainty",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.constructedCovariancePhysical_checked",
+      "scope": "Explicit covariance (1/2) W W^T from a symplectic matrix. No claim of state-level Gaussian existence or BD identification."
+    },
+    {
+      "id": "prose:constructed_covariance_surface_consistency",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperConstructionSpec.surfaceConsistency_checked",
+      "scope": "Exact covariance transport by F(x) F(y)^(-1); BD identification remains pending."
+    },
+    {
+      "id": "prose:uv_constructed_flow_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_constructed_evolution_and_covariance",
+      "scope": "Constructed UV solution, unique classical evolution, physical pure covariance and exact transport on the common continuous-kernel half-line. No earlier-time continuation or concrete MS/BD identification."
+    },
+    {
+      "id": "prose:canonical_quantitative_fundamental",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_quantitative_construction",
+      "scope": "The identical explicit dressedFundamental carries normalization, ODE, symplecticity and eventual linear forward/inverse bounds; explicit UV coefficient conditions."
+    },
+    {
+      "id": "prose:canonical_cutoff_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.dressedFundamental_cutoff_independent",
+      "scope": "The two constructed normalized matrices agree on the overlap of their admissible half-lines."
+    },
+    {
+      "id": "prose:raw_frame_gauge_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_rawFrame_hasDerivAt",
+      "scope": "Derived from actual free and beam-splitter rotations and the UV decomposition. Concrete MS interaction-picture data still need discharge."
+    },
+    {
+      "id": "prose:raw_initialization_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.restoredFlow_covariance_identity",
+      "scope": "Exact physical-frame covariance expression from the same U,F and input covariance, not a supplied output estimate."
+    },
+    {
+      "id": "prose:raw_state_tail_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_raw_state",
+      "scope": "Quantitative state estimate in the restored frame, on the continuous-kernel tail."
+    },
+    {
+      "id": "prose:finite_interval_constructed_evolution",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.finite_interval_fundamental",
+      "scope": "Continuous Hamiltonian coefficients on a compact interval. Propagation is constructed using the existing Volterra series."
+    },
+    {
+      "id": "prose:finite_extension_from_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.hamiltonian_fundamental_extend",
+      "scope": "Classical continuation with actual overlap and derivative-at-glue proof; no global smallness of I-P."
+    },
+    {
+      "id": "prose:positive_final_scale_raw_state",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_canonical_raw_state_positive_scale",
+      "scope": "Every positive fixed final scale, under explicit continuous/Hamiltonian raw coefficient and UV conditions. State side only; full channel theorem, concrete MS/BD and parameter uniformity remain open."
+    },
+    {
+      "id": "prose:raw_extension_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.raw_extensions_agree",
+      "scope": "Classical raw extensions with the same tail agree throughout the common physical domain."
+    },
+    {
+      "id": "prose:one_environment_noise_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.paper_dilation_noise_difference_bounds",
+      "scope": "Actual two-mode symplectic dilation matrices and fixed PSD one-mode environment. This is not the proof of the phase-period response estimate."
+    },
+    {
+      "id": "prose:actual_phase_one_period",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.phasePeriodicity_checked",
+      "scope": "Actual phase integral and turn tail; either sign of nonzero limiting turn."
+    },
+    {
+      "id": "prose:sharp_two_dimensional_determinant_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.determinantContinuity_checked",
+      "scope": "Sharp Euclidean operator norm bound including singular matrices."
+    },
+    {
+      "id": "prose:local_free_rotation_invariant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.localFreeDeterminant_checked",
+      "scope": "Actual local free rotation preserves system determinant, not the full anisotropic noise matrix."
+    },
+    {
+      "id": "prose:continuous_coefficient_state_channel",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.continuousStateChannel_checked",
+      "scope": "Canonical F, same raw W, general initialization, fixed one-mode environment, common threshold, and uncertainty transport. Continuous/Hamiltonian coefficient assumptions remain explicit."
+    },
+    {
+      "id": "prose:general_covariance_uncertainty_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.arbitraryUncertainty_checked",
+      "scope": "General covariance uncertainty congruence, not operator-state existence."
+    },
+    {
+      "id": "prose:actual_qsi_noise_composition",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.actualQSINoiseComposition_checked",
+      "scope": "Actual entrywise noise integral composition. Negative-time integral identity does not assert complete positivity."
+    },
+    {
+      "id": "prose:actual_qsi_cp_integral",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_gaussianCP_integral",
+      "scope": "Actual finite-time CP defect equals the transported microscopic-defect integral."
+    },
+    {
+      "id": "prose:actual_qsi_microscopic_cp",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV9.actualQSICP_checked",
+      "scope": "Nonnegative-time matrix CP from microscopic diffusion positivity; concrete Hankel diffusion and normal channels remain separate."
+    },
+    {
+      "id": "prose:physical_uv_same_flow_cp",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_physical_state_channel",
+      "scope": "Continuous-coefficient UV construction with the SAME raw W and the existing quantitative conclusions, now with real symmetric quantum environment covariance and finite-time Gaussian CP matrix condition. Not a normal bosonic-channel or full concrete MS/BD theorem."
+    },
+    {
+      "id": "prose:ms_independent_boundary_exists",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSBoundaryExists_checked",
+      "scope": "The independently specified positive-frequency problem is inhabited for every admissible concrete parameter set."
+    },
+    {
+      "id": "prose:ms_raw_mode_equation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_positive_modes_raw_ode",
+      "scope": "Modes reconstructed from the same raw fundamental matrix satisfy the concrete unrotated MS equation."
+    },
+    {
+      "id": "prose:ms_exact_surface_transport_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_exact_surface_transport",
+      "scope": "Exact covariance transport on the constructed tail without replacing the preparation state."
+    },
+    {
+      "id": "prose:ms_raw_bd_covariance_rate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.concreteMSBDTail_checked",
+      "scope": "Fixed-parameter raw covariance error is inverse scale. This is not a compact-parameter uniformity statement."
+    },
+    {
+      "id": "prose:qsi_actual_stationary_relaxation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV13.qsiStationaryLimit_checked",
+      "scope": "Actual response decay, integrated-noise limit and stationary uncertainty in the light-mass regime. ShellDiffusion supplies CP from normalized mode amplitudes; concrete Hankel normalization and operator semantics remain separate."
+    },
+    {
+      "id": "prose:qsi_stationary_determinant_margin",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV12.stationaryDeterminantMargin_checked",
+      "scope": "Strict stationary determinant margin under diffusion-defect PSD. Separate audited theorems prove unique Gaussian threshold and the exact time set."
+    },
+    {
+      "id": "prose:ms_raw_boundary_positive_existence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.rawMSBoundaryExistence_checked",
+      "scope": "Concrete physical-mass MS equation and independently normalized raw mode exist at every positive final scale. Covariance uncertainty is derived; no density-operator semantics is asserted."
+    },
+    {
+      "id": "prose:ms_raw_boundary_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.rawMSBoundaryUniqueness_checked",
+      "scope": "Two raw mode solutions satisfying the actual MS equation and independently stated positive-frequency limit agree on their common positive domain. Equality to a supplied canonical tail is not assumed."
+    },
+    {
+      "id": "prose:ms_positive_scale_same_flow_state_channel",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.concreteMSPositiveStateChannel_checked",
+      "scope": "All concrete coefficient hypotheses are discharged. Every positive final scale has common-flow state convergence to independent raw BD modes, quantitative channel invariants and physical mixed-environment Gaussian CP. Compact-parameter uniformity and operator-level semantics remain separate."
+    },
+    {
+      "id": "prose:ms_positive_scale_extension_independence",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_positive_scale_extensions_agree",
+      "scope": "Continuation choices with the same concrete canonical tail agree on overlaps."
+    },
+    {
+      "id": "prose:qsi_actual_threshold_onset",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV14.actualQSIUniqueOnset_checked",
+      "scope": "The actual QSI witness is strictly decreasing and has exactly one positive zero under diffusion-defect PSD and 0 < mu < 3/2. Gaussian EB holds exactly on the closed half-line from that zero. Operator-level EB remains separate."
+    },
+    {
+      "id": "prose:global_positive_ms_boundary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV15.globalMSBoundary_checked",
+      "scope": "Single positive-half-line fundamental matrix, independent raw BD existence and uniqueness, all-surface exact covariance transport, physical-environment matrix CP and quantitative state convergence. No extension across x=0."
+    },
+    {
+      "id": "prose:qsi_shell_wronskian_bridge",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualHankelNormalization_checked",
+      "scope": "The original canonical first-kind Hankel amplitudes on the explicit noninteger benchmark chart have the signed Wronskian -1/2. The phase cancellation and actual diffusion identity are proved. A global integer-order extension is not claimed."
+    },
+    {
+      "id": "prose:qsi_actual_slow_response",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_slow_response_error_exact",
+      "scope": "Actual matrix exponential, Hamiltonian scale and slow projection yield the fast-only response. The common stacked maximizing direction is separately audited."
+    },
+    {
+      "id": "prose:qsi_actual_finite_noise_determinant",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiNoise_det_two_scalar",
+      "scope": "The finite-time two-scalar determinant is derived from the actual Bochner noise integral for arbitrary symmetric diffusion in the light-mass regime."
+    },
+    {
+      "id": "prose:qsi_genuine_wasserstein_mean_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_toReal_mean_lower",
+      "scope": "All genuine couplings define the extended squared transport cost; second moments and a product coupling establish finiteness before conversion to Real. This is not the full Bures formula."
+    },
+    {
+      "id": "prose:qsi_coherent_input_and_mean",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_one_time_coherent_lower",
+      "scope": "The admissible coherent probe supplies a genuine mean lower bound for the constructed exact/slow source marginals, not unspecified variance data. A fixed-time true failure excludes earlier upper-certified suffixes."
+    },
+    {
+      "id": "prose:qsi_actual_slow_noise_coefficients",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiActualSlowUpperSq_eq",
+      "scope": "The deterministic coefficients are retained and now connected through OneTimeGaussian, TwoTimeGaussian and StochasticAccuracy to actual Gaussian coupling costs and source accuracy."
+    },
+    {
+      "id": "prose:qsi_extended_clock_interior",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiSlowClock_interior",
+      "scope": "The interior logarithmic formula equals the infimum-defined extended upper-certified clock. Empty and zero-clock cases are independently audited. This is not the optimal true-error clock."
+    },
+    {
+      "id": "prose:qsi_stationary_field_normalization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiStationaryFieldVariance_limit",
+      "scope": "The normalization is the actual limit of mu*Y_QQ, retaining the source factor mu."
+    },
+    {
+      "id": "prose:genuine_synchronous_probability_coupling",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_synchronous_upper",
+      "scope": "General measurable common-sample coupling; the new QSI law construction instantiates it with PSD shared-noise Gram covariances and retains cross-time correlations."
+    },
+    {
+      "id": "prose:qsi_joint_gaussian_cross_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiTwoTimeFieldLaw_source_exact",
+      "scope": "The exact source bivariate law is identified with response*C*response^T plus the exact source noise matrix, including mu*(Y(u)*X(v-u)^T)[0,0]. Exact and slow protocol marginals share a proved PSD four-coordinate Gaussian law."
+    },
+    {
+      "id": "prose:qsi_slow_gaussian_source_law",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiTwoTimeFieldLaw_source_slow",
+      "scope": "The slow source bivariate covariance, including its off-diagonal noise term, is derived from the actual projected noise integral. Leading/matched protocols are not asserted by this target."
+    },
+    {
+      "id": "prose:qsi_joint_projection_singular",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.multivariateGaussian_map_select",
+      "scope": "Coordinate projections of a PSD Gaussian law have their actual source covariance, also for repeated selections and singular covariance matrices."
+    },
+    {
+      "id": "prose:qsi_actual_continuous_window_supremum",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_true_discrepancy_le_source_sup",
+      "scope": "The supremum over all source energy inputs and all N<=u<=v<=M is at most the original continuous upper supremum. The latter equals the exact endpoint expression."
+    },
+    {
+      "id": "prose:qsi_actual_coherent_reverse_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV18.actualCoherentReverseCertificate_checked",
+      "scope": "An actual coherent mean lower witness and the actual Gaussian threshold sign locate the infimum-defined accuracy clock. This is a general implication; no fixed benchmark witness is supplied."
+    },
+    {
+      "id": "prose:qsi_fixed_rational_certificate_composition",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiBoundaryFixedTimeBounds",
+      "scope": "The v18 conditional composition theorem is now supplied by a rigorous normalized-box certificate for all six fields. Actual Hankel membership remains a separate unproved input, not a substituted nearby diffusion."
+    },
+    {
+      "id": "prose:qsi_exact_scalar_gaussian_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.gaussianReal_wasserstein_exact",
+      "scope": "Exact equality for the genuine all-coupling transport cost, including zero variance. It is not installed as a distance definition."
+    },
+    {
+      "id": "prose:qsi_gaussian_coupling_replacement",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.gaussianReplacement_checked",
+      "scope": "In every nonempty finite dimension, an arbitrary coupling is replaced by an actual Gaussian with identical full covariance and quadratic cost. The PSD assumptions on the original marginals are retained."
+    },
+    {
+      "id": "prose:qsi_cross_covariance_optimization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_block_covariance_reduction",
+      "scope": "Both directions of feasible block-covariance realization reduce the genuine all-coupling infimum to finite cross-covariance optimization. Gaussian optimality is derived, not assumed."
+    },
+    {
+      "id": "prose:qsi_bivariate_bures_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.bivariateBuresIdentity_checked",
+      "scope": "The source 2x2 Bures formula is proved for all PSD covariance matrices, including rank zero and rank one; a PSD sandwich is used. General-dimension trace optimization is not claimed."
+    },
+    {
+      "id": "prose:qsi_actual_bivariate_bures_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_bivariate_bures_formula",
+      "scope": "The exact Bures formula applies to the previously constructed actual source one/two-time slow laws with their full cross covariance, including coincident times."
+    },
+    {
+      "id": "prose:qsi_diagonal_transport_identity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.wasserstein2Sq_diagonal",
+      "scope": "Duplication doubles the genuine ENNReal squared transport cost for all scalar measures, not only Gaussians. Infinite cost is retained."
+    },
+    {
+      "id": "prose:qsi_coincident_normalized_distances",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.sourceCoincidentNormalization_checked",
+      "scope": "The original QSI laws at coincident times are diagonal pushforwards; the original normalization gives D2(u,u)=D1(u). No invertibility or positive-definiteness premise is added."
+    },
+    {
+      "id": "prose:qsi_boundary_preserving_shell_chart",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_actual_hankel_diffusion_chart",
+      "scope": "The original canonical Hankel amplitudes now satisfy the signed normalization and exactly identify with D(s,q) at the benchmark. The earlier general conditional shell theorem is preserved."
+    },
+    {
+      "id": "prose:qsi_boundary_interval_certificate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiBoundaryBenchmark_enclosures",
+      "scope": "Analytic Taylor-remainder and exact rational interval proofs certify the downstream four inequalities and decreasing coefficient condition throughout the stated normalized s,q box. Actual Hankel membership in the box is not proved."
+    },
+    {
+      "id": "prose:qsi_normalized_box_fixed_time_structure",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_actual_hankel_fixed_time",
+      "scope": "The normalized-box certificate is retained and now applied to the actual canonical Hankel input using proved signed normalization and interval membership."
+    },
+    {
+      "id": "prose:qsi_signed_shell_fixed_time_structure",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_actual_hankel_fixed_time",
+      "scope": "The previous conditional shell bridge now has an actual source instance with no free Hankel hypotheses. Original definitions and all six certificate fields are unchanged."
+    },
+    {
+      "id": "prose:qsi_auxiliary_chart_nonvacuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiBoundary_auxiliary_rational_instance",
+      "scope": "An explicitly auxiliary rational chart point inhabits the certificate. It is not substituted for, or described as, the original Hankel benchmark."
+    },
+    {
+      "id": "prose:qsi_finite_protocol_laws",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiFiniteJointLaw_marginal",
+      "scope": "All leading, matched and slow finite-family laws are actual marginals of one 2J-dimensional Gaussian with causal shared noise; J may be any nonempty finite type."
+    },
+    {
+      "id": "prose:qsi_finite_protocol_operator_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.finiteProtocolCertificate_checked",
+      "scope": "The literal Euclidean operator-norm energy and transport certificate is proved before a separate Frobenius bound. Equality is derived only for the actual slow rank-one response."
+    },
+    {
+      "id": "prose:qsi_finite_coordinate_consistency",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiFiniteFieldLaw_select",
+      "scope": "Coordinate deletion, permutation and repetitions preserve the actual joint-law marginals. The selector need not be injective."
+    },
+    {
+      "id": "prose:qsi_finite_source_compatibility",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV19.sourceTwoTimeCompatibility_checked",
+      "scope": "The general finite-family slow law is exactly the previously verified original two-time law, including zero time separation."
+    },
+    {
+      "id": "prose:qsi_finite_stationary_window_bound",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsi_finite_stationary_window_bound",
+      "scope": "The original finite-J sqrt(J V_infinity) continuous-window supremum bound holds for all three protocols, with stationary normalization derived from microscopic CP. Path-space convergence is neither claimed nor added as a completion requirement."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_intervals",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "NUMERICAL_CERTIFIED",
+      "target": "Mukanov.PaperSpecV20.actualHankelInputIntervals_checked",
+      "scope": "No free amplitude or interval premise. Canonical Gamma and regularized hypergeometric series, finite rational evaluations and proved analytic tails imply the original s,q belong to the existing box at mu=1/5,sigma_c=1/10. This does not certify every quoted numerical value in the paper."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_fixed_time",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualHankelFixedTime_checked",
+      "scope": "All six previously defined fixed-time certificate fields are inhabited for the original canonical Hankel diffusion, without supplying the Wronskian or box membership as hypotheses."
+    },
+    {
+      "id": "prose:qsi_actual_hankel_clock_orderings",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualBenchmarkOrders_checked",
+      "scope": "The actual source benchmark satisfies Nacc(1)<=0.1<T_G<0.3<=Nacc(10) for the original ENNReal clocks and physical normalization. Operator all-reference EB identification remains separate."
+    },
+    {
+      "id": "prose:qsi_actual_physical_open_regions",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualPhysicalOpenOrders_checked",
+      "scope": "A nonempty open neighborhood of the actual benchmark in the original mu,sigma_c plane preserves both Gaussian-clock orders. Local joint parameter continuity is proved from a uniform series majorant; Nacc continuity is not assumed. This is not a claim about every parameter point or operator-level EB."
+    },
+    {
+      "id": "prose:qsi_general_cross_resolvent",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.actualCrossResolvent_checked",
+      "scope": "The existing three-protocol actual shared-noise error integral equals the manuscript variance/resolvent expression. Invertibility follows from physical rates; sqrt(mu) and B^-1*(exp(NB)-I)*D*c order are retained. D need only be symmetric, not commute with the drift."
+    },
+    {
+      "id": "prose:qsi_resolvent_invertibility",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV20.physicalResolventInvertible_checked",
+      "scope": "For every physical rate of the three original protocols, A+lambda I is invertible. The lambda_s determinant is -6lambda_s, not the singular A-lambda_s I."
+    },
+    {
+      "id": "prose:qsi_actual_gamma_remainder",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.gamma_benchmark_truncation",
+      "scope": "Actual Real.Gamma is enclosed by a finite integral polynomial and proved exponential tail at cutoff32,128 terms,error1e-11. No unproved Stirling remainder or external special-function values are assumed."
+    },
+    {
+      "id": "prose:qsi_actual_bessel_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.real0F1_truncation",
+      "scope": "A proved geometric bound controls the tail of the actual canonical regularized0F1 series, with the possibly negative initial Gamma factor retained in the finite recurrence."
+    },
+    {
+      "id": "prose:qsi_hankel_joint_parameter_continuity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.qsiHankelSQ_physical_continuousAt",
+      "scope": "Joint order/argument continuity of canonical Hankel moments on the explicit local physical chart is derived by a common summable majorant. Pointwise convergence and compactness are not used as a substitute."
+    },
+    {
+      "id": "prose:conditional_primitive_L1_AC",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.conditionalPrimitiveRegularity_checked",
+      "scope": "Actual conditional improper primitive is locally absolutely continuous and has derivative minus the original locally-L1 kernel almost everywhere. Absolute integrability of the oscillatory kernel at infinity is not assumed."
+    },
+    {
+      "id": "prose:normalized_L1_volterra",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.volterraSeries_ac_and_ae",
+      "scope": "The previously constructed Volterra series itself is AC on every finite interval and solves its actual L1 ODE almost everywhere; no ODE fact is added as a structure field."
+    },
+    {
+      "id": "prose:AC_hamiltonian_symplecticity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ac_normalized_symplectic",
+      "scope": "Actual AC products and the a.e. Hamiltonian identity conserve the pairing, giving symplecticity at EVERY point after infinity normalization; coefficient continuity is absent."
+    },
+    {
+      "id": "prose:global_L1_hamiltonian_extension",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.hamiltonian_L1_global_fundamental",
+      "scope": "A countable increasing finite-interval cover and cut-off L1 Volterra coefficients construct one locally-AC global solution preserving the SAME UV tail. Its ODE is a.e. and its symplecticity is pointwise on x>0; no singular endpoint extension is asserted."
+    },
+    {
+      "id": "prose:global_L1_normalized_uniqueness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV21.originalNormalizedUniqueness_checked",
+      "scope": "Uniqueness among all positive-domain locally-AC solutions with the actual interaction-frame normalization. Not restricted to classical solutions or to the chosen patch construction."
+    },
+    {
+      "id": "prose:L1_raw_frame_restoration",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_L1_raw_tail",
+      "scope": "The original integrated turn is locally AC, its raw free-and-turn frame has the derived a.e. derivative, and the SAME dressed Volterra solution restores the original raw equation."
+    },
+    {
+      "id": "prose:L1_auxiliary_hypotheses_derived",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.uv_L1_tail_exists",
+      "scope": "Tail smallness, actual transformed-generator measurability and its Hamiltonian identity are derived from the original source hypotheses rather than inserted as separate conclusion-level oracles."
+    },
+    {
+      "id": "prose:retained_BD_environment_rate",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_retained_environment_period_isBigO",
+      "scope": "The actual canonical BD covariance tail controls the retained entropy symplectic eigenvalue and its one-period difference by O(1/x0), with both preparation-dependent marginals included."
+    },
+    {
+      "id": "prose:retained_BD_global_noise",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.ms_actual_retained_BD_periodicity",
+      "scope": "Existence and uniqueness of independent BD modes, the SAME global propagator, actual retained-entropy physicality and matrix CP, varying-noise bound and periodic limit are composed in one theorem."
+    },
+    {
+      "id": "prose:UV_compact_parameter_uniformity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.originalUniformStateChannel_checked",
+      "scope": "Preserved abstract same-W common-envelope uniform theorem at original local-L1 regularity. ReviewV23Spec.originalConcreteMSFamily_checked now separately discharges the common UV/multiplier and finite raw coefficient L1 premises from bounded physical constant-turn MS parameters, and includes the same BD modes and actual preparation-dependent retained environment. General varying-profile compact-family instantiations and the sharp entrywise kernel correspondence remain separate."
+    },
+    {
+      "id": "prose:sharp_complex_oscillatory_boundary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.originalSharpOscillatoryTail_checked",
+      "scope": "Literal exp(i omega u) u^(i beta-1) conditional improper integral, omega=+2 or -2, signed negative boundary term and explicit uniform remainder (B+1)(B+4)/(8 X^2) for |beta|<=B and every X>0. No absolute integrability assumption on the 1/u kernel."
+    },
+    {
+      "id": "prose:uniform_raw_finite_L1_propagation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV22.finiteRawL1Propagation_checked",
+      "scope": "The same locally-AC Hamiltonian solution on a finite interval satisfies norm(W(x))<=exp(M)norm(W(b)) from the actual coefficient norm integral <=M, using integrable cutoffs, the Volterra series and initial-value uniqueness. The propagator bound is a conclusion."
+    },
+    {
+      "id": "prose:concrete_MS_uniform_family",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV23.originalConcreteMSFamily_checked",
+      "scope": "Bounded actual r and bare-mass parameters with m2=bare^2+r^2 construct one normalized global W and independent BD modes N. Common cK, UV envelope A/t and finite raw L1 bounds are conclusions from coefficients, not inputs. Same modeCovariance state bound and fixed-environment response/noise bounds hold with common cutoffs, constants and uniform limits on positive compact final-time intervals."
+    },
+    {
+      "id": "prose:concrete_MS_retained_uniform_noise",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV23.originalConcreteMSFamily_checked",
+      "scope": "The same physical W and independent N supply the actual preparation-dependent entropy marginal at BOTH preparation times. Common quadratic nu tail K^2/t^2 and period difference 2K^2/t^2, mixed inverse/inverse-square y and determinant bounds, exact BD surface transport and same-flow covariance CP. No uniform positive lower bound on nonzero r and no supplied solution/response bound."
+    },
+    {
+      "id": "prose:concrete_MS_logarithmic_mass",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV23.originalMSLogMass_checked",
+      "scope": "The integral of the actual raw coefficient norm is bounded by (b-l)+(1+R)log(b/l)+(M^2+R^2)(1/l-1/b), proved nonnegative with finite integrability and set/interval conversion. The family implementation also has and uses the independently proved coarser constant-envelope mass; neither formula is an assumption on W."
+    },
+    {
+      "id": "prose:actual_TMSV_input_trace_class",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV23.originalTMSVInput_checked",
+      "scope": "Actual infinite Fock Hilbert series for the source n>0, norm-one vector and positive trace-one rank-one density operator; trace-class is the summability criterion for the diagonal of the ACTUAL CFC absolute value. Its reference PT is constructed, self-adjoint, trace-one, trace-class and nonpositive with exact trace norm (1+lambda)/(1-lambda). INPUT only: no normal Gaussian channel, output characteristic-function/covariance, all-reference EB or T_G=N_EB is assumed or inferred."
+    },
+    {
+      "id": "prose:actual_TMSV_unnormalized_PT_tail",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.tmsv_partial_transpose_truncation_exact",
+      "scope": "Same infinite input and actual unnormalized finite-rank truncations. The trace-class operator PT difference has exact norm A^2(2 lambda^K-lambda^(2K)) <=2 A^2 lambda^K. The PT relation and trace 1-lambda^(2K) of the cutoff are independently checked. Does not use global trace-norm continuity of partial transpose."
+    },
+    {
+      "id": "prose:actual_TMSV_spectral_number_moments",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.source_tmsv_both_number_moments",
+      "scope": "Both spectral number expectations of the actual source density operator equal n, proved as convergent diagonal series. The unbounded number expectation is not merely assigned from a finite covariance matrix."
+    },
+    {
+      "id": "prose:actual_TMSV_weighted_PT_domain",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.tmsv_PT_weighted_absolute_moment",
+      "scope": "Polynomially weighted diagonals of the ACTUAL CFC absolute value of the TMSV input PT are summable, proved from geometric Schmidt coefficients. Ordinary trace-class membership is not used to infer all second moments. The Gaussian output moment/Weyl bridge remains separate."
+    },
+    {
+      "id": "prose:no_global_trace_bounded_partial_transpose",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV23.noGlobalBoundedPT_checked",
+      "scope": "Actual finite-rank entangled density operators embedded in the infinite two-mode Fock Hilbert space have input trace norm 1 and PT norm d. This rules out a single bound C on even those states; PT is implemented as a matrix-coefficient relation with a proved input domain, not a globally bounded trace-class map."
+    },
+    {
+      "id": "prose:trace_class_domain_and_basis",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalTraceDomain_checked",
+      "scope": "Typed actual Fock trace-class domain and extended trace norm; divergence is infinity and identity is excluded, while its old raw selector equals zero. Finite norm is faithful, basis independent and bounds the operator norm. General trace-norm Banach/triangle/ideal/density API remains separate."
+    },
+    {
+      "id": "prose:actual_trace_one_Jordan_negativity_sign",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.selfadjoint_trace_one_log_norm",
+      "scope": "Actual CFC Jordan decomposition of every self-adjoint trace-class trace-one operator proves norm at least one, norm-one iff positive, and zero/positive natural-log norm iff positivity/nonpositivity. No Gaussian eigenvalue formula is used as a definition."
+    },
+    {
+      "id": "prose:actual_TMSV_source_quadratic_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalTMSVCovariance_checked",
+      "scope": "The same infinite sourceTMSV density has actual l2 canonical ladder/quadrature graph images, zero means, cross moment sqrt(n(n+1)) and all sixteen entries of the existing tmsvCovariance matrix. This is a quadratic-form domain statement, not arbitrary-channel moment preservation."
+    },
+    {
+      "id": "prose:actual_TMSV_oscillator_excitation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.source_tmsv_isotropic_excitation_energy",
+      "scope": "The source isotropic reference Hamiltonian is evaluated using actual q/p quadratic-form images, giving excitation n omega. The general positive h_S implementing Gaussian unitary and the instantaneous coupled Hamiltonian remain distinct."
+    },
+    {
+      "id": "prose:actual_TMSV_density_cutoff_trace_norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.tmsv_density_cutoff_trace_bound",
+      "scope": "The same unnormalized finite-rank density cutoffs have actual trace-norm error <=2 lambda^K. A positive CFC square-root candidate computes the exact general orthogonal rank-two difference; this does not assume a general trace-class triangle inequality."
+    },
+    {
+      "id": "prose:two_independent_trace_norm_PT_graph",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.reference_partial_transpose_two_trace_limits",
+      "scope": "Two separate trace-norm limits, each with its actual trace-class domain, imply the reference PT coefficient relation at the limit. Operator-norm domination is proved first. No bounded global partial transpose is introduced."
+    },
+    {
+      "id": "prose:actual_normal_unitary_density_channels",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalNormalUnitaryChannel_checked",
+      "scope": "Actual Hilbert unitary conjugation supplies a completely positive operator-algebra map, supremum preservation/normality, trace-class norm invariance and trace-preserving maps of every input density operator. This is not existence of a Gaussian implementing unitary for arbitrary physical symplectic data."
+    },
+    {
+      "id": "prose:actual_local_phase_arbitrary_reference",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalAllReferencePhase_checked",
+      "scope": "Concrete phase multiplication is an infinite Hilbert unitary. Its local system action with identity on every reference index type is constructed and its exact matrix-unit coefficient action is proved for every input. This all-reference unitary is not an EB measure-and-prepare construction."
+    },
+    {
+      "id": "prose:actual_number_phase_output_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.source_tmsv_actual_phase_output",
+      "scope": "The same genuine number-phase channel output of sourceTMSV has the literal one-sided source covariance with derived X=[[re z,-im z],[im z,re z]], Y=0, including all cross entries and actual unbounded quadrature images. Generic noisy Gaussian outputs remain separate."
+    },
+    {
+      "id": "prose:actual_number_phase_output_PT_two_limits",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalActualPhaseOutput_checked",
+      "scope": "The actual local phase output has self-adjoint trace-one trace-class NPT, exact PT norm and positive natural-log norm. Its own density and PT cutoffs obey distinct bounds and limits; a second proof derives output PT through the two-limit graph theorem. Not a general noisy Gaussian channel/EB equivalence."
+    },
+    {
+      "id": "prose:actual_signed_geometric_spectral_operator",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalSignedSpectralOperator_checked",
+      "scope": "Actual signed diagonal G_nu is constructed by a convergent operator series and its CFC absolute value is proved. Trace one, self-adjointness, trace-class norm max(1,1/(2nu)), positivity iff nu>=1/2 and natural-log norm are derived. No density positivity is assumed below half."
+    },
+    {
+      "id": "prose:actual_signed_spectral_pair_norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.signed_gaussian_pair_log_norm",
+      "scope": "Actual two-mode signed diagonal product has trace one, trace-class norm equal to the product of single-mode max expressions and additive log norm. Identifying it with a general physical Gaussian output PT via characteristic functions/Williamson remains."
+    },
+    {
+      "id": "prose:actual_MS_sharp_matrix_remainder",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV24.originalActualMSSharp_checked",
+      "scope": "Second integration by parts on the original ordered dressed MS matrix kernel and existing improper selector proves the unchanged msBoundaryTerm remainder <=(1+R/2)(R+1)(R+4)/(4X^2), uniformly in bounded r without an xStar upper bound. No supplied integral/solution estimate and no absolute integrability of the original 1/u oscillation. The proposed six-frequency identity is not assumed or added."
+    },
+    {
+      "id": "prose:CFC_trace_class_Banach_core",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalTraceClassCore_checked",
+      "scope": "Same actual CFC trace-class subtype is a complex Banach space. Polar contraction and Hilbert-Schmidt factorization give the norm triangle, star, ideal bounds, bounded trace pairing and cyclicity; actual finite-rank nuclear sums are trace-norm dense. No disconnected norm/completion and no false Loewner absolute-value triangle are assumed."
+    },
+    {
+      "id": "prose:mixed_covariance_HS_extension",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalMixedCovarianceExtension_checked",
+      "scope": "New mixed-state covariance uses actual (R-d)sqrt(rho) Hilbert-Schmidt images, with summability and operator domains. The previous pure predicate is unchanged and implies the mixed predicate; fixed density/mean gives unique covariance. Actual noisy pure-loss covariance X,Y is NOT concluded here; its finite-energy/Weyl moment bridge remains."
+    },
+    {
+      "id": "prose:actual_partial_trace_Banach",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.partial_trace_terms_norm",
+      "scope": "Actual environment extraction on the l2 product Hilbert space gives an absolutely trace-norm summable Kraus series for EVERY trace-class input, bounded by its same CFC trace norm. HS factorization and double Parseval are used. The resulting partial trace preserves trace and positivity, including arbitrary reference basis index types."
+    },
+    {
+      "id": "prose:actual_partial_trace_duality",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.partial_trace_duality",
+      "scope": "Actual A tensor I is a bounded-observable unital star homomorphism; Tr[A Tr_E(T)] = Tr[(A tensor I)T] for all actual trace-class T. Pairing follows from nuclear rank-one sums, not from an assumed predual identification."
+    },
+    {
+      "id": "prose:pure_loss_actual_dilation",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
+      "scope": "Literal binomial vacuum isometry for all eta in [0,1] and arbitrary reference index type, with actual Kraus extraction and trace-class reduction. Strong Hilbert-vector normalization is proved; no operator-norm convergence of the completeness series is asserted."
+    },
+    {
+      "id": "prose:pure_loss_actual_normal_CP_TP",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalPureLossChannel_checked",
+      "scope": "Constructed Schrödinger trace-class contraction and opposite-direction Heisenberg bounded-observable linear map satisfy exact trace duality, TP/unitality, and positivity of every Hermitian finite operator block tested on all Hilbert vectors. Normality is proved for every net in the explicit trace-pairing ultraweak topology. The Gaussian characteristic/covariance property and actual MS/QSI noisy realization remain distinct."
+    },
+    {
+      "id": "prose:pure_loss_domain_PT_transport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.pure_loss_partial_transpose",
+      "scope": "For any pair of actual trace-class inputs satisfying the reference PT coefficient relation, the two outputs of the same trace-norm bounded local pure-loss channel satisfy that relation. No globally bounded or trace-norm continuous partial transpose is used."
+    },
+    {
+      "id": "prose:pure_loss_actual_TMSV_NPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalNoisyTMSVWitness_checked",
+      "scope": "Same original source TMSV n>0, actual reduced output and self-adjoint trace-one trace-class PT. The finite ket sqrt(eta)|0,1>-lambda|1,0> has exact negative expectation -(1-lambda^2)eta lambda^2(1+eta) for every 0<eta<=1, hence the actual logarithmic trace norm is positive by the preserved Jordan theorem. No Williamson formula or all-reference EB equivalence is assumed."
+    },
+    {
+      "id": "prose:pure_loss_actual_mixed_output",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.tmsv_loss_output_not_rank_one",
+      "scope": "For every 0<eta<1 and source lambda in (0,1), a minor of the actual reduced density excludes EVERY rank-one representation. Thus it is genuinely noisy/mixed, not just an identity/unitary endpoint. HasPureFockCovariance is correctly inapplicable; the explicit mixed-output covariance formula still needs its moment proof."
+    },
+    {
+      "id": "prose:pure_loss_two_cutoff_limits",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalLossTwoCutoffs_checked",
+      "scope": "Original unnormalized cutoffs retain trace 1-lambda^(2K). Their actual reduced outputs and PT outputs are separately trace-norm controlled by 2lambda^K and 2(1+lambda)/(1-lambda)lambda^K; corresponding Banach-space limits are proved. No cutoff renormalization or infinite-PT-continuity shortcut."
+    },
+    {
+      "id": "prose:pure_loss_endpoints_and_log_zero",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV25.originalLossEndpoints_checked",
+      "scope": "Eta=1 is identity on every trace-class/reference input; eta=0 has the literal vacuum-reset/reference-marginal coefficient identity. Actual TMSV PT logarithmic norm is zero iff eta=0. This is the pure-loss sign/zero result, NOT a proof of Gaussian matrix threshold equals all-reference EB, nor a construction of the rank-one singular Gaussian observable."
+    },
+    {
+      "id": "prose:actual_trace_norm_closed_separability",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalClosedSeparablePPT_checked",
+      "scope": "Separability uses the trace-norm closure of the real convex hull of actual normalized product vectors, with literal product-coordinate equivalence. It is not restricted to finite/countable product mixtures."
+    },
+    {
+      "id": "prose:actual_positive_density_pure_expansion",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalPositiveExpansion_checked",
+      "scope": "Every positive trace-one operator has an actual CFC-square-root-column rank-one trace-norm series with weights summing to one, hence belongs to the closed convex hull of pure states. This does not assert a countable product decomposition of every separable state."
+    },
+    {
+      "id": "prose:actual_separable_existing_PT_positive",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalClosedSeparablePPT_checked",
+      "scope": "Full closed separability implies positivity of any existing bounded reference PT, by finite bounded witnesses and Hilbert finite-ket density. Only the logarithmic trace-norm conclusion additionally requires the existing PT to be trace-class. No globally continuous PT map is used."
+    },
+    {
+      "id": "prose:actual_pure_loss_all_reference_EB",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalNoisyAllReferenceEB_checked",
+      "scope": "The constructed pure-loss channel on every actual input and arbitrary reference is entanglement breaking iff eta=0. Reset separability uses its actual mixed reference marginal; positive eta is excluded by actual TMSV NPT. Not the general Gaussian criterion."
+    },
+    {
+      "id": "prose:actual_source_loss_zero_EB",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalSourceZeroEB_checked",
+      "scope": "For the same sourceTMSV n>0, existence/self-adjointness/trace-class/trace-one of its actual output PT precede lognorm zero iff all-reference EB of the constructed pure-loss family. The general prop:finite_energy_eb remains pending."
+    },
+    {
+      "id": "prose:actual_local_EB_postprocessing",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalLocalPostprocessing_checked",
+      "scope": "Derived closed-separability and all-reference EB preservation for actual trace-class local maps with positive TP tensor extensions and literal product compatibility. Preservation of separability or EB is not an interface field. Actual composition and generic EB-revival obstruction are derived; the paper MS/QSI channel realization is not supplied by this theorem."
+    },
+    {
+      "id": "prose:actual_pure_loss_local_tensor_realization",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV26.originalConcreteLossRealization_checked",
+      "scope": "A concrete nonunitary local-channel record is constructed from the existing binomial isometry/reduction channel, with a local map obtained by a one-dimensional reference isometry and arbitrary-reference extensions exactly equal to pureLoss. Product action is proved for every trace-class input using convergent Kraus coefficients."
+    },
+    {
+      "id": "prose:actual_pure_loss_zero_EB_threshold_sets",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.Bosonic.FockTraceClass.pure_loss_zero_eb_first_time",
+      "scope": "Equality of logzero and actual EB threshold sets for arbitrary time-parametrized eta in [0,1] is proved before taking their real sInf. This neither asserts a finite threshold exists nor identifies the general Gaussian TG/NEB manuscript clocks."
+    },
+    {
+      "id": "prose:v27_hs_rows",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalHilbertSchmidtRows_checked",
+      "scope": "Construct actual bounded Hilbert-Schmidt maps from square-summable rows, with exact coordinates and HS norm."
+    },
+    {
+      "id": "prose:v27_finite_energy_quadrature_domains",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalFiniteEnergyQuadratures_checked",
+      "scope": "Positive finite-energy states have actual Hilbert-Schmidt quadrature images on the entire range of the CFC square root, without purity or Gaussianity."
+    },
+    {
+      "id": "prose:v27_intrinsic_finite_energy_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalIntrinsicCovariance_checked",
+      "scope": "Construct real means and centered Hilbert-Schmidt images satisfying the unchanged intrinsic covariance predicate for every finite-energy density."
+    },
+    {
+      "id": "prose:v27_actual_loss_energy",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalLossEnergyPreservation_checked",
+      "scope": "Derive finite-energy preservation and a nonincrease bound for the actual infinite pure-loss channel from positive weighted Kraus sums."
+    },
+    {
+      "id": "prose:v27_actual_noisy_centered_covariance",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalNoisyCenteredCovariance_checked",
+      "scope": "The same source TMSV noisy output has centered mixed covariance and the actual NPT witness; the pure predicate is false. An explicit Gaussian X,Y formula is not yet proved."
+    },
+    {
+      "id": "prose:v27_positive_pt_moments",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalPositivePTMoments_checked",
+      "scope": "An existing positive trace-class PT inherits finite-energy quadrature and intrinsic covariance domains. The PT covariance transformation and general Gaussian EB bridge remain pending."
+    },
+    {
+      "id": "prose:v27_hs_row_fubini",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalHilbertSchmidtRowGram_checked",
+      "scope": "Absolute summability of HS matrix-entry products justifies row-column Fubini and the adjoint Gram identity."
+    },
+    {
+      "id": "prose:v27_intrinsic_moment_uniqueness_and_matrix_positivity",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV27.originalMixedMomentsUniquePositive_checked",
+      "scope": "For the unchanged actual mixed covariance predicate, both the real means and covariance are unique at the same density. Full real covariance and actual complex HS moment Grams are positive semidefinite; all real quadrature variances are nonnegative. The complex Gram is not yet identified with V+i Omega/2, and no Gaussian X,Y law or general EB conclusion is inferred."
+    },
+    {
+      "id": "prose:v28_WeakCCR",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalWeakCCR_checked",
+      "scope": "All sixteen weak canonical commutators on actual first-ladder graph domains, retaining the unnormalized vector norm and no strong products or fourth moment."
+    },
+    {
+      "id": "prose:v28_CanonicalGram",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalCanonicalGram_checked",
+      "scope": "The actual centered Hilbert-Schmidt Gram equals V+i Omega4/2 for every finite-energy two-mode density; full quantum uncertainty follows from existing Gram PSD."
+    },
+    {
+      "id": "prose:v28_PositiveBoundedPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalPositiveBoundedPT_checked",
+      "scope": "Any existing positive bounded reference PT inherits trace-class, exact momentum-flipped first/second moments and actual PT uncertainty; no globally continuous PT map."
+    },
+    {
+      "id": "prose:v28_ActualLossMoments",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalActualLossMoments_checked",
+      "scope": "First/second moments of the same infinite binomial pure-loss output for every finite-energy mixed input, including non-Gaussian inputs and both transmission endpoints; not all-input Weyl action."
+    },
+    {
+      "id": "prose:v28_SourceLossEntries",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalSourceLossEntries_checked",
+      "scope": "All sixteen literal source TMSV noisy output covariance entries, connected to the actual channel and identified with the intrinsic covariance by uniqueness; not Gaussian-characteristic or negativity formula."
+    },
+    {
+      "id": "prose:v28_ActualPPTThreshold",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV28.originalActualPPTThreshold_checked",
+      "scope": "Conditional general-X,Y bridge: an actual finite-energy density whose covariance is identified with the source TMSV output, and a positive existing PT, imply the Gaussian scalar threshold. The actual general Gaussian channel realization remains an explicit separate obligation."
+    },
+    {
+      "id": "prose:v29_HSReferencePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalHSReferencePT_checked",
+      "scope": "Actual bounded HS partial transpose, exact HS isometry and involution; no trace-class output assumption."
+    },
+    {
+      "id": "prose:v29_CanonicalReferencePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalCanonicalReferencePT_checked",
+      "scope": "Canonical S1-to-S2-to-bounded-operator PT and the full operator/HS/trace norm chain; not S1-to-S1 continuity."
+    },
+    {
+      "id": "prose:v29_ClosedSeparablePT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalClosedSeparablePT_checked",
+      "scope": "Trace-norm closed separability implies canonical PT positivity without a supplied PT or countable product decomposition."
+    },
+    {
+      "id": "prose:v29_ActualWitness",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalActualWitness_checked",
+      "scope": "Actual mixed-state nonseparability witness without an external PT operator; general source covariance identification remains explicit."
+    },
+    {
+      "id": "prose:v29_LocalPTTransport",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalLocalPTTransport_checked",
+      "scope": "General actual local-channel PT transport for a trace-class input/PT pair, and identification with the canonical output PT."
+    },
+    {
+      "id": "prose:v29_LocalNormContraction",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalLocalNormContraction_checked",
+      "scope": "Self-adjoint trace-norm contraction of the actual local map at every reference, derived by CFC Jordan decomposition."
+    },
+    {
+      "id": "prose:v29_SameTMSVOutputPT",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalSameTMSVOutputPT_checked",
+      "scope": "Same source TMSV through any local channel: constructed trace-class output PT, trace one, norm bounds and qualitative logarithmic zero test; not a Gaussian spectral formula."
+    },
+    {
+      "id": "prose:v29_EBTMSVZeroNecessary",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "DERIVED",
+      "target": "Mukanov.PaperSpecV29.originalEBTMSVZeroNecessary_checked",
+      "scope": "Actual all-reference EB implies zero logarithmic PT norm for the same TMSV output; no unproved Gaussian converse."
+    },
+    {
+      "id": "review-v29-local-log-norm",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "SEMANTICALLY_CLOSED",
+      "target": "Mukanov.PaperSpecV29.originalLocalLogNorm_checked",
+      "scope": "Domain-safe actual logarithmic PT norm is nonincreasing under any actual local channel; trace-class PT remains explicit."
+    },
+    {
+      "id": "review-v29-cp-divisible-no-revival",
+      "category": "PROSE_MATHEMATICAL",
+      "status": "SEMANTICALLY_CLOSED",
+      "target": "Mukanov.PaperSpecV29.originalCPDivisibleNoRevival_checked",
+      "scope": "Same finite-energy source TMSV output logarithmic PT norm is antitone for an actual CP-divisible family; strict revival rules out such divisibility. No original numerical revival is certified."
+    }
+  ]
+}

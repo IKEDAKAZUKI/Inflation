@@ -1,0 +1,72 @@
+Mukanov/FiniteTurn/Cells/Batch19.lean:186:64: error: Tactic `decide` failed for proposition
+  originalCell0612.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0612
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0612.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Mukanov/FiniteTurn/Cells/Batch19.lean:222:64: error: Tactic `decide` failed for proposition
+  originalCell0613.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0613
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0613.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Mukanov/FiniteTurn/Cells/Batch19.lean:258:64: error: Tactic `decide` failed for proposition
+  originalCell0614.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0614
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0614.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Mukanov/FiniteTurn/Cells/Batch19.lean:294:64: error: Tactic `decide` failed for proposition
+  originalCell0615.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0615
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0615.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Mukanov/FiniteTurn/Cells/Batch19.lean:330:64: error: Tactic `decide` failed for proposition
+  originalCell0616.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0616
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0616.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+Mukanov/FiniteTurn/Cells/Batch19.lean:366:64: error: Tactic `decide` failed for proposition
+  originalCell0617.Valid
+because its `Decidable` instance
+  instDecidableValid originalCell0617
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match originalCell0617.left.blt (-6), false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_v43_contracts.py",
+  "source_sha256": "3b2b5bcc5ac9cee380766e73077aa1e209a51398ab865f4f1d9aa50bc1bef51a",
+  "started_at_utc": "2026-10-07T17:12:20.183003+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_v43_contracts.py"
+  ],
+  "elapsed_seconds": 2.767,
+  "exit_code": 0,
+  "execution_count": 64,
+  "count_source": "unittest_summary",
+  "log": "test_v43_contracts.log",
+  "log_sha256": "ebb051d57a2650b2ae986b2ce164867cdd3471a5a6adb3bda4eb92a2508f443a",
+  "passed": true,
+  "failure": null
+}

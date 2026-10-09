@@ -1,0 +1,45 @@
+Mukanov/Bosonic/AmplifiedFrames.lean:25:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Mukanov/Bosonic/AmplifiedFrames.lean:38:4: warning: Try `simp at hr` instead of `simpa using hr`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Mukanov/Bosonic/AmplifiedFrames.lean:43:13: error: don't know how to synthesize implicit argument `f`
+  @Eventually.of_forall (ℝ × ℝ)
+    (fun x_1 => HasSum (fun r => ‖(A.op x_1) ((fockSlice ↑r) x)‖ ^ 2) (‖(fockAmplifyOperator (A.op x_1)) x‖ ^ 2)) ?m.434
+    hsum
+context:
+ι : Type u_1
+κ : Type u_2
+A : PlaneFrame ι ι
+x : ↥(FockSpace (ι × κ))
+S : Set κ := ⋯
+hcount : S.Countable
+this : Countable ↑S := ⋯
+hsrc : HasSum (fun r => ‖(fockSlice ↑r) x‖ ^ 2) (‖x‖ ^ 2)
+hz : ∀ r ∉ S, (fockSlice r) x = 0
+hsum : ∀ (p : ℝ × ℝ), HasSum (fun r => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) (‖(fockAmplifyOperator (A.op p)) x‖ ^ 2)
+hint : ∀ (r : ↑S), Integrable (fun p => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) volume
+hnorm : Summable fun r => ∫ (p : ℝ × ℝ), ‖‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2‖
+⊢ Filter (ℝ × ℝ)
+Mukanov/Bosonic/AmplifiedFrames.lean:43:7: error: failed to infer `have` declaration type
+Mukanov/Bosonic/AmplifiedFrames.lean:21:65: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+A : PlaneFrame ι ι
+x : ↥(FockSpace (ι × κ))
+S : Set κ := Function.support fun r => ‖(fockSlice r) x‖ ^ 2
+hcount : S.Countable
+this : Countable ↑S := Set.Countable.to_subtype hcount
+hsrc : HasSum (fun r => ‖(fockSlice ↑r) x‖ ^ 2) (‖x‖ ^ 2)
+hz : ∀ r ∉ S, (fockSlice r) x = 0
+hsum : ∀ (p : ℝ × ℝ), HasSum (fun r => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) (‖(fockAmplifyOperator (A.op p)) x‖ ^ 2)
+hint : ∀ (r : ↑S), Integrable (fun p => ‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2) volume
+hnorm : Summable fun r => ∫ (p : ℝ × ℝ), ‖‖(A.op p) ((fockSlice ↑r) x)‖ ^ 2‖
+⊢ Integrable (fun p => ‖(fockAmplifyOperator (A.op p)) x‖ ^ 2) volume ∧
+    ∫ (p : ℝ × ℝ), ‖(fockAmplifyOperator (A.op p)) x‖ ^ 2 = ‖x‖ ^ 2

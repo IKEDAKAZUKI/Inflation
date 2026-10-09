@@ -1,0 +1,187 @@
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+v30 additive audit guards OK: 23 tests
+v30 scope/preservation guard tests OK: 21
+v31 three-generation audit guards OK: 50 tests
+v31 scope/preservation guard tests OK: 36
+............................................................
+----------------------------------------------------------------------
+Ran 60 tests in 0.001s
+
+OK
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 8.218s
+
+OK
+................................................................
+----------------------------------------------------------------------
+Ran 64 tests in 0.002s
+
+OK
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 9.411s
+
+OK
+...........................................................................
+----------------------------------------------------------------------
+Ran 75 tests in 0.002s
+
+OK
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 12.098s
+
+OK
+......................................................................................
+----------------------------------------------------------------------
+Ran 86 tests in 0.002s
+
+OK
+.......................................
+----------------------------------------------------------------------
+Ran 39 tests in 14.983s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 2.571s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+....................................................................................................
+----------------------------------------------------------------------
+Ran 100 tests in 0.004s
+
+OK
+....................................................................
+----------------------------------------------------------------------
+Ran 68 tests in 30.788s
+
+OK
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 1.196s
+
+OK
+...............................................................................................................
+----------------------------------------------------------------------
+Ran 111 tests in 0.004s
+
+OK
+.......................................................................................
+----------------------------------------------------------------------
+Ran 87 tests in 41.834s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.024s
+
+OK
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+Additive v40 proof-escape scan OK: 1 required audit source
+{"schema_version": 1, "suite": "scripts/test_audit_guards.py", "source_sha256": "f03dd61183b09b2f37c7e3c68159106687b1b3c3e723bb32ecf03b5c5a2fb858", "started_at_utc": "2026-10-07T20:33:22.428294+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_audit_guards.py"], "elapsed_seconds": 0.469, "exit_code": 0, "execution_count": 24, "count_source": "unittest_summary", "log": "test_audit_guards.log", "log_sha256": "8139d20a1ac67b6751987819ef9101308dd6ad7d6acb2e5e593902225d6e9fe5", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_boundary_certificate_guards.py", "source_sha256": "589bfb44bebfee43ad0b65814a8d5ca97fc7b30536f4121652d3280b7d16e34d", "started_at_utc": "2026-10-07T20:33:22.898575+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_boundary_certificate_guards.py"], "elapsed_seconds": 0.084, "exit_code": 0, "execution_count": 5, "count_source": "unittest_summary", "log": "test_boundary_certificate_guards.log", "log_sha256": "c1dffb70dba98c39f6d3160dd8d69611f73e43edb30cec9880171bd2fc48adf8", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_checked_lean_guards.py", "source_sha256": "43d8c86205a62355b9ddd3e352b75cfce4b1c6a5d4f4fdbe3cb41ddd70ca7312", "started_at_utc": "2026-10-07T20:33:22.983537+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_checked_lean_guards.py"], "elapsed_seconds": 3.053, "exit_code": 0, "execution_count": 12, "count_source": "unittest_summary", "log": "test_checked_lean_guards.log", "log_sha256": "aa6d0cd08f534be3147909901b98505b02cfb7fa20b049bd3ebd47043f1c239f", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_claim_guards.py", "source_sha256": "51c8779bae530f00e694a434acea5791be50502413797508d2e3504c9197d8a2", "started_at_utc": "2026-10-07T20:33:26.038313+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_claim_guards.py"], "elapsed_seconds": 0.96, "exit_code": 0, "execution_count": 243, "count_source": "unittest_summary", "log": "test_claim_guards.log", "log_sha256": "8d2a7e3d8d7d35cb0d9363e3ab0564d5cd4be7de52ea4227cc45aa9f0c280cad", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_guard_report_guards.py", "source_sha256": "78eae325980e6a249bd20d16992825458cdcd53df923e01dee3ded537a3d3563", "started_at_utc": "2026-10-07T20:33:26.999175+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_guard_report_guards.py"], "elapsed_seconds": 0.083, "exit_code": 0, "execution_count": 9, "count_source": "unittest_summary", "log": "test_guard_report_guards.log", "log_sha256": "42f237d7abc9eb371abada54db94861f647b2fd2e4008b692ec18dfdcc2e00d5", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_hankel_certificate_guards.py", "source_sha256": "45c5b7e7407a6aa1f7181fc3f150eb257799a39a99bae2097a13efc59a58193c", "started_at_utc": "2026-10-07T20:33:27.096152+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_hankel_certificate_guards.py"], "elapsed_seconds": 0.191, "exit_code": 0, "execution_count": 6, "count_source": "unittest_summary", "log": "test_hankel_certificate_guards.log", "log_sha256": "e04b881b57d5d4ca3ace79c02f0452f4e168145a6c7494fd6a518f25febd2ec7", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_proof_escape_scan_guards.py", "source_sha256": "55feacbaec9ac024cfa2a7583b12df3dea756eb6b6dd957d1a9029fdad9d081a", "started_at_utc": "2026-10-07T20:33:27.287724+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_proof_escape_scan_guards.py"], "elapsed_seconds": 1.185, "exit_code": 0, "execution_count": 29, "count_source": "unittest_summary", "log": "test_proof_escape_scan_guards.log", "log_sha256": "ce991d2875d7e817fbc41097ef82d6dfdc5bfb41549acee8aaeaab74a282cef7", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_source_version_guards.py", "source_sha256": "bf8934a30cf637a942c8ac9c3f4ce1f118d8dad1511917a99f0e3a18168f54a6", "started_at_utc": "2026-10-07T20:33:28.473114+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_source_version_guards.py"], "elapsed_seconds": 0.3, "exit_code": 0, "execution_count": 3, "count_source": "unittest_summary", "log": "test_source_version_guards.log", "log_sha256": "adab1c2748e90cc521d7d71979e818f96f0125353839020c16a05af1a4058bbb", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v21_contract_guards.py", "source_sha256": "f925f2a02512f8df1ed2794d30554cb5383aa53f210a9f8653f0d9208b999171", "started_at_utc": "2026-10-07T20:33:28.774280+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v21_contract_guards.py"], "elapsed_seconds": 0.044, "exit_code": 0, "execution_count": 7, "count_source": "unittest_summary", "log": "test_v21_contract_guards.log", "log_sha256": "74c03fc16fde9a2dfeff03db0ec8f472a5a8dfed04e9e982a912b4b7f64faee3", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v22_contract_guards.py", "source_sha256": "55954033cde2d22a71f4cfd05dd6bf4e2b0baa52a70c6bd60fd94856ba703c02", "started_at_utc": "2026-10-07T20:33:28.818350+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v22_contract_guards.py"], "elapsed_seconds": 0.076, "exit_code": 0, "execution_count": 9, "count_source": "unittest_summary", "log": "test_v22_contract_guards.log", "log_sha256": "55df81c03b1fc09a739803668e8b10b1a1cd87ac7e716666dddb1c968f87bb76", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v23_contract_guards.py", "source_sha256": "d15f35a2be373ef78d9dccadfb11f14c9583eceb8526f70cfc6b8525973a6c96", "started_at_utc": "2026-10-07T20:33:28.894809+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v23_contract_guards.py"], "elapsed_seconds": 0.079, "exit_code": 0, "execution_count": 16, "count_source": "unittest_summary", "log": "test_v23_contract_guards.log", "log_sha256": "27aeba3f06b9768b07439464dd1a417ec055fc6e211e01b225ad0a3ae8e4ec21", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v24_contract_guards.py", "source_sha256": "77841cf707ce11be7dd22796ff3b3680d835324fb61327cee0b346b976c0358e", "started_at_utc": "2026-10-07T20:33:28.974580+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v24_contract_guards.py"], "elapsed_seconds": 0.14, "exit_code": 0, "execution_count": 23, "count_source": "unittest_summary", "log": "test_v24_contract_guards.log", "log_sha256": "3eb049c1d267a02b4377ae641080b84f36d36b19da83c21e1d863170442c6555", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v25_contract_guards.py", "source_sha256": "780e6916edfb20f2519484204076ae547fe9b0e03d582a3d9920952254fa387c", "started_at_utc": "2026-10-07T20:33:29.116308+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v25_contract_guards.py"], "elapsed_seconds": 0.248, "exit_code": 0, "execution_count": 25, "count_source": "unittest_summary", "log": "test_v25_contract_guards.log", "log_sha256": "057c045ba549f4b7ac42ff5a85bada31a36e1be7263fd0639e7b99eb61d3a1cf", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v26_contract_guards.py", "source_sha256": "333f5c974c5294ec307a90b0ed9a0b3eb25e7cfff1b1bf34f1daaf8c74341c8c", "started_at_utc": "2026-10-07T20:33:29.365259+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v26_contract_guards.py"], "elapsed_seconds": 0.084, "exit_code": 0, "execution_count": 20, "count_source": "unittest_summary", "log": "test_v26_contract_guards.log", "log_sha256": "4fff41be4a6dbfa29d7405da1be947a8a2427aee780073ed09f32acfc2288375", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v27_contract_guards.py", "source_sha256": "bc25ffff48a7b7bd84740ac3c64c3373e3b6baa8519dfe083d3dcbd0b1ec9c52", "started_at_utc": "2026-10-07T20:33:29.450510+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v27_contract_guards.py"], "elapsed_seconds": 0.083, "exit_code": 0, "execution_count": 29, "count_source": "unittest_summary", "log": "test_v27_contract_guards.log", "log_sha256": "a845184b1ee38769e3a3ce6ba63a1195adcce071389ab343352c078bca01ed21", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v28_contract_guards.py", "source_sha256": "c8a81b1f1ab28392b35cdba13cfdf71dac0faed7f8e5b640ab0759ac5ed41394", "started_at_utc": "2026-10-07T20:33:29.534377+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v28_contract_guards.py"], "elapsed_seconds": 0.248, "exit_code": 0, "execution_count": 46, "count_source": "unittest_summary", "log": "test_v28_contract_guards.log", "log_sha256": "35c9881cd33686836dd88e590d28ab09fdb2f56bcc807370e45b76ed00902764", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v29_contract_guards.py", "source_sha256": "4f26fea9710ced7cb9da4d4796fb128f1bf24a564f9aa873a48aafb497e5fe6b", "started_at_utc": "2026-10-07T20:33:29.782834+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v29_contract_guards.py"], "elapsed_seconds": 0.185, "exit_code": 0, "execution_count": 49, "count_source": "unittest_summary", "log": "test_v29_contract_guards.log", "log_sha256": "b7657d15ff7559f1a276cd96dc4aba1b420b95d17c528a5d7974f889f5c06772", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v30_audit_guards.py", "source_sha256": "381f548e209123d345cc07de1ff9acd09d4f302b2316c29f01cff82233f02d41", "started_at_utc": "2026-10-07T20:33:29.968496+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v30_audit_guards.py"], "elapsed_seconds": 0.042, "exit_code": 0, "execution_count": 23, "count_source": "preserved_legacy_format", "log": "test_v30_audit_guards.log", "log_sha256": "ff748e0138a55ccb6730c5d8b979c770947ae1cb24978454062934d82063af84", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v30_contract_guards.py", "source_sha256": "2095a93ceae53a6845a5a14486a201781baccd7bed96cb5bbba0144773ace5fb", "started_at_utc": "2026-10-07T20:33:30.011456+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v30_contract_guards.py"], "elapsed_seconds": 1.208, "exit_code": 0, "execution_count": 21, "count_source": "preserved_legacy_format", "log": "test_v30_contract_guards.log", "log_sha256": "a576ee7197f6dfebd20800a7311b120d6a580e62fee386be710b1240284addc7", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v31_audit_guards.py", "source_sha256": "ba0845a4f396a316f64e86d80bc8d0b0ea1f5c29dee81eb8503be37e9cf091fc", "started_at_utc": "2026-10-07T20:33:31.220227+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v31_audit_guards.py"], "elapsed_seconds": 0.04, "exit_code": 0, "execution_count": 50, "count_source": "preserved_legacy_format", "log": "test_v31_audit_guards.log", "log_sha256": "c3b08cc1b1ad3197888380d96a2e98e25873dd186393f0cb86b4ebfab69babd2", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v31_contract_guards.py", "source_sha256": "590d99dd54684fd887a6b9d6d69671d12c025183119c00da9c7047583ebe78e3", "started_at_utc": "2026-10-07T20:33:31.260254+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v31_contract_guards.py"], "elapsed_seconds": 3.026, "exit_code": 0, "execution_count": 36, "count_source": "preserved_legacy_format", "log": "test_v31_contract_guards.log", "log_sha256": "9fe5fc689461d9c30b1612c0c0e267f2f7898c84f9d5891e8fbc161adc1132df", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v32_audit_guards.py", "source_sha256": "319ea7c72f875bd806a794dd0d68410ddf913e345744a11f0ddb2e3f0f8e5b6e", "started_at_utc": "2026-10-07T20:33:34.287357+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v32_audit_guards.py"], "elapsed_seconds": 0.08, "exit_code": 0, "execution_count": 60, "count_source": "unittest_summary", "log": "test_v32_audit_guards.log", "log_sha256": "aa20be77f61f485264c9a532ab267196d080db1a7fad8bfe05d723016a3a13c7", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v32_contract_guards.py", "source_sha256": "5e7dd1fa8fda1bb5a43453bf36e58219ccd21f5bb59078cbe5c457d0ff9925a8", "started_at_utc": "2026-10-07T20:33:34.367968+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v32_contract_guards.py"], "elapsed_seconds": 7.289, "exit_code": 0, "execution_count": 34, "count_source": "unittest_summary", "log": "test_v32_contract_guards.log", "log_sha256": "c53bd2bfaaccf94ec26a3d8c8f33d2e0c72c57552b74223aecfdda3aad870ce1", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v33_audit_guards.py", "source_sha256": "4b903e1c70e14ac47385ea0a364ba589a75cb51369af8b350c423dfaa55f6fe6", "started_at_utc": "2026-10-07T20:33:41.658042+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v33_audit_guards.py"], "elapsed_seconds": 0.08, "exit_code": 0, "execution_count": 64, "count_source": "unittest_summary", "log": "test_v33_audit_guards.log", "log_sha256": "dca16f2defd66d15b8bf90c0b18bf1ccaa0a6c33b95cce3f960368f5a84e5c4b", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v33_contract_guards.py", "source_sha256": "2181ce2bab015b61418834d6ae64a01dd78acbed5692e9f603e9bb43b9da7e41", "started_at_utc": "2026-10-07T20:33:41.738851+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v33_contract_guards.py"], "elapsed_seconds": 8.937, "exit_code": 0, "execution_count": 34, "count_source": "unittest_summary", "log": "test_v33_contract_guards.log", "log_sha256": "336ad2b1f40f468bcf6f63838ccd590ad2534730e50587d2e55608427496f0b6", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v34_audit_guards.py", "source_sha256": "6d2077a0115fc1696cb0e5ebb720fcdf180227d96ad9f380a5a9e1074d4cc111", "started_at_utc": "2026-10-07T20:33:50.676634+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v34_audit_guards.py"], "elapsed_seconds": 0.08, "exit_code": 0, "execution_count": 75, "count_source": "unittest_summary", "log": "test_v34_audit_guards.log", "log_sha256": "ab1005effc21c4336962882e679f128bea30e14878f92403405fd0d53ef6095a", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v34_contract_guards.py", "source_sha256": "37abeaa5e12118dafec1432d27148bc839169ed936782ac8ae75e6b860d592ac", "started_at_utc": "2026-10-07T20:33:50.757307+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v34_contract_guards.py"], "elapsed_seconds": 11.467, "exit_code": 0, "execution_count": 37, "count_source": "unittest_summary", "log": "test_v34_contract_guards.log", "log_sha256": "40b8cb9df4940839a96c975c0a7a807176fc943023ff761cb5fa5eecf06c91ca", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v35_audit_guards.py", "source_sha256": "d535cd494cba2fd35c68aaebe8f28d6a6600f3574c5a7351529928ca2558c246", "started_at_utc": "2026-10-07T20:34:02.224848+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v35_audit_guards.py"], "elapsed_seconds": 0.078, "exit_code": 0, "execution_count": 86, "count_source": "unittest_summary", "log": "test_v35_audit_guards.log", "log_sha256": "b07ed68a12b1edd7ed6ce439f31c8fb6a9b3ac667b036c4fedd8516f23d83c61", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v35_contract_guards.py", "source_sha256": "97f718773a5bf25a51ab3b9e6ae877e442b8b46566a781a1166635c5a15a15c7", "started_at_utc": "2026-10-07T20:34:02.303511+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v35_contract_guards.py"], "elapsed_seconds": 14.364, "exit_code": 0, "execution_count": 39, "count_source": "unittest_summary", "log": "test_v35_contract_guards.log", "log_sha256": "3a09204c9bf2d578fe84f7878194bf4eb1e17572bcbe91093453296ca39ad3ad", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v36_audit_guards.py", "source_sha256": "6466fd617419ff5b7d380bd7a5b3667be5b85a727b24f2b21023631896e8f28d", "started_at_utc": "2026-10-07T20:34:16.667849+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v36_audit_guards.py"], "elapsed_seconds": 0.081, "exit_code": 0, "execution_count": 100, "count_source": "unittest_summary", "log": "test_v36_audit_guards.log", "log_sha256": "fdbfbd2df6e4b85a096883780734031705e0618e55d39e2bbb2fcd43a0c53fd4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v36_contract_guards.py", "source_sha256": "b291458d988293cdee54a31ae125005d0d4bdd490fe056713bcd0f4d36935a0f", "started_at_utc": "2026-10-07T20:34:16.749035+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v36_contract_guards.py"], "elapsed_seconds": 28.999, "exit_code": 0, "execution_count": 68, "count_source": "unittest_summary", "log": "test_v36_contract_guards.log", "log_sha256": "9236389164062504435731fed940df7303b2251d9bfe992c6d20fa1da76d1da6", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v37_audit_guards.py", "source_sha256": "efb5bfb4cf5c3dae1014de14d4f5864b2c6d1c624523190bd81a118fca71f82a", "started_at_utc": "2026-10-07T20:34:45.748511+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v37_audit_guards.py"], "elapsed_seconds": 0.082, "exit_code": 0, "execution_count": 111, "count_source": "unittest_summary", "log": "test_v37_audit_guards.log", "log_sha256": "eb5ac78f20940a87b7a04540dfefde579ab54a356968607785c04fca3ddffe14", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v37_contract_guards.py", "source_sha256": "0263d76024bcc53d0b6afde2fc9d9e6b499651d6038d23a08ea50651a1360768", "started_at_utc": "2026-10-07T20:34:45.831072+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v37_contract_guards.py"], "elapsed_seconds": 41.973, "exit_code": 0, "execution_count": 87, "count_source": "unittest_summary", "log": "test_v37_contract_guards.log", "log_sha256": "308c00403d2c38e62223cf7e0e9d17ff607d71733653f8dd9524a6b62d03e9fe", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v37_scanner_guards.py", "source_sha256": "85dfdbea5a513b3e5d7fd6ee848d4a85094eefd230994f86823b891cab230722", "started_at_utc": "2026-10-07T20:35:27.805371+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v37_scanner_guards.py"], "elapsed_seconds": 0.08, "exit_code": 0, "execution_count": 8, "count_source": "unittest_summary", "log": "test_v37_scanner_guards.log", "log_sha256": "8642a1ac72c63530bbaa2c1f2526767cc3b14a928c117e4bff18cd4c4a88ad42", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v38_audit_guards.py", "source_sha256": "5f5962ee34c78fac19f4217ff22e713f35d7eecdaf3ca440c17e71e78028805f", "started_at_utc": "2026-10-07T20:35:27.885576+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v38_audit_guards.py"], "elapsed_seconds": 0.041, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v38_audit_guards.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v38_contract_guards.py", "source_sha256": "a4b3d6e41dd22bb96f1576a0014ac1230d1a99e405a3cf9393f61bf15e37411f", "started_at_utc": "2026-10-07T20:35:27.927293+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v38_contract_guards.py"], "elapsed_seconds": 0.41, "exit_code": 0, "execution_count": 29, "count_source": "unittest_summary", "log": "test_v38_contract_guards.log", "log_sha256": "b033e93115a3a1a7e006490af708d19daf09f53441b76a5ae05be92c0bd0aa53", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v39_audit_guards.py", "source_sha256": "5fb82fc7e57c188ae562897b4fc6245dd6cfd495fe13f6660fcd7bf5da63ca49", "started_at_utc": "2026-10-07T20:35:28.337931+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v39_audit_guards.py"], "elapsed_seconds": 0.041, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v39_audit_guards.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v39_contract_guards.py", "source_sha256": "ccd795035f6cb4411235a32e6cb5ff52bee146bbdc545a0fe6168e590e53811f", "started_at_utc": "2026-10-07T20:35:28.379852+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v39_contract_guards.py"], "elapsed_seconds": 1.51, "exit_code": 0, "execution_count": 54, "count_source": "unittest_summary", "log": "test_v39_contract_guards.log", "log_sha256": "e31cad571bee0a7d544c338c91dd31b3ed2287cee962893b4f4190fcbabaff14", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v40_audit.py", "source_sha256": "a3bd952ee6bd4ebdb4f671ffcbc6bac012c0ab94fe186287922a223b6d21027b", "started_at_utc": "2026-10-07T20:35:29.890571+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v40_audit.py"], "elapsed_seconds": 0.778, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v40_audit.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v40_contracts.py", "source_sha256": "ed5da30036cf36041fd1073c1079823492bf0c355755d8ae1dd274afba003aa5", "started_at_utc": "2026-10-07T20:35:30.669164+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v40_contracts.py"], "elapsed_seconds": 2.643, "exit_code": 0, "execution_count": 71, "count_source": "unittest_summary", "log": "test_v40_contracts.log", "log_sha256": "293f0592b391c5950da39bb14983d2f57394cae06a4e0ac540e378e678fa4c53", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v40_original_scope.py", "source_sha256": "162e70755c322358581f158e1ad9c0a328e9b4e2aaa0217d8dde35d6e6dbbb4d", "started_at_utc": "2026-10-07T20:35:33.313173+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v40_original_scope.py"], "elapsed_seconds": 3.422, "exit_code": 0, "execution_count": 31, "count_source": "unittest_summary", "log": "test_v40_original_scope.log", "log_sha256": "1db42be8fe4c5bc49590b95fdf26c7a3c660f43bdd679b79e58f63b770457293", "passed": true, "failure": null}
+V40_ALL_GUARD_RESULT {"passed": true, "completed_suites": 41, "total_executions": 1751}
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+Additive v40 proof-escape scan OK: 1 required audit source
+Additive v41 proof-escape scan OK: 1 required audit source
+{"schema_version": 1, "suite": "scripts/test_v41_audit.py", "source_sha256": "a7b3dca86be7f9546c0da5d19eaa7586b0bc49bb7aed8d4846c19434fb6cc5c1", "started_at_utc": "2026-10-07T20:35:38.754331+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v41_audit.py"], "elapsed_seconds": 0.079, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v41_audit.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v41_contracts.py", "source_sha256": "8980a3b8e4e3c71d1821ccf887ecd6d087d53f2bab480b649f3c2339904602eb", "started_at_utc": "2026-10-07T20:35:38.834614+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v41_contracts.py"], "elapsed_seconds": 0.903, "exit_code": 0, "execution_count": 39, "count_source": "unittest_summary", "log": "test_v41_contracts.log", "log_sha256": "98a0564b94022e160c6dd52bcea7e081eb17fdbab939ba5ca605e7b4d02d0379", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v41_original_scope.py", "source_sha256": "839c013fa36662747092cfed7afd524ec6f9006d8d823ead45e3768e1d3db928", "started_at_utc": "2026-10-07T20:35:39.738115+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v41_original_scope.py"], "elapsed_seconds": 1.386, "exit_code": 0, "execution_count": 47, "count_source": "unittest_summary", "log": "test_v41_original_scope.log", "log_sha256": "ef6bfe881f56d4fddbdb75f22e9afdff48c0d7721d1ca26800782c33193174c6", "passed": true, "failure": null}
+V41_ADDITIVE_GUARD_RESULT {"passed": true, "completed_suites": 3, "total_executions": 112}
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+Additive v40 proof-escape scan OK: 1 required audit source
+Additive v41 proof-escape scan OK: 1 required audit source
+Additive v42 proof-escape scan OK: 1 required audit source
+{"schema_version": 1, "suite": "scripts/test_v42_audit.py", "source_sha256": "32b76cf4f67444717b63f04692115ceeeb4e05d25547a7b6b46598f1a20676bc", "started_at_utc": "2026-10-07T20:35:43.469452+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v42_audit.py"], "elapsed_seconds": 0.041, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v42_audit.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v42_contracts.py", "source_sha256": "7d413fa7d87bc8f2a1744b506fa8a8c1fca16a5ddc54946600bae9e8390b9b52", "started_at_utc": "2026-10-07T20:35:43.511202+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v42_contracts.py"], "elapsed_seconds": 1.781, "exit_code": 0, "execution_count": 53, "count_source": "unittest_summary", "log": "test_v42_contracts.log", "log_sha256": "d1171343a07faaf0a4a18992ac697d776701e47fa1c3c86f717eeab431564eba", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v42_original_scope.py", "source_sha256": "deb33db318b19dbfc9bf1c2fa7f86858ff51aff3612c579ae8526e6b66240016", "started_at_utc": "2026-10-07T20:35:45.292427+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v42_original_scope.py"], "elapsed_seconds": 1.492, "exit_code": 0, "execution_count": 77, "count_source": "unittest_summary", "log": "test_v42_original_scope.log", "log_sha256": "53ab1352af6459d822f44c626ae7ad4d07ff3e8cb0b46b3e9b4f18648ac74c94", "passed": true, "failure": null}
+V42_ADDITIVE_GUARD_RESULT {"passed": true, "completed_suites": 3, "total_executions": 156}
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+Additive v40 proof-escape scan OK: 1 required audit source
+Additive v41 proof-escape scan OK: 1 required audit source
+Additive v42 proof-escape scan OK: 1 required audit source
+Additive v43 proof-escape scan OK: 1 required audit source
+{"schema_version": 1, "suite": "scripts/test_v43_audit.py", "source_sha256": "ad6d60a09424aae9b068edbfd4bf192696feb589c5eb8dada92fded8e10e4b1a", "started_at_utc": "2026-10-07T20:35:49.564532+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v43_audit.py"], "elapsed_seconds": 0.043, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v43_audit.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v43_contracts.py", "source_sha256": "3b2b5bcc5ac9cee380766e73077aa1e209a51398ab865f4f1d9aa50bc1bef51a", "started_at_utc": "2026-10-07T20:35:49.608151+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v43_contracts.py"], "elapsed_seconds": 2.541, "exit_code": 0, "execution_count": 64, "count_source": "unittest_summary", "log": "test_v43_contracts.log", "log_sha256": "3b07be46a2fffbdc568aa060d21145b613928e2eaa5226b18bde5f8e4ab92807", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v43_original_scope.py", "source_sha256": "74c4818fbd05f9dc7ed4f785bdbcd24df34d7affedb8527d97b3700ef5b1117b", "started_at_utc": "2026-10-07T20:35:52.149788+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v43_original_scope.py"], "elapsed_seconds": 3.073, "exit_code": 0, "execution_count": 96, "count_source": "unittest_summary", "log": "test_v43_original_scope.log", "log_sha256": "70f73a5535602303b70a28c7781a64cfeaf1303084188ce8e3a179df11be9699", "passed": true, "failure": null}
+V43_ADDITIVE_GUARD_RESULT {"passed": true, "completed_suites": 3, "total_executions": 186}
+proof-escape audit OK: 532 Lean source files
+Additive v37 proof-escape scan OK: 1 required audit source
+Additive v38 proof-escape scan OK: 1 required audit source
+Additive v39 proof-escape scan OK: 1 required audit source
+Additive v40 proof-escape scan OK: 1 required audit source
+Additive v41 proof-escape scan OK: 1 required audit source
+Additive v42 proof-escape scan OK: 1 required audit source
+Additive v43 proof-escape scan OK: 1 required audit source
+Additive v44 proof-escape scan OK: 1 required audit source
+{"schema_version": 1, "suite": "scripts/test_v44_audit.py", "source_sha256": "506a0ae2246ed16a3a7e7eb75a017bac8063d34be1ceb73692586b7e19825bb4", "started_at_utc": "2026-10-07T20:35:58.484944+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v44_audit.py"], "elapsed_seconds": 0.049, "exit_code": 0, "execution_count": 26, "count_source": "unittest_summary", "log": "test_v44_audit.log", "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v44_contracts.py", "source_sha256": "c0799b261066d6d652cf317b1c1f12938942a32b8b4926375a4e53ca3c2cd23d", "started_at_utc": "2026-10-07T20:35:58.534829+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v44_contracts.py"], "elapsed_seconds": 1.772, "exit_code": 0, "execution_count": 45, "count_source": "unittest_summary", "log": "test_v44_contracts.log", "log_sha256": "be5def0fdef9cd4cae0af7ad7004247872b10fa1a4cd46dc5de4fa4e7720f849", "passed": true, "failure": null}
+{"schema_version": 1, "suite": "scripts/test_v44_original_scope.py", "source_sha256": "53db51179958f03ba618c64d6842b571945e040a965f36f3db3d9679dca1bd9f", "started_at_utc": "2026-10-07T20:36:00.307250+00:00", "command": ["/opt/homebrew/opt/python@3.14/bin/python3.14", "scripts/test_v44_original_scope.py"], "elapsed_seconds": 2.709, "exit_code": 0, "execution_count": 109, "count_source": "unittest_summary", "log": "test_v44_original_scope.log", "log_sha256": "d9005373fddf8c42f652b4d1ec5bf3e3662c69c4c4607b9e019a1af4f55811fc", "passed": true, "failure": null}
+V44_ADDITIVE_GUARD_RESULT {"passed": true, "completed_suites": 3, "total_executions": 180}
+Prepared one combined name/claim/axiom audit: 1971 old + 106 v30 + 103 v31 + 102 v32 + 103 v33 + 55 v34 + 41 v35 + 199 v36 + 90 v37 + 103 v38 + 233 v39 + 412 v40 + 102 v41 + 276 v42 + 351 v43 + 279 v44 targets

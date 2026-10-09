@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-07T16:45:16.305963+00:00",
+  "finished_at_utc": "2026-10-07T16:45:24.162132+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/.GaussianRetainedDilation-z36kvfyj.olean",
+    "Mukanov/Bosonic/GaussianRetainedDilation.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v43-current-5zg_rcho/source",
+  "source": "/private/tmp/inflation-v43-current-5zg_rcho/source/Mukanov/Bosonic/GaussianRetainedDilation.lean",
+  "source_sha256_before": "d2d74fe586b007e7e7640ad201aa4be485cb82375ceb1e08c0955d5bd94c36ae",
+  "source_sha256_after": "d2d74fe586b007e7e7640ad201aa4be485cb82375ceb1e08c0955d5bd94c36ae",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.856,
+  "log": "/private/tmp/inflation-v43-current-5zg_rcho/source/verification/review-v43-final-local-r1/GaussianRetainedDilation.lean.log",
+  "log_sha256": "0b40c950a23dfc7dfe3b1374fb7079c02019e03011b525833602f8d5d044ce59",
+  "output": "/private/tmp/inflation-v43-current-5zg_rcho/source/.lake/build/lib/lean/Mukanov/Bosonic/GaussianRetainedDilation.olean",
+  "previous_output_sha256": "8ebd97ed85ef11f08fb6a08245bb7f14e2e8023bcce38009b0a64046c48fd886",
+  "output_sha256_after": "8ebd97ed85ef11f08fb6a08245bb7f14e2e8023bcce38009b0a64046c48fd886",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

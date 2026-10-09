@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T16:45:12.368900+00:00",
+  "finished_at_utc": "2026-10-06T16:47:11.517493+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/.CrossShearImplementation-h6c05upt.olean",
+    "Mukanov/Bosonic/CrossShearImplementation.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-recovered-v7w761l5/source",
+  "source": "/private/tmp/inflation-v42-recovered-v7w761l5/source/Mukanov/Bosonic/CrossShearImplementation.lean",
+  "source_sha256_before": "4ebb0453f52a858dac815d28057e5fa5671943dc3bf55490cb051b57e29dde11",
+  "source_sha256_after": "4ebb0453f52a858dac815d28057e5fa5671943dc3bf55490cb051b57e29dde11",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 119.147,
+  "log": "/private/tmp/inflation-v42-recovered-v7w761l5/source/verification/review-v42-development/CrossShearImplementation-r1.log",
+  "log_sha256": "a4f155986adfbab0a059f33fc261fabf6d469777f1ee7d4579c3ca26f5abace9",
+  "output": "/private/tmp/inflation-v42-recovered-v7w761l5/source/.lake/build/lib/lean/Mukanov/Bosonic/CrossShearImplementation.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

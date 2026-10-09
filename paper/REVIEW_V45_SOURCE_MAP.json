@@ -1,0 +1,21 @@
+{
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "sections": [
+    {
+      "lines": [
+        625,
+        716
+      ],
+      "new_scope": "Integral error enclosures for the same finite-turn reference, xi=250, xLambda=20 and Nf=6 retained",
+      "theorems": [
+        "finite_turn_integral_residual_enclosure",
+        "finite_turn_integral_covariance_enclosure",
+        "original_finite_turn_endpoint_integral_enclosure"
+      ]
+    }
+  ],
+  "review_source": "ODE_RESIDUAL_CERTIFICATES.md",
+  "remaining_scope": "paper/REVIEW_V45_ACCEPTANCE.json",
+  "statement_count": 10,
+  "audit_count_is_completion_percentage": false
+}

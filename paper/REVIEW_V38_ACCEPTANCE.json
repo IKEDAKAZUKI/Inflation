@@ -1,0 +1,60 @@
+{
+  "version": "v38",
+  "external_review": "v29",
+  "base_commit": "a3c34a4ede843fe0bd2b8ca45172731d681408c4",
+  "scope": "normalized_coherent_measurement_thermal_preparation_and_prepared_QSI_dynamics",
+  "full_paper_complete": false,
+  "new_modules": 11,
+  "independent_propositions": 10,
+  "new_fixed_audit_targets": 103,
+  "preserved_fixed_audit_targets": 2770,
+  "total_fixed_audit_targets": 2873,
+  "preserved_guard_suites": 34,
+  "counts_are_paper_completion_percentages": false,
+  "implemented_bridges": {
+    "original_coherent_L2_Gram_and_Parseval": true,
+    "actual_normalized_weakly_countably_additive_POVM": true,
+    "original_coherent_Weyl_Fourier_operator": true,
+    "actual_finite_energy_thermal_density_including_vacuum_endpoint": true,
+    "actual_unitary_channel_inverse_and_EB_equivalence": true,
+    "original_prepared_QSI_all_reference_cocycle": true,
+    "prepared_QSI_CP_divisibility_and_actual_log_PT_monotonicity": true,
+    "prepared_and_raw_QSI_EB_time_set_equality": true,
+    "independent_literal_energy_aligned_Hankel_specification": true,
+    "absolute_Bochner_series_integrability_and_interchange": true
+  },
+  "remaining_original_obligations": {
+    "same_channel_normalized_general_measure_prepare_output": false,
+    "general_actual_Gaussian_EB_sufficiency": false,
+    "nonzero_rank_one_X_sharp_quadrature_PVM": false,
+    "actual_EB_exact_zero_time_sets_and_extended_clocks": false,
+    "actual_EB_first_nonimplication": false,
+    "general_MS_implementers_and_same_BD_reference_density": false,
+    "same_retained_environment_on_original_preparation_surfaces": false,
+    "quantitative_Williamson_negativity": false,
+    "general_positive_hS_energy_coordinates": false,
+    "remaining_maximal_generator_domains": false,
+    "integer_Hankel_continuation": false,
+    "full_finite_turn_action_geometry_and_jets": false,
+    "original_ODE_roots_purity_values_figures": false
+  },
+  "domain_boundaries": {
+    "coherent_measurement": "All original Fock vectors. The outcome measure is Lebesgue measure on the complete real coordinate plane.",
+    "POVM_additivity": "Weak countable additivity on every pair of Fock vectors for pairwise disjoint measurable outcome sets.",
+    "thermal_preparation": "Actual original vacuum-amplifier output for every nu >= 1/2, with derived finite energy and original Weyl characteristic.",
+    "prepared_QSI": "All nonnegative N,h, arbitrary reference index types and all complex joint trace-class inputs under the original microscopic CP condition.",
+    "Bochner_series": "Countable absolutely integral-norm summable Banach-valued series. This is a reusable analytic theorem, not the completed channel output construction.",
+    "prepared_family_semigroup_claimed": false,
+    "prepared_family_identity_at_zero_claimed": false,
+    "zero_covariance_normalized_Gaussian_density_used": false,
+    "unrestricted_PPT_implies_separable_used": false,
+    "independent_alternative_kernel_replay_claimed": false
+  },
+  "verification": {
+    "remote_development_interrupted_before_full_verification": true,
+    "raw_remote_receipts_recovered_byte_for_byte": false,
+    "candidate_reconstructed_from_session_source_text": true,
+    "full_local_build_on_reconstructed_candidate_performed": false,
+    "authority": "Exact-head hosted CI and its downloaded audit artifact determine publication validation. Individual remote compilation observations are not a final exact-source receipt."
+  }
+}

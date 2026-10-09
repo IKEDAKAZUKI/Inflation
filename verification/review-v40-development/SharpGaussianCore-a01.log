@@ -1,0 +1,22 @@
+Mukanov/Bosonic/SharpGaussianCore.lean:21:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SharpGaussianCore.lean:37:55: error: unsolved goals
+t q : ℝ
+hs : √2 ≠ 0
+⊢ t * q + √2 * 0 ^ 2 = t * q
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mukanov/Bosonic/SharpGaussianCore.lean:64:116: error: unsolved goals
+v : Fin 2 → ℝ
+xi : WeylSpace
+x y : ↥(FockSpace ℕ)
+q : ℝ
+⊢ ↑↑(positionAnalysis x) q * star (↑↑(positionAnalysis y) q) * Complex.exp ↑(‖xi‖ ^ 2 * (-1 / 4)) *
+      positionPhase (responseScalar v xi) q =
+    ↑↑(positionAnalysis x) q * Complex.exp ↑(‖xi‖ ^ 2 * (-1 / 4)) * positionPhase (responseScalar v xi) q *
+      (starRingEnd ℂ) (↑↑(positionAnalysis y) q)

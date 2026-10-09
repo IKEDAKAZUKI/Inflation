@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "requested_suites": [
+    "scripts/test_v47_audit.py",
+    "scripts/test_v47_contracts.py",
+    "scripts/test_v47_original_scope.py",
+    "scripts/test_v47_observation_data.py"
+  ],
+  "completed_suites": 4,
+  "records": [
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v47_audit.py",
+      "source_sha256": "883f485d37bce90b477c9aadb9c0a6d1c18f1e79fe757d042f342659212741cd",
+      "started_at_utc": "2026-10-08T20:31:32.398687+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v47_audit.py"
+      ],
+      "elapsed_seconds": 0.152,
+      "exit_code": 0,
+      "execution_count": 26,
+      "count_source": "unittest_summary",
+      "log": "test_v47_audit.log",
+      "log_sha256": "f380f6b4a7dec6524e5e71cb796ec363678265cee278133b4878f200d4bd24b4",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v47_contracts.py",
+      "source_sha256": "247dadf80e93d5431ce4c1952a6f203daef7ee3d904431aa5633aaac657a802c",
+      "started_at_utc": "2026-10-08T20:31:32.556764+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v47_contracts.py"
+      ],
+      "elapsed_seconds": 1.159,
+      "exit_code": 0,
+      "execution_count": 12,
+      "count_source": "unittest_summary",
+      "log": "test_v47_contracts.log",
+      "log_sha256": "31de57d764271571020dcbdbbed33bbcaf1efa7683991288592f4305b887f230",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v47_original_scope.py",
+      "source_sha256": "6c8451e91859e86e24d5be489b404dc821bfa94423d2abe3d1dda12209842d6b",
+      "started_at_utc": "2026-10-08T20:31:33.716101+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v47_original_scope.py"
+      ],
+      "elapsed_seconds": 0.907,
+      "exit_code": 0,
+      "execution_count": 66,
+      "count_source": "unittest_summary",
+      "log": "test_v47_original_scope.log",
+      "log_sha256": "d9b19b8d4b9e0748e2902f440ae70ff2af831b926a17f30e1c376d93fb9f1a1f",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "schema_version": 1,
+      "suite": "scripts/test_v47_observation_data.py",
+      "source_sha256": "5911a8dd45ec6dab841f55c19b00b727e8d8eaffc1ef87f1146e416d1c23212a",
+      "started_at_utc": "2026-10-08T20:31:34.623691+00:00",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "scripts/test_v47_observation_data.py"
+      ],
+      "elapsed_seconds": 0.775,
+      "exit_code": 0,
+      "execution_count": 13,
+      "count_source": "unittest_summary",
+      "log": "test_v47_observation_data.log",
+      "log_sha256": "df3bbe516cc2f19f4d9aaa9a5d4a2915b6d0fb4b35b4bff4f50e0b0ef9925c42",
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "all_counts_known": true,
+  "total_executions": 117,
+  "count_semantics": "executions, including repetitions in aggregate suites; not distinct claims",
+  "passed": true
+}

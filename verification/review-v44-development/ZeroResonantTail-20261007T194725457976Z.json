@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean",
+  "source_sha256_before": "9c949f63f23b7283c23528dabd6cf25a796ae9c695e223c9d0407baedd9262db",
+  "source_sha256_after": "9c949f63f23b7283c23528dabd6cf25a796ae9c695e223c9d0407baedd9262db",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.FiniteTurn.ZeroResonantTail"
+  ],
+  "exit_code": 1,
+  "passed": false,
+  "elapsed_seconds": 184.7801588755101,
+  "log": "verification/review-v44-development/ZeroResonantTail-20261007T194725457976Z.log",
+  "log_sha256": "406fdb6c55b64d6001ec5f0d3654f6e8adb0297da1c7e422a7878354e781dedd"
+}

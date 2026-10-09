@@ -1,0 +1,35 @@
+Mukanov/Analysis/IntegerInterval.lean:39:24: warning: This simp argument is unused:
+  Interval.Contains
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exactInt, Int.cast_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:43:24: warning: This simp argument is unused:
+  Interval.Contains
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coefficient, mul_div_cancel₀, hd, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:43:73: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Interval.Contains, coefficient, mul_div_cancel₀, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:64:38: warning: This simp argument is unused:
+  min_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cornerLo, cornerHi, le_max_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerInterval.lean:64:49: warning: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cornerLo, cornerHi, min_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

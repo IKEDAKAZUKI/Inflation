@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/Analysis/L1InitialValue.lean",
+  "source_sha256_before": "676de48abcebc33be6c1fc80c81487fb9449fb0747d53d77ad0ef499224cd6ea",
+  "source_sha256_after": "676de48abcebc33be6c1fc80c81487fb9449fb0747d53d77ad0ef499224cd6ea",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.Analysis.L1InitialValue"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "elapsed_seconds": 342.1055097077042,
+  "log": "verification/review-v44-development/L1InitialValue-20261007T192547812815Z.log",
+  "log_sha256": "65bce53f8190737d1e22d3dcc4cac795f5af1a9436178a071627c323838da2af"
+}

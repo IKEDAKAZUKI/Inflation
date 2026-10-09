@@ -1,0 +1,165 @@
+⚠ [8710/8724] Replayed Mukanov.FiniteTurn.Model
+warning: Mukanov/FiniteTurn/Model.lean:54:22: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:54:22: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/Model.lean:83:24: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8715/8724] Replayed Mukanov.Analysis.VolterraScalar
+warning: Mukanov/Analysis/VolterraScalar.lean:39:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/VolterraScalar.lean:61:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8719/8724] Replayed Mukanov.Analysis.VolterraConstruction
+warning: Mukanov/Analysis/VolterraConstruction.lean:87:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8722/8724] Replayed Mukanov.Analysis.L1Hamiltonian
+warning: Mukanov/Analysis/L1Hamiltonian.lean:146:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:68: This simp argument is unused:
+  ← he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:162:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/Analysis/L1Hamiltonian.lean:358:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8723/8724] Replayed Mukanov.FiniteTurn.InitialData
+warning: Mukanov/FiniteTurn/InitialData.lean:32:17: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:32:17: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:39:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:39:19: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:43:42: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Mukanov/FiniteTurn/InitialData.lean:47:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/FiniteTurn/InitialData.lean:47:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Mukanov/FiniteTurn/InitialData.lean:86:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:86:50: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Mukanov/FiniteTurn/InitialData.lean:123:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [8724/8724] Building Mukanov.FiniteTurn.ZeroResonantTail (120s)
+trace: .> LEAN_PATH=/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Cli/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/batteries/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/Qq/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/aesop/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/proofwidgets/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/importGraph/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/plausible/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/packages/mathlib/.lake/build/lib/lean:/private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean /Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /private/tmp/inflation-v44-0b_1v_8p/source/Mukanov/FiniteTurn/ZeroResonantTail.lean -o /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/FiniteTurn/ZeroResonantTail.olean -i /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/lib/lean/Mukanov/FiniteTurn/ZeroResonantTail.ilean -c /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/FiniteTurn/ZeroResonantTail.c --setup /private/tmp/inflation-v44-0b_1v_8p/source/.lake/build/ir/Mukanov/FiniteTurn/ZeroResonantTail.setup.json --json
+warning: Mukanov/FiniteTurn/ZeroResonantTail.lean:16:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Mukanov/FiniteTurn/ZeroResonantTail.lean:16:6: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:12: don't know how to synthesize implicit argument `a`
+  @Tendsto.div ℝ ℝ Field.toSemifield.toDivisionSemiring.toGroupWithZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace instIsTopologicalDivisionRingReal.toContinuousInv₀
+    instIsTopologicalRingReal.toContinuousMul (fun x => Real.exp (2 * ((x - c) / w)) - ?m.207)
+    (fun x => Real.exp (2 * ((x - c) / w)) + 1) atBot (0 - ?m.207) (0 + 1) (Tendsto.sub hex tendsto_const_nhds)
+    (Tendsto.add hex tendsto_const_nhds)
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+context:
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ ℝ
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:12: don't know how to synthesize implicit argument `f`
+  @Tendsto.div ℝ ℝ Field.toSemifield.toDivisionSemiring.toGroupWithZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace instIsTopologicalDivisionRingReal.toContinuousInv₀
+    instIsTopologicalRingReal.toContinuousMul (fun x => Real.exp (2 * ((x - c) / w)) - ?m.207)
+    (fun x => Real.exp (2 * ((x - c) / w)) + 1) atBot (0 - ?m.207) (0 + 1) (Tendsto.sub hex tendsto_const_nhds)
+    (Tendsto.add hex tendsto_const_nhds)
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+context:
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ ℝ → ℝ
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:13: don't know how to synthesize implicit argument `b`
+  @Tendsto.sub ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun N => Real.exp (2 * ((N - c) / w))) (fun x => ?m.207) atBot 0 ?m.207 hex
+    tendsto_const_nhds
+context:
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ ℝ
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:13: don't know how to synthesize implicit argument `g`
+  @Tendsto.sub ℝ ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun N => Real.exp (2 * ((N - c) / w))) (fun x => ?m.207) atBot 0 ?m.207 hex
+    tendsto_const_nhds
+context:
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ ℝ → ℝ
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:21: don't know how to synthesize implicit argument `x`
+  @tendsto_const_nhds ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ ?m.207 atBot
+context:
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ ℝ
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:28:7: failed to infer `have` declaration type
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:19:67: unsolved goals
+c w : ℝ
+hw : 0 < w
+haff : Tendsto (fun N => 2 * ((N - c) / w)) atBot atBot
+hex : Tendsto (fun N => Real.exp (2 * ((N - c) / w))) atBot (𝓝 0)
+⊢ Tendsto (fun N => Real.tanh ((N - c) / w)) atBot (𝓝 (-1))
+error: Mukanov/FiniteTurn/ZeroResonantTail.lean:35:2: Type mismatch: After simplification, term
+  h
+ has type
+  @Tendsto ℝ ℝ (fun x => r0 / 2 * (Real.tanh ((x - Non) / w) - Real.tanh ((x - Noff) / w))) atBot (𝓝 0)
+but is expected to have type
+  @Tendsto ℝ ℝ (finiteTurnProfile r0 Non Noff w) atBot (𝓝 0)
+error: Lean exited with code 1
+Some required targets logged failures:
+- Mukanov.FiniteTurn.ZeroResonantTail
+error: build failed

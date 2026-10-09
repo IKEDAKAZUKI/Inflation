@@ -1,0 +1,15 @@
+{
+  "filename": "Inflation_formalization_review_v33 (2).zip",
+  "sha256": "8a6c53ee7ac9cd281f787fbf21f9b172c5aeaf145d373e1598d8461c8326c019",
+  "reviewed_baseline": "addecbebaa13fd21abcde5e249ba36a22f383890",
+  "manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "selected_route": "ODE_RESIDUAL_CERTIFICATES.md, integrated residual and original covariance transfer",
+  "failed_predecessor_CI": {
+    "head": "b49296c9161088518c9af00c8c6d3face1cb29be",
+    "run_id": 37683868304,
+    "run_number": 53,
+    "job_id": 113006531276,
+    "cause": "resource exhausted, error code 28, no space left on device",
+    "new_CI_attempt_requested_here": false
+  }
+}

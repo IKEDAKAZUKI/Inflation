@@ -1,0 +1,61 @@
+Mukanov/Bosonic/RankOneResponse.lean:13:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Mukanov/Bosonic/RankOneResponse.lean:23:19: error: linarith failed to find a contradiction
+case «0».«0».«1».«1».h1
+X : Mat2
+hd : X 0 0 * X 1 1 - X 0 1 * X 1 0 = 0
+hp : X ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩) ≠ 0
+a✝ : X ⟨1, ⋯⟩ ⟨1, ⋯⟩ * X ⟨0, ⋯⟩ ⟨0, ⋯⟩ < X ⟨1, ⋯⟩ ⟨0, ⋯⟩ * X ⟨0, ⋯⟩ ⟨1, ⋯⟩
+⊢ False
+failed
+Mukanov/Bosonic/RankOneResponse.lean:23:19: error: linarith failed to find a contradiction
+case «0».«1».«1».«0».h1
+X : Mat2
+hd : X 0 0 * X 1 1 - X 0 1 * X 1 0 = 0
+hp : X ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩) ≠ 0
+a✝ : X ⟨1, ⋯⟩ ⟨0, ⋯⟩ * X ⟨0, ⋯⟩ ⟨1, ⋯⟩ < X ⟨1, ⋯⟩ ⟨1, ⋯⟩ * X ⟨0, ⋯⟩ ⟨0, ⋯⟩
+⊢ False
+failed
+Mukanov/Bosonic/RankOneResponse.lean:23:19: error: linarith failed to find a contradiction
+case «1».«0».«0».«1».h1
+X : Mat2
+hd : X 0 0 * X 1 1 - X 0 1 * X 1 0 = 0
+hp : X ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩) ≠ 0
+a✝ : X ⟨0, ⋯⟩ ⟨1, ⋯⟩ * X ⟨1, ⋯⟩ ⟨0, ⋯⟩ < X ⟨0, ⋯⟩ ⟨0, ⋯⟩ * X ⟨1, ⋯⟩ ⟨1, ⋯⟩
+⊢ False
+failed
+Mukanov/Bosonic/RankOneResponse.lean:23:19: error: linarith failed to find a contradiction
+case «1».«1».«0».«0».h1
+X : Mat2
+hd : X 0 0 * X 1 1 - X 0 1 * X 1 0 = 0
+hp : X ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩) ≠ 0
+a✝ : X ⟨0, ⋯⟩ ⟨0, ⋯⟩ * X ⟨1, ⋯⟩ ⟨1, ⋯⟩ < X ⟨0, ⋯⟩ ⟨1, ⋯⟩ * X ⟨1, ⋯⟩ ⟨0, ⋯⟩
+⊢ False
+failed
+Mukanov/Bosonic/RankOneResponse.lean:48:53: error: linarith failed to find a contradiction
+case «0».h1
+u : Fin 2 → ℝ
+hu : u ≠ 0
+h0 : 0 ≤ u 0 ^ 2
+h1 : 0 ≤ u 1 ^ 2
+h : ¬0 < quadratureSquare u
+hz : u 0 ^ 2 + u 1 ^ 2 = 0
+a✝ : u ((fun i => i) ⟨0, ⋯⟩) < 0 ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+Mukanov/Bosonic/RankOneResponse.lean:48:53: error: linarith failed to find a contradiction
+case «1».h1
+u : Fin 2 → ℝ
+hu : u ≠ 0
+h0 : 0 ≤ u 0 ^ 2
+h1 : 0 ≤ u 1 ^ 2
+h : ¬0 < quadratureSquare u
+hz : u 0 ^ 2 + u 1 ^ 2 = 0
+a✝ : u ((fun i => i) ⟨1, ⋯⟩) < 0 ((fun i => i) ⟨1, ⋯⟩)
+⊢ False
+failed

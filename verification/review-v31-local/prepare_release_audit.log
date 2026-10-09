@@ -1,0 +1,5 @@
+v30 additive audit guards OK: 23 tests
+v30 scope/preservation guard tests OK: 21
+v31 three-generation audit guards OK: 50 tests
+v31 scope/preservation guard tests OK: 36
+Prepared one combined name/claim/axiom audit: 1971 old + 106 v30 + 103 v31 targets

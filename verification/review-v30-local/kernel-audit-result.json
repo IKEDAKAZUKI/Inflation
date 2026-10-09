@@ -1,0 +1,11 @@
+{
+  "new_targets": 106,
+  "expected_new_targets": 106,
+  "passed": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "legacy_targets_checked_in_this_local_audit": false
+}

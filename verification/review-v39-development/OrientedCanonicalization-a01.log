@@ -1,0 +1,65 @@
+Mukanov/Bosonic/OrientedCanonicalization.lean:16:97: error: unsolved goals
+⊢ Mat2.transpose (Matrix.diagonal fun i => if i = 0 then 1 else -1) = Matrix.diagonal fun i => if i = 0 then 1 else -1
+Mukanov/Bosonic/OrientedCanonicalization.lean:67:37: error: Application type mismatch: The argument
+  Ne.symm ht
+has type
+  0 ≠ Matrix.det X
+but is expected to have type
+  Matrix.det X ≠ 0
+in the application
+  lt_of_le_of_ne (not_lt.mp hp) (Ne.symm ht)
+Mukanov/Bosonic/OrientedCanonicalization.lean:75:84: error: Application type mismatch: The argument
+  Ne.symm ht
+has type
+  0 ≠ Matrix.det X
+but is expected to have type
+  Matrix.det X ≠ 0
+in the application
+  lt_of_le_of_ne (not_lt.mp hp) (Ne.symm ht)
+Mukanov/Bosonic/OrientedCanonicalization.lean:87:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?a
+in the target expression
+  √(-Matrix.det X) • (responseReflection * (√(-Matrix.det X) • responseReflection).transpose) = -Matrix.det X • 1
+
+case neg
+X : Mat2
+hp : ¬0 < Matrix.det X
+⊢ √(-Matrix.det X) • (responseReflection * (√(-Matrix.det X) • responseReflection).transpose) = -Matrix.det X • 1
+Mukanov/Bosonic/OrientedCanonicalization.lean:85:15: warning: This simp argument is unused:
+  Matrix.transpose_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [response_reflection_transpose, Matrix.smul_mul, Matrix.mul_smul, response_reflection_square,
+    smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OrientedCanonicalization.lean:85:37: warning: This simp argument is unused:
+  response_reflection_transpose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, response_reflection_square, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OrientedCanonicalization.lean:86:6: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, response_reflection_transpose, Matrix.smul_mul, response_reflection_square,
+    smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OrientedCanonicalization.lean:86:22: warning: This simp argument is unused:
+  response_reflection_square
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, response_reflection_transpose, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/OrientedCanonicalization.lean:86:49: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_smul, response_reflection_transpose, Matrix.smul_mul, Matrix.mul_smul,
+    response_reflection_square]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

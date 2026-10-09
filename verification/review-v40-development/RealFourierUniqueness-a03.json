@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T18:48:45.700644+00:00",
+  "finished_at_utc": "2026-10-05T18:48:49.067402+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/.RealFourierUniqueness-jv04651_.olean",
+    "Mukanov/Bosonic/RealFourierUniqueness.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-s648xpkl/source",
+  "source": "/private/tmp/inflation-v40-s648xpkl/source/Mukanov/Bosonic/RealFourierUniqueness.lean",
+  "source_sha256_before": "09e5ba7bc9c6ec59c13255b3b1e4bceae89bab0a11c24e066c45452c79b35746",
+  "source_sha256_after": "09e5ba7bc9c6ec59c13255b3b1e4bceae89bab0a11c24e066c45452c79b35746",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 3.367,
+  "log": "/private/tmp/inflation-v40-s648xpkl/source/verification/review-v40-development/RealFourierUniqueness-a03.log",
+  "log_sha256": "78cd331e65d1e6df055cd71f135859626b41c618fb530556d75d2ac67b234d43",
+  "output": "/private/tmp/inflation-v40-s648xpkl/source/.lake/build/lib/lean/Mukanov/Bosonic/RealFourierUniqueness.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

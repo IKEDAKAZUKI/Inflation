@@ -1,0 +1,20 @@
+Mukanov/Bosonic/RealL2Dyads.lean:24:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (q : ℝ), ↑(‖↑↑f q‖ ^ 2)
+in the target expression
+  ↑‖f‖ ^ 2 = ∫ (a : ℝ), ↑‖↑↑f a‖ ^ 2
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℂ E
+inst✝ : CompleteSpace E
+f : ↥(RealL2 E)
+hi : ∫ (q : ℝ), ↑(‖↑↑f q‖ ^ 2) = ↑(∫ (q : ℝ), ‖↑↑f q‖ ^ 2)
+h : ↑‖f‖ ^ 2 = ∫ (a : ℝ), ↑‖↑↑f a‖ ^ 2
+⊢ ∫ (q : ℝ), ‖↑↑f q‖ ^ 2 = ‖f‖ ^ 2
+Mukanov/Bosonic/RealL2Dyads.lean:27:0: warning: automatically included section variable(s) unused in theorem `Mukanov.Bosonic.real_L2_product_integrable`:
+  [InnerProductSpace ℂ E]
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℂ E] [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -1,0 +1,49 @@
+Mukanov/Bosonic/SymplecticDilation.lean:23:41: error: unsolved goals
+S : JointPhaseMatrix
+xi : WeylSpace
+j : Fin 2
+⊢ xi.ofLp 0 * S (0, 0) (0, j) + xi.ofLp 1 * S (0, 1) (0, j) =
+    ![S (0, 0) (0, 0) * xi.ofLp 0 + S (0, 1) (0, 0) * xi.ofLp 1,
+        S (0, 0) (0, 1) * xi.ofLp 0 + S (0, 1) (0, 1) * xi.ofLp 1]
+      j
+Mukanov/Bosonic/SymplecticDilation.lean:28:46: error: unsolved goals
+S : JointPhaseMatrix
+xi : WeylSpace
+h0 : modeWeylDirection (jointWeylPullback S (systemWeylDirection xi)) 0 = weylPullback (systemBlock S) xi
+j : Fin 2
+⊢ xi.ofLp 0 * S (0, 0) (1, j) + xi.ofLp 1 * S (0, 1) (1, j) =
+    ![S (0, 0) (1, 0) * xi.ofLp 0 + S (0, 1) (1, 0) * xi.ofLp 1,
+        S (0, 0) (1, 1) * xi.ofLp 0 + S (0, 1) (1, 1) * xi.ofLp 1]
+      j
+Mukanov/Bosonic/SymplecticDilation.lean:26:18: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeWeylDirection, jointWeylPullback, systemWeylDirection, weylPullback, systemBlock, dotProduct,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SymplecticDilation.lean:26:32: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeWeylDirection, jointWeylPullback, systemWeylDirection, weylPullback, systemBlock, Matrix.mulVec,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SymplecticDilation.lean:31:23: warning: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeWeylDirection, jointWeylPullback, systemWeylDirection, weylPullback, environmentBlock, dotProduct,
+    Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SymplecticDilation.lean:31:37: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [modeWeylDirection, jointWeylPullback, systemWeylDirection, weylPullback, environmentBlock,
+    Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

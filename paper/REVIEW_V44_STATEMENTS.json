@@ -1,0 +1,421 @@
+{
+  "Mukanov/Paper/ReviewV44AnalysisSpec.lean": {
+    "OriginalAcMatrixFundamentalIntegral": {
+      "theorem": "Mukanov.ac_matrix_fundamental_integral",
+      "statement": "∀ {F g : ℝ → Mat4}\n    (hF : LocallyACMatrixOnIoi F 0)\n    (hd : ∀ᵐ x,0<x → HasDerivAt F (g x) x)\n    (hg : ContinuousOn g (Ioi (0:ℝ))) {a b : ℝ} (ha : 0<a) (hb : 0<b),\n    F b=F a+∫ x in a..b,g x",
+      "source": "Mukanov/Analysis/ContinuousInitialValue.lean"
+    },
+    "OriginalAcMatrixClassicalOfContinuousRhs": {
+      "theorem": "Mukanov.ac_matrix_classical_of_continuous_rhs",
+      "statement": "∀ {F g : ℝ → Mat4}\n    (hF : LocallyACMatrixOnIoi F 0)\n    (hd : ∀ᵐ x,0<x → HasDerivAt F (g x) x)\n    (hg : ContinuousOn g (Ioi (0:ℝ))) {x : ℝ} (hx : 0<x),\n    HasDerivAt F (g x) x",
+      "source": "Mukanov/Analysis/ContinuousInitialValue.lean"
+    },
+    "OriginalHamiltonianIVPClassical": {
+      "theorem": "Mukanov.hamiltonianIVP_classical",
+      "statement": "∀ (K : ℝ → Mat4) (a : ℝ) (ha : 0<a)\n    (hKloc : ∀ b>0,∀ c>0,IntervalIntegrable K volume b c)\n    (hK : ∀ᵐ t,0<t → (K t).transpose*omega4+omega4*K t=0)\n    (hc : ContinuousOn K (Ioi (0:ℝ))) {x : ℝ} (hx : 0<x),\n    HasDerivAt (hamiltonianIVP K a ha hKloc hK)\n      (K x*hamiltonianIVP K a ha hKloc hK x) x",
+      "source": "Mukanov/Analysis/ContinuousInitialValue.lean"
+    },
+    "OriginalCovarianceErrorBound": {
+      "theorem": "Mukanov.original_covariance_error_bound",
+      "statement": "∀ (F A Sigma : Mat4) (epsilon : ℝ)\n    (herror : ‖F-A‖ ≤ epsilon),\n    ‖F*Sigma*F.transpose-A*Sigma*A.transpose‖ ≤\n      ‖Sigma‖*epsilon*(2*‖A‖+epsilon)",
+      "source": "Mukanov/Analysis/CovarianceResidualBound.lean"
+    },
+    "OriginalCovarianceAndInputError": {
+      "theorem": "Mukanov.original_covariance_and_input_error",
+      "statement": "∀ (F A Sigma SigmaHat : Mat4) (epsilon eta : ℝ)\n    (hF : ‖F-A‖ ≤ epsilon) (hSigma : ‖Sigma-SigmaHat‖ ≤ eta),\n    ‖F*Sigma*F.transpose-A*SigmaHat*A.transpose‖ ≤\n      ‖Sigma‖*epsilon*(2*‖A‖+epsilon)+‖A‖^2*eta",
+      "source": "Mukanov/Analysis/CovarianceResidualBound.lean"
+    },
+    "OriginalHamiltonianL1InitialValue": {
+      "theorem": "Mukanov.hamiltonian_L1_initial_value",
+      "statement": "∀ {K : ℝ → Mat4} {a : ℝ}\n    (ha : 0<a) (hKloc : ∀ b>0,∀ c>0,IntervalIntegrable K volume b c)\n    (hK : ∀ᵐ t,0<t → (K t).transpose*omega4+omega4*K t=0),\n    ∃ F : ℝ → Mat4, F a=1 ∧ LocallyACMatrixOnIoi F 0 ∧\n      (∀ᵐ t,0<t → HasDerivAt F (K t*F t) t) ∧\n      (∀ t>0,IsPaperSymplectic (F t)) ∧\n      (∀ G : ℝ → Mat4, G a=1 → LocallyACMatrixOnIoi G 0 →\n        (∀ᵐ t,0<t → HasDerivAt G (K t*G t) t) → ∀ t>0,G t=F t)",
+      "source": "Mukanov/Analysis/L1InitialValue.lean"
+    },
+    "OriginalHamiltonianIVPSpec": {
+      "theorem": "Mukanov.hamiltonianIVP_spec",
+      "statement": "∀ (K : ℝ → Mat4) (a : ℝ) (ha : 0<a)\n    (hKloc : ∀ b>0,∀ c>0,IntervalIntegrable K volume b c)\n    (hK : ∀ᵐ t,0<t → (K t).transpose*omega4+omega4*K t=0),\n    let F := hamiltonianIVP K a ha hKloc hK\n    F a=1 ∧ LocallyACMatrixOnIoi F 0 ∧\n      (∀ᵐ t,0<t → HasDerivAt F (K t*F t) t) ∧\n      (∀ t>0,IsPaperSymplectic (F t)) ∧\n      (∀ G : ℝ → Mat4, G a=1 → LocallyACMatrixOnIoi G 0 →\n        (∀ᵐ t,0<t → HasDerivAt G (K t*G t) t) → ∀ t>0,G t=F t)",
+      "source": "Mukanov/Analysis/L1InitialValue.lean"
+    },
+    "OriginalMatrixInverseHasDerivAt": {
+      "theorem": "Mukanov.matrix_inverse_hasDerivAt",
+      "statement": "∀ {A : ℝ → Mat4} {A' : Mat4} {x : ℝ}\n    (hA : HasDerivAt A A' x) (hinv : Matrix.det (A x) ≠ 0),\n    HasDerivAt (fun t => (A t)⁻¹) (-((A x)⁻¹*A'*(A x)⁻¹)) x",
+      "source": "Mukanov/Analysis/RelativeResidual.lean"
+    },
+    "OriginalRelativeResidualOde": {
+      "theorem": "Mukanov.original_relative_residual_ode",
+      "statement": "∀ {F A : ℝ → Mat4} {K R : Mat4} {x : ℝ}\n    (hF : HasDerivAt F (K*F x) x) (hA : HasDerivAt A (K*A x+R) x)\n    (hinv : Matrix.det (A x) ≠ 0),\n    HasDerivAt (fun t => (A t)⁻¹*F t) (-((A x)⁻¹*R)*((A x)⁻¹*F x)) x",
+      "source": "Mukanov/Analysis/RelativeResidual.lean"
+    },
+    "OriginalGronwallRelativeExpression": {
+      "theorem": "Mukanov.gronwall_relative_expression",
+      "statement": "∀ (delta q t : ℝ),\n    gronwallBound delta q q t=(1+delta)*Real.exp (q*t)-1",
+      "source": "Mukanov/Analysis/RelativeResidual.lean"
+    },
+    "OriginalRelativeResidualBound": {
+      "theorem": "Mukanov.original_relative_residual_bound",
+      "statement": "∀ (F A K R : ℝ → Mat4)\n    (a b q delta : ℝ)\n    (hF : ∀ x ∈ Icc a b, HasDerivAt F (K x*F x) x)\n    (hA : ∀ x ∈ Icc a b, HasDerivAt A (K x*A x+R x) x)\n    (hinv : ∀ x ∈ Icc a b, Matrix.det (A x) ≠ 0)\n    (hres : ∀ x ∈ Icc a b, ‖(A x)⁻¹*R x‖ ≤ q)\n    (hinit : ‖(A a)⁻¹*F a-1‖ ≤ delta),\n    ∀ x ∈ Icc a b,\n      ‖(A x)⁻¹*F x-1‖ ≤ (1+delta)*Real.exp (q*(x-a))-1 ∧\n      ‖F x-A x‖ ≤ ‖A x‖*((1+delta)*Real.exp (q*(x-a))-1)",
+      "source": "Mukanov/Analysis/RelativeResidual.lean"
+    },
+    "OriginalResidualCovarianceBound": {
+      "theorem": "Mukanov.original_residual_covariance_bound",
+      "statement": "∀ (F A K R : ℝ → Mat4)\n    (Sigma : Mat4) (a b q delta : ℝ)\n    (hF : ∀ x ∈ Icc a b, HasDerivAt F (K x*F x) x)\n    (hA : ∀ x ∈ Icc a b, HasDerivAt A (K x*A x+R x) x)\n    (hinv : ∀ x ∈ Icc a b, Matrix.det (A x) ≠ 0)\n    (hres : ∀ x ∈ Icc a b, ‖(A x)⁻¹*R x‖ ≤ q)\n    (hinit : ‖(A a)⁻¹*F a-1‖ ≤ delta),\n    ∀ x ∈ Icc a b,\n      let epsilon := ‖A x‖*((1+delta)*Real.exp (q*(x-a))-1)\n      ‖F x*Sigma*(F x).transpose-A x*Sigma*(A x).transpose‖ ≤\n        ‖Sigma‖*epsilon*(2*‖A x‖+epsilon)",
+      "source": "Mukanov/Analysis/RelativeResidual.lean"
+    },
+    "OriginalFiniteNFiniteX": {
+      "theorem": "Mukanov.finiteN_finiteX",
+      "statement": "∀ {epsilon : ℝ} (he : epsilon<1) (N : ℝ),\n    finiteN epsilon (finiteX epsilon N)=N",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteXFiniteN": {
+      "theorem": "Mukanov.finiteX_finiteN",
+      "statement": "∀ {epsilon x : ℝ} (he : epsilon<1) (hx : 0<x),\n    finiteX epsilon (finiteN epsilon x)=x",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteXHasDerivAt": {
+      "theorem": "Mukanov.finiteX_hasDerivAt",
+      "statement": "∀ {epsilon : ℝ} (he : epsilon<1) (N : ℝ),\n    HasDerivAt (finiteX epsilon) (-(1-epsilon)*finiteX epsilon N) N",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteNContinuousOn": {
+      "theorem": "Mukanov.finiteN_continuousOn",
+      "statement": "∀ {epsilon : ℝ} (he : epsilon<1),\n    ContinuousOn (finiteN epsilon) (Ioi (0:ℝ))",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnProfileContinuous": {
+      "theorem": "Mukanov.finiteTurnProfile_continuous",
+      "statement": "∀ (r0 Non Noff w : ℝ),\n    Continuous (finiteTurnProfile r0 Non Noff w)",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnHamiltonianTranspose": {
+      "theorem": "Mukanov.finiteTurnHamiltonian_transpose",
+      "statement": "∀ (c r m2 : ℝ),\n    (finiteTurnHamiltonian c r m2).transpose=finiteTurnHamiltonian c r m2",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnRawGeneratorHamiltonian": {
+      "theorem": "Mukanov.finiteTurnRawGenerator_hamiltonian",
+      "statement": "∀ (p : FiniteTurnParameters) (x : ℝ),\n    (finiteTurnRawGenerator p x).transpose*omega4+omega4*finiteTurnRawGenerator p x=0",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnRawGeneratorContinuousOn": {
+      "theorem": "Mukanov.finiteTurnRawGenerator_continuousOn",
+      "statement": "∀ (p : FiniteTurnParameters),\n    ContinuousOn (finiteTurnRawGenerator p) (Ioi (0:ℝ))",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnRawGeneratorLocallyIntegrable": {
+      "theorem": "Mukanov.finiteTurnRawGenerator_locally_integrable",
+      "statement": "∀ (p : FiniteTurnParameters),\n    ∀ b>0,∀ c>0,IntervalIntegrable (finiteTurnRawGenerator p) volume b c",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnTimeHamiltonian": {
+      "theorem": "Mukanov.finite_turn_time_hamiltonian",
+      "statement": "∀ (alpha r m2 : ℝ) (ha : alpha ≠ 0),\n    (-alpha) • finiteTurnHamiltonian (1/alpha) r m2=finiteTurnNHamiltonian alpha r m2",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnTimeGenerator": {
+      "theorem": "Mukanov.finite_turn_time_generator",
+      "statement": "∀ (alpha r m2 : ℝ) (ha : alpha ≠ 0),\n    (-alpha) • finiteTurnGenerator (1/alpha) r m2=omega4*finiteTurnNHamiltonian alpha r m2",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalFiniteTurnSurfaces": {
+      "theorem": "Mukanov.original_finite_turn_surfaces",
+      "statement": "∀ (p : FiniteTurnParameters),\n    finiteX p.epsilon (finiteN p.epsilon 250)=250 ∧\n      finiteX p.epsilon (finiteN p.epsilon 20)=20",
+      "source": "Mukanov/FiniteTurn/InitialData.lean"
+    },
+    "OriginalTanhExponentialRatio": {
+      "theorem": "Mukanov.tanh_exponential_ratio",
+      "statement": "∀ (t : ℝ),\n    Real.tanh t=(Real.exp (2*t)-1)/(Real.exp (2*t)+1)",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalPositiveWidthTanhPastLimit": {
+      "theorem": "Mukanov.positive_width_tanh_past_limit",
+      "statement": "∀ (c w : ℝ) (hw : 0<w),\n    Tendsto (fun N : ℝ => Real.tanh ((N-c)/w)) atBot (𝓝 (-1:ℝ))",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalFiniteTurnProfilePastZero": {
+      "theorem": "Mukanov.finite_turn_profile_past_zero",
+      "statement": "∀ (r0 Non Noff w : ℝ) (hw : 0<w),\n    Tendsto (finiteTurnProfile r0 Non Noff w) atBot (𝓝 (0:ℝ))",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalFiniteNUvToPast": {
+      "theorem": "Mukanov.finiteN_uv_to_past",
+      "statement": "∀ {epsilon : ℝ} (he : epsilon<1),\n    Tendsto (finiteN epsilon) atTop atBot",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalFiniteTurnOriginalUvZero": {
+      "theorem": "Mukanov.finite_turn_original_uv_zero",
+      "statement": "∀ (p : FiniteTurnParameters),\n    Tendsto (finiteTurnAtScale p) atTop (𝓝 (0:ℝ))",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalFiniteTurnNoNonzeroUvLimit": {
+      "theorem": "Mukanov.finite_turn_no_nonzero_uv_limit",
+      "statement": "∀ (p : FiniteTurnParameters) (rInf : ℝ) (hr : rInf ≠ 0),\n    ¬ Tendsto (finiteTurnAtScale p) atTop (𝓝 rInf)",
+      "source": "Mukanov/FiniteTurn/ZeroResonantTail.lean"
+    },
+    "OriginalStableQuadraticSmallerRoot": {
+      "theorem": "Mukanov.Sp4.stable_quadratic_smaller_root",
+      "statement": "∀ (delta d : ℝ)\n    (hd : 0<delta) (hdisc : 0 ≤ delta^2-4*d),\n    (delta-Real.sqrt (delta^2-4*d))/2=\n      2*d/(delta+Real.sqrt (delta^2-4*d))",
+      "source": "Mukanov/Symplectic/StableFrequency.lean"
+    },
+    "OriginalPositiveCovarianceDelta": {
+      "theorem": "Mukanov.Sp4.positive_covariance_delta",
+      "statement": "∀ (V : Mukanov.Sp4.Phase) (hV : V.PosDef),\n    0<symplecticDelta V",
+      "source": "Mukanov/Symplectic/StableFrequency.lean"
+    },
+    "OriginalSmallestFrequencyStable": {
+      "theorem": "Mukanov.Sp4.smallest_frequency_stable",
+      "statement": "∀ (V : Mukanov.Sp4.Phase) (hV : V.PosDef),\n    smallestSymplecticFrequency V=\n      Real.sqrt (2*Matrix.det V/(symplecticDelta V+\n        Real.sqrt ((symplecticDelta V)^2-4*Matrix.det V)))",
+      "source": "Mukanov/Symplectic/StableFrequency.lean"
+    },
+    "OriginalStableFrequencyDenominatorPositive": {
+      "theorem": "Mukanov.Sp4.stable_frequency_denominator_positive",
+      "statement": "∀ (V : Mukanov.Sp4.Phase) (hV : V.PosDef),\n    0<symplecticDelta V+Real.sqrt ((symplecticDelta V)^2-4*Matrix.det V)",
+      "source": "Mukanov/Symplectic/StableFrequency.lean"
+    },
+    "OriginalStableRepeatedFrequency": {
+      "theorem": "Mukanov.Sp4.stable_repeated_frequency",
+      "statement": "∀ (nu : ℝ) (hn : 0<nu),\n    Real.sqrt (2*(nu^2)^2/(2*nu^2+Real.sqrt ((2*nu^2)^2-4*(nu^2)^2)))=nu",
+      "source": "Mukanov/Symplectic/StableFrequency.lean"
+    }
+  },
+  "Mukanov/Paper/ReviewV44OperationalSpec.lean": {
+    "OriginalFiniteTurnStableLogNegativity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_stable_log_negativity",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (n : ℝ) (hn : 0<n),\n    let V := referencePTCovariance (tmsvOutputCovariance (finiteTurnGaussianData p x).toOneModeGaussianData n)\n    Real.log ‖(finiteTurnReplacementChannel p x).sourceTMSVOutputPT n hn‖=\n      max 0 (-Real.log (2*Real.sqrt (2*Matrix.det V/(Mukanov.Sp4.symplecticDelta V+\n        Real.sqrt ((Mukanov.Sp4.symplecticDelta V)^2-4*Matrix.det V)))))",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalFiniteTurnCurvatureDeterminantDerivative": {
+      "theorem": "Mukanov.Bosonic.finite_turn_curvature_determinant_derivative",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    HasDerivAt (finiteTurnCurvatureDeterminant p) (finiteTurnCurvatureDetSlope p N) N",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalFiniteTurnCurvatureDeterminantPositive": {
+      "theorem": "Mukanov.Bosonic.finite_turn_curvature_determinant_positive",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    0<finiteTurnCurvatureDeterminant p N",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalOneModePurityDerivative": {
+      "theorem": "Mukanov.Bosonic.one_mode_purity_derivative",
+      "statement": "∀ {d : ℝ → ℝ} {v x : ℝ}\n    (hd : HasDerivAt d v x) (hp : 0<d x),\n    HasDerivAt (fun t => 1/(2*Real.sqrt (d t)))\n      (-v/(4*(Real.sqrt (d x))^3)) x",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalFiniteTurnOriginalPurityDerivative": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_purity_derivative",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    HasDerivAt (fun t =>\n      (fockTrace ((partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator*\n        (partialTraceDensity (finiteTurnReference p (finiteTurnAtEfold p t))).operator)).re)\n      (-finiteTurnCurvatureDetSlope p N/(4*(Real.sqrt (finiteTurnCurvatureDeterminant p N))^3)) N",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalFiniteTurnReferenceResidualEnclosure": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_residual_enclosure",
+      "statement": "∀ (p : FiniteTurnParameters)\n    (A R : ℝ → Mat4) (b q delta : ℝ)\n    (hA : ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      HasDerivAt A (finiteTurnNGenerator p t*A t+R t) t)\n    (hinv : ∀ t ∈ Icc (finiteN p.epsilon 250) b, Matrix.det (A t) ≠ 0)\n    (hres : ∀ t ∈ Icc (finiteN p.epsilon 250) b, ‖(A t)⁻¹*R t‖ ≤ q)\n    (hinit : ‖(A (finiteN p.epsilon 250))⁻¹-1‖ ≤ delta),\n    ∀ t ∈ Icc (finiteN p.epsilon 250) b,\n      ‖finiteTurnNFundamental p t-A t‖ ≤\n        ‖A t‖*((1+delta)*Real.exp (q*(t-finiteN p.epsilon 250))-1)",
+      "source": "Mukanov/Bosonic/FiniteTurnCertificates.lean"
+    },
+    "OriginalFiniteTurnEnvironmentSymmetric": {
+      "theorem": "Mukanov.Bosonic.finite_turn_environment_symmetric",
+      "statement": "∀ (p : FiniteTurnParameters),\n    (finiteTurnEnvironmentCovariance p).IsSymm",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnEnvironmentQuantum": {
+      "theorem": "Mukanov.Bosonic.finite_turn_environment_quantum",
+      "statement": "∀ (p : FiniteTurnParameters),\n    IsQuantumCovariance (finiteTurnEnvironmentCovariance p)",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnFlowSymplectic": {
+      "theorem": "Mukanov.Bosonic.finite_turn_flow_symplectic",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    IsPaperSymplectic (finiteTurnFlow p x)",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnGaussianPhysical": {
+      "theorem": "Mukanov.Bosonic.finite_turn_gaussian_physical",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    (finiteTurnGaussianData p x).Physical",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalChannelWeyl": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_channel_weyl",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    ActualGaussianWeylLaw (finiteTurnReplacementChannel p x)\n      (finiteTurnGaussianData p x).X (finiteTurnGaussianData p x).Y",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalMixedMoments": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_mixed_moments",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator),\n    HasFiniteFockEnergy (channelOutputDensity (finiteTurnReplacementChannel p x) rho).operator ∧\n      HasFockCovariance (channelOutputDensity (finiteTurnReplacementChannel p x) rho).operator\n        (channelMomentMean (finiteTurnGaussianData p x).X (densityQuadratureMean rho he))\n        (channelMomentCovariance (finiteTurnGaussianData p x).X (finiteTurnGaussianData p x).Y\n          (finiteEnergyCovariance rho he))",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalSourceMoments": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_source_moments",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (n : ℝ) (hn : 0<n),\n    HasFiniteFockEnergy ((finiteTurnReplacementChannel p x).sourceTMSVOutput n hn).val ∧\n      HasFockCovariance ((finiteTurnReplacementChannel p x).sourceTMSVOutput n hn).val 0\n        (tmsvOutputCovariance (finiteTurnGaussianData p x).toOneModeGaussianData n)",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalLogNegativity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_log_negativity",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (n : ℝ) (hn : 0<n),\n    Real.log ‖(finiteTurnReplacementChannel p x).sourceTMSVOutputPT n hn‖=\n      max 0 (-Real.log (2*Mukanov.Sp4.smallestSymplecticFrequency\n        (referencePTCovariance (tmsvOutputCovariance (finiteTurnGaussianData p x).toOneModeGaussianData n))))",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalFiniteEnergyEb": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_finite_energy_eb",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (n : ℝ) (hn : 0<n),\n    Real.log ‖(finiteTurnReplacementChannel p x).sourceTMSVOutputPT n hn‖=0 ↔\n      (finiteTurnReplacementChannel p x).IsEntanglementBreaking",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnOriginalNonpositiveResponseEb": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_nonpositive_response_eb",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (hresponse : Matrix.det (systemBlock (finiteTurnFlow p x)) ≤ 0),\n    (finiteTurnReplacementChannel p x).IsEntanglementBreaking",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalBenchmarkLateNegativity": {
+      "theorem": "Mukanov.Bosonic.original_benchmark_late_negativity",
+      "statement": "let p := originalFiniteTurn\n    let x := finiteTurnAtEfold p 6\n    Real.log ‖(finiteTurnReplacementChannel p x).sourceTMSVOutputPT (1/5) (by norm_num)‖=\n      max 0 (-Real.log (2*Mukanov.Sp4.smallestSymplecticFrequency\n        (referencePTCovariance (tmsvOutputCovariance (finiteTurnGaussianData p x).toOneModeGaussianData (1/5)))))",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnFlowAtPreparation": {
+      "theorem": "Mukanov.Bosonic.finite_turn_flow_at_preparation",
+      "statement": "∀ (p : FiniteTurnParameters),\n    finiteTurnFlow p finiteTurnReplacement=1",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnDataAtPreparation": {
+      "theorem": "Mukanov.Bosonic.finite_turn_data_at_preparation",
+      "statement": "∀ (p : FiniteTurnParameters),\n    (finiteTurnGaussianData p finiteTurnReplacement).X=1 ∧\n      (finiteTurnGaussianData p finiteTurnReplacement).Y=0",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnReplacementIsIdentity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_replacement_is_identity",
+      "statement": "∀ (p : FiniteTurnParameters),\n    finiteTurnReplacementChannel p finiteTurnReplacement=FockChannel.identity ℕ",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnGeneralHamiltonianNegativity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_general_hamiltonian_negativity",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (h : Mat2) (hh : h.PosDef) (n : ℝ) (hn : 0<n),\n    Real.log ‖(hamiltonianInputChannel (finiteTurnReplacementChannel p x) h hh).sourceTMSVOutputPT n hn‖=\n      max 0 (-Real.log (2*Mukanov.Sp4.smallestSymplecticFrequency\n        (referencePTCovariance (tmsvOutputCovariance\n          (hamiltonianInputGaussianData (finiteTurnGaussianData p x) h).toOneModeGaussianData n))))",
+      "source": "Mukanov/Bosonic/FiniteTurnChannels.lean"
+    },
+    "OriginalFiniteTurnEverywhereOde": {
+      "theorem": "Mukanov.Bosonic.finite_turn_everywhere_ode",
+      "statement": "∀ (p : FiniteTurnParameters) {x : ℝ} (hx : 0<x),\n    HasDerivAt (finiteTurnFundamental p)\n      (finiteTurnRawGenerator p x*finiteTurnFundamental p x) x",
+      "source": "Mukanov/Bosonic/FiniteTurnClassical.lean"
+    },
+    "OriginalFiniteTurnOriginalNGenerator": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_N_generator",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    (-(1-p.epsilon)*finiteX p.epsilon N) • finiteTurnRawGenerator p (finiteX p.epsilon N)=\n      finiteTurnNGenerator p N",
+      "source": "Mukanov/Bosonic/FiniteTurnClassical.lean"
+    },
+    "OriginalFiniteTurnOriginalNOde": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_N_ode",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    HasDerivAt (finiteTurnNFundamental p)\n      (finiteTurnNGenerator p N*finiteTurnNFundamental p N) N",
+      "source": "Mukanov/Bosonic/FiniteTurnClassical.lean"
+    },
+    "OriginalFiniteTurnOriginalNInitial": {
+      "theorem": "Mukanov.Bosonic.finite_turn_original_N_initial",
+      "statement": "∀ (p : FiniteTurnParameters),\n    finiteTurnNFundamental p (finiteN p.epsilon 250)=1",
+      "source": "Mukanov/Bosonic/FiniteTurnClassical.lean"
+    },
+    "OriginalFiniteTurnReferenceCovarianceDerivative": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_covariance_derivative",
+      "statement": "∀ (p : FiniteTurnParameters) (N : ℝ),\n    HasDerivAt (fun t => symplecticVacuumCovariance (finiteTurnNFundamental p t))\n      (finiteTurnNGenerator p N*symplecticVacuumCovariance (finiteTurnNFundamental p N)+\n        symplecticVacuumCovariance (finiteTurnNFundamental p N)*(finiteTurnNGenerator p N).transpose) N",
+      "source": "Mukanov/Bosonic/FiniteTurnClassical.lean"
+    },
+    "OriginalFiniteTurnAeHamiltonian": {
+      "theorem": "Mukanov.Bosonic.finite_turn_ae_hamiltonian",
+      "statement": "∀ (p : FiniteTurnParameters),\n    ∀ᵐ x,0<x → (finiteTurnRawGenerator p x).transpose*omega4+\n      omega4*finiteTurnRawGenerator p x=0",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnInitialValue": {
+      "theorem": "Mukanov.Bosonic.finite_turn_initial_value",
+      "statement": "∀ (p : FiniteTurnParameters),\n    finiteTurnFundamental p 250=1 ∧ LocallyACMatrixOnIoi (finiteTurnFundamental p) 0 ∧\n      (∀ᵐ x,0<x → HasDerivAt (finiteTurnFundamental p)\n        (finiteTurnRawGenerator p x*finiteTurnFundamental p x) x) ∧\n      (∀ x>0,IsPaperSymplectic (finiteTurnFundamental p x)) ∧\n      (∀ F : ℝ → Mat4, F 250=1 → LocallyACMatrixOnIoi F 0 →\n        (∀ᵐ x,0<x → HasDerivAt F (finiteTurnRawGenerator p x*F x) x) →\n        ∀ x>0,F x=finiteTurnFundamental p x)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnFundamentalSymplectic": {
+      "theorem": "Mukanov.Bosonic.finite_turn_fundamental_symplectic",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    IsPaperSymplectic (finiteTurnFundamental p x.val)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnFrameImplements": {
+      "theorem": "Mukanov.Bosonic.finite_turn_frame_implements",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    ImplementsJoint (finiteTurnFrame p x) (finiteTurnFundamental p x.val)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnPropagatorImplements": {
+      "theorem": "Mukanov.Bosonic.finite_turn_propagator_implements",
+      "statement": "∀ (p : FiniteTurnParameters) (x t : FiniteTurnScale),\n    ImplementsJoint (finiteTurnPropagator p x t) (fundamentalFlow (finiteTurnFundamental p) x.val t.val)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnPropagatorIdentity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_propagator_identity",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    finiteTurnPropagator p x x=LinearIsometryEquiv.refl ℂ _",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnPropagatorComposition": {
+      "theorem": "Mukanov.Bosonic.finite_turn_propagator_composition",
+      "statement": "∀ (p : FiniteTurnParameters) (x t u : FiniteTurnScale),\n    (finiteTurnPropagator p t u).trans (finiteTurnPropagator p x t)=finiteTurnPropagator p x u",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnFlowComposition": {
+      "theorem": "Mukanov.Bosonic.finite_turn_flow_composition",
+      "statement": "∀ (p : FiniteTurnParameters) (x t u : FiniteTurnScale),\n    fundamentalFlow (finiteTurnFundamental p) x.val t.val*\n      fundamentalFlow (finiteTurnFundamental p) t.val u.val=\n        fundamentalFlow (finiteTurnFundamental p) x.val u.val",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnReferenceCharacteristic": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_characteristic",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale)\n    (a : JointQuadratureDirection),\n    densityWeylCharacteristic (finiteTurnReference p x) a=\n      Complex.exp ((-jointQuadraticForm (finiteTurnReferenceCovariance p x) a/2 : ℝ):ℂ)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnReferenceMoments": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_moments",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    HasFiniteFockEnergy (finiteTurnReference p x).operator ∧\n      HasFockCovariance (finiteTurnReference p x).operator 0 (finiteTurnReferenceCovariance p x)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnReferenceCovariancePositive": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_covariance_positive",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    (finiteTurnReferenceCovariance p x).PosDef",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnReferenceInitialVacuum": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_initial_vacuum",
+      "statement": "∀ (p : FiniteTurnParameters),\n    ofDensity (finiteTurnReference p finiteTurnInitial)=ofDensity jointNumberVacuum",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnSameReferenceTransport": {
+      "theorem": "Mukanov.Bosonic.finite_turn_same_reference_transport",
+      "statement": "∀ (p : FiniteTurnParameters) (x t : FiniteTurnScale),\n    twoModePush (finiteTurnPropagator p x t) (ofDensity (finiteTurnReference p t))=\n      ofDensity (finiteTurnReference p x)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnReferenceFromOriginalVacuum": {
+      "theorem": "Mukanov.Bosonic.finite_turn_reference_from_original_vacuum",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    twoModePush (finiteTurnPropagator p x finiteTurnInitial) (ofDensity jointNumberVacuum)=\n      ofDensity (finiteTurnReference p x)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnRetainedEntropyEnergy": {
+      "theorem": "Mukanov.Bosonic.finite_turn_retained_entropy_energy",
+      "statement": "∀ (p : FiniteTurnParameters),\n    HasFiniteOneModeEnergy (finiteTurnRetainedEntropy p).operator",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnCurvaturePurity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_curvature_purity",
+      "statement": "∀ (p : FiniteTurnParameters) (x : FiniteTurnScale),\n    let rho := partialTraceDensity (finiteTurnReference p x)\n    IsFockTraceClass (rho.operator*rho.operator) ∧\n      fockTrace (rho.operator*rho.operator)=\n        ((1/(2*Real.sqrt (Matrix.det (block11 (finiteTurnReferenceCovariance p x)))):ℝ):ℂ)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalFiniteTurnRetainedEntropyPurity": {
+      "theorem": "Mukanov.Bosonic.finite_turn_retained_entropy_purity",
+      "statement": "∀ (p : FiniteTurnParameters),\n    IsFockTraceClass ((finiteTurnRetainedEntropy p).operator*(finiteTurnRetainedEntropy p).operator) ∧\n      fockTrace ((finiteTurnRetainedEntropy p).operator*(finiteTurnRetainedEntropy p).operator)=\n        ((1/(2*Real.sqrt (Matrix.det (block22\n          (finiteTurnReferenceCovariance p finiteTurnReplacement)))):ℝ):ℂ)",
+      "source": "Mukanov/Bosonic/FiniteTurnDynamics.lean"
+    },
+    "OriginalScalarPhaseImplementsIdentity": {
+      "theorem": "Mukanov.Bosonic.scalar_phase_implements_identity",
+      "statement": "∀ (t : ℝ),\n    ImplementsJoint (scalarPhaseUnitary t) (1 : JointPhaseMatrix)",
+      "source": "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+    },
+    "OriginalScalarPhaseSameTraceAction": {
+      "theorem": "Mukanov.Bosonic.scalar_phase_same_trace_action",
+      "statement": "∀ (t : ℝ) (T : FockTraceClass (ℕ × ℕ)),\n    twoModePush (scalarPhaseUnitary t) T=T",
+      "source": "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+    },
+    "OriginalScalarPhaseVectorDerivative": {
+      "theorem": "Mukanov.Bosonic.scalar_phase_vector_derivative",
+      "statement": "∀ (x : FockSpace (ℕ × ℕ)) (t : ℝ),\n    HasDerivAt (fun s => scalarPhaseUnitary s x)\n      ((-Complex.I) • scalarPhaseUnitary t x) t",
+      "source": "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+    },
+    "OriginalScalarPhaseStronglyContinuous": {
+      "theorem": "Mukanov.Bosonic.scalar_phase_strongly_continuous",
+      "statement": "∀ (x : FockSpace (ℕ × ℕ)),\n    Continuous (fun t => scalarPhaseUnitary t x)",
+      "source": "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+    },
+    "OriginalScalarPhaseSchrodingerIdentity": {
+      "theorem": "Mukanov.Bosonic.scalar_phase_schrodinger_identity",
+      "statement": "∀ (x : FockSpace (ℕ × ℕ)) (t : ℝ),\n    Complex.I • deriv (fun s => scalarPhaseUnitary s x) t=scalarPhaseUnitary t x",
+      "source": "Mukanov/Bosonic/PhaseGaugeRegression.lean"
+    }
+  }
+}

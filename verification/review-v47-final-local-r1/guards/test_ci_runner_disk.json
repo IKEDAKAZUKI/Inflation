@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "suite": "scripts/test_ci_runner_disk.py",
+  "source_sha256": "7da1152637e5cb7bc0ed038035fbdf0db4f9bed4b8541d2d980aa3bea7329a40",
+  "started_at_utc": "2026-10-08T20:42:50.566392+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "scripts/test_ci_runner_disk.py"
+  ],
+  "elapsed_seconds": 0.462,
+  "exit_code": 0,
+  "execution_count": 12,
+  "count_source": "unittest_summary",
+  "log": "test_ci_runner_disk.log",
+  "log_sha256": "f14fa4d68125be780e9740d44119802d97d828ad67e5d698da64639170ef5df2",
+  "passed": true,
+  "failure": null
+}

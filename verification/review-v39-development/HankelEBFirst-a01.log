@@ -1,0 +1,67 @@
+Mukanov/Bosonic/HankelEBFirst.lean:44:74: error: don't know how to synthesize placeholder for argument `V`
+context:
+h :
+  QSIReviewFixedTimeBounds (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+    (qsiShellPP qsiBenchmarkMomentum)
+hm : 0 < 1 / 5
+hl : 1 / 5 < 3 / 2
+hV :
+  0 <
+    qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+      (qsiShellPP qsiBenchmarkMomentum)
+low :
+  √(qsiCoherentLowerSq (1 / 5) 10
+        (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi)
+          (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum) (qsiShellPP qsiBenchmarkMomentum))
+        (3 / 10)) ≤
+    qsiTrueDiscrepancy (1 / 5) 10 (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+      (qsiShellPP qsiBenchmarkMomentum)
+      (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+        (qsiShellPP qsiBenchmarkMomentum))
+      (3 / 10) 15
+hs :
+  √(qsiCoherentLowerSq (1 / 5) 10
+          (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi)
+            (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum) (qsiShellPP qsiBenchmarkMomentum))
+          (3 / 10)) ^
+      2 =
+    qsiCoherentLowerSq (1 / 5) 10
+      (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+        (qsiShellPP qsiBenchmarkMomentum))
+      (3 / 10)
+⊢ ℝ
+Mukanov/Bosonic/HankelEBFirst.lean:33:66: error: unsolved goals
+h :
+  QSIReviewFixedTimeBounds (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+    (qsiShellPP qsiBenchmarkMomentum)
+hm : 0 < 1 / 5
+hl : 1 / 5 < 3 / 2
+hV :
+  0 <
+    qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+      (qsiShellPP qsiBenchmarkMomentum)
+low :
+  √(qsiCoherentLowerSq (1 / 5) 10
+        (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi)
+          (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum) (qsiShellPP qsiBenchmarkMomentum))
+        (3 / 10)) ≤
+    qsiTrueDiscrepancy (1 / 5) 10 (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+      (qsiShellPP qsiBenchmarkMomentum)
+      (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+        (qsiShellPP qsiBenchmarkMomentum))
+      (3 / 10) 15
+hs :
+  √(qsiCoherentLowerSq (1 / 5) 10
+          (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi)
+            (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum) (qsiShellPP qsiBenchmarkMomentum))
+          (3 / 10)) ^
+      2 =
+    qsiCoherentLowerSq (1 / 5) 10
+      (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi) (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum)
+        (qsiShellPP qsiBenchmarkMomentum))
+      (3 / 10)
+⊢ 1 / 1000 <
+    √(qsiCoherentLowerSq (1 / 5) 10
+        (qsiStationaryFieldVariance (1 / 5) (qsiShellQQ qsiBenchmarkPhi)
+          (qsiShellQP qsiBenchmarkPhi qsiBenchmarkMomentum) (qsiShellPP qsiBenchmarkMomentum))
+        (3 / 10))

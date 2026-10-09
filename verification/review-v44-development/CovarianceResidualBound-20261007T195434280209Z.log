@@ -1,0 +1,6 @@
+Mukanov/Analysis/CovarianceResidualBound.lean:21:15: error: Type mismatch
+  add_le_add_left herror ?m.136
+has type
+  ‖F - A‖ + ?m.136 ≤ epsilon + ?m.136
+but is expected to have type
+  ‖A‖ + ‖F - A‖ ≤ ‖A‖ + epsilon

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T02:38:44.347851+00:00",
+  "finished_at_utc": "2026-10-08T02:40:18.124174+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/FiniteTurn/.SignAlgebra-ccgek5oj.olean",
+    "Mukanov/FiniteTurn/SignAlgebra.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-ag_mhyu4/source",
+  "source": "/private/tmp/inflation-v46-ag_mhyu4/source/Mukanov/FiniteTurn/SignAlgebra.lean",
+  "source_sha256_before": "e892fb83490db9934f88005a54ff82e95fe3f21a77fb7a0ad3fd966777e936c2",
+  "source_sha256_after": "e892fb83490db9934f88005a54ff82e95fe3f21a77fb7a0ad3fd966777e936c2",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 93.775,
+  "log": "/private/tmp/inflation-v46-ag_mhyu4/source/verification/review-v46-development/SignAlgebra-20261008T023844306608Z.log",
+  "log_sha256": "63e1b043f2dbefebb9020963c7a277f963235a7fb4eeaac64c04fd2ce7a831f4",
+  "output": "/private/tmp/inflation-v46-ag_mhyu4/source/.lake/build/lib/lean/Mukanov/FiniteTurn/SignAlgebra.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "0dcb4766961fa80c3c7c39a48c08041efecfa616a8704ab988a31f9a7f4d73be",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

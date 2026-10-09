@@ -1,0 +1,554 @@
+[
+  {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+      "capabilities": {
+        "callHierarchyProvider": true,
+        "codeActionProvider": {
+          "codeActionKinds": [
+            "quickfix",
+            "refactor",
+            "source.organizeImports"
+          ],
+          "resolveProvider": true,
+          "workDoneProgress": false
+        },
+        "colorProvider": {
+          "workDoneProgress": false
+        },
+        "completionProvider": {
+          "resolveProvider": true,
+          "triggerCharacters": [
+            "."
+          ]
+        },
+        "declarationProvider": true,
+        "definitionProvider": true,
+        "documentHighlightProvider": true,
+        "documentSymbolProvider": true,
+        "experimental": {
+          "moduleHierarchyProvider": {},
+          "rpcProvider": {
+            "highlightMatchesProvider": {},
+            "rpcWireFormat": "v1"
+          }
+        },
+        "foldingRangeProvider": true,
+        "hoverProvider": true,
+        "inlayHintProvider": {
+          "resolveProvider": false,
+          "workDoneProgress": false
+        },
+        "referencesProvider": true,
+        "renameProvider": {
+          "prepareProvider": true
+        },
+        "semanticTokensProvider": {
+          "full": true,
+          "legend": {
+            "tokenModifiers": [
+              "declaration",
+              "definition",
+              "readonly",
+              "static",
+              "deprecated",
+              "abstract",
+              "async",
+              "modification",
+              "documentation",
+              "defaultLibrary"
+            ],
+            "tokenTypes": [
+              "keyword",
+              "variable",
+              "property",
+              "function",
+              "namespace",
+              "type",
+              "class",
+              "enum",
+              "interface",
+              "struct",
+              "typeParameter",
+              "parameter",
+              "enumMember",
+              "event",
+              "method",
+              "macro",
+              "modifier",
+              "comment",
+              "string",
+              "number",
+              "regexp",
+              "operator",
+              "decorator",
+              "leanSorryLike"
+            ]
+          },
+          "range": true
+        },
+        "signatureHelpProvider": {
+          "triggerCharacters": [
+            " "
+          ],
+          "workDoneProgress": false
+        },
+        "textDocumentSync": {
+          "change": 2,
+          "openClose": true,
+          "save": {
+            "includeText": true
+          },
+          "willSave": false,
+          "willSaveWaitUntil": false
+        },
+        "typeDefinitionProvider": true,
+        "workspaceSymbolProvider": true
+      },
+      "serverInfo": {
+        "name": "Lean 4 Server",
+        "version": "0.3.0"
+      }
+    }
+  },
+  {
+    "id": "register_lean_watcher",
+    "jsonrpc": "2.0",
+    "method": "client/registerCapability",
+    "params": {
+      "registrations": [
+        {
+          "id": "lean_watcher",
+          "method": "workspace/didChangeWatchedFiles",
+          "registerOptions": {
+            "watchers": [
+              {
+                "globPattern": "**/*.lean"
+              },
+              {
+                "globPattern": "**/*.ilean"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [
+        {
+          "kind": 1,
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 553
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [
+        {
+          "kind": 1,
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 553
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "id": 0,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 0,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "message": "object file '/private/tmp/Inflation-v29-development-nxvylczt/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/l2Space.olean' of module Mathlib.Analysis.InnerProductSpace.l2Space does not exist",
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 0
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        }
+      ],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [
+        {
+          "kind": 2,
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 553
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 3,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 4,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 5,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 6,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 7,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 8,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 9,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 10,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 11,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 12,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 13,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 14,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 15,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 16,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 17,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 18,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 19,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [
+        {
+          "kind": 1,
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 671
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "$/lean/fileProgress",
+    "params": {
+      "processing": [
+        {
+          "kind": 1,
+          "range": {
+            "end": {
+              "character": 0,
+              "line": 671
+            },
+            "start": {
+              "character": 0,
+              "line": 0
+            }
+          }
+        }
+      ],
+      "textDocument": {
+        "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+        "version": 1
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "textDocument/publishDiagnostics",
+    "params": {
+      "diagnostics": [],
+      "uri": "file:///private/tmp/Inflation-v29-lsp-scratch/WorkshopV29.lean",
+      "version": 1
+    }
+  },
+  {
+    "id": 20,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 21,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 22,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 23,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 24,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 25,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 26,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 27,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 28,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 29,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 30,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 31,
+    "jsonrpc": "2.0",
+    "method": "workspace/inlayHint/refresh"
+  },
+  {
+    "id": 32,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 33,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 34,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 35,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 36,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 37,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 38,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  },
+  {
+    "id": 39,
+    "jsonrpc": "2.0",
+    "method": "workspace/semanticTokens/refresh"
+  }
+]

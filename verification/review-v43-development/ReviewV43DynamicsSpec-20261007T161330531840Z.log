@@ -1,0 +1,134 @@
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:19:39: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:22:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSFrameImplementation
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:27:44: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:30:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSTwoTime
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:35:27: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:38:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSIdentity
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:43:28: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:46:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSComposition
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:52:40: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:55:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSBoundedWeyl
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:60:42: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:62:8: warning: declaration uses `sorry`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:64:2: warning: Unused tactic linter: `exact Mukanov.Bosonic.ms_bd_reference_moments (m2 := m2) hr he hs x` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:68:48: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:71:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSBDCharacteristic
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:79:40: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:82:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSPositiveFrequencyDensity
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:87:40: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:90:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSBDTransport
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:95:53: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:97:8: warning: declaration uses `sorry`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:99:2: warning: Unused tactic linter: `exact
+  Mukanov.Bosonic.ms_finite_surface_reference_moments (m2 := m2) hr he hs x initial` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:103:40: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:106:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ OriginalMSFiniteSurfaceTransport
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:111:56: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:113:8: warning: declaration uses `sorry`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:115:2: warning: Unused tactic linter: `exact Mukanov.Bosonic.ms_retained_entropy_finite (m2 := m2) hr he hs t` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:123:50: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:125:8: warning: declaration uses `sorry`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:127:2: warning: Unused tactic linter: `exact
+  Mukanov.Bosonic.ms_replacement_original_source_moments (m2 := m2) hr he hs x t n hn` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:134:55: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:136:81: error: Type mismatch
+  @ms_replacement_original_weyl
+has type
+  ∀ {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) (x t : MSTailScale r ell) (T : FockTraceClass ℕ)
+    (xi : WeylSpace),
+    have S := fundamentalFlow (msCanonicalW hr he hs) ↑x ↑t;
+    ((msReplacementChannel hr he hs x t).map T).actualWeylCharacteristic xi =
+      T.actualWeylCharacteristic (weylPullback (systemBlock S) xi) *
+        (ofDensity (msRetainedEntropyDensity hr he hs t)).actualWeylCharacteristic
+          (weylPullback (environmentBlock S) xi)
+but is expected to have type
+  OriginalMSReplacementAllInput
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:143:51: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:145:87: error: Type mismatch
+  @ms_original_gaussian_replacement_law
+has type
+  ∀ {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) (x t : MSTailScale r ell),
+    have W := msCanonicalW hr he hs;
+    have S := fundamentalFlow W ↑x ↑t;
+    ActualGaussianWeylLaw (msReplacementChannel hr he hs x t) (systemBlock S)
+      (msChannelNoise (environmentBlock S) (block22 (symplecticVacuumCovariance (W ↑t))))
+but is expected to have type
+  OriginalMSReplacementGaussianLaw
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:151:55: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:153:73: error: Type mismatch
+  @ms_original_pure_environment_law
+has type
+  ∀ {r m2 xStar ell : ℝ} (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar) (x t : MSTailScale r ell),
+    have S := fundamentalFlow (msCanonicalW hr he hs) ↑x ↑t;
+    ActualGaussianWeylLaw (msPureEnvironmentChannel hr he hs x t) (systemBlock S)
+      (msChannelNoise (environmentBlock S) ((1 / 2) • 1))
+but is expected to have type
+  OriginalMSPureGaussianLaw
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:157:5: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:158:5: warning: Variable name `hRaw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hRaw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:159:5: warning: Variable name `hHam` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hHam
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:190:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:199:5: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:200:5: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Paper/ReviewV43DynamicsSpec.lean:209:5: warning: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

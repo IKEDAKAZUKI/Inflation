@@ -1,0 +1,124 @@
+{
+  "local_verification_passed": true,
+  "all_new_modules_compiled": 12,
+  "independent_contracts": 11,
+  "new_fixed_kernel_targets": 106,
+  "legacy_fixed_targets_retained": 1971,
+  "full_target_total_for_hosted_audit": 2077,
+  "rooted_modules": 276,
+  "proof_escape_source_files": 279,
+  "old_guard_cases": 270,
+  "additional_guard_cases": 44,
+  "hosted_unique_guard_case_total": 314,
+  "local_final_guard_executions_including_repeat": 358,
+  "full_local_lake_build": false,
+  "full_old_target_local_kernel_audit": false,
+  "new_module_development_compiles": [
+    {
+      "module": "Mukanov.Bosonic.Displacement",
+      "exit": 0,
+      "elapsed": 25.581118395999965,
+      "log": "displacement-build3.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.DisplacementContinuity",
+      "exit": 0,
+      "elapsed": 42.18540224800017,
+      "log": "weyl-build3.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.DisplacementLaws",
+      "exit": 0,
+      "elapsed": 37.872223977999965,
+      "log": "continuity-build1.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.ExponentialTotality",
+      "exit": 0,
+      "elapsed": 44.591206947000046,
+      "log": "totality-build2.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.ExponentialTraceDensity",
+      "exit": 0,
+      "elapsed": 37.06490068699986,
+      "log": "dyads-build1.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.ExponentialVectors",
+      "exit": 0,
+      "elapsed": 35.56377895799994,
+      "log": "exp-build3.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.PhysicalTimeDivisibility",
+      "exit": 0,
+      "elapsed": 40.236048646999734,
+      "log": "spec-build1.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.PureLossExponential",
+      "exit": 0,
+      "elapsed": 29.35068682400015,
+      "log": "pureloss-weyl-build1.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.PureLossExponentialCoefficients",
+      "exit": 0,
+      "elapsed": 46.07807837700011,
+      "log": "coefficients-build2.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.PureLossWeyl",
+      "exit": 0,
+      "elapsed": 25.066094622000037,
+      "log": "pureloss-weyl-build1.log"
+    },
+    {
+      "module": "Mukanov.Bosonic.Weyl",
+      "exit": 0,
+      "elapsed": 44.360321794000356,
+      "log": "weyl-build4.log"
+    },
+    {
+      "module": "Mukanov.Paper.ReviewV30Spec",
+      "exit": 0,
+      "elapsed": 36.218071794000025,
+      "log": "spec-build1.log"
+    }
+  ],
+  "fresh_independent_spec_seconds": 37.574,
+  "fresh_new_kernel_audit_seconds": 30.415,
+  "source_inputs_unchanged_during_final_checks": 401,
+  "protected_old_source_inputs": 373,
+  "pinned_dependencies_clean": 9,
+  "review_attachment": {
+    "name": "貼り付けたマークダウン（1）(20260927-092712).md",
+    "sha256": "2e2571744ac064a3e954dba88e7d2d13a5da89df2ae13970ff5a23f412263f24"
+  },
+  "development_note": "Failed proof attempts were retained separately; only proof expressions, not frozen independent proposition statements, were repaired. After a README command was corrected to avoid overwriting the frozen v29 receipt, the complete targeted final verification was rerun on the final 401 inputs.",
+  "raw_file_sha256": {
+    "NewTargetAudit.lean": "7a5b84c7c1898b5e7db0d4e3abf9f7eeec885e0c8e28e97cdd0c80c168ff7ab9",
+    "RESULT.json": "5e07d712cc07c02e7e9c5b89679b63386d611246ac0f0deb9e3e5393b8eab8be",
+    "check_claims.log": "be38c8ff1c52594d29627d11d53d4ec04b69b88ca4018cb7f29562a412313043",
+    "check_coverage.log": "fa5748e49aed64d53879a21ebe54564725e515e5fb1ded02bc76c8135dd74a64",
+    "check_imports.log": "0839f8bccdd681b9e9d4c74c5a541a13e8149cca7c26aef2e2d69ba7b9f1c2bc",
+    "check_proof_escapes.log": "fe92c3a5f0f57de4ff54b5f0382f2dda700c500043596bf3aa9d3a99e22ccbb1",
+    "check_v30_contracts.log": "d21458706bc7c2710ff0beb365a71b3c173089902f6b31a30f0ea9821a391827",
+    "dependencies.json": "fa7e82f33f3fbc7baa505ba8786656ee203485b724864c25035d98d4d4e65b08",
+    "independent_spec_fresh.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "kernel-audit-result.json": "b3e628b95fd23e46d3fc05ba8b928336759df7153ce3050e7e2cf4295d6ef6cf",
+    "new-compiled-artifacts.json": "9a25e207e2c0342a1b68b2cf6d3e259d24f88c8a5a7c43dd364dbc0be67d744b",
+    "new_target_kernel_audit.log": "e4f95894908431c354049bf3c02ddddce1ab025d439937dbd43491b911db6ea8",
+    "prepare_release_audit.log": "c9024a47a6cc3f0963ca2b3b6ad2887de56352fca1bba993ada82c4005384ddc",
+    "static-results.json": "e08d427b925f2aaa1da44b49f1e1ad9bdcb3a2e13491b715709677e39dcbcb53",
+    "test_audit_guards.log": "9fc2fbb0a31e30fe888718aa24c63bda31319e8c59ab632260690a0a717864a0",
+    "test_claim_guards.log": "bd459a1fe40b84f199f52c1a0a667c3c8ba0cb5da89ad4cccddf8d90609a3ba7",
+    "test_source_version_guards.log": "44809795a1744f16c74f9cee9f79ccd55c394d4db4c7e1d89878a980566352f8",
+    "test_v30_audit_guards.log": "ff748e0138a55ccb6730c5d8b979c770947ae1cb24978454062934d82063af84",
+    "test_v30_contract_guards.log": "a576ee7197f6dfebd20800a7311b120d6a580e62fee386be710b1240284addc7",
+    "verify_snapshot.py": "bb2feafc5c373839e83877479b725f6a346cec8d17f91c8cc376678ecd20cb91"
+  },
+  "whole_paper_complete": false,
+  "hosted_verification": "Separate exact-head PR #3 record; no earlier success substituted."
+}

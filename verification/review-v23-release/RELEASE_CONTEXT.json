@@ -1,0 +1,40 @@
+{
+  "release": "review-v23",
+  "recorded_at_utc": "2026-09-22T11:11:10.073012+00:00",
+  "base_commit": "dde6e80f5d5d181b6961c46ec7458761062b6762",
+  "review": "v15",
+  "source_basis": {
+    "requested_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+    "review_zip_sha256": "ab3e912ed54164b3c527825c8a48ed39fb7e4c95c3cfc016931a493be21491d7",
+    "uniform_family_feedback_sha256": "952021d976b76cccd91677b3fd6bb8aeae87c810c04fb139203bd9d969ee6b2e",
+    "TMSV_feedback_sha256": "9b59db55524f9a4b7d3483c1e0aa51ef212dc5208b5adba946433512790c965d"
+  },
+  "new_lean_modules": {
+    "Mukanov/MS/UniformParameterBounds.lean": "11e16f0bb06981436b703a7fa0e173680d62e0738af23499b3d99e4255c5dede",
+    "Mukanov/Paper/ConcreteUniformMS.lean": "bca825c2b2910b19b5610ce5d5b57ebf42da6887667d972eb363165601f5c8aa",
+    "Mukanov/Persistent/UniformRetainedEnvironment.lean": "78b1d51d8ecb91cf21a4fff359fd8ea2655a12ff0cf9949611e560d161f8ba1f",
+    "Mukanov/Bosonic/FockTrace.lean": "bbf70699023cd1e04d1dcaebcc8caa64a772a65c76ef6eb7a756c0dc07024884",
+    "Mukanov/Bosonic/TMSVDomain.lean": "2703f6300c70ea7d8b903ccc4c2f41e5a0fb1fc93a21f8d73c8643b966cbfbe8",
+    "Mukanov/Paper/ConcreteUniformRetainedMS.lean": "53400b86bd1078e0d81d917f896dab91d3bc6a07dd8ffdae25b8826886e52aaf",
+    "Mukanov/Bosonic/TMSVMoments.lean": "c38308a76daa372cfb4fe1e044358ee34724b26c9355b530a7896411f054ae3e",
+    "Mukanov/MS/UniformLogMass.lean": "563dbce75a8debded2ce3e622eafbb4b31a4503f83a824df1e5588ad9a0d66b3",
+    "Mukanov/Paper/ReviewV23Spec.lean": "4dab77fae5e2cb174d584ea81cbdc18ac4820e6107b5d76d53fdb2c67c1b2945"
+  },
+  "new_named_lemmas_theorems": 110,
+  "preserved_targets": 1090,
+  "all_targets": 1200,
+  "project_modules": 185,
+  "guard_tests": 67,
+  "registered_claims": 166,
+  "canonical_equation_labels": 179,
+  "full_paper_complete": false,
+  "independent_specification_build_passed": true,
+  "full_release_results": "RESULT.json",
+  "hosted_exact_commit_result": "Recorded on PR #3 after publication; not inferred from baseline run #33",
+  "workflow_changes": false,
+  "ordinary_push_trigger": false,
+  "planned_new_hosted_integration_requests": 1,
+  "billing_records_accessed": false,
+  "existing_math_source_changes": "Only the AllResults import aggregator was changed; all prior mathematical modules remain unchanged.",
+  "operator_scope": "Actual infinite Fock input density, specific CFC trace-class criterion, unique domain-specific PT, exact trace norms and cutoff errors, spectral number moments, weighted PT moments and finite-rank unboundedness obstruction. General trace-class Banach/basis-independent structure and normal Gaussian channel/output/all-reference EB remain."
+}

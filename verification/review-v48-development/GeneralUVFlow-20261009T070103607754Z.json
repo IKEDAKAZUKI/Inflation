@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-09T07:01:03.651547+00:00",
+  "finished_at_utc": "2026-10-09T07:01:11.020379+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Persistent/.GeneralUVFlow-9uqonzbh.olean",
+    "Mukanov/Persistent/GeneralUVFlow.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v48-osw40f8p/source",
+  "source": "/private/tmp/inflation-v48-osw40f8p/source/Mukanov/Persistent/GeneralUVFlow.lean",
+  "source_sha256_before": "9fbcc8d4523aad0ba634d7a00e18a569811e4dcf0beef9879d4c8f8ccb3d2ca8",
+  "source_sha256_after": "9fbcc8d4523aad0ba634d7a00e18a569811e4dcf0beef9879d4c8f8ccb3d2ca8",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.369,
+  "log": "/private/tmp/inflation-v48-osw40f8p/source/verification/review-v48-development/GeneralUVFlow-20261009T070103607754Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Persistent/GeneralUVFlow.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "9f667f8e842a56dc9825fe03f08d75f74cd18383c9dfc09df28b1622a2b80e73",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

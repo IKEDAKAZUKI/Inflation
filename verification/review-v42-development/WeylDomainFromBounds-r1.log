@@ -1,0 +1,38 @@
+Mukanov/Bosonic/WeylDomainFromBounds.lean:23:81: error: unsolved goals
+rho : FockDensity (ℕ × ℕ)
+a : JointQuadratureDirection
+t : ℝ
+x y : ↥(FockSpace (ℕ × ℕ))
+hq : ContinuousLinearMap.adjoint (CFC.sqrt rho.operator) = CFC.sqrt rho.operator
+z : ↥(FockSpace (ℕ × ℕ))
+⊢ ⟪z, (CFC.sqrt rho.operator) y⟫_ℂ = ⟪z, (ContinuousLinearMap.adjoint (CFC.sqrt rho.operator)) y⟫_ℂ
+Mukanov/Bosonic/WeylDomainFromBounds.lean:26:30: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:26:61: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+Mukanov/Bosonic/WeylDomainFromBounds.lean:28:19: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [densityWeylSlope, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.comp_apply, inner_smul_right, inner_sub_right, inner_smul_left, inner_sub_left, map_inv₀,
+    Complex.conj_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/WeylDomainFromBounds.lean:43:2: error: Type mismatch: After simplification, term
+  hp
+ [Error pretty printing: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+Mukanov/Bosonic/WeylDomainFromBounds.lean:60:10: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+Mukanov/Bosonic/WeylDomainFromBounds.lean:85:87: error: unsolved goals
+rho : FockDensity (ℕ × ℕ)
+i : TwoModeQuadratureIndex
+hr : Summable fun k => ‖(CFC.sqrt rho.operator) (quadratureProbe i k)‖ ^ 2
+x : ↥(FockSpace (ℕ × ℕ))
+k : ℕ × ℕ
+hq : ContinuousLinearMap.adjoint (CFC.sqrt rho.operator) = CFC.sqrt rho.operator
+⊢ quadratureCoefficient i ((CFC.sqrt rho.operator) x) k =
+    quadratureCoefficient i ((ContinuousLinearMap.adjoint (CFC.sqrt rho.operator)) x) k

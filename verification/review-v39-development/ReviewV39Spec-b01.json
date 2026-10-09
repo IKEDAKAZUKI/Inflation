@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T03:20:46.075422+00:00",
+  "finished_at_utc": "2026-10-05T03:20:54.021856+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Paper/.ReviewV39Spec-q8cwbyvh.olean",
+    "Mukanov/Paper/ReviewV39Spec.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v39-publication-dbof5rax/source",
+  "source": "/private/tmp/inflation-v39-publication-dbof5rax/source/Mukanov/Paper/ReviewV39Spec.lean",
+  "source_sha256_before": "6fbafeb477b47e6177fce58712e67f708493946632333449c409db2cf1dd5bd1",
+  "source_sha256_after": "6fbafeb477b47e6177fce58712e67f708493946632333449c409db2cf1dd5bd1",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.946,
+  "log": "/private/tmp/inflation-v39-publication-dbof5rax/source/verification/review-v39-development/ReviewV39Spec-b01.log",
+  "log_sha256": "9be0c5a664234158f7b90decd458e70d55456580b5b5f2012894b811746364ad",
+  "output": "/private/tmp/inflation-v39-publication-dbof5rax/source/.lake/build/lib/lean/Mukanov/Paper/ReviewV39Spec.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "5a87434e53ae30e1c2f519ec2eec9239c53baf343deb1357ef571dfe2f4e4a85",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

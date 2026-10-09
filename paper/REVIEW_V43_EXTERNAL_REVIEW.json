@@ -1,0 +1,18 @@
+{
+  "external_review_version": "v32",
+  "uploaded_archive": "Inflation_formalization_review_v32(2).zip",
+  "archive_bytes": 23849,
+  "archive_sha256": "ceba3a5bd3c7d78c12a6f6d43b56bfb1ac1d447e178a54f737f27063efea9cfb",
+  "reviewed_repository_head": "06931740cbb4e594e249d26fd3deb12cb36a8b2a",
+  "review_scope": [
+    "arbitrary Sp4 finite actual unitary word",
+    "same original PT signed Williamson identification",
+    "original MS Hilbert dynamics and reference densities",
+    "preserve all previous proof scope and mandatory checks"
+  ],
+  "review_symbolic_design_checks_are_Lean_proofs": false,
+  "fresh_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd",
+  "fresh_manuscript_file_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5",
+  "drive_manuscript_matches_fixed_version": true,
+  "original_source": "paper/versions/drive-20260910-manuscript.tex"
+}

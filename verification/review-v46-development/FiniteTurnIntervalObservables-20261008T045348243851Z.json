@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T04:53:48.291720+00:00",
+  "finished_at_utc": "2026-10-08T04:54:58.994756+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v46-current-drpkhqcr/source/.lake/build/lib/lean/Mukanov/Bosonic/.FiniteTurnIntervalObservables-m6myotqz.olean",
+    "Mukanov/Bosonic/FiniteTurnIntervalObservables.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v46-current-drpkhqcr/source",
+  "source": "/private/tmp/inflation-v46-current-drpkhqcr/source/Mukanov/Bosonic/FiniteTurnIntervalObservables.lean",
+  "source_sha256_before": "d2091bf786df5381afca1851e25af88ce52d9b146be0ede50d5b101d9896500b",
+  "source_sha256_after": "d2091bf786df5381afca1851e25af88ce52d9b146be0ede50d5b101d9896500b",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 70.701,
+  "log": "/private/tmp/inflation-v46-current-drpkhqcr/source/verification/review-v46-development/FiniteTurnIntervalObservables-20261008T045348243851Z.log",
+  "log_sha256": "71723200989f97d172f17cf91d9e62a8b91da11a9df87667c9b308f7a5b6bfcc",
+  "output": "/private/tmp/inflation-v46-current-drpkhqcr/source/.lake/build/lib/lean/Mukanov/Bosonic/FiniteTurnIntervalObservables.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

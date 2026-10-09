@@ -1,0 +1,92 @@
+Mukanov/Bosonic/ZeroResponseGaussian.lean:72:4: error: Tactic `rfl` failed: The left-hand side
+  Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+    fockTrace (↑S * displacement (↑(-WithLp.ofLp 0 1 / √2) + ↑(WithLp.ofLp 0 0 / √2) * Complex.I))
+is not definitionally equal to the right-hand side
+  Complex.exp ↑(-oneCovarianceForm Y xi / 2) * trace S
+
+C : FockChannel ℕ ℕ
+Y : Mat2
+hC : ActualGaussianWeylLaw C 0 Y
+T : FockTraceClass ℕ
+xi : WeylSpace
+S : FockTraceClass ℕ
+⊢ Complex.exp ↑(-oneCovarianceForm Y xi / 2) *
+      fockTrace (↑S * displacement (↑(-WithLp.ofLp 0 1 / √2) + ↑(WithLp.ofLp 0 0 / √2) * Complex.I)) =
+    Complex.exp ↑(-oneCovarianceForm Y xi / 2) * trace S
+Mukanov/Bosonic/ZeroResponseGaussian.lean:73:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fockTrace (↑?T * ?A)
+in the target expression
+  (C.map T).actualWeylCharacteristic xi = (trace T • C.map numberVacuum).actualWeylCharacteristic xi
+
+C : FockChannel ℕ ℕ
+Y : Mat2
+hC : ActualGaussianWeylLaw C 0 Y
+T : FockTraceClass ℕ
+xi : WeylSpace
+hc :
+  ∀ (S : FockTraceClass ℕ), (boundedPairing (weyl xi)) (C.map S) = Complex.exp ↑(-oneCovarianceForm Y xi / 2) * trace S
+⊢ (C.map T).actualWeylCharacteristic xi = (trace T • C.map numberVacuum).actualWeylCharacteristic xi
+Mukanov/Bosonic/ZeroResponseGaussian.lean:70:34: warning: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, zero_smul, Complex.ofReal_zero, mul_zero, zero_mul, sub_zero, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:70:43: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, Complex.ofReal_zero, mul_zero, zero_mul, sub_zero, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:70:53: warning: This simp argument is unused:
+  Complex.ofReal_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, mul_zero, zero_mul, sub_zero, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:70:73: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, Complex.ofReal_zero, zero_mul, sub_zero, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:71:6: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, Complex.ofReal_zero, mul_zero, sub_zero, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:71:15: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, Complex.ofReal_zero, mul_zero, zero_mul, add_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:71:24: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, Complex.ofReal_zero, mul_zero, zero_mul, sub_zero,
+    displacement_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/ZeroResponseGaussian.lean:71:33: warning: This simp argument is unused:
+  displacement_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [weyl, weylAmplitude, map_zero, zero_smul, Complex.ofReal_zero, mul_zero, zero_mul, sub_zero,
+    add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

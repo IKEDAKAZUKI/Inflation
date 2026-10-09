@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T02:26:22.870160+00:00",
+  "finished_at_utc": "2026-10-05T02:26:30.249900+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/.QSIClockRoot-w440jr_h.olean",
+    "Mukanov/Bosonic/QSIClockRoot.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v38-verified-ph9c9c6c/source",
+  "source": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/Mukanov/Bosonic/QSIClockRoot.lean",
+  "source_sha256_before": "26912fc89857ab8994d88c0a57fba7606efc174ceb6972519a369f0023cacb9b",
+  "source_sha256_after": "26912fc89857ab8994d88c0a57fba7606efc174ceb6972519a369f0023cacb9b",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 7.38,
+  "log": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/verification/review-v39-development/QSIClockRoot-a01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v38-verified-ph9c9c6c/source/.lake/build/lib/lean/Mukanov/Bosonic/QSIClockRoot.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "ee08d0baeb5ed37ef0bdcd8f3fb633e769ec82c0d44a732dcb52fcc1d3196af8",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

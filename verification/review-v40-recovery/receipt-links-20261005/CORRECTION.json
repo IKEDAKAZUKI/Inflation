@@ -1,0 +1,13 @@
+{
+  "reason": "Correct documentation receipt links without overwriting the failed first receipt or intentionally interrupted r2 attempt. Mathematical source is unchanged by this correction.",
+  "changes": {
+    "README.md": {
+      "before_sha256": "3ef35f6a406a6db15f353cfc6a3219c949b0f7b328ad0b24615bca71deb64039",
+      "after_sha256": "e04c24beea7c886eea0d114ab6d00e1a31e11758d24c5d3b45983ffc8b567943"
+    },
+    "FORMALIZATION_STATUS.md": {
+      "before_sha256": "1e330cbbc52be4a2cb40556620a5a5e7638ddcc379bd9934d7ca87697220262e",
+      "after_sha256": "f8ba60164bafb9e6287a19551139248cf3f26bee214ba40cc86ef5086fc99fb1"
+    }
+  }
+}

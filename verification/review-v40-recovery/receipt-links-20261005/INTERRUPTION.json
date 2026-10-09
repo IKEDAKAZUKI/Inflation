@@ -1,0 +1,6 @@
+{
+  "at_utc": "2026-10-05T23:03:54.339706+00:00",
+  "reason": "Deliberately stop this attempt before changing README and FORMALIZATION_STATUS: both wrongly link the previous failed release receipt. Preserve compiler logs and actual failed exit; rerun all 51 stages against corrected source.",
+  "verifier_pid": 80229,
+  "terminated_compiler_pid": 80578
+}

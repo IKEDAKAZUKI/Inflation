@@ -1,0 +1,7 @@
+Mukanov/Bosonic/RankOneGaussianIntegral.lean:42:12: error(lean.unknownIdentifier): Unknown identifier `position_outcome_norm`
+Mukanov/Bosonic/RankOneGaussianIntegral.lean:41:63: error: unsolved goals
+X : Mat2
+hd : Matrix.det X = 0
+hX : X ≠ 0
+T : FockTraceClass ℕ
+⊢ ∫ (q : ℝ), ‖rankOneMeasurementWeight X hd hX T q‖ ≤ ‖T‖

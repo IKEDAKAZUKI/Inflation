@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-05T20:41:40.132025+00:00",
+  "finished_at_utc": "2026-10-05T20:42:50.499104+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/.SharpBoundaryParameters-5hy_aahh.olean",
+    "Mukanov/Bosonic/SharpBoundaryParameters.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v40-verified-i5cshyqh/source",
+  "source": "/private/tmp/inflation-v40-verified-i5cshyqh/source/Mukanov/Bosonic/SharpBoundaryParameters.lean",
+  "source_sha256_before": "276db15e5b79a5e2653cb63a459833cd448354144d9645e4970586de2035910f",
+  "source_sha256_after": "276db15e5b79a5e2653cb63a459833cd448354144d9645e4970586de2035910f",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 70.363,
+  "log": "/private/tmp/inflation-v40-verified-i5cshyqh/source/verification/review-v40-development/SharpBoundaryParameters-a01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v40-verified-i5cshyqh/source/.lake/build/lib/lean/Mukanov/Bosonic/SharpBoundaryParameters.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "9e3f206ea22eb26a0539059ebcccaf873e95d681499d89a7337e48621a59bc3d",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

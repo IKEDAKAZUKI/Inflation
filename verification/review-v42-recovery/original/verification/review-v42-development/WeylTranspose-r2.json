@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-06T03:21:29.417769+00:00",
+  "finished_at_utc": "2026-10-06T03:21:33.766697+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/.WeylTranspose-9xk1fvf7.olean",
+    "Mukanov/Bosonic/WeylTranspose.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v42-p9v_i45r/source",
+  "source": "/private/tmp/inflation-v42-p9v_i45r/source/Mukanov/Bosonic/WeylTranspose.lean",
+  "source_sha256_before": "55558a2705c6966996487d6c32d896a689a76ca60c1325a7b7d0ca7575606824",
+  "source_sha256_after": "55558a2705c6966996487d6c32d896a689a76ca60c1325a7b7d0ca7575606824",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 4.348,
+  "log": "/private/tmp/inflation-v42-p9v_i45r/source/verification/review-v42-development/WeylTranspose-r2.log",
+  "log_sha256": "681af9e3c1e4c7940800e23aa8fd4e66d4e15f521d1855b26f9840a6bfdf5e16",
+  "output": "/private/tmp/inflation-v42-p9v_i45r/source/.lake/build/lib/lean/Mukanov/Bosonic/WeylTranspose.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

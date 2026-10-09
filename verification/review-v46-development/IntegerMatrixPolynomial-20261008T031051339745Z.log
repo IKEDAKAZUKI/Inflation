@@ -1,0 +1,37 @@
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:53:94: error: unsolved goals
+P Q : IntegerMatrixPolynomial
+x : ℝ
+⊢ integerMatrixEval P x + -integerMatrixEval Q x = integerMatrixEval P x - integerMatrixEval Q x
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:60:82: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integerMatrixEval, integerMatrixOne, integerPolynomial, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:85:2: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    (∑ i, ∑ j, M i j • matrix4Basis i j) i
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:96:42: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:96:44: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Mukanov/Analysis/IntegerMatrixPolynomial.lean:119:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  HasDerivAt ((2 ^ bits)⁻¹ • integerMatrixEval P ∘ fun x => (id x - mid) / radius)
+    ((radius⁻¹ * (2 ^ bits)⁻¹) • integerMatrixEval (integerMatrixDeriv P) ((t - mid) / radius)) t
+but is expected to have type
+  HasDerivAt (dyadicMatrixCell bits P mid radius)
+    ((radius * (2 ^ bits)⁻¹) • integerMatrixEval (integerMatrixDeriv P) ((t - mid) / radius))⁻¹ t

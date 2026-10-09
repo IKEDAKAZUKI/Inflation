@@ -1,0 +1,65 @@
+Mukanov/Bosonic/QSIImplementedChannel.lean:56:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ActualGaussianWeylLaw
+    ((isometryFockChannel
+          (LinearIsometryEquiv.toLinearIsometry (symplecticOneUnitary (positiveNoiseLeft (qsiNoise mu N D)) ⋯))).comp
+      ((qsiCanonicalCore mu N D hD ⋯ hCP).comp
+        (isometryFockChannel
+          (LinearIsometryEquiv.toLinearIsometry
+            (symplecticOneUnitary (positiveResponseRight (qsiXMatrix mu N) (qsiNoise mu N D)) ⋯)))))
+    (qsiXMatrix mu N)
+    (positiveNoiseLeft (qsiNoise mu N D) * √(Matrix.det (qsiNoise mu N D)) • 1 *
+      Matrix.transpose (positiveNoiseLeft (qsiNoise mu N D)))
+but is expected to have type
+  ActualGaussianWeylLaw
+    ((isometryFockChannel
+          (LinearIsometryEquiv.toLinearIsometry (symplecticOneUnitary (positiveNoiseLeft (qsiNoise mu N D)) ⋯))).comp
+      ((qsiCanonicalCore mu N D hD ⋯ hCP).comp
+        (isometryFockChannel
+          (LinearIsometryEquiv.toLinearIsometry
+            (symplecticOneUnitary (positiveResponseRight (qsiXMatrix mu N) (qsiNoise mu N D)) ⋯)))))
+    (qsiXMatrix mu N) (qsiNoise mu N D)
+Mukanov/Bosonic/QSIImplementedChannel.lean:78:16: error(lean.unknownIdentifier): Unknown identifier `qsiXMatrix_zero`
+Mukanov/Bosonic/QSIImplementedChannel.lean:78:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Mukanov/Bosonic/QSIImplementedChannel.lean:70:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Mukanov/Bosonic/QSIImplementedChannel.lean:82:8: error: (kernel) unknown constant 'Mukanov.Bosonic.qsi_implemented_weyl'
+Mukanov/Bosonic/QSIImplementedChannel.lean:98:2: error: Type mismatch: After simplification, term
+  hcomp
+ has type
+  ActualGaussianWeylLaw ((qsiImplementedChannel mu h D hD hh hCP).comp (qsiImplementedChannel mu N D hD hN hCP))
+    (qsiXMatrix mu h * qsiXMatrix mu N)
+    (qsiNoise mu h D + qsiXMatrix mu h * qsiNoise mu N D * Matrix.transpose (qsiXMatrix mu h))
+but is expected to have type
+  ActualGaussianWeylLaw ((qsiImplementedChannel mu h D hD hh hCP).comp (qsiImplementedChannel mu N D hD hN hCP))
+    (qsiXMatrix mu h * qsiXMatrix mu N)
+    (qsiNoise mu h D + qsiXMatrix mu h * qsiNoise mu N D * (qsiXMatrix mu h).transpose)
+Mukanov/Bosonic/QSIImplementedChannel.lean:89:8: error: (kernel) unknown constant 'Mukanov.Bosonic.qsi_implemented_weyl'
+Mukanov/Bosonic/QSIImplementedChannel.lean:114:91: error: unsolved goals
+case hN
+mu N h : ℝ
+D : Mat2
+hD : Matrix.IsSymm D
+hN : 0 ≤ N
+hh : 0 ≤ h
+hCP : Matrix.PosSemidef (qsiInfinitesimalCP D)
+hEB : (qsiImplementedChannel mu N D hD hN hCP).IsEntanglementBreaking
+⊢ 0 ≤ N
+
+case hh
+mu N h : ℝ
+D : Mat2
+hD : Matrix.IsSymm D
+hN : 0 ≤ N
+hh : 0 ≤ h
+hCP : Matrix.PosSemidef (qsiInfinitesimalCP D)
+hEB : (qsiImplementedChannel mu N D hD hN hCP).IsEntanglementBreaking
+⊢ 0 ≤ h

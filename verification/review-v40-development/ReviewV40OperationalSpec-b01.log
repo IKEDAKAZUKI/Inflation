@@ -1,0 +1,12 @@
+Mukanov/Paper/ReviewV40OperationalSpec.lean:91:2: error: Type mismatch: After simplification, term
+  sharp_boundary_complete_regression
+ has type
+  ActualGaussianWeylLaw sharpBoundaryChannel !![1, 0; 0, 0] ((1 / 2) • 1) ∧
+    Matrix.det ((1 / 2) • 1) = 1 / 4 ∧
+      !![1, 0; 0, 0].det = 0 ∧
+        !![1, 0; 0, 0] ≠ 0 ∧
+          sharpBoundaryChannel.IsEntanglementBreaking ∧
+            sharpBoundaryInput.IsDensity ∧
+              sharpBoundaryChannel.map sharpBoundaryInput ≠ sharpBoundaryChannel.map numberVacuum
+but is expected to have type
+  OriginalSharpBoundaryParameters

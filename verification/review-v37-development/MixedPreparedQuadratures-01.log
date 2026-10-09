@@ -1,0 +1,90 @@
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:56:53: error: don't know how to synthesize placeholder for argument `hQ`
+context:
+U : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+rho : FockDensity (ℕ × ℕ)
+hrho : HasFiniteFockEnergy rho.operator
+sigma : FockDensity ℕ
+hsigma : HasFiniteOneModeEnergy sigma.operator
+val✝ : TwoModeQuadratureIndex
+⊢ IsFockHilbertSchmidt (CFC.sqrt sigma.operator)
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:56:49: error: don't know how to synthesize placeholder for argument `hA`
+context:
+U : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+rho : FockDensity (ℕ × ℕ)
+hrho : HasFiniteFockEnergy rho.operator
+sigma : FockDensity ℕ
+hsigma : HasFiniteOneModeEnergy sigma.operator
+val✝ : TwoModeQuadratureIndex
+⊢ IsFockHilbertSchmidt (quadratureOnSqrt rho.operator ⋯ hrho val✝)
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:77:4: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mixedOutputQuadratures, realHSCombination, Fintype.sum_sum_type, preparedMomentCoefficients,
+    mixedMomentBasis, Fintype.sum_prod_type, Fin.sum_univ_two, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide,
+    if_false, Complex.ofReal_zero, zero_smul, add_zero, zero_add, add_apply, smul_apply, mixed_prepared_factor_column,
+    preparedSystemQuadrature, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:77:14: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mixedOutputQuadratures, realHSCombination, Fintype.sum_sum_type, preparedMomentCoefficients,
+    mixedMomentBasis, Fintype.sum_prod_type, Fin.sum_univ_two, Prod.fst, ite_true, show (1 : Fin 2) ≠ 0 by decide,
+    if_false, Complex.ofReal_zero, zero_smul, add_zero, zero_add, add_apply, smul_apply, mixed_prepared_factor_column,
+    preparedSystemQuadrature, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:78:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mixedOutputQuadratures, realHSCombination, Fintype.sum_sum_type, preparedMomentCoefficients,
+    mixedMomentBasis, Fintype.sum_prod_type, Fin.sum_univ_two, Prod.fst, Prod.snd, ite_true,
+    show (1 : Fin 2) ≠ 0 by decide, if_false, Complex.ofReal_zero, zero_smul, add_zero, add_apply, smul_apply,
+    mixed_prepared_factor_column, preparedSystemQuadrature, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:107:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mixedOutputQuadratures ?U ?rho ?hrho ?sigma ?hsigma ?S (0, ?j)) (ket ?p)
+in the target expression
+  HasQuadratureImage ((fun i => i) ⟨0, ⋯⟩, j) ((mixedOutputFactor U rho sigma) (ket p))
+    ((mixedOutputQuadratures U rho hrho sigma hsigma S ((fun i => i) ⟨0, ⋯⟩, j)) (ket p))
+
+case «0»
+U : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+S : TwoModeQuadratureIndex → TwoModeQuadratureIndex → ℝ
+hU :
+  ∀ (y : ↥(FockSpace (ℕ × ℕ))) (Y : TwoModeQuadratureIndex → ↥(FockSpace (ℕ × ℕ))),
+    (∀ (i : Fin 2 × Fin 2), HasQuadratureImage i y (Y i)) →
+      ∀ (i : Fin 2 × Fin 2), HasQuadratureImage i (U y) (U (∑ k, ↑(S i k) • Y k))
+rho : FockDensity (ℕ × ℕ)
+hrho : HasFiniteFockEnergy rho.operator
+sigma : FockDensity ℕ
+hsigma : HasFiniteOneModeEnergy sigma.operator
+p : MixedPreparedColumns
+j : Fin 2
+⊢ HasQuadratureImage ((fun i => i) ⟨0, ⋯⟩, j) ((mixedOutputFactor U rho sigma) (ket p))
+    ((mixedOutputQuadratures U rho hrho sigma hsigma S ((fun i => i) ⟨0, ⋯⟩, j)) (ket p))
+Mukanov/Bosonic/MixedPreparedQuadratures.lean:111:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mixedOutputQuadratures ?U ?rho ?hrho ?sigma ?hsigma ?S (1, ?j)) (ket ?p)
+in the target expression
+  HasQuadratureImage ((fun i => i) ⟨1, ⋯⟩, j) ((mixedOutputFactor U rho sigma) (ket p))
+    ((mixedOutputQuadratures U rho hrho sigma hsigma S ((fun i => i) ⟨1, ⋯⟩, j)) (ket p))
+
+case «1»
+U : ↥(FockSpace (ℕ × ℕ)) ≃ₗᵢ[ℂ] ↥(FockSpace (ℕ × ℕ))
+S : TwoModeQuadratureIndex → TwoModeQuadratureIndex → ℝ
+hU :
+  ∀ (y : ↥(FockSpace (ℕ × ℕ))) (Y : TwoModeQuadratureIndex → ↥(FockSpace (ℕ × ℕ))),
+    (∀ (i : Fin 2 × Fin 2), HasQuadratureImage i y (Y i)) →
+      ∀ (i : Fin 2 × Fin 2), HasQuadratureImage i (U y) (U (∑ k, ↑(S i k) • Y k))
+rho : FockDensity (ℕ × ℕ)
+hrho : HasFiniteFockEnergy rho.operator
+sigma : FockDensity ℕ
+hsigma : HasFiniteOneModeEnergy sigma.operator
+p : MixedPreparedColumns
+j : Fin 2
+⊢ HasQuadratureImage ((fun i => i) ⟨1, ⋯⟩, j) ((mixedOutputFactor U rho sigma) (ket p))
+    ((mixedOutputQuadratures U rho hrho sigma hsigma S ((fun i => i) ⟨1, ⋯⟩, j)) (ket p))

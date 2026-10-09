@@ -1,0 +1,10 @@
+{
+  "review": "v33",
+  "archive_filename": "Inflation_formalization_review_v33(1).zip",
+  "archive_sha256": "8a6c53ee7ac9cd281f787fbf21f9b172c5aeaf145d373e1598d8461c8326c019",
+  "reviewed_commit": "addecbebaa13fd21abcde5e249ba36a22f383890",
+  "review_performed_fresh_Lean_compilation": false,
+  "review_design_algebra_is_a_Lean_proof": false,
+  "manuscript": "paper/versions/drive-20260910-manuscript.tex",
+  "manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd"
+}

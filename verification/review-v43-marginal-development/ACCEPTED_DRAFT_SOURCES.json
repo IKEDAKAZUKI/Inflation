@@ -1,0 +1,14 @@
+{
+  "Mukanov/Bosonic/OneModePurity.lean": {
+    "sha256": "c89cdcb97db371a5564d21232da977ce13bb25824bccea10ed8d500726a5f628",
+    "checked_development_receipt": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/receipts/OneModePurity-20261007T170035352460Z.json"
+  },
+  "Mukanov/Bosonic/ActualMarginalPurity.lean": {
+    "sha256": "57ed2836017e1f1225a1bc550ce3b10b09b9ad2dc3a29cc48014ce0d8bb7ae9c",
+    "checked_development_receipt": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/receipts/ActualMarginalPurity-20261007T170349782371Z.json"
+  },
+  "Mukanov/Paper/ReviewV43MarginalSpec.lean": {
+    "sha256": "35c9d0e047e47fac33d61d1c829acf2fd7ea312e1e9af02a3066c412903edc8f",
+    "checked_development_receipt": "/private/tmp/inflation-v43-current-5zg_rcho/marginal-proof/receipts/Paper-ReviewV43MarginalSpec-20261007T170856047239Z.json"
+  }
+}

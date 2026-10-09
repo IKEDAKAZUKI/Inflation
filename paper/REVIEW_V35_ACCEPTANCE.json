@@ -1,0 +1,47 @@
+{
+  "version": "v35",
+  "external_review": "v26",
+  "base_commit": "7c90765e779b0e912181f7d0a5f8956061cfa435",
+  "full_paper_complete": false,
+  "scope": "weyl_common_domain_graph_transport",
+  "completed": {
+    "general_gaussian_ms_qsi_realization": false,
+    "general_same_output_covariance_without_premise": false,
+    "normalized_measure_prepare_including_rank_one": false,
+    "general_eb_exact_zero_clock_equivalence": false,
+    "quantitative_williamson_negativity": false,
+    "general_positive_energy_coordinates": false,
+    "maximal_quadrature_generator_domain_identification": false,
+    "integer_hankel_continuation": false,
+    "full_finite_turn_action_geometry_jets": false,
+    "original_ode_roots_interval_purity_numerical_figures": false,
+    "full_paper_formalization": false
+  },
+  "proved_bridges": {
+    "common_quadrature_pairing": true,
+    "joint_weyl_strong_continuity": true,
+    "common_domain_strong_derivative": true,
+    "literal_coordinate_graph_recovery": true,
+    "weyl_intertwining_implies_affine_graph_transport": true,
+    "mixed_output_moments_from_given_unitary_weyl_law": true
+  },
+  "remaining_inputs": {
+    "unitary": [
+      "actual_Hilbert_unitary",
+      "all_direction_actual_Weyl_intertwining",
+      "finite_energy_input"
+    ],
+    "original_model": [
+      "construct_general_MS_QSI_implementer",
+      "same_reference_evolution_and_retained_environment",
+      "reduced_source_output_Gaussian_block_covariance"
+    ]
+  },
+  "original_labels": {
+    "eq:covariance_convention": "intrinsic domain and raw-Gram formula are proved",
+    "eq:ms_covariance_decomposition": "The given-unitary Weyl law yields actual joint mixed-state moments. Original implementing dynamics and reduced same-source channel identification remain open.",
+    "eq:finite_energy_eb_equivalence": "unfinished; no EB sufficiency is asserted"
+  },
+  "audited_declarations": 41,
+  "independent_propositions": 4
+}

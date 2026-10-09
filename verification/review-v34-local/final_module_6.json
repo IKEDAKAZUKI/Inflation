@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/mnt/data/work_v34/env/toolchain/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/mnt/data/work_v34/Inflation/.lake/build/lib/lean/Mukanov/Paper/ReviewV34Spec.olean",
+    "Mukanov/Paper/ReviewV34Spec.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 44.272419929504395,
+  "sha256": "d509c903d98a8f9cb476ed1ab9b6235d89fe3039182373a9a5516cc4b37134da",
+  "path": "Mukanov/Paper/ReviewV34Spec.lean"
+}

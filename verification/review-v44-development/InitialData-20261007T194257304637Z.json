@@ -1,0 +1,15 @@
+{
+  "source": "Mukanov/FiniteTurn/InitialData.lean",
+  "source_sha256_before": "80869827758998a615e2814cae7ac2d045828368547b6968e8550a1c995c0896",
+  "source_sha256_after": "80869827758998a615e2814cae7ac2d045828368547b6968e8550a1c995c0896",
+  "command": [
+    "lake",
+    "build",
+    "Mukanov.FiniteTurn.InitialData"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "elapsed_seconds": 268.1491915406659,
+  "log": "verification/review-v44-development/InitialData-20261007T194257304637Z.log",
+  "log_sha256": "bda2a160a222883e96cc8c5d2f7518d362738e9fd68cbf50b4afe4949c659e67"
+}

@@ -1,0 +1,29 @@
+Mukanov/Bosonic/SymplecticOneMode.lean:22:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Mukanov/Bosonic/SymplecticOneMode.lean:30:51: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weylAmplitude, oneWeylPullback, matrixBogoliubovNormal, matrixBogoliubovAnomalous, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Mukanov/Bosonic/SymplecticOneMode.lean:41:2: error: Type mismatch: After simplification, term
+  bogoliubov_unitary_amplitude (matrixBogoliubovNormal M) (matrixBogoliubovAnomalous M)
+    (Eq.mpr (id (congrArg (fun _a => _a = 1) (matrix_bogoliubov_defect M)))
+      (Eq.mpr (id (congrArg (fun _a => _a = 1) hM)) (Eq.refl 1)))
+    (weylAmplitude xi) x
+ has type
+  @Eq (↥(FockSpace ℕ))
+    ((displacement (weylAmplitude xi))
+      ((bogoliubovUnitary (matrixBogoliubovNormal M) (matrixBogoliubovAnomalous M) ⋯) x))
+    ((bogoliubovUnitary (matrixBogoliubovNormal M) (matrixBogoliubovAnomalous M) ⋯)
+      ((displacement
+          (matrixBogoliubovNormal M * weylAmplitude xi + matrixBogoliubovAnomalous M * star (weylAmplitude xi)))
+        x))
+but is expected to have type
+  @Eq (↥(FockSpace ℕ)) ((displacement (weylAmplitude xi)) ((symplecticOneUnitary M hM) x))
+    ((symplecticOneUnitary M hM)
+      ((displacement
+          (matrixBogoliubovNormal M * weylAmplitude xi + matrixBogoliubovAnomalous M * star (weylAmplitude xi)))
+        x))

@@ -1,0 +1,24 @@
+{
+  "external_review_version": 18,
+  "published_baseline": "351aefde356c35140e2ea1660aea6d66ea8ef95c",
+  "inputs": [
+    {
+      "filename": "Inflation_formalization_review_v18(2).zip",
+      "sha256": "3ac5ac563dc0b6adc4f58462d6e6fe80e2ba432711259b46a189797d0ffa5aef"
+    },
+    {
+      "filename": "貼り付けたマークダウン（1）(20260923-193013).md",
+      "sha256": "43171b132f73b0fcc55588a3961e40401dbcfbb8e665417a96196fa1778caf0b"
+    }
+  ],
+  "input_hashes_computed_from_current_conversation_attachments": true,
+  "review_finite_algebra_tests_rerun": 27,
+  "review_finite_algebra_all_passed": true,
+  "review_algebra_scope": "Exact finite SymPy checks only, not Lean proofs or infinite-domain verification.",
+  "raw_manuscript_id": "1jayWv4Z9jQaAkC6DXThZGgnqeKSLB2X5",
+  "raw_manuscript_size": 102080,
+  "raw_manuscript_modified_time": "2026-09-10T18:14:05.273Z",
+  "raw_manuscript_metadata_rechecked": true,
+  "raw_manuscript_downloaded_again_this_update": false,
+  "preserved_raw_manuscript_sha256": "9067ea64cdd2518049ec2b4a5eb4a3a293bc74f1316d77720c0cd568df3917cd"
+}

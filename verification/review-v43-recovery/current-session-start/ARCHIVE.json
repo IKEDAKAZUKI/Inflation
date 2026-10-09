@@ -1,0 +1,11 @@
+{
+  "archived_at_utc": "2026-10-07T16:26:08.107106+00:00",
+  "source_origin": "/private/tmp/inflation-v43-verified-2zc0hofl/source",
+  "files": 120,
+  "snapshot_sha256": "b860c39ec972f9ad56a057d73929cbcbf46abbaaade85d234d87147523f0a6bf",
+  "archive": "imported-draft.zip",
+  "archive_sha256": "5e9082afd9a36b4a79a4fb8ae1a7d0900669ef067eaa7134ef85faf96b2104d5",
+  "all_origin_and_archive_fingerprints_match": true,
+  "accepted_proof_sources": false,
+  "description": "Immutable recovered development inputs. Release proof scope and verification are recorded separately."
+}

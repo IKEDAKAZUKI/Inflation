@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-08T19:34:28.657542+00:00",
+  "finished_at_utc": "2026-10-08T19:34:57.247321+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/.FinalNegativityRounding-nrlyb4zj.olean",
+    "Mukanov/Bosonic/FinalNegativityRounding.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v47-53c_5f5w/source",
+  "source": "/private/tmp/inflation-v47-53c_5f5w/source/Mukanov/Bosonic/FinalNegativityRounding.lean",
+  "source_sha256_before": "51b29e1d27718aa1e3a16428e0f7379ea7360ddb1daeb09e7466bcb68efad344",
+  "source_sha256_after": "51b29e1d27718aa1e3a16428e0f7379ea7360ddb1daeb09e7466bcb68efad344",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 28.589,
+  "log": "/private/tmp/inflation-v47-53c_5f5w/source/verification/review-v47-development/FinalNegativityRounding-20261008T193428610596Z.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output": "/private/tmp/inflation-v47-53c_5f5w/source/.lake/build/lib/lean/Mukanov/Bosonic/FinalNegativityRounding.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "4ec9eb514e13eef5267e23c2479d754ea2d85d64425e9e03cd6a1bf614ed96b5",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

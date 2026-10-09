@@ -1,0 +1,5 @@
+Mukanov/FiniteTurn/CellChainData.lean:53:2: error: unsolved goals
+case pos
+i j : Phase
+h : i = j
+⊢ 1 = 1 i j
