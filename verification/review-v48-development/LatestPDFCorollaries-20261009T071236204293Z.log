@@ -1,0 +1,222 @@
+Mukanov/Persistent/LatestPDFCorollaries.lean:40:4: error: don't know how to synthesize implicit argument `b`
+  @scalar_limit_zero_of_tail_bound
+    (fun t => √(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))) d.epsUV
+    ?m.138 ?m.139 he fun t ht => ?m.142
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:40:4: error: don't know how to synthesize implicit argument `C`
+  @scalar_limit_zero_of_tail_bound
+    (fun t => √(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))) d.epsUV
+    ?m.138 ?m.139 he fun t ht => ?m.142
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:40:46: error(lean.inferBinderTypeFailed): Failed to infer type of binder `ht`
+Mukanov/Persistent/LatestPDFCorollaries.lean:39:4: error: don't know how to synthesize implicit argument `b`
+  @scalar_limit_zero_of_tail_bound
+    (fun t => Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)) d.epsUV ?m.130
+    ?m.131 he fun t ht => ?m.134
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:39:4: error: don't know how to synthesize implicit argument `C`
+  @scalar_limit_zero_of_tail_bound
+    (fun t => Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)) d.epsUV ?m.130
+    ?m.131 he fun t ht => ?m.134
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:39:46: error(lean.inferBinderTypeFailed): Failed to infer type of binder `ht`
+Mukanov/Persistent/LatestPDFCorollaries.lean:38:10: error: don't know how to synthesize implicit argument `b`
+  @scalar_limit_zero_of_tail_bound (fun t => flowResponse W x (periodShift d.rInf t) - flowResponse W x t) d.epsUV
+    ?m.120 ?m.121 he fun t ht => ?m.124
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:38:10: error: don't know how to synthesize implicit argument `C`
+  @scalar_limit_zero_of_tail_bound (fun t => flowResponse W x (periodShift d.rInf t) - flowResponse W x t) d.epsUV
+    ?m.120 ?m.121 he fun t ht => ?m.124
+context:
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ ℝ
+Mukanov/Persistent/LatestPDFCorollaries.lean:38:52: error(lean.inferBinderTypeFailed): Failed to infer type of binder `ht`
+Mukanov/Persistent/LatestPDFCorollaries.lean:34:46: error: unsolved goals
+d : LatestPDFUVData
+a : ℝ
+W : ℝ → Mat4
+M : ℝ → PositiveModes
+h : LatestPDFTheorem2Conclusion d a W M
+he : Tendsto d.epsUV atTop (𝓝 0)
+VE : Mat2
+hVE : Matrix.PosSemidef VE
+x : ℝ
+hx : 0 < x
+C Cy Cs b : ℝ
+hC : 0 ≤ C
+hCy : 0 ≤ Cy
+hCs : 0 ≤ Cs
+hb : 0 < b
+hxb : x ≤ b
+hbounds :
+  ∀ t ≥ b,
+    |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+          |Matrix.det (flowNoise W VE x (periodShift d.rInf t)) - Matrix.det (flowNoise W VE x t)| ≤
+        C * d.epsUV t ∧
+      |flowResponse W x (periodShift d.rInf t) - flowResponse W x t| +
+            |√(Matrix.det (flowNoise W VE x (periodShift d.rInf t))) - √(Matrix.det (flowNoise W VE x t))| ≤
+          Cy * d.epsUV t ∧
+        ‖fundamentalFlow W x t * (1 / 2) • 1 * Matrix.transpose (fundamentalFlow W x t) - modeCovariance (M x)‖ ≤
+          Cs * (d.epsUV t + 0)
+⊢ LatestPDFInvariantPeriodicity d W VE x
+Mukanov/Persistent/LatestPDFCorollaries.lean:64:71: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_eq_one_comm.mp`

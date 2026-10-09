@@ -1,0 +1,16 @@
+Mukanov/Persistent/LatestPDFTailDefinitions.lean:71:33: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.25 ≤ ?m.25
+but is expected to have type
+  t ∈ Ici t
+in the application
+  And.intro le_rfl
+Mukanov/Persistent/LatestPDFTailDefinitions.lean:77:58: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.32 ≤ ?m.32
+but is expected to have type
+  t ∈ Ici t
+in the application
+  And.intro le_rfl

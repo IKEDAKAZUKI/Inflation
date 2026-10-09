@@ -1,0 +1,158 @@
+{
+  "Theorem1": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)\n    (ht : Matrix.det data.X≤0),\n    ∀ (κ : Type) (T : FockTraceClass (ℕ × κ)),IsDensity T → IsSeparable (C.tensor κ T)",
+    "theorem": "Mukanov.Bosonic.latestPDF_theorem1_all_reference",
+    "source": "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "pdf": "p.6 Theorem 1"
+  },
+  "Theorem2": {
+    "statement": "∀ (d : LatestPDFUVData) (a cK : ℝ),\n    (0<a) →\n    (0≤cK) →\n    (d.rInf ≠ 0) →\n    (a≤d.xStar) →\n    (LocallyIntervalIntegrableOnIci (fun u => d.r u/u) a) →\n    (LocallyIntervalIntegrableOnIci d.coefficients.KoscRot a) →\n    (Tendsto d.r atTop (𝓝 d.rInf)) →\n    (∀ x≥a,d.Gtilde x=\n    (d.r x/(2*x)) • BS4.kBS4+(1/x) • d.Kosc x+d.Krem x) →\n    (∀ x≥a,ImproperIntegrableAtTop d.coefficients.KoscRot x) →\n    (IntegrableOn d.Krem (Ici a)) →\n    (IntegrableOn (fun u => |d.r u-d.rInf|/u) (Ici a)) →\n    (Tendsto d.epsUV atTop (𝓝 (0:ℝ))) →\n    (∀ u≥a,‖d.P u‖*\n    (‖d.coefficients.KoscRot u‖+‖d.coefficients.KremRot u‖)≤d.gK u) →\n    (∀ u≥a,0≤d.gK u) →\n    (IntegrableOn d.gK (Ici a)) →\n    (∀ t≥a,(∫ u in Ici t,d.gK u)≤cK*(d.epsOsc t+d.epsRem t)) →\n    (LocallyIntegrableOn d.coefficients.rawGenerator (Ioi (0:ℝ)) volume) →\n    (∀ᵐ t,0<t → (d.coefficients.rawGenerator t).transpose*omega4+\n    omega4*d.coefficients.rawGenerator t=0) →\n    ∃ W : ℝ → Mat4,∃ M : ℝ → PositiveModes,\n      (LocallyACMatrixOnIoi W 0) ∧\n      (∀ᵐ x,0<x → HasDerivAt W (d.toUV.rawGenerator x*W x) x) ∧\n      (∀ x>0,IsPaperSymplectic (W x)) ∧\n      (Tendsto (fun x => (d.toUV.rawFrame x)⁻¹*W x) atTop (𝓝 (1:Mat4))) ∧\n      (GeneralUVPositiveFrequencyBoundary d.toUV M) ∧\n      (∀ B,GeneralUVPositiveFrequencyBoundary d.toUV B → ∀ x>0,B x=M x) ∧\n      (∀ x>0,modeCovariance (M x)=symplecticVacuumCovariance (W x)) ∧\n      (∀ x>0,\n    (M x).conjTranspose*complexify4 omega4*M x=(-Complex.I) • (1:CMat2) ∧\n    (M x).transpose*complexify4 omega4*M x=0) ∧\n      (RawPropagatorBoundary d.toUV.rawGenerator (fundamentalFlow W)) ∧\n      (∀ S,RawPropagatorBoundary d.toUV.rawGenerator S →\n    ∀ x>0,∀ t>0,S x t=fundamentalFlow W x t) ∧\n      (∀ x t u : ℝ,0<t →\n    fundamentalFlow W x t*fundamentalFlow W t u=fundamentalFlow W x u) ∧\n      (∀ x>0,∀ t>0,\n    fundamentalFlow W x t*modeCovariance (M t)*(fundamentalFlow W x t).transpose=modeCovariance (M x)) ∧\n      (∀ x>0,(covariance4Uncertainty (modeCovariance (M x))).PosSemidef) ∧\n      (∀ VE : Mat2,VE.PosSemidef →\n    ∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),\n      (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →\n      Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,\n      ∃ C Cy Csigma t0 : ℝ,0≤C ∧ 0≤Cy ∧ 0≤Csigma ∧ 0<t0 ∧ x≤t0 ∧\n        ∀ t≥t0,\n          (|flowResponse W x (periodShift d.rInf t)-flowResponse W x t|+\n            |Matrix.det (flowNoise W VE x (periodShift d.rInf t))-Matrix.det (flowNoise W VE x t)|≤C*d.epsUV t) ∧\n          (|flowResponse W x (periodShift d.rInf t)-flowResponse W x t|+\n            |Real.sqrt (Matrix.det (flowNoise W VE x (periodShift d.rInf t)))-\n              Real.sqrt (Matrix.det (flowNoise W VE x t))|≤Cy*d.epsUV t) ∧\n          ‖fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose-modeCovariance (M x)‖≤\n            Csigma*(d.epsUV t+epsIn t)) ∧\n      (∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),\n    (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →\n    Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,\n    Tendsto (fun t => fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose)\n      atTop (𝓝 (modeCovariance (M x)))) ∧\n      (∀ VE : Mat2,IsQuantumCovariance VE → ∀ x>0,∀ t>0,\n    (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t))\n      (environmentBlock (fundamentalFlow W x t)) VE).PosSemidef) ∧\n      (∀ VE : Mat2,VE.PosSemidef → ∀ x>0,LatestPDFInvariantPeriodicity d W VE x)",
+    "theorem": "Mukanov.latestPDF_theorem2_with_periodicity",
+    "source": "Mukanov/Persistent/LatestPDFCorollaries.lean",
+    "pdf": "p.8 Theorem 2, equations 45-47, exact B5/B14 and independent BD"
+  },
+  "ExactSupremumBounded": {
+    "statement": "∀ {f : ℝ → Mat4} {a t : ℝ}\n    (hf : LocallyIntervalIntegrableOnIci f a)\n    (hp : ∀ z≥a,ImproperIntegrableAtTop f z) (ht : a≤t),\n    BddAbove ((fun z => ‖improperIntegralAtTop f z‖) '' Ici t)",
+    "theorem": "Mukanov.improper_primitive_norm_bddAbove",
+    "source": "Mukanov/Persistent/LatestPDFTailDefinitions.lean",
+    "pdf": "B5/B13"
+  },
+  "ExactSupremumAntitone": {
+    "statement": "∀ {f : ℝ → Mat4} {a : ℝ}\n    (hf : LocallyIntervalIntegrableOnIci f a)\n    (hp : ∀ z≥a,ImproperIntegrableAtTop f z),\n    AntitoneOn (exactOscillatoryTail f) (Ici a)",
+    "theorem": "Mukanov.exactOscillatoryTail_antitone",
+    "source": "Mukanov/Persistent/LatestPDFTailDefinitions.lean",
+    "pdf": "B5"
+  },
+  "IndependentBDUniqueness": {
+    "statement": "∀ (d : UVKernelData)\n    (hHam : ∀ᵐ x,0<x → (d.rawGenerator x).transpose*omega4+omega4*d.rawGenerator x=0)\n    {M N : ℝ → PositiveModes}\n    (hM : GeneralUVPositiveFrequencyBoundary d M)\n    (hN : GeneralUVPositiveFrequencyBoundary d N),\n    ∀ x>0,M x=N x",
+    "theorem": "Mukanov.general_positiveFrequency_unique_on_domain",
+    "source": "Mukanov/Persistent/GeneralUVPositiveFrequency.lean",
+    "pdf": "B32-B38"
+  },
+  "ExactModeTransport": {
+    "statement": "∀ (d : UVKernelData) {W : ℝ → Mat4}\n    (hW : LocallyACMatrixOnIoi W 0)\n    (hdW : ∀ᵐ x,0<x → HasDerivAt W (d.rawGenerator x*W x) x)\n    (hSym : ∀ x>0,IsPaperSymplectic (W x))\n    (hHam : ∀ᵐ x,0<x → (d.rawGenerator x).transpose*omega4+omega4*d.rawGenerator x=0)\n    (htW : Tendsto (fun x => (d.rawFrame x)⁻¹*W x) atTop (𝓝 (1:Mat4)))\n    {M : ℝ → PositiveModes} (hM : GeneralUVPositiveFrequencyBoundary d M)\n    {x t : ℝ} (hx : 0<x) (ht : 0<t),\n    complexify4 (fundamentalFlow W x t)*M t=M x",
+    "theorem": "Mukanov.general_positiveFrequency_exact_transport",
+    "source": "Mukanov/Persistent/GeneralUVPositiveFrequency.lean",
+    "pdf": "48"
+  },
+  "IndependentRawGenerator": {
+    "statement": "∀ (d : LatestPDFUVData) (G : ℝ → Mat4)\n    (hG : ∀ x>0,d.Gtilde x=(d.toUV.freeFrame x)⁻¹*(G x+omega4)*d.toUV.freeFrame x),\n    ∀ x>0,G x=d.toUV.rawGenerator x",
+    "theorem": "Mukanov.latestPDF_raw_generator_identification",
+    "source": "Mukanov/Persistent/LatestPDFCorollaries.lean",
+    "pdf": "43"
+  },
+  "RetainedChannelWeyl": {
+    "statement": "∀ (U : JointFockUnitary) (S : JointPhaseMatrix)\n    (hU : ImplementsJoint U S) (rho : FockDensity (ℕ × ℕ)) (V : JointPhaseMatrix)\n    (hW : ∀ a : JointQuadratureDirection, densityWeylCharacteristic rho a=\n      Complex.exp ((-jointQuadraticForm V a/2 : ℝ):ℂ)),\n    ActualGaussianWeylLaw (retainedDilation U (ofDensity rho) ⟨rho.positive,rho.trace_one⟩)\n      (systemBlock S) (msChannelNoise (environmentBlock S) (block22 V))",
+    "theorem": "Mukanov.Bosonic.actual_gaussian_retained_dilation",
+    "source": "Mukanov/Bosonic/GaussianRetainedDilation.lean",
+    "pdf": "25"
+  },
+  "PureChannelWeyl": {
+    "statement": "∀ (U : JointFockUnitary) (S : JointPhaseMatrix)\n    (hU : ImplementsJoint U S),\n    ActualGaussianWeylLaw (preparedDilation U numberVacuum number_vacuum_density)\n      (systemBlock S) (msChannelNoise (environmentBlock S) ((1/2 : ℝ) • (1 : Mat2)))",
+    "theorem": "Mukanov.Bosonic.actual_pure_environment_dilation",
+    "source": "Mukanov/Bosonic/GaussianRetainedDilation.lean",
+    "pdf": "23,25"
+  },
+  "UniqueActualChannel": {
+    "statement": "∀ (C D : FockChannel ℕ ℕ) (X Y : OnePhaseMatrix)\n    (hC : ActualGaussianWeylLaw C X Y) (hD : ActualGaussianWeylLaw D X Y),\n    C=D",
+    "theorem": "Mukanov.Bosonic.actual_gaussian_weyl_unique",
+    "source": "Mukanov/Bosonic/GaussianWeylAction.lean",
+    "pdf": "25"
+  },
+  "AllRankMomentLaw": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (_hCP : Phi.Physical),\n    HasJointMomentLaw C Phi.X Phi.Y",
+    "theorem": "Mukanov.Bosonic.actual_gaussian_all_rank_moment_law",
+    "source": "Mukanov/Bosonic/AllRankGaussianMoments.lean",
+    "pdf": "26"
+  },
+  "OriginalCPFactorization": {
+    "statement": "∀ {A B sigmaE : Mat2} (h : TopLeftSymplecticIdentity A B),\n    msGaussianCPMatrix A B sigmaE =\n      complexify2 B * covarianceUncertaintyMatrix sigmaE *\n        (complexify2 B).conjTranspose",
+    "theorem": "Mukanov.ms_gaussian_cp_factorization",
+    "source": "Mukanov/MS/ChannelDictionary.lean",
+    "pdf": "27"
+  },
+  "ActualEBScalarEquivalence": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical),\n    C.IsEntanglementBreaking ↔ Phi.toOneModeGaussianData.GaussianEBScalar",
+    "theorem": "Mukanov.Bosonic.actual_gaussian_eb_iff_scalar",
+    "source": "Mukanov/Bosonic/AllRankGaussianZero.lean",
+    "pdf": "29"
+  },
+  "MeasurementNormalization": {
+    "statement": "∀ (X Y : Mat2) (hY : Y.PosSemidef)\n    (ht : Matrix.det X ≠ 0) (hy : (1+|Matrix.det X|)/2 ≤ Real.sqrt (Matrix.det Y))\n    (T : FockTraceClass ℕ),\n    Integrable (fun p : ℝ × ℝ => originalSplitWeight X Y hY ht hy p T) ∧\n      (∫ p : ℝ × ℝ, originalSplitWeight X Y hY ht hy p T)=trace T",
+    "theorem": "Mukanov.Bosonic.original_split_weights_normalized",
+    "source": "Mukanov/Bosonic/OriginalNoiseSplitIntegral.lean",
+    "pdf": "30,A3"
+  },
+  "MeasurementPositivity": {
+    "statement": "∀ (X Y : Mat2) (hY : Y.PosSemidef)\n    (ht : Matrix.det X ≠ 0) (hy : (1+|Matrix.det X|)/2 ≤ Real.sqrt (Matrix.det Y))\n    (p : ℝ × ℝ) (T : FockTraceClass ℕ) (hT : 0 ≤ T.val),\n    0 ≤ originalSplitWeight X Y hY ht hy p T",
+    "theorem": "Mukanov.Bosonic.original_split_weights_positive",
+    "source": "Mukanov/Bosonic/OriginalNoiseSplitIntegral.lean",
+    "pdf": "30,A3"
+  },
+  "PreparedDensity": {
+    "statement": "∀ (X Y : Mat2) (hY : Y.PosSemidef)\n    (hy : (1+|Matrix.det X|)/2 ≤ Real.sqrt (Matrix.det Y)) (p : ℝ × ℝ),\n    IsDensity (originalSplitPrepared X Y hY hy p)",
+    "theorem": "Mukanov.Bosonic.original_split_prepared_density",
+    "source": "Mukanov/Bosonic/OriginalNoiseSplitIntegral.lean",
+    "pdf": "30,A2"
+  },
+  "ActualMeasurePrepare": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (X Y : Mat2)\n    (hC : ActualGaussianWeylLaw C X Y) (hY : Y.PosSemidef)\n    (ht : Matrix.det X ≠ 0) (hy : (1+|Matrix.det X|)/2≤Real.sqrt (Matrix.det Y))\n    (T : FockTraceClass ℕ),\n    Integrable (fun p : ℝ × ℝ => originalSplitWeight X Y hY ht hy p T • originalSplitPrepared X Y hY hy p) ∧\n      C.map T=∫ p : ℝ × ℝ,originalSplitWeight X Y hY ht hy p T • originalSplitPrepared X Y hY hy p",
+    "theorem": "Mukanov.Bosonic.latestPDF_measure_prepare_invertible",
+    "source": "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "pdf": "30"
+  },
+  "MeasurementCharacteristic": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (X Y : Mat2)\n    (hC : ActualGaussianWeylLaw C X Y) (hY : Y.PosSemidef) (ht : Matrix.det X ≠ 0)\n    (hy : (1+|Matrix.det X|)/2 ≤ Real.sqrt (Matrix.det Y))\n    (T : FockTraceClass ℕ) (xi : WeylSpace),\n    (∫ p : ℝ × ℝ,\n      coherentPhase (weylAmplitude (oneWeylPullback (originalSplitOutcomeResponse X Y) xi)) p *\n        originalSplitWeight X Y hY ht hy p T) =\n      Complex.exp ((-oneCovarianceForm (originalMeasuredNoise X Y) xi/2 : ℝ):ℂ) *\n        fockTrace (T.val * weyl (oneWeylPullback X xi))",
+    "theorem": "Mukanov.Bosonic.original_split_measurement_weyl",
+    "source": "Mukanov/Bosonic/OriginalNoiseSplitWeyl.lean",
+    "pdf": "A3"
+  },
+  "SharpMeasurementNormalization": {
+    "statement": "∀ (X : Mat2) (hd : Matrix.det X=0) (hX : X ≠ 0)\n    (T : FockTraceClass ℕ),\n    Integrable (rankOneMeasurementWeight X hd hX T) ∧\n      (∫ q : ℝ, rankOneMeasurementWeight X hd hX T q)=trace T",
+    "theorem": "Mukanov.Bosonic.rank_one_measurement_normalization",
+    "source": "Mukanov/Bosonic/RankOneGaussianIntegral.lean",
+    "pdf": "A3 tau=0"
+  },
+  "SharpPreparedDensity": {
+    "statement": "∀ (X Y : Mat2) (hd : Matrix.det X=0) (hX : X ≠ 0)\n    (hY : Y.PosSemidef) (hy : 1/2 ≤ Real.sqrt (Matrix.det Y)) (q : ℝ),\n    IsDensity (rankOnePreparedState X Y hd hX hY hy q)",
+    "theorem": "Mukanov.Bosonic.rank_one_prepared_state_density",
+    "source": "Mukanov/Bosonic/RankOneGaussianIntegral.lean",
+    "pdf": "A2 tau=0"
+  },
+  "ActualSharpMeasurePrepare": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (X Y : Mat2)\n    (hC : ActualGaussianWeylLaw C X Y) (hd : Matrix.det X=0) (hX : X ≠ 0)\n    (hY : Y.PosSemidef) (hy : 1/2≤Real.sqrt (Matrix.det Y)) (T : FockTraceClass ℕ),\n    Integrable (fun q : ℝ => rankOneMeasurementWeight X hd hX T q • rankOnePreparedState X Y hd hX hY hy q) ∧\n      C.map T=∫ q : ℝ,rankOneMeasurementWeight X hd hX T q • rankOnePreparedState X Y hd hX hY hy q",
+    "theorem": "Mukanov.Bosonic.latestPDF_measure_prepare_rank_one",
+    "source": "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "pdf": "30 rank one"
+  },
+  "ZeroResponseReplacer": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (Y : Mat2)\n    (hC : ActualGaussianWeylLaw C 0 Y) (T : FockTraceClass ℕ),\n    C.map T=trace T • C.map numberVacuum",
+    "theorem": "Mukanov.Bosonic.actual_zero_gaussian_replacer",
+    "source": "Mukanov/Bosonic/ZeroResponseGaussian.lean",
+    "pdf": "30 rank zero"
+  },
+  "FinitePositiveEnergyEquivalence": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)\n    (n : ℝ) (hn : 0<n),\n    C.IsEntanglementBreaking ↔ Real.log ‖C.sourceTMSVOutputPT n hn‖=0",
+    "theorem": "Mukanov.Bosonic.latestPDF_finite_energy_equivalence",
+    "source": "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "pdf": "36"
+  },
+  "PositiveHamiltonianEquivalence": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)\n    (hS : Mat2) (hh : hS.PosDef) (n : ℝ) (hn : 0<n),\n    C.IsEntanglementBreaking ↔\n      Real.log ‖(hamiltonianInputChannel C hS hh).sourceTMSVOutputPT n hn‖=0",
+    "theorem": "Mukanov.Bosonic.latestPDF_positive_hamiltonian_equivalence",
+    "source": "Mukanov/Bosonic/LatestPDFTheorem1.lean",
+    "pdf": "34-36"
+  },
+  "ExactEnergyBudget": {
+    "statement": "∀ (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)\n    (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical)\n    (h : Mat2) (hh : h.PosDef) (E : ℝ) (hE : 0 < E),\n    ∃ (n : ℝ) (hn : 0 < n)\n      (he : HasFiniteFockEnergy (hamiltonianPreparedSource h hh n hn).operator),\n      n = E/inputHamiltonianFrequency h ∧\n      quadraticInputEnergy h (hamiltonianPreparedSource h hh n hn) he - inputHamiltonianFrequency h/2 = E ∧\n      (hamiltonianInputChannel C h hh).sourceTMSVOutput n hn =\n        C.tensor ℕ (ofDensity (hamiltonianPreparedSource h hh n hn)) ∧\n      (Real.log ‖(hamiltonianInputChannel C h hh).sourceTMSVOutputPT n hn‖ = 0 ↔\n        C.IsEntanglementBreaking)",
+    "theorem": "Mukanov.Bosonic.original_positive_hamiltonian_budget_zero_test",
+    "source": "Mukanov/Bosonic/HamiltonianGaussianOutput.lean",
+    "pdf": "34-36"
+  },
+  "ConstantCouplingAnalyticSeparation": {
+    "statement": "∀ {r m2 xStar ell : ℝ}\n    (hr : r ≠ 0) (he : 0 < ell) (hs : ell ≤ xStar),\n    let d := msUVData r m2 xStar ell\n    let F := msCanonicalF (m2 := m2) hr he hs\n    let W := msCanonicalW (m2 := m2) hr he hs\n    ∃ x > msTailCutoff r ell, 0 < x ∧ ‖F x-1‖ < (1/2 : ℝ) ∧\n      (∀ phi : ℝ, Tendsto\n        (fun j => fundamentalFlow W x (preparationSubsequence x r phi j) *\n          ((1/2 : ℝ) • (1 : Mat4)) *\n          (fundamentalFlow W x (preparationSubsequence x r phi j)).transpose)\n        atTop (𝓝 (symplecticVacuumCovariance (W x)))) ∧\n      (∀ phi : ℝ, Tendsto\n        (fun j => flowResponse W x (preparationSubsequence x r phi j)) atTop\n        (𝓝 (Matrix.det (systemBlock (W x * bsRotation4 (-d.theta x-phi)))))) ∧\n      ¬ ∃ L, Tendsto (flowResponse W x) atTop (𝓝 L)",
+    "theorem": "Mukanov.ms_state_channel_separation",
+    "source": "Mukanov/MS/ModelConstruction.lean",
+    "pdf": "49,B39-B42"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-09T07:03:06.369514+00:00",
+  "finished_at_utc": "2026-10-09T07:03:13.857075+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Persistent/.LatestPDFTailAdapter-0ihkpcla.olean",
+    "Mukanov/Persistent/LatestPDFTailAdapter.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v48-osw40f8p/source",
+  "source": "/private/tmp/inflation-v48-osw40f8p/source/Mukanov/Persistent/LatestPDFTailAdapter.lean",
+  "source_sha256_before": "3ac0ffa7318833e92e314cedbaa7af189a0c66863714f5c14b5c3ca5873be8ec",
+  "source_sha256_after": "3ac0ffa7318833e92e314cedbaa7af189a0c66863714f5c14b5c3ca5873be8ec",
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "timed_out": false,
+  "elapsed_seconds": 7.488,
+  "log": "/private/tmp/inflation-v48-osw40f8p/source/verification/review-v48-development/LatestPDFTailAdapter-20261009T070306333294Z.log",
+  "log_sha256": "ae1c23f18eb64716476ba2263a957448d9fa627a74a15234771d2953bbcb8e51",
+  "output": "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Persistent/LatestPDFTailAdapter.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": null,
+  "output_committed": false,
+  "output_verified_this_invocation": false,
+  "passed": false,
+  "failure": null
+}

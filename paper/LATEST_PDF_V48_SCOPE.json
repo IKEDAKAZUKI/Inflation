@@ -1,0 +1,35 @@
+{
+  "version": "v48",
+  "primary_source_registry": "paper/LATEST_PDF_SOURCE_V48.json",
+  "completion_status_authority": "verification/review-v48-final-core-r1/RESULT.json",
+  "primary_target_flags": [
+    "latest_pdf_theorem1_complete",
+    "latest_pdf_theorem2_complete"
+  ],
+  "full_paper_complete": false,
+  "matching_head_hosted_success_claimed": false,
+  "numerical_certificates_in_required_scope": false,
+  "new_hosted_CI_requested": false,
+  "compact_parameter_uniformity_newly_proved": false,
+  "PDF_edited": false,
+  "matching_TeX_claimed": false,
+  "core_entry": "Mukanov.Paper.LatestPDFCore",
+  "source_assumptions": 18,
+  "same_object_output_fields": 16,
+  "new_modules": 9,
+  "analytic_project_modules": 317,
+  "independent_full_type_statements": 26,
+  "axiom_targets": 132,
+  "printed_type_targets": 50,
+  "preserved_parent_files": 5366,
+  "reuse_policy": "Old analytic dependencies reused with source/pin checks. Every new module freshly compiled.",
+  "source_regularities": "Locally L1 raw ODE on positive half-line, locally AC modes and matrix solutions, a.e. derivatives",
+  "exact_tail_formulas": true,
+  "BD_boundary_independent_of_W_and_covariance": true,
+  "SigmaIn_and_fixed_environment_independent": true,
+  "new_analytic_corridors": [
+    "exact BD transport",
+    "qualitative invariant periodicity",
+    "preserved constant-coupling analytic separation"
+  ]
+}

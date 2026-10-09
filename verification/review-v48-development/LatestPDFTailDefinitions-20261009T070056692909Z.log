@@ -1,0 +1,2 @@
+Mukanov/Persistent/LatestPDFTailDefinitions.lean:71:33: error(lean.unknownIdentifier): Unknown constant `Set.mem_Ici_self`
+Mukanov/Persistent/LatestPDFTailDefinitions.lean:77:58: error(lean.unknownIdentifier): Unknown constant `Set.mem_Ici_self`

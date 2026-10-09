@@ -1,0 +1,74 @@
+{
+  "version": "v48",
+  "authoritative_source_kind": "user_attached_PDF",
+  "title": "No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels",
+  "authors": [
+    "Kazuki Ikeda",
+    "Yaron Oz"
+  ],
+  "pdf": {
+    "path": "paper/sources/latest-pdf-20261009/main.pdf",
+    "sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+    "bytes": 1185536,
+    "pages": 21
+  },
+  "feedback": {
+    "path": "paper/sources/latest-pdf-20261009/feedback.zip",
+    "sha256": "bfadb302ab92a510a881c3525174b2b56ed6eb262654e2a3eff2054fb0a90407"
+  },
+  "scope": {
+    "theorem1": {
+      "page": 6,
+      "equations": [
+        29
+      ]
+    },
+    "theorem2": {
+      "page": 8,
+      "equations": [
+        45,
+        46,
+        47
+      ]
+    },
+    "supporting_appendix_pages": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "numeric_certificates_required": false,
+    "old_numeric_certificates_preserved": true,
+    "latest_PDF_is_whole_paper_source": true
+  },
+  "matching_TeX_obtained": false,
+  "old_TeX_claimed_as_source_of_latest_PDF": false,
+  "latest_PDF_edited": false,
+  "old_source_registry_edited": false,
+  "regularity_interpretation": "Locally L1 raw Hamiltonian on x>0, locally absolutely continuous solutions and a.e. ODE. No additional coefficient continuity or 1/x convergence rate.",
+  "uniformity_claim": "Fixed background and fixed final x. No new compact-parameter-uniform conclusion is claimed.",
+  "transcription": {
+    "path": "paper/sources/latest-pdf-20261009/THEOREMS_TRANSCRIBED.md",
+    "type": "verbatim prose with mathematical notation transcribed into LaTeX"
+  },
+  "symbol_map": {
+    "sigma_BD": "modeCovariance M",
+    "S_raw": "fundamentalFlow W",
+    "tau": "flowResponse W",
+    "Y": "flowNoise W VE",
+    "epsilon_UV": "LatestPDFUVData.epsUV",
+    "general_BD_boundary": "GeneralUVPositiveFrequencyBoundary",
+    "canonical_normalized_solution": "W"
+  },
+  "source_files": {
+    "paper/sources/latest-pdf-20261009/feedback.zip": "bfadb302ab92a510a881c3525174b2b56ed6eb262654e2a3eff2054fb0a90407",
+    "paper/sources/latest-pdf-20261009/NEXT_IMPLEMENTATION_PROMPT_JA.md": "926c5a088f732f9add993bd571a10b467c8d89f8261e31438de7f198bc6eac93",
+    "paper/sources/latest-pdf-20261009/main.pdf": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+    "paper/sources/latest-pdf-20261009/REVIEW_SCOPE.json": "5c9d77fbfd5b3a7c34181a0eb1516d001a984781a5103a5fef280eadcfacd3d0",
+    "paper/sources/latest-pdf-20261009/README.md": "0061c465404e791c48ed0557929e31db5927037b7ea781c9fe91e6f86d1263c8",
+    "paper/sources/latest-pdf-20261009/REVIEW_JA.md": "6ec138f2923d8890fe19c911bc1cb29291d8a569e6477261d17bae4b5c2ecd11",
+    "paper/sources/latest-pdf-20261009/PROOF_BLUEPRINT_EN.md": "3796ac6a4c9be9d4b733967dc5de9f44b35b7aefe0e83b786f3e4a8b3f2aeef1",
+    "paper/sources/latest-pdf-20261009/THEOREMS_TRANSCRIBED.md": "2d259218990ed75e00d846edda67c77e7ba130557c70719d0d7e8c8e2464efa6",
+    "paper/sources/latest-pdf-20261009/SHA256SUMS.txt": "dcd6e147fa9ff725f298c1ba33c621c3028d56d45ef248023c71c41657500fbc"
+  }
+}

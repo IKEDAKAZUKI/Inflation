@@ -1,0 +1,192 @@
+LATEST_PDF_V48_AXIOMS_BEGIN
+'Mukanov.Bosonic.ActualGaussianWeylLaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.FockChannel.IsEntanglementBreaking' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.FockTraceClass.IsSeparable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.HasJointMomentLaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_gaussian_all_rank_moment_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_gaussian_eb_iff_scalar' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_gaussian_retained_dilation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_gaussian_weyl_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_pure_environment_dilation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.actual_zero_gaussian_replacer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_finite_energy_equivalence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_measure_prepare_invertible' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_measure_prepare_rank_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_positive_hamiltonian_equivalence' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_theorem1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.latestPDF_theorem1_all_reference' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.original_positive_hamiltonian_budget_zero_test' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.Bosonic.original_split_measurement_weyl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.original_split_prepared_density' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.original_split_weights_normalized' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.original_split_weights_positive' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.rank_one_measurement_normalization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.Bosonic.rank_one_prepared_state_density' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.GeneralUVPositiveFrequencyBoundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ActualEBScalarEquivalence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ActualMeasurePrepare' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ActualSharpMeasurePrepare' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.AllRankMomentLaw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ConstantCouplingAnalyticSeparation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ExactEnergyBudget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ExactModeTransport' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ExactSupremumAntitone' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ExactSupremumBounded' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.FinitePositiveEnergyEquivalence' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.IndependentBDUniqueness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.IndependentRawGenerator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.MeasurementCharacteristic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.MeasurementNormalization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.MeasurementPositivity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.OriginalCPFactorization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.PositiveHamiltonianEquivalence' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.PreparedDensity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.PureChannelWeyl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.RetainedChannelWeyl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.SharpMeasurementNormalization' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.SharpPreparedDensity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.Theorem1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.Theorem2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.UniqueActualChannel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.ZeroResponseReplacer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.actualEBScalarEquivalence_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.actualMeasurePrepare_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.actualSharpMeasurePrepare_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.allRankMomentLaw_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.constantCouplingAnalyticSeparation_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.exactEnergyBudget_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.exactModeTransport_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.exactSupremumAntitone_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.exactSupremumBounded_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.finitePositiveEnergyEquivalence_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.independentBDUniqueness_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.independentRawGenerator_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.latest_pdf_theorems_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.measurementCharacteristic_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.measurementNormalization_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.measurementPositivity_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.originalCPFactorization_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.positiveHamiltonianEquivalence_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.preparedDensity_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.pureChannelWeyl_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.retainedChannelWeyl_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.sharpMeasurementNormalization_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.sharpPreparedDensity_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.theorem1_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.theorem2_checked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.uniqueActualChannel_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFCoreSpec.zeroResponseReplacer_checked' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFInvariantPeriodicity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFTheorem2Conclusion' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.P' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.coefficients' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.epsOsc' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.epsRem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.epsTurn' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.epsUV' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVData.toUV' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_components_tendsto' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_osc_antitone' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_osc_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_rem_antitone' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_rem_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_tail_identity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_turn_antitone' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.exact_turn_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LatestPDFUVHypotheses.toUVHypotheses' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.LocallyACPositiveModes' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.RawPropagatorBoundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.ac_continuousLinearMap_comp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.exactOscillatoryTail' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.exactOscillatoryTail_antitone' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.exactOscillatoryTail_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.exactOscillatoryTail_nonempty' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.exactOscillatoryTail_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_flow_y_lipschitz' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_positiveFrequency_exact_transport' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_positiveFrequency_exists' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_positiveFrequency_realified' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_positiveFrequency_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_positiveFrequency_unique_on_domain' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_raw_flow_boundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_raw_flow_composition' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_raw_flow_symplectic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_raw_flow_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.general_raw_vacuum_transport' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.improper_primitive_base_formula' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.improper_primitive_compact_AC' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.improper_primitive_norm_bddAbove' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.improper_primitive_tends_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.latestPDF_periodicity_of_quantitative' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.latestPDF_raw_generator_identification' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.latestPDF_theorem2' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.latestPDF_theorem2_with_periodicity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.ms_gaussian_cp_factorization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.ms_state_channel_separation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.positiveFrequency_covariance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.positiveFrequency_transport_normalization' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.raw_channel_periodic_of_tail' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.scalar_limit_zero_of_tail_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.uv_L1_global_state_channel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'Mukanov.uv_L1_normalized_global_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+LATEST_PDF_V48_AXIOMS_END

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "started_at_utc": "2026-10-09T07:18:01.864486+00:00",
+  "finished_at_utc": "2026-10-09T07:18:10.763285+00:00",
+  "command": [
+    "/Users/kazukiikeda/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+    "-j",
+    "1",
+    "-o",
+    "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Paper/.LatestPDFCoreSpec-nznaz36v.olean",
+    "Mukanov/Paper/LatestPDFCoreSpec.lean"
+  ],
+  "cwd": "/private/tmp/inflation-v48-osw40f8p/source",
+  "source": "/private/tmp/inflation-v48-osw40f8p/source/Mukanov/Paper/LatestPDFCoreSpec.lean",
+  "source_sha256_before": "73f0dfb3a0a4bfc9c6c85daa2d1e657a045bbfc8a04cd7c30fcac54d431ce752",
+  "source_sha256_after": "73f0dfb3a0a4bfc9c6c85daa2d1e657a045bbfc8a04cd7c30fcac54d431ce752",
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 8.899,
+  "log": "/private/tmp/inflation-v48-osw40f8p/source/verification/review-v48-development/LatestPDFCoreSpec-20261009T071801819550Z.log",
+  "log_sha256": "586fda4d7940fb6e6a732b1e64968391058ba4757cdbad870efa5522feda83e7",
+  "output": "/private/tmp/inflation-v48-osw40f8p/source/.lake/build/lib/lean/Mukanov/Paper/LatestPDFCoreSpec.olean",
+  "previous_output_sha256": null,
+  "output_sha256_after": "9b409afd1c558290d11a776e0b3b16435f4164dfd55deea3eee1cbfab034f712",
+  "output_committed": true,
+  "output_verified_this_invocation": true,
+  "passed": true,
+  "failure": null
+}

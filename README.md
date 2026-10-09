@@ -1,3 +1,19 @@
+# v48. Authoritative latest-PDF analytic core
+
+The current source is the attached 21-page PDF **No Unique Quantum-to-Classical
+Transition: Inflationary Perturbations as Quantum Channels**, by Kazuki Ikeda
+and Yaron Oz. See `paper/LATEST_PDF_SOURCE_V48.json` for its exact identity.
+Theorem 1, Theorem 2 and their analytic prerequisites are addressed by
+`Mukanov.Paper.LatestPDFCore`. Full types are in `LatestPDFCoreSpec.lean`.
+
+The matching-source verification and separate completion flags are recorded in
+`verification/review-v48-final-core-r1/RESULT.json`. Scope and proof changes are
+in `paper/REVIEW_V48_RESPONSE.md`. Whole-paper completion remains false.
+No new hosted CI is requested. Earlier numerical certificates, source
+registries, pins and workflows are preserved.
+
+## Preserved v47 and earlier status
+
 # Current original observation certificate, v47
 
 Full paper completion remains **false**.

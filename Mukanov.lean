@@ -281,3 +281,5 @@ import Mukanov.FiniteTurn.ObservationInteger.Batch24
 import Mukanov.Bosonic.OriginalObservationCover
 import Mukanov.Bosonic.OriginalObservationSeparation
 import Mukanov.Paper.ReviewV47Spec
+
+import Mukanov.Paper.LatestPDFCore
