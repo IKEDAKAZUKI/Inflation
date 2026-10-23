@@ -56,7 +56,7 @@ structure StateChannelConclusion (d : UltravioletData) (a : ℝ)
     (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t))
       (environmentBlock (fundamentalFlow W x t)) VE).PosSemidef
 
-/-- Complete fixed-background/fixed-final Theorem 2 with exact tails and
+/-- Complete fixed-background/fixed-final current Theorem 1 with exact tails and
 independently characterized unique BD modes. General locally-L1 raw dynamics. -/
 theorem ultraviolet_state_channel (d : UltravioletData) {a cK : ℝ}
     (h : UltravioletHypotheses d a cK) :

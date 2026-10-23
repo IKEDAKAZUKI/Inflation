@@ -131,7 +131,7 @@ theorem cp_and_ppt_iff_gaussianEB (Φ : OneModeGaussianData) :
       have htri : |1 + Φ.tau| ≤ 1 + |Φ.tau| := abs_one_add_le_one_add_abs _
       linarith
 
-/-- Criterion-level form of Theorem 1 (`thm:phase_conjugating_eb`).
+/-- Criterion-level form of current Proposition 1 (`thm:phase_conjugating_eb`).
 The all-reference-state semantic closure is kept separate from this scalar
 Gaussian layer. -/
 theorem phase_conjugating_cp_implies_gaussianEB
@@ -146,7 +146,7 @@ theorem phase_conjugating_cp_implies_gaussianEB
 
 /-- Matrix-physical version of the phase-conjugating scalar implication.  This
 starts from the actual CP matrix condition; only the final all-reference
-measure-and-prepare semantics remains to close paper Theorem 1. -/
+measurement-and-preparation semantics is established in Inflation.Bosonic.EntanglementBreaking. -/
 theorem phase_conjugating_physical_implies_gaussianEB
     (Φ : GaussianChannel1)
     (hCP : Φ.Physical)

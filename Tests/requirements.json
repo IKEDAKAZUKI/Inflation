@@ -4,7 +4,7 @@
     "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
     "lakefile.toml": "d4be0f767ae414fb3bbc805f3d0ecd228c6015efbcc9724ef90f86827f10489e"
   },
-  "manuscript_sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef",
+  "manuscript_sha256": "201c4746b486d621b74c53f07c5acdb02c2a4671cc77152c7e2e828dd4a0b5d4",
   "axiom_targets": [
     "Inflation.Bosonic.ActualGaussianWeylLaw",
     "Inflation.Bosonic.FockChannel.IsEntanglementBreaking",
@@ -60,7 +60,100 @@
     "Inflation.theorem2",
     "Inflation.ultraviolet_state_channel_periodicity",
     "Inflation.uv_L1_global_state_channel",
-    "Inflation.uv_L1_normalized_global_unique"
+    "Inflation.uv_L1_normalized_global_unique",
+    "Inflation.Features.bd_covariance_change",
+    "Inflation.Features.bd_variance_change",
+    "Inflation.Features.Row",
+    "Inflation.Features.rowDot",
+    "Inflation.Features.rowSq",
+    "Inflation.Features.rowArea",
+    "Inflation.Features.rowTotal",
+    "Inflation.Features.mixedS",
+    "Inflation.Features.mixedE",
+    "Inflation.Features.envelope",
+    "Inflation.Features.amplitudeRadicand",
+    "Inflation.Features.envelopeAmplitude",
+    "Inflation.Features.rowSq_nonneg",
+    "Inflation.Features.rowSq_eq_sum",
+    "Inflation.Features.row_gram_identity",
+    "Inflation.Features.mixed_total",
+    "Inflation.Features.mixed_area",
+    "Inflation.Features.equation68",
+    "Inflation.Features.envelope_harmonic",
+    "Inflation.Features.envelope_eq_fraction",
+    "Inflation.Features.envelope_range",
+    "Inflation.Features.amplitude_radicand_nonneg",
+    "Inflation.Features.amplitude_gram",
+    "Inflation.Features.equation70",
+    "Inflation.Features.amplitude_bounds",
+    "Inflation.Features.relative_amplitude_gram",
+    "Inflation.Features.envelope_pi_periodic",
+    "Inflation.Features.pure_beam_splitter_amplitude",
+    "Inflation.Features.rowSq_euclidean",
+    "Inflation.Features.envelope_phase",
+    "Inflation.Features.envelope_extrema",
+    "Inflation.Features.envelope_period_mean",
+    "Inflation.Features.logarithmic_harmonic_form",
+    "Inflation.Features.logarithmic_periodicity",
+    "Inflation.Features.q",
+    "Inflation.Features.p",
+    "Inflation.Features.kickGenerator",
+    "Inflation.Features.kick",
+    "Inflation.Features.kick_generator_square",
+    "Inflation.Features.kick_symplectic",
+    "Inflation.Features.kick_inverse",
+    "Inflation.Features.covarianceChange",
+    "Inflation.Features.equation61",
+    "Inflation.Features.responseA",
+    "Inflation.Features.responseB",
+    "Inflation.Features.featureVariance",
+    "Inflation.Features.equation63",
+    "Inflation.Features.equation62",
+    "Inflation.Features.equation65",
+    "Inflation.Features.transported_state_change",
+    "Inflation.Features.cross_covariance_contribution",
+    "Inflation.Features.curvatureRow",
+    "Inflation.Features.entropyRow",
+    "Inflation.Features.leadingResponse",
+    "Inflation.Features.physical_row_mixing",
+    "Inflation.Features.physical_row_total_pos",
+    "Inflation.Features.physical_amplitude_single_phase",
+    "Inflation.Features.physical_final_frame",
+    "Inflation.Features.rotateRow",
+    "Inflation.Features.common_free_rotation_invariants",
+    "Inflation.Features.common_free_rotation_amplitude",
+    "Inflation.Cosmology.proposition1",
+    "Inflation.Cosmology.theorem1",
+    "InflationFeatureTests.CovarianceChangeSpec",
+    "InflationFeatureTests.covariance_change_checked",
+    "InflationFeatureTests.ExactVarianceSpec",
+    "InflationFeatureTests.exact_variance_checked",
+    "InflationFeatureTests.HarmonicRowSpec",
+    "InflationFeatureTests.harmonic_row_checked",
+    "InflationFeatureTests.ConservedDenominatorSpec",
+    "InflationFeatureTests.denominator_checked",
+    "InflationFeatureTests.ExactAmplitudeSpec",
+    "InflationFeatureTests.exact_amplitude_checked",
+    "InflationFeatureTests.AmplitudeBoundsSpec",
+    "InflationFeatureTests.amplitude_bounds_checked",
+    "InflationFeatureTests.AmplitudeExtremaSpec",
+    "InflationFeatureTests.amplitude_extrema_checked",
+    "InflationFeatureTests.MeanSpec",
+    "InflationFeatureTests.mean_checked",
+    "InflationFeatureTests.LogarithmicHarmonicSpec",
+    "InflationFeatureTests.logarithmic_harmonic_checked",
+    "InflationFeatureTests.LogarithmicPeriodSpec",
+    "InflationFeatureTests.logarithmic_period_checked",
+    "InflationFeatureTests.PhysicalDenominatorSpec",
+    "InflationFeatureTests.physical_denominator_checked",
+    "InflationFeatureTests.CorrelatedBDSpec",
+    "InflationFeatureTests.correlated_bd_checked",
+    "InflationFeatureTests.current_proposition_checked",
+    "InflationFeatureTests.current_theorem_checked",
+    "InflationFeatureTests.balanced_amplitude_zero",
+    "InflationFeatureTests.maximal_amplitude",
+    "InflationFeatureTests.zero_kick",
+    "InflationFeatureTests.correlated_b"
   ],
   "interfaces": [
     {
@@ -282,6 +375,66 @@
       "file": "Inflation/Bosonic/GaussianWeylAction.lean",
       "name": "ActualGaussianWeylLaw",
       "sha256": "bc3d2bc2760e763278a052f93e6eb1e260b01ffb8f5575707d6dd60e0f9f2ae9"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "CovarianceChangeSpec",
+      "sha256": "ca0d29d4a060e5f38804b73d7bdb6143c53d6344695e0f6b9671b7dba58021fb"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "ExactVarianceSpec",
+      "sha256": "197e46d773ec6f6fe760ee307e2c477d0c925d7f2e9eed3cdf82a37798ef31f0"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "HarmonicRowSpec",
+      "sha256": "e2e4a7bf87ac77dd444b52024a8a299f825a347bf01d73813598594aa1ed38ae"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "ConservedDenominatorSpec",
+      "sha256": "7a66f436207f8b274692c06cdaa07467a83f5f5e94a586b08b4de3a4d24a4d2d"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "ExactAmplitudeSpec",
+      "sha256": "144b32514fd081862cede56943548bdb04eaa682a2839ab933c0db78f83e9a9f"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "AmplitudeBoundsSpec",
+      "sha256": "26e3d583fdc2b6c87e737d86888079c17149aa99fbec7d84f38fca82670f376b"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "AmplitudeExtremaSpec",
+      "sha256": "55d7a33643d697606a94581d96cae78ad3ccbc7159f55d8874290f4c6060fc69"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "MeanSpec",
+      "sha256": "a57d355afad82e8fc9078a3f9b6e48b9d83b6073e0432b84958e87ae6d609dd0"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "LogarithmicHarmonicSpec",
+      "sha256": "db6ddc3043c9b30e7775f9e08d485ffc42960e8e7b18dcab921fdc4c82de2252"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "LogarithmicPeriodSpec",
+      "sha256": "0beb690f7976636f179c675a9f2b21515f67e7e3382b37388009378a7c47aafa"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "PhysicalDenominatorSpec",
+      "sha256": "29f174cf5d0fcac854db78e6256614fbcbd9739ca45f1c61737acface1ec8776"
+    },
+    {
+      "file": "Tests/FeatureResponse.lean",
+      "name": "CorrelatedBDSpec",
+      "sha256": "fa03d3fbf4c0a6b5460f6a2f4dffba340f8e8369b4cf67c6153d7f53aedb1f44"
     }
   ]
 }

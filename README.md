@@ -1,27 +1,27 @@
 # Inflation
 
 A Lean 4 library for the Gaussian-channel description of inflationary
-perturbations. The main results are Theorem 1 and Theorem 2 of
+perturbations. The main results are Proposition 1 and Theorem 1 of
 *No Unique Quantum-to-Classical Transition: Inflationary Perturbations as
 Quantum Channels*, by Kazuki Ikeda and Yaron Oz.
 
 ```lean
 import Inflation
 
-#check Inflation.theorem1
-#check Inflation.theorem2
+#check Inflation.Cosmology.proposition1
+#check Inflation.Cosmology.theorem1
 #check Inflation.Bosonic.finite_energy_spectral_criterion
 #check Inflation.Bosonic.hamiltonian_energy_spectral_criterion
 ```
 
 ## Mathematical scope
 
-Theorem 1 proves that a physical one-mode Gaussian channel with nonpositive
+Proposition 1 proves that a physical one-mode Gaussian channel with nonpositive
 response determinant is entanglement breaking. Its conclusion quantifies over
 all density inputs and external reference systems, including zero and nonzero
 rank-one responses.
 
-Theorem 2 constructs a normalized fundamental solution for a general
+Theorem 1 constructs a normalized fundamental solution for a general
 ultraviolet coupling profile with a nonzero limit. The raw Hamiltonian is
 locally integrable on the positive half-line. Solutions are locally absolutely
 continuous and satisfy the differential equation almost everywhere. The exact
@@ -41,8 +41,8 @@ are outside this package's scope.
 
 ## Reading the library
 
-`Inflation/Theorems.lean` contains the short application-level entry to
-Theorem 1 and the fully quantified statement of Theorem 2. The proof modules
+`Inflation/Cosmology.lean` contains the short application-level entry to
+Proposition 1 and the fully quantified statement of Theorem 1. The proof modules
 form an acyclic import graph.
 
 | Area | Mathematical role |
@@ -55,9 +55,9 @@ form an acyclic import graph.
 | `Inflation/MukhanovSasaki/` | Constant-coupling generator and analytic state/response separation |
 
 Start with `Symplectic/Indices.lean`, `Symplectic/Omega.lean`, and
-`Gaussian/Channel.lean` for conventions. For Theorem 1, proceed to
+`Gaussian/Channel.lean` for conventions. For Proposition 1, proceed to
 `Bosonic/EntanglementBreaking.lean` and `Gaussian/FiniteEnergy.lean`. For
-Theorem 2, follow `Ultraviolet/Tails.lean`, `TailBounds.lean`,
+Theorem 1, follow `Ultraviolet/Tails.lean`, `TailBounds.lean`,
 `PositiveFrequency.lean`, `Propagator.lean`, `StateChannel.lean`, and
 `Corollaries.lean`. The source correspondence is in `docs/Theorems.md`.
 
@@ -102,7 +102,7 @@ locally without creating hosted jobs.
 
 ## Manuscript and citation
 
-The unchanged 21-page manuscript is `paper/manuscript.pdf`. Its title,
+The unchanged 26-page collaborator manuscript dated October 10, 2026 is `paper/manuscript.pdf`. Its title,
 authors and SHA-256 are recorded in `paper/source.json`. Cite the manuscript
 when using the mathematical results. `CITATION.cff` provides machine-readable
 citation metadata.
@@ -118,3 +118,24 @@ and are not bundled as project source.
 A project-wide distribution license for the formalization and permission for
 redistribution of the manuscript must be specified by their rightsholders.
 `LICENSE` records the current permission status and grants no new license.
+
+## Localized curvature features
+
+The collaborator revision dated October 10, 2026 is the current manuscript.
+Its Proposition 1 and Theorem 1 are exposed through `Inflation.Cosmology`.
+The earlier `Inflation.theorem1` and `Inflation.theorem2` names retain their original types.
+
+The [feature-response guide](docs/FeatureResponse.md) connects equations (61)-(63)
+to an exact all-strength quadratic kick on the same correlated covariance.
+Equations (68) and (70) give a phase-invariant amplitude, an attained range,
+and an exact period mean of one half. The general harmonic and logarithmic-period
+structure used in (69) is also verified. Its fitted value 0.043 is the manuscript's
+numerical calibration. The empirical relation (71) is recorded separately.
+
+```lean
+#check Inflation.Features.equation61
+#check Inflation.Features.equation62
+#check Inflation.Features.equation68
+#check Inflation.Features.equation70
+#check Inflation.Features.envelope_period_mean
+```

@@ -1,7 +1,8 @@
 # Verification
 
-The package uses Lean 4.33.1 and the Mathlib revision fixed in
-`lake-manifest.json`. The standard verification commands are
+The package pins Lean and Mathlib through `lean-toolchain` and `lake-manifest.json`.
+The current source is the 26-page collaborator manuscript dated October 10, 2026,
+registered in `paper/source.json`.
 
 ```sh
 lake exe cache get
@@ -9,28 +10,27 @@ lake build
 python3 scripts/verify.py
 ```
 
-The library contains 333 Lean modules, including the `Inflation` entry.
-Three test modules provide independently stated theorem specifications,
-boundary regressions, and transitive axiom inspection. The complete
-specifications cover the main theorems, their channel and ultraviolet
-prerequisites, and both forms of the spectral finite-energy criterion.
+The library contains 339 Lean modules, including the `Inflation` entry. Four test
+modules check the original complete theorem statements, boundary regressions,
+the new feature-response specifications, and transitive axiom dependencies.
 
-The verification script checks 44 mathematical interfaces and 55 named
-axiom targets. The independent Lean propositions retain the full hypotheses
-and quantifiers. The regression checks include the equality boundary of the
-response determinant, nonzero rank-one responses, exact tail definitions,
-the independently specified BD boundary, and separate preparation and
-environment data.
+The verification script checks 56 mathematical source interfaces, runs 20
+Python regression checks, and audits 148 declarations against the dependency
+set `Classical.choice`, `Quot.sound`, and `propext`. It records command exit codes,
+log hashes, and the source inventory before and after verification.
 
-For a clean validation, project object files are absent before the build.
-A cache matching the pinned external dependencies can be reused. The package
-contains no project object files, dependency caches, or recorded development
-environments. The commands work from the extracted source distribution.
+`Tests/FeatureResponse.lean` states the kick covariance, all-strength variance,
+harmonic envelope, exact amplitude, period mean, logarithmic period, and same-BD
+transport propositions independently. Its boundary tests cover zero kick,
+zero and maximal amplitudes, and an explicit cross-covariance contribution.
+The current Proposition 1 and Theorem 1 are checked against the preserved
+complete specifications of the original public theorems.
 
-Axiom inspection follows the dependencies of imported proofs. The permitted
-axioms are `Classical.choice`, `Quot.sound`, and `propext`. Validation uses the
-pinned Lean kernel. No additional kernel implementation is required by this
-procedure.
+The accompanying PDF is preserved byte for byte. Equation (69)'s fitted 0.043
+and equation (71)'s empirical relation are registered separately from the exact
+feature identities and exact harmonic statistics. See [Feature response](FeatureResponse.md).
 
-Detailed logs produced by the script are written to the ignored
-`.verification/` directory. They are not part of the source distribution.
+The commands support a fresh checkout using the pinned external dependency cache.
+Generated artifacts are kept in `.lake/`, and local verification reports are kept
+in `.verification/`. The source distribution contains the mathematical source,
+tests, manuscript, documentation and reproducibility scripts.

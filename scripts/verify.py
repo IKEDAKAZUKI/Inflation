@@ -214,7 +214,23 @@ def regression_checks(root: Path = ROOT) -> int:
         changed = text.replace(old, new, 1)
         if declaration(changed, name) == declaration(text, name):
             raise ValueError("Semantic interface guard missed a change in " + name)
-    return 1 + len(failures) + len(mutations) + len(source_checks)
+    feature_checks = [
+        ("ExactVarianceSpec", "V.transpose=V", "V.transpose=V ∧ V (0,0) (1,0)=0"),
+        ("ExactVarianceSpec", "-2*g", "-g"),
+        ("AmplitudeBoundsSpec", "0<rowSq u+rowSq v", "0≤rowSq u+rowSq v"),
+        ("MeanSpec", "/Real.pi=1/2", "/Real.pi=0"),
+        ("LogarithmicPeriodSpec", "r ≠ 0", "0<r"),
+        ("CorrelatedBDSpec", "symplecticVacuumCovariance (W t)", "(1/2:ℝ) • (1:Mat4)"),
+    ]
+    feature_text = (root / "Tests/FeatureResponse.lean").read_text()
+    for name, old, new in feature_checks:
+        original = declaration(feature_text, name)
+        if old not in feature_text:
+            raise ValueError("Feature regression fixture changed: " + name)
+        mutated = feature_text.replace(old, new)
+        if declaration(mutated, name) == original:
+            raise ValueError("Feature guard missed a changed source claim: " + name)
+    return 1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks)
 
 
 def inventory(root: Path) -> dict[str, str]:
@@ -232,7 +248,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=False)
     checks = []
     commands = [("library", ["lake", "build"]),
-                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.Axioms"]),
+                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Axioms"]),
                 ("axioms", ["lake", "env", "lean", "Tests/Axioms.lean"])]
     for name, command in commands:
         started = time.monotonic()

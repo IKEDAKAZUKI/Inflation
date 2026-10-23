@@ -1,3 +1,18 @@
+# Current manuscript numbering
+
+The authoritative source is the 26-page collaborator revision dated October 10, 2026.
+
+| Paper result | Current entry | Compatible earlier entry |
+| :--- | :--- | :--- |
+| Proposition 1, page 6 | `Inflation.Cosmology.proposition1` | `Inflation.theorem1` |
+| Theorem 1, page 8 | `Inflation.Cosmology.theorem1` | `Inflation.theorem2` |
+| Equations (61)-(63), page 10 | `Inflation.Features.equation61` to `equation63` | New |
+| Equations (68)-(70), page 11 | [Feature-response guide](FeatureResponse.md) | New |
+
+The old APIs retain their complete mathematical types. The current names follow
+the collaborator's proposition/theorem numbering. The registered PDF is preserved
+byte for byte, and its original numerical/empirical statements retain those statuses.
+
 # Theorems and manuscript correspondence
 
 All declarations are available after `import Inflation`.
@@ -8,8 +23,8 @@ Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 
 | Manuscript result | Public declaration |
 | --- | --- |
-| Theorem 1, page 6 | `Inflation.theorem1` |
-| Theorem 2, page 8, equations (45)-(47) | `Inflation.theorem2` |
+| Proposition 1, page 6 | `Inflation.Cosmology.proposition1` |
+| Theorem 1, page 8, equations (45)-(47) | `Inflation.Cosmology.theorem1` |
 | Equation (35), actual partial-transpose trace norm | `Inflation.Bosonic.actual_gaussian_source_log_negativity` |
 | Equations (35)-(36), spectral criterion for the same output | `Inflation.Bosonic.finite_energy_spectral_criterion` |
 | Positive input-Hamiltonian preparation | `Inflation.Bosonic.hamiltonian_energy_spectral_criterion` |
@@ -17,7 +32,7 @@ Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 | Equation (48), exact BD transport | `Inflation.general_raw_vacuum_transport` |
 | Equations (49), (B39)-(B42), analytic separation | `Inflation.ms_state_channel_separation` |
 
-Theorem 1 quantifies over every reference index type and density input in the
+Proposition 1 quantifies over every reference index type and density input in the
 concrete trace-class model. The equality case $\det X=0$ includes both nonzero
 rank-one response and zero response. The partial transpose in the finite-energy
 criterion is the same number-basis operator used by the source-output
@@ -62,7 +77,7 @@ the modes with a single normalized fundamental solution and then prove the
 covariance formula. `RawPropagatorBoundary` independently specifies the raw
 initial-value problem and is identified with $W(x)W(t)^{-1}$.
 
-Theorem 2 uses the same $W$ for state convergence and channel periodicity.
+Theorem 1 uses the same $W$ for state convergence and channel periodicity.
 The joint preparation covariance family and fixed environment are independent.
 Constants and the preparation threshold precede the universal preparation-time
 quantifier. The theorem covers general $r(x)\to r_\infty\ne0$ and general

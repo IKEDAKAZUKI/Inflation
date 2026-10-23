@@ -6,8 +6,8 @@ import Inflation.Bosonic.RankOneGaussianIntegral
 
 /-! # Main results
 
-Theorem 1 is an operational entanglement-breaking statement for every input
-and external reference. Theorem 2 constructs a single ultraviolet fundamental
+The compatibility name theorem1 is an operational entanglement-breaking statement for every input
+and external reference. The compatibility name theorem2 constructs a single ultraviolet fundamental
 matrix and Bunch-Davies mode family, together with state and channel estimates.
 The preparation covariance family and fixed environment are independent.
 -/
@@ -18,7 +18,7 @@ namespace Inflation
 open Bosonic Bosonic.FockTraceClass MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.L2Operator ComplexOrder ENNReal
 
-/-- Theorem 1. Nonpositive response implies entanglement breaking. -/
+/-- Compatibility API for Proposition 1 in the October 10 collaborator manuscript. -/
 theorem theorem1 :
   ∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)
     (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)
@@ -26,7 +26,7 @@ theorem theorem1 :
     ∀ (κ : Type) (T : FockTraceClass (ℕ × κ)),IsDensity T → IsSeparable (C.tensor κ T) :=
   @Bosonic.original_nonpositive_response_all_reference_separable
 
-/-- Theorem 2. Covariance convergence and invariant preparation periodicity.
+/-- Compatibility API for current Theorem 1. Covariance convergence and invariant preparation periodicity.
 All source assumptions and the scope of constants are explicit. -/
 theorem theorem2 :
   ∀ (d : UltravioletData) (a cK : ℝ),

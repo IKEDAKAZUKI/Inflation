@@ -4,6 +4,21 @@
     "Kazuki Ikeda",
     "Yaron Oz"
   ],
-  "pages": 21,
-  "sha256": "9a1dd2d94e8b6fdf31a9c1073a3e967e9fed25a81308749589e4af66bea011ef"
+  "pages": 26,
+  "sha256": "201c4746b486d621b74c53f07c5acdb02c2a4671cc77152c7e2e828dd4a0b5d4",
+  "date": "2026-10-10",
+  "source_filename": "Cosmology(2).pdf",
+  "status": "authoritative collaborator revision",
+  "review_sha256": "31adce7de22e1241753824ea0aa4220ac780e56350c15a9bfde09c8acde29e8f",
+  "review_scope": "exact kick, harmonic envelope, and manuscript numbering",
+  "numbering": {
+    "Proposition 1": "Inflation.Cosmology.proposition1",
+    "Theorem 1": "Inflation.Cosmology.theorem1"
+  },
+  "empirical_relations": [
+    "Equation (69) numerical coefficient 0.043",
+    "Equation (71) sech relation"
+  ],
+  "matching_tex_supplied": false,
+  "manuscript_edited": false
 }

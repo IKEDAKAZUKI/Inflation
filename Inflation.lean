@@ -1,7 +1,5 @@
-import Inflation.Theorems
+import Inflation.Cosmology
 
-/-! # Inflationary perturbations as quantum channels
-
-The single entry point exposes the two main theorems, their analytic
-constructions, and the finite-energy spectral characterization.
--/
+/-! Inflationary perturbations as quantum channels.
+The entry exposes the current Proposition 1 and Theorem 1, the finite-energy
+criterion, and exact feature-response identities from the collaborator revision. -/
