@@ -121,5 +121,8 @@
   "equation71": "Empirical source statement, excluded from theorem assumptions and conclusions.",
   "finite_scale_remainder": "The exact envelope identities concern the leading rotation family; the existing UV estimates supply the finite-preparation context.",
   "manuscript_pdf_edited": false,
-  "matching_TeX_supplied": false
+  "matching_TeX_supplied": false,
+  "record_scope": "preceding 26-page feature-identity verification",
+  "superseded_source_registry": "paper/source.json",
+  "current_analytic_extension": "docs/ModulationStatus.json"
 }

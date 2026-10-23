@@ -1,9 +1,10 @@
 import Inflation.Theorems
+import Inflation.Modulation
 import Inflation.Features.HarmonicStatistics
 import Inflation.Features.ResponseRows
 import Inflation.Features.CorrelatedState
 
-/-! Public names aligned to the 26-page collaborator manuscript dated October 10, 2026.
+/-! Public names aligned to the 28-page generalized manuscript dated October 10, 2026.
 The earlier numbered names in Inflation remain available with their original types. -/
 noncomputable section
 set_option autoImplicit false
@@ -84,5 +85,27 @@ theorem theorem1 :
       (environmentBlock (fundamentalFlow W x t)) VE).PosSemidef) ∧
       (∀ VE : Mat2,VE.PosSemidef → ∀ x>0,InvariantPeriodicity d W VE x) :=
   @Inflation.theorem2
+
+/-- Source statement of the new asymptotic modulation theorem. Its full
+proof status is recorded in docs/ModulationStatus.json. -/
+def theorem2Statement : Prop := Modulation.AsymptoticModulationTheorem2
+
+/-- Completed preparation-limit assertion of the manuscript's Theorem 2. -/
+theorem theorem2_preparation_limit (r m : ℝ) (hr : r ≠ 0) (_hm : 0 ≤ m) :
+    ∃ W : ℝ → Mat4,Modulation.NormalizedPhysicalFlow r m W ∧
+      ∀ ell>0,Tendsto (Modulation.relativeResponse W ell) atTop
+        (𝓝 (Modulation.rowInvariant (Modulation.observeRow (W ell)))) :=
+  Modulation.physical_preparation_limit_exists r m hr
+
+/-- Ordered-limit closure with the Legendre/Fourier and late-projection
+connection evidence explicit in the mathematical interface. -/
+theorem theorem2_with_connection_data (r m : ℝ) (hr : r ≠ 0)
+    (W : ℝ → Mat4) (hW : Modulation.NormalizedPhysicalFlow r m W)
+    (evidence : Modulation.AnalyticConnectionEvidence r W) :
+    (∀ ell>0,Tendsto (Modulation.relativeResponse W ell) atTop
+      (𝓝 (Modulation.rowInvariant (Modulation.observeRow (W ell))))) ∧
+    Tendsto (fun ell => Modulation.rowInvariant (Modulation.observeRow (W ell)))
+      (𝓝[>] (0:ℝ)) (𝓝 (Modulation.sech (Real.pi*|r|/2))) :=
+  Modulation.theorem2_from_analytic_connection r m hr W hW evidence
 
 end Inflation.Cosmology

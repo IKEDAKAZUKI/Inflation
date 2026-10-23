@@ -1,17 +1,20 @@
 # Current manuscript numbering
 
-The authoritative source is the 26-page collaborator revision dated October 10, 2026.
+The authoritative source is the 28-page generalized manuscript dated October 10, 2026.
 
 | Paper result | Current entry | Compatible earlier entry |
 | :--- | :--- | :--- |
 | Proposition 1, page 6 | `Inflation.Cosmology.proposition1` | `Inflation.theorem1` |
 | Theorem 1, page 8 | `Inflation.Cosmology.theorem1` | `Inflation.theorem2` |
 | Equations (61)-(63), page 10 | `Inflation.Features.equation61` to `equation63` | New |
-| Equations (68)-(70), page 11 | [Feature-response guide](FeatureResponse.md) | New |
+| Equations (68)-(70), page 11 | [Feature-response guide](FeatureResponse.md) | Preserved |
+| Theorem 2, page 11 | `Inflation.Cosmology.theorem2Statement` | New full source target |
+| Theorem 2, preparation-limit clause | `Inflation.Cosmology.theorem2_preparation_limit` | Proved for the original physical model |
+| Appendix E | [Proof-component guide](AppendixE.md) | Proved units and explicit remaining connection |
 
 The old APIs retain their complete mathematical types. The current names follow
 the collaborator's proposition/theorem numbering. The registered PDF is preserved
-byte for byte, and its original numerical/empirical statements retain those statuses.
+byte for byte, and its numerical calibrations remain identified separately from the new analytic theorem. Equation (71) is now the source Theorem 2, whose full machine-proof status is tracked in `ModulationStatus.json`.
 
 # Theorems and manuscript correspondence
 

@@ -101,6 +101,39 @@ def check_interfaces(root: Path, requirements: dict) -> int:
     return len(requirements["interfaces"])
 
 
+def check_modulation_source(root: Path, paper: dict) -> dict:
+    """Keep exact source identity, unconditional results, and conditional claims distinct."""
+    if paper["pages"] != 28 or not paper["matching_tex_supplied"] or paper["manuscript_edited"]:
+        raise ValueError("Expected the preserved 28-page PDF and matching TeX")
+    for name, expected in paper["supplied_files"].items():
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("Unexpected manuscript member path")
+        if digest(root / "paper" / name) != expected:
+            raise ValueError("Supplied manuscript member changed: " + name)
+    text = (root / "paper/manuscript.tex").read_text()
+    for label in ["thm:sech_modulation", "eq:sech_law", "app:sech", "eq:sech_finite_scale_bound"]:
+        if "\\label{" + label + "}" not in text:
+            raise ValueError("Current manuscript label missing: " + label)
+    status = json.loads((root / "docs/ModulationStatus.json").read_text())
+    if status["source_pdf_sha256"] != paper["sha256"]:
+        raise ValueError("Proof status refers to a different manuscript")
+    for name in ["full_source_theorem2_proved", "appendix_e_complete", "physical_outer_sech_limit_complete",
+                 "model_specific_finite_scale_bound_complete", "full_paper_complete", "hosted_CI_success_claimed"]:
+        if status[name] is not False:
+            raise ValueError("Unverified completion claim: " + name)
+    if not status["physical_preparation_limit_complete"] or not status["conditional_ordered_limit_complete"]:
+        raise ValueError("Expected completed typed components are absent")
+    code = lean_code((root / "Inflation/Modulation/ConditionalCompletion.lean").read_text())
+    if not re.search(r"(?m)^def AsymptoticModulationTheorem2\s*:\s*Prop", code):
+        raise ValueError("Full source target must remain a separately stated proposition")
+    typed = declaration(code, "theorem2_from_analytic_connection")
+    if "(evidence:AnalyticConnectionEvidencerW)" not in typed:
+        raise ValueError("The conditional closure lost its explicit connection premise")
+    return {"current_manuscript_pages": 28, "supplied_manuscript_files": len(paper["supplied_files"]),
+            "full_source_theorem2_proved": False, "physical_preparation_limit_complete": True,
+            "conditional_ordered_limit_complete": True}
+
+
 def check_source(root: Path = ROOT) -> dict:
     req = json.loads((root / "Tests/requirements.json").read_text())
     for name, expected in req["pins"].items():
@@ -109,6 +142,7 @@ def check_source(root: Path = ROOT) -> dict:
     paper = json.loads((root / "paper/source.json").read_text())
     if paper["sha256"] != req["manuscript_sha256"] or digest(root / "paper/manuscript.pdf") != paper["sha256"]:
         raise ValueError("Manuscript identity mismatch")
+    modulation = check_modulation_source(root, paper)
     count = check_interfaces(root, req)
     sources = sorted((root / "Inflation").rglob("*.lean")) + [root / "Inflation.lean"]
     graph = {}
@@ -159,7 +193,7 @@ def check_source(root: Path = ROOT) -> dict:
         hit = forbidden.search(lean_code(path.read_text()))
         if hit:
             raise ValueError("Unverified test proof in " + str(path.relative_to(root)))
-    return {"library_modules": len(sources), "test_modules": len(tests), "interfaces": count, "manuscript_sha256": paper["sha256"], "acyclic": True}
+    return {"library_modules": len(sources), "test_modules": len(tests), "interfaces": count, "manuscript_sha256": paper["sha256"], "acyclic": True, "modulation": modulation}
 
 
 def audit_axioms(text: str, targets: list[str]) -> dict:
@@ -230,7 +264,27 @@ def regression_checks(root: Path = ROOT) -> int:
         mutated = feature_text.replace(old, new)
         if declaration(mutated, name) == original:
             raise ValueError("Feature guard missed a changed source claim: " + name)
-    return 1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks)
+    modulation_checks = [
+        ("GammaRatioSpec", "r ≠ 0", "0 < r"),
+        ("GammaRatioSpec", "Real.exp (Real.pi*r/2)", "Real.exp (-Real.pi*r/2)"),
+        ("InvariantLipschitzSpec", "w ≠ 0", "w (0,0) ≠ 0"),
+        ("UnconditionalInnerLimitSpec", "∀ ell>0", "∀ ell>1"),
+        ("ConditionalOrderedLimitSpec", "(𝓝[>] (0:ℝ))", "atTop"),
+        ("ConditionalOrderedLimitSpec", "AnalyticConnectionEvidence r W", "Nonempty (AnalyticConnectionEvidence r W)"),
+        ("FourierMomentDerivativeSpec", "Integrable h endpointMeasure", "Continuous h"),
+        ("ActualCharacteristicSpec", "z*(z-3)", "z*(z-2)"),
+        ("NormalizedSechSpec", "Real.pi*|r|/2", "Real.pi*r/2"),
+        ("FullTheorem2SourceSpec", "0 ≤ m", "0 < m"),
+    ]
+    text = (root / "Tests/Modulation.lean").read_text()
+    for name, old, new in modulation_checks:
+        original = declaration(text, name)
+        if compact(old) not in original:
+            raise ValueError("Modulation fixture changed: " + name)
+        changed = text.replace(old, new)
+        if declaration(changed, name) == original:
+            raise ValueError("Modulation guard missed a mathematical change: " + name)
+    return 1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks) + len(modulation_checks)
 
 
 def inventory(root: Path) -> dict[str, str]:
@@ -248,7 +302,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=False)
     checks = []
     commands = [("library", ["lake", "build"]),
-                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Axioms"]),
+                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Modulation", "Tests.Axioms"]),
                 ("axioms", ["lake", "env", "lean", "Tests/Axioms.lean"])]
     for name, command in commands:
         started = time.monotonic()

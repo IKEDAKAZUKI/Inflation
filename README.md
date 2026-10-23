@@ -1,7 +1,7 @@
 # Inflation
 
 A Lean 4 library for the Gaussian-channel description of inflationary
-perturbations. The main results are Proposition 1 and Theorem 1 of
+perturbations. The established core contains Proposition 1 and Theorem 1 of
 *No Unique Quantum-to-Classical Transition: Inflationary Perturbations as
 Quantum Channels*, by Kazuki Ikeda and Yaron Oz.
 
@@ -59,7 +59,7 @@ Start with `Symplectic/Indices.lean`, `Symplectic/Omega.lean`, and
 `Bosonic/EntanglementBreaking.lean` and `Gaussian/FiniteEnergy.lean`. For
 Theorem 1, follow `Ultraviolet/Tails.lean`, `TailBounds.lean`,
 `PositiveFrequency.lean`, `Propagator.lean`, `StateChannel.lean`, and
-`Corollaries.lean`. The source correspondence is in `docs/Theorems.md`.
+`Corollaries.lean`. The source correspondence is in `docs/Theorems.md`, with the new proof components described in `docs/AppendixE.md`.
 
 ## Installation and build
 
@@ -102,7 +102,7 @@ locally without creating hosted jobs.
 
 ## Manuscript and citation
 
-The unchanged 26-page collaborator manuscript dated October 10, 2026 is `paper/manuscript.pdf`. Its title,
+The unchanged 28-page supplied manuscript dated October 10, 2026 is `paper/manuscript.pdf`. Its title,
 authors and SHA-256 are recorded in `paper/source.json`. Cite the manuscript
 when using the mathematical results. `CITATION.cff` provides machine-readable
 citation metadata.
@@ -121,7 +121,7 @@ redistribution of the manuscript must be specified by their rightsholders.
 
 ## Localized curvature features
 
-The collaborator revision dated October 10, 2026 is the current manuscript.
+The current 28-page manuscript bundle, dated October 10, 2026, supplies a new Theorem 2 and its Appendix E proof.
 Its Proposition 1 and Theorem 1 are exposed through `Inflation.Cosmology`.
 The earlier `Inflation.theorem1` and `Inflation.theorem2` names retain their original types.
 
@@ -130,7 +130,7 @@ to an exact all-strength quadratic kick on the same correlated covariance.
 Equations (68) and (70) give a phase-invariant amplitude, an attained range,
 and an exact period mean of one half. The general harmonic and logarithmic-period
 structure used in (69) is also verified. Its fitted value 0.043 is the manuscript's
-numerical calibration. The empirical relation (71) is recorded separately.
+numerical calibration. Equation (71) is now stated as Theorem 2. Its analytic proof components and remaining connection steps are recorded in `docs/AppendixE.md`.
 
 ```lean
 #check Inflation.Features.equation61
@@ -139,3 +139,30 @@ numerical calibration. The empirical relation (71) is recorded separately.
 #check Inflation.Features.equation70
 #check Inflation.Features.envelope_period_mean
 ```
+
+
+## Theorem 2 and Appendix E
+
+The new manuscript promotes the previous numerical sech relation to an analytic
+ordered-limit theorem for every real nonzero coupling and finite nonnegative bare
+mass. The preparation limit at every fixed positive observation scale is proved
+from the original Mukhanov–Sasaki generator.
+
+The extension verifies the row invariant, adjoint reduction, actual residue
+spectrum, Fourier differentiation, Gamma-factor cancellation, and the ordered-limit
+reduction. The full physical sech conclusion still requires the convergent
+Legendre connection and quantitative late-projection constructions. Those
+premises are explicit in the conditional theorem and in the independent tests.
+
+```lean
+#check Inflation.Cosmology.theorem2_preparation_limit
+#check Inflation.Modulation.connection_ratio
+#check Inflation.Modulation.normalized_connection_row_invariant
+#check Inflation.Cosmology.theorem2_with_connection_data
+#check Inflation.Cosmology.theorem2Statement
+```
+
+The [Appendix E guide](docs/AppendixE.md) compares the manuscript versions,
+describes each proved unit, and identifies the remaining analytic constructions.
+[Machine-readable status](docs/ModulationStatus.json) separates the completed
+preparation-limit clause from the complete source-theorem target.

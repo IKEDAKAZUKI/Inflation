@@ -401,5 +401,7 @@
   "full_manuscript_formalization_claimed": false,
   "matching_TeX_supplied": false,
   "new_hosted_actions_requested": false,
-  "checked_at_utc": "2026-10-23T06:42:10.235923+00:00"
+  "checked_at_utc": "2026-10-23T06:42:10.235923+00:00",
+  "record_scope": "historical source-matched feature verification for commit fa6390d73027f114e3851a0ad8ab2b92f2c2775a",
+  "current_extension": "docs/ModulationVerification.json"
 }

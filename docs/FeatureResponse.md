@@ -1,7 +1,7 @@
 # Localized curvature features
 
-This extension follows the collaborator revision **Cosmology.pdf**, dated October 10,
-2026, with 26 pages. The authoritative PDF is `paper/manuscript.pdf`, registered by
+This extension follows the feature identities retained in the current **28-page manuscript**, dated October 10,
+2026. The authoritative PDF is `paper/manuscript.pdf`, registered by
 its SHA-256 in `paper/source.json`.
 
 ## Exact kick and covariance
@@ -109,9 +109,10 @@ that remainder.
 The harmonic representation and mean used in equation (69) are proved here for
 arbitrary rows and an arbitrary coupling. The benchmark coefficient **0.043**,
 its fit residual and finite-scale error estimates remain the manuscript's
-numerical calibration. Equation (71)'s sech relation remains an empirical
-constant-turn relation. Its analytic connection-coefficient problem is distinct
-from the Gram and harmonic identities proved in this extension.
+numerical calibration. The new Theorem 2 makes equation (71) an analytic ordered-limit statement. The
+Appendix E extension proves its preparation-limit clause and the analytic proof
+components described in [AppendixE.md](AppendixE.md). The complete physical
+sech conclusion requires the remaining connection and late-projection constructions.
 
 The uploaded manuscript is preserved byte for byte. The review also distinguishes
 the input error measured from I/2 from the BD-to-vacuum distance, and the finite-turn
