@@ -1,3 +1,6 @@
+import Inflation.Modulation.PhysicalFeatureRemainder
+import Inflation.Modulation.PhysicalEnvelopeRate
+import Inflation.Modulation.TwoScaleEstimate
 import Inflation.Modulation.AdjointDynamics
 import Inflation.Modulation.AdjointReduction
 import Inflation.Modulation.ConditionalCompletion

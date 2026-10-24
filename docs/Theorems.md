@@ -8,9 +8,11 @@ The authoritative source is the 28-page generalized manuscript dated October 10,
 | Theorem 1, page 8 | `Inflation.Cosmology.theorem1` | `Inflation.theorem2` |
 | Equations (61)-(63), page 10 | `Inflation.Features.equation61` to `equation63` | New |
 | Equations (68)-(70), page 11 | [Feature-response guide](FeatureResponse.md) | Preserved |
-| Theorem 2, page 11 | `Inflation.Cosmology.theorem2Statement` | New full source target |
+| Theorem 2, page 11 | `Inflation.Cosmology.theorem2` | Complete source statement |
 | Theorem 2, preparation-limit clause | `Inflation.Cosmology.theorem2_preparation_limit` | Proved for the original physical model |
-| Appendix E | [Proof-component guide](AppendixE.md) | Proved units and explicit remaining connection |
+| Appendix E29 | `Inflation.Cosmology.theorem2_finite_scale` | All strict subgap exponents |
+| Equation (66) | `Inflation.Cosmology.equation66_error` | Same correlated BD covariance and positive denominator |
+| Harmonic envelope error | `Inflation.Cosmology.harmonic_envelope_error` | Physical inverse-preparation error |
 
 The old APIs retain their complete mathematical types. The current names follow
 the collaborator's proposition/theorem numbering. The registered PDF is preserved

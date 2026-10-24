@@ -106,13 +106,22 @@ construction. The amplitude formula is proved exactly for the rotation family,
 while its substitution into finite-scale numerical data is an estimator with
 that remainder.
 
-The harmonic representation and mean used in equation (69) are proved here for
-arbitrary rows and an arbitrary coupling. The benchmark coefficient **0.043**,
-its fit residual and finite-scale error estimates remain the manuscript's
-numerical calibration. The new Theorem 2 makes equation (71) an analytic ordered-limit statement. The
-Appendix E extension proves its preparation-limit clause and the analytic proof
-components described in [AppendixE.md](AppendixE.md). The complete physical
-sech conclusion requires the remaining connection and late-projection constructions.
+The harmonic representation and mean used in equation (69) are proved for
+arbitrary nonzero rows. `physical_harmonic_envelope_rate` connects them to the
+actual finite-preparation physical response with an error bounded by C/t.
+The phase is fixed at each observation scale, and the relative amplitude is the
+same physical row invariant used in Theorem 2.
+
+`physical_feature_polynomial_remainder` bounds the exact normalized kick error
+by C(|g|+g²)/t. Its denominator is bounded below by one quarter of the physical
+row mass. `Inflation.Cosmology.equation66_error` gives C_G|g|/t uniformly for
+|g|≤G. Both statements use the same correlated BD covariance of W and preserve
+g=0. These complete specifications are checked independently in
+`Tests/FeatureRemainders.lean`.
+
+The benchmark coefficient 0.043 and the reported numerical fit residual retain
+their numerical status. The analytic ordered-limit sech law and its uniform
+two-scale bound are proved in the [Appendix E construction](AppendixE.md).
 
 The uploaded manuscript is preserved byte for byte. The review also distinguishes
 the input error measured from I/2 from the BD-to-vacuum distance, and the finite-turn

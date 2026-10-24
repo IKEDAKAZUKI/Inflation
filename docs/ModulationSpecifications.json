@@ -158,5 +158,59 @@
     "statement": "∀ (r m : ℝ) (hr : r ≠ 0)\n    (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W)\n    (evidence : AnalyticConnectionEvidence r W),\n    (∀ ell>0,Tendsto (relativeResponse W ell) atTop (𝓝 (rowInvariant (observeRow (W ell))))) ∧\n    Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0:ℝ))\n      (𝓝 (sech (Real.pi*|r|/2)))",
     "proof": "Inflation.Modulation.theorem2_from_analytic_connection",
     "source": "Inflation/Modulation/ConditionalCompletion.lean"
+  },
+  "PhysicalTheorem2Spec": {
+    "statement": "∀ (r m : ℝ),r ≠ 0 → 0 ≤ m →\n    ∃ W : ℝ → Mat4,NormalizedPhysicalFlow r m W ∧\n      (∀ ell>0,Tendsto (relativeResponse W ell) atTop (𝓝 (rowInvariant (observeRow (W ell))))) ∧\n      Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0:ℝ))\n        (𝓝 (sech (Real.pi*|r|/2)))",
+    "proof": "Inflation.Cosmology.theorem2",
+    "independent_specification_source": "Tests/Theorem2Completion.lean",
+    "direct_full_type_application": true
+  },
+  "EvidenceConstructionSpec": {
+    "statement": "∀ (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W),\n    Nonempty (AnalyticConnectionEvidence r W)",
+    "proof": "Inflation.Modulation.analytic_connection_evidence_exists",
+    "independent_specification_source": "Tests/Theorem2Completion.lean",
+    "direct_full_type_application": true
+  },
+  "E29Spec": {
+    "statement": "∀ (r m gamma : ℝ) (hr : r ≠ 0) (hg0 : 0<gamma) (hg : gamma<decayGap r m)\n    (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W),\n    ∃ C1 C2 ell0 t0 : ℝ,0≤C1 ∧ 0≤C2 ∧ 0<ell0 ∧ 0<t0 ∧\n      ∀ ell t : ℝ,0<ell → ell≤ell0 → t0≤t →\n        |relativeResponse W ell t-sech (Real.pi*|r|/2)|≤C1/t+C2*ell^gamma",
+    "proof": "Inflation.Cosmology.theorem2_finite_scale",
+    "independent_specification_source": "Tests/Theorem2Completion.lean",
+    "direct_full_type_application": true
+  },
+  "NormalizationNonzeroSpec": {
+    "statement": "∀ (r m : ℝ),r ≠ 0 → actualNormalization r m ≠ 0",
+    "proof": "Inflation.Modulation.actualNormalization_ne_zero",
+    "independent_specification_source": "Tests/Theorem2Completion.lean",
+    "direct_full_type_application": true
+  },
+  "PhysicalUVGramSpec": {
+    "statement": "∀ (r m : ℝ),r ≠ 0 →\n    Tendsto (fun x => rowMass (actualAdjoint r m x)) atTop\n      (𝓝 (8*(‖connectionPlus (legendreEndpointCoefficient r (m^2+r^2)) r‖^2+\n        ‖connectionMinus (legendreEndpointCoefficient r (m^2+r^2)) r‖^2))) ∧\n    Tendsto (fun x => rowDet (actualAdjoint r m x)) atTop\n      (𝓝 (4*(‖connectionPlus (legendreEndpointCoefficient r (m^2+r^2)) r‖^2-\n        ‖connectionMinus (legendreEndpointCoefficient r (m^2+r^2)) r‖^2)))",
+    "proof": "Inflation.Modulation.actualAdjoint_gram_limits",
+    "independent_specification_source": "Tests/Theorem2Completion.lean",
+    "direct_full_type_application": true
+  },
+  "Equation66Spec": {
+    "statement": "∀ (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W)\n    (G : ℝ) (hG : 0≤G),\n    ∃ C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ ell t g : ℝ,0<ell → t0≤t → |g|≤G →\n      0<((fundamentalFlow W ell t)*symplecticVacuumCovariance (W t)*\n        (fundamentalFlow W ell t).transpose) q q ∧\n      |covarianceChange (fundamentalFlow W ell t) (symplecticVacuumCovariance (W t)) g q q /\n          ((fundamentalFlow W ell t)*symplecticVacuumCovariance (W t)*\n            (fundamentalFlow W ell t).transpose) q q-\n        featureEnvelopeFraction (observeRow (fundamentalFlow W ell t))*\n          (-g*Real.sin (2*featureFastPhase (observeRow (fundamentalFlow W ell t)))+\n            g^2*(Real.sin (featureFastPhase (observeRow (fundamentalFlow W ell t))))^2)|≤C*|g|/t",
+    "proof": "Inflation.Cosmology.equation66_error",
+    "independent_specification_source": "Tests/FeatureRemainders.lean",
+    "direct_full_type_application": true
+  },
+  "PolynomialKickErrorSpec": {
+    "statement": "∀ (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W),\n    ∃ C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ ell t g : ℝ,0<ell → t0≤t →\n      0<((fundamentalFlow W ell t)*symplecticVacuumCovariance (W t)*\n        (fundamentalFlow W ell t).transpose) q q ∧\n      |physicalFeatureSignal W ell t g-physicalFeatureLeading W ell t g|≤C*(|g|+g^2)/t",
+    "proof": "Inflation.Modulation.physical_feature_polynomial_remainder",
+    "independent_specification_source": "Tests/FeatureRemainders.lean",
+    "direct_full_type_application": true
+  },
+  "HarmonicEnvelopeSpec": {
+    "statement": "∀ (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W)\n    (ell : ℝ) (hell : 0<ell),\n    ∃ psi C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ t≥t0,\n      |featureEnvelopeFraction (observeRow (fundamentalFlow W ell t))-\n        (1/2+(rowInvariant (observeRow (W ell))/2)*Real.cos (r*Real.log t+psi))|≤C/t",
+    "proof": "Inflation.Cosmology.harmonic_envelope_error",
+    "independent_specification_source": "Tests/FeatureRemainders.lean",
+    "direct_full_type_application": true
+  },
+  "UniformEnvelopeSpec": {
+    "statement": "∀ (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W),\n    ∃ C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ ell t : ℝ,0<ell → t0≤t →\n      |featureEnvelopeFraction (observeRow (fundamentalFlow W ell t))-\n        envelope (curvatureRow (W ell)) (entropyRow (W ell)) (r*Real.log t/2)|≤C/t",
+    "proof": "Inflation.Modulation.physical_envelope_preparation_rate",
+    "independent_specification_source": "Tests/FeatureRemainders.lean",
+    "direct_full_type_application": true
   }
 }

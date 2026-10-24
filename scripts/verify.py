@@ -82,12 +82,12 @@ def compact(text: str) -> str:
 
 def declaration(text: str, name: str) -> str:
     code = lean_code(text)
-    pattern = r"(?m)^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:def|theorem|lemma|structure)\s+" + re.escape(name) + r"\b"
+    pattern = r"(?m)^[ \t]*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:def|theorem|lemma|structure)\s+" + re.escape(name) + r"\b"
     hit = re.search(pattern, code)
     if hit is None:
         raise ValueError("Missing declaration " + name)
     rest = code[hit.start():]
-    following = re.search(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:def|theorem|lemma|structure|namespace|end)\b", rest[hit.end() - hit.start():])
+    following = re.search(r"(?m)^[ \t]*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:def|theorem|lemma|structure|namespace|end)\b", rest[hit.end() - hit.start():])
     length = len(rest) if following is None else hit.end() - hit.start() + following.start()
     return re.sub(r"\s+", "", rest[:length])
 
@@ -102,7 +102,7 @@ def check_interfaces(root: Path, requirements: dict) -> int:
 
 
 def check_modulation_source(root: Path, paper: dict) -> dict:
-    """Keep exact source identity, unconditional results, and conditional claims distinct."""
+    """Require exact manuscript identity and complete, audited physical theorem interfaces."""
     if paper["pages"] != 28 or not paper["matching_tex_supplied"] or paper["manuscript_edited"]:
         raise ValueError("Expected the preserved 28-page PDF and matching TeX")
     for name, expected in paper["supplied_files"].items():
@@ -118,20 +118,71 @@ def check_modulation_source(root: Path, paper: dict) -> dict:
     if status["source_pdf_sha256"] != paper["sha256"]:
         raise ValueError("Proof status refers to a different manuscript")
     for name in ["full_source_theorem2_proved", "appendix_e_complete", "physical_outer_sech_limit_complete",
-                 "model_specific_finite_scale_bound_complete", "full_paper_complete", "hosted_CI_success_claimed"]:
-        if status[name] is not False:
-            raise ValueError("Unverified completion claim: " + name)
-    if not status["physical_preparation_limit_complete"] or not status["conditional_ordered_limit_complete"]:
-        raise ValueError("Expected completed typed components are absent")
+                 "model_specific_finite_scale_bound_complete", "physical_preparation_limit_complete",
+                 "conditional_ordered_limit_complete", "equation66_remainder_complete",
+                 "harmonic_envelope_error_complete"]:
+        if status.get(name) is not True:
+            raise ValueError("Completed proof component absent: " + name)
+    for name in ["full_paper_complete", "hosted_CI_success_claimed", "numeric_fit_0043_proved"]:
+        if status.get(name) is not False:
+            raise ValueError("Claim exceeds the checked analytic scope: " + name)
     code = lean_code((root / "Inflation/Modulation/ConditionalCompletion.lean").read_text())
     if not re.search(r"(?m)^def AsymptoticModulationTheorem2\s*:\s*Prop", code):
         raise ValueError("Full source target must remain a separately stated proposition")
     typed = declaration(code, "theorem2_from_analytic_connection")
     if "(evidence:AnalyticConnectionEvidencerW)" not in typed:
-        raise ValueError("The conditional closure lost its explicit connection premise")
+        raise ValueError("The preserved conditional component lost its premise")
+    req = json.loads((root / "Tests/requirements.json").read_text())
+    mandatory = {
+        ("Inflation/Cosmology.lean", "theorem2"),
+        ("Inflation/Cosmology.lean", "theorem2_finite_scale"),
+        ("Inflation/Cosmology.lean", "equation66_error"),
+        ("Inflation/Cosmology.lean", "harmonic_envelope_error"),
+        ("Tests/Theorem2Completion.lean", "PhysicalTheorem2Spec"),
+        ("Tests/Theorem2Completion.lean", "EvidenceConstructionSpec"),
+        ("Tests/Theorem2Completion.lean", "E29Spec"),
+        ("Tests/FeatureRemainders.lean", "Equation66Spec"),
+        ("Tests/FeatureRemainders.lean", "PolynomialKickErrorSpec"),
+        ("Tests/FeatureRemainders.lean", "HarmonicEnvelopeSpec"),
+        ("Inflation/Modulation/AnalyticConnectionConstruction.lean", "analytic_connection_evidence_exists"),
+        ("Inflation/Modulation/AnalyticConnectionConstruction.lean", "actualNormalization_ne_zero"),
+    }
+    registered = {(item["file"], item["name"]) for item in req["interfaces"]}
+    if not mandatory <= registered:
+        raise ValueError("Missing completed full-type interface registration")
+    check_interfaces(root, req)
+    cosmology = (root / "Inflation/Cosmology.lean").read_text()
+    expected = "theorem theorem2 : theorem2Statement := Modulation.physical_modulation_theorem"
+    if declaration(cosmology, "theorem2") != compact(expected):
+        raise ValueError("The public theorem does not prove the exact source target")
+    direct = [
+        ("Tests/Theorem2Completion.lean", "physical_theorem2_checked", "PhysicalTheorem2Spec", "Inflation.Cosmology.theorem2"),
+        ("Tests/Theorem2Completion.lean", "e29_checked", "E29Spec", "@Inflation.Cosmology.theorem2_finite_scale"),
+        ("Tests/FeatureRemainders.lean", "equation66_checked", "Equation66Spec", "@Inflation.Cosmology.equation66_error"),
+        ("Tests/FeatureRemainders.lean", "harmonic_envelope_checked", "HarmonicEnvelopeSpec", "@Inflation.Cosmology.harmonic_envelope_error"),
+    ]
+    for file, name, full_type, proof in direct:
+        expected = "theorem " + name + " : " + full_type + " := " + proof
+        if declaration((root / file).read_text(), name) != compact(expected):
+            raise ValueError("Independent full type is not applied directly: " + name)
+    audit_required = {
+        "Inflation.Cosmology.theorem2", "Inflation.Cosmology.theorem2_finite_scale",
+        "Inflation.Cosmology.equation66_error", "Inflation.Cosmology.harmonic_envelope_error",
+        "Inflation.Modulation.analytic_connection_evidence_exists",
+        "Inflation.Modulation.actualNormalization_ne_zero",
+        "Inflation.Modulation.actualAdjoint_gram_limits",
+        "InflationTheorem2CompletionTests.physical_theorem2_checked",
+        "InflationTheorem2CompletionTests.e29_checked",
+        "InflationFeatureRemainderTests.equation66_checked",
+        "InflationFeatureRemainderTests.harmonic_envelope_checked",
+    }
+    if not audit_required <= set(req["axiom_targets"]):
+        raise ValueError("Completed theorem or full-type check missing from axiom audit")
     return {"current_manuscript_pages": 28, "supplied_manuscript_files": len(paper["supplied_files"]),
-            "full_source_theorem2_proved": False, "physical_preparation_limit_complete": True,
-            "conditional_ordered_limit_complete": True}
+            "full_source_theorem2_proved": True, "physical_preparation_limit_complete": True,
+            "physical_outer_sech_limit_complete": True, "model_specific_finite_scale_bound_complete": True,
+            "equation66_remainder_complete": True, "harmonic_envelope_error_complete": True,
+            "conditional_ordered_limit_complete": True, "independent_direct_application_tests": len(direct)}
 
 
 def check_source(root: Path = ROOT) -> dict:
@@ -284,7 +335,36 @@ def regression_checks(root: Path = ROOT) -> int:
         changed = text.replace(old, new)
         if declaration(changed, name) == original:
             raise ValueError("Modulation guard missed a mathematical change: " + name)
-    return 1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks) + len(modulation_checks)
+    completion_checks = [
+        ("Tests/Theorem2Completion.lean", "PhysicalTheorem2Spec", "r ≠ 0", "0 < r"),
+        ("Tests/Theorem2Completion.lean", "PhysicalTheorem2Spec", "0 ≤ m", "0 < m"),
+        ("Tests/Theorem2Completion.lean", "PhysicalTheorem2Spec", "(𝓝[>] (0:ℝ))", "atTop"),
+        ("Tests/Theorem2Completion.lean", "PhysicalTheorem2Spec", "∀ ell>0", "∀ ell>1"),
+        ("Tests/Theorem2Completion.lean", "EvidenceConstructionSpec", "Nonempty (AnalyticConnectionEvidence r W)", "AnalyticConnectionEvidence r W → True"),
+        ("Tests/Theorem2Completion.lean", "E29Spec", "gamma<decayGap r m", "gamma<decayGap r m/2"),
+        ("Tests/Theorem2Completion.lean", "E29Spec", "∃ C1 C2 ell0 t0 : ℝ", "∀ ell : ℝ,∃ C1 C2 ell0 t0 : ℝ"),
+        ("Tests/Theorem2Completion.lean", "E29Spec", "C1/t+C2*ell^gamma", "C1/t+C2*ell^(gamma/2)"),
+        ("Tests/Theorem2Completion.lean", "E29Spec", "t0≤t →", "t0≤t → t=ell⁻¹ →"),
+        ("Tests/Theorem2Completion.lean", "NormalizationNonzeroSpec", "r ≠ 0 →", "r ≠ 0 → actualNormalization r m ≠ 0 →"),
+        ("Tests/FeatureRemainders.lean", "Equation66Spec", "symplecticVacuumCovariance (W t)", "(1/2:ℝ) • (1:Mat4)"),
+        ("Tests/FeatureRemainders.lean", "Equation66Spec", "g^2*", "0*"),
+        ("Tests/FeatureRemainders.lean", "Equation66Spec", "|g|≤G", "g=0"),
+        ("Tests/FeatureRemainders.lean", "Equation66Spec", "0<((fundamentalFlow", "0≤((fundamentalFlow"),
+        ("Tests/FeatureRemainders.lean", "PolynomialKickErrorSpec", "(|g|+g^2)", "|g|"),
+        ("Tests/FeatureRemainders.lean", "HarmonicEnvelopeSpec", "rowInvariant (observeRow (W ell))/2", "sech (Real.pi*|r|/2)/2"),
+        ("Tests/FeatureRemainders.lean", "UniformEnvelopeSpec", "∃ C t0 : ℝ", "∀ ell : ℝ,∃ C t0 : ℝ"),
+        ("Inflation/Cosmology.lean", "theorem2", "theorem theorem2 : theorem2Statement", "theorem theorem2 (oracle : theorem2Statement) : theorem2Statement"),
+        ("Inflation/Modulation/PhysicalFeatureRemainder.lean", "physicalFeatureSignal", "symplecticVacuumCovariance (W t)", "(1/2:ℝ) • (1:Mat4)"),
+        ("Inflation/Modulation/ScaledAdjoint.lean", "actualNormalization", "physicalMassSq r m*physicalFourierJet r m 1 0/r^2", "1"),
+    ]
+    for file, name, old, new in completion_checks:
+        text = (root / file).read_text()
+        if compact(old) not in declaration(text, name):
+            raise ValueError("Completion regression fixture changed: " + name)
+        if declaration(text.replace(old, new), name) == declaration(text, name):
+            raise ValueError("Completion guard missed altered quantifiers or model data: " + name)
+    return (1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks)
+            + len(modulation_checks) + len(completion_checks))
 
 
 def inventory(root: Path) -> dict[str, str]:
@@ -302,7 +382,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=False)
     checks = []
     commands = [("library", ["lake", "build"]),
-                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Modulation", "Tests.Axioms"]),
+                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Modulation", "Tests.Theorem2Completion", "Tests.FeatureRemainders", "Tests.Axioms"]),
                 ("axioms", ["lake", "env", "lean", "Tests/Axioms.lean"])]
     for name, command in commands:
         started = time.monotonic()

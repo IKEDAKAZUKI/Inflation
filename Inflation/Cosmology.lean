@@ -108,4 +108,37 @@ theorem theorem2_with_connection_data (r m : ℝ) (hr : r ≠ 0)
       (𝓝[>] (0:ℝ)) (𝓝 (Modulation.sech (Real.pi*|r|/2))) :=
   Modulation.theorem2_from_analytic_connection r m hr W hW evidence
 
+/-- The complete constant-turn modulation theorem with its source parameter
+ domain and ultraviolet-then-late order of limits. -/
+theorem theorem2 : theorem2Statement := Modulation.physical_modulation_theorem
+
+/-- Appendix E29, with common thresholds for both scales and every strict
+ subgap decay exponent. -/
+theorem theorem2_finite_scale (r m gamma : ℝ) (hr : r ≠ 0)
+    (hg0 : 0<gamma) (hg : gamma<Modulation.decayGap r m) (W : ℝ → Mat4)
+    (hW : Modulation.NormalizedPhysicalFlow r m W) :
+    ∃ C1 C2 ell0 t0 : ℝ,0≤C1 ∧ 0≤C2 ∧ 0<ell0 ∧ 0<t0 ∧
+      ∀ ell t : ℝ,0<ell → ell≤ell0 → t0≤t →
+        |Modulation.relativeResponse W ell t-Modulation.sech (Real.pi*|r|/2)|≤C1/t+C2*ell^gamma :=
+  Modulation.physical_two_scale_estimate r m gamma hr hg0 hg W hW
+
+/-- Equation 66 with its original correlated covariance and a proved positive
+ denominator, uniformly for kick strengths in a prescribed bounded interval. -/
+theorem equation66_error (r m : ℝ) (hr : r ≠ 0)
+    (W : ℝ → Mat4) (hW : Modulation.NormalizedPhysicalFlow r m W) (G : ℝ) (hG : 0≤G) :
+    ∃ C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ ell t g : ℝ,0<ell → t0≤t → |g|≤G →
+      0<((fundamentalFlow W ell t)*symplecticVacuumCovariance (W t)*
+        (fundamentalFlow W ell t).transpose) Features.q Features.q ∧
+      |Modulation.physicalFeatureSignal W ell t g-Modulation.physicalFeatureLeading W ell t g|≤C*|g|/t :=
+  Modulation.physical_feature_bounded_strength_remainder r m hr W hW G hG
+
+/-- The finite-preparation physical envelope has the stated logarithmic
+ harmonic with a controlled inverse-preparation remainder. -/
+theorem harmonic_envelope_error (r m : ℝ) (hr : r ≠ 0)
+    (W : ℝ → Mat4) (hW : Modulation.NormalizedPhysicalFlow r m W) (ell : ℝ) (hell : 0<ell) :
+    ∃ psi C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ t≥t0,
+      |Modulation.featureEnvelopeFraction (Modulation.observeRow (fundamentalFlow W ell t))-
+        (1/2+(Modulation.rowInvariant (Modulation.observeRow (W ell))/2)*Real.cos (r*Real.log t+psi))|≤C/t :=
+  Modulation.physical_harmonic_envelope_rate r m hr W hW ell hell
+
 end Inflation.Cosmology
