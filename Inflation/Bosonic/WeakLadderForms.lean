@@ -76,7 +76,7 @@ theorem cross_creation_pairing {psi phi c0 c1 a0 a1 : FockSpace (ℕ × ℕ)}
   have he : ∀ p,inner ℂ (c0 (shift p)) (c1 (shift p))=inner ℂ (a1 p) (a0 p) := by
     rintro ⟨m,n⟩
     simp only [shift,hc0 _,hc1 _,ha1 _,ha0 _,creationCoefficient,annihilationCoefficient,
-      ↓reduceIte,show (1:Fin 2)≠0 by decide,if_false]
+      ↓reduceIte,show (1:Fin 2)≠0 by decide]
     simp only [RCLike.inner_apply,map_mul,Complex.conj_ofReal]
     ring
   have hs' : HasSum (fun p=>inner ℂ (a1 p) (a0 p)) (inner ℂ c0 c1) := by
@@ -104,7 +104,7 @@ theorem cross_anomalous_pairing {psi phi c0 c1 a0 a1 : FockSpace (ℕ × ℕ)}
       inner ℂ (c1 (fockRaise 1 p)) (a0 (fockRaise 1 p)) := by
     rintro ⟨m,n⟩
     rw [creation_image_raise 0 hc0,creation_image_raise 1 hc1,ha1 _,ha0 _]
-    simp only [fockOccupation,fockRaise,annihilationCoefficient,↓reduceIte,show (1:Fin 2)≠0 by decide,if_false]
+    simp only [fockOccupation,fockRaise,annihilationCoefficient,↓reduceIte,show (1:Fin 2)≠0 by decide]
     simp only [RCLike.inner_apply,map_mul,Complex.conj_ofReal]
     ring
   have hs0' : HasSum (fun p=>inner ℂ (c1 (fockRaise 1 p)) (a0 (fockRaise 1 p)))

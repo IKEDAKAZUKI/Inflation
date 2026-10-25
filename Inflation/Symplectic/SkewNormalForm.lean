@@ -83,7 +83,7 @@ theorem plane_columns_orthonormal (e f g h : PhaseVec)
   rw [orthonormal_iff_ite]
   rintro ⟨i,a⟩ ⟨j,b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
-    simp [planeColumns,real_inner_self_eq_norm_sq,he,hf,hg,hh,hef,heg,heh,hfg,hfh,hgh,
+    simp [planeColumns,he,hf,hg,hh,hef,heg,heh,hfg,hfh,hgh,
       hfe,hge,hhe,hgf,hhf,hhg]
 
 theorem plane_matrix_orthogonal (e f g h : PhaseVec)

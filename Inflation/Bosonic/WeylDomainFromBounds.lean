@@ -24,9 +24,9 @@ lemma density_weyl_slope_adjoint (rho : FockDensity (ℕ × ℕ)) (a : JointQuad
       inner ℂ (CFC.sqrt rho.operator z) y=inner ℂ z (CFC.sqrt rho.operator y) := by
     rw [← hq,ContinuousLinearMap.adjoint_inner_left,hq]
   rw [hpair]
-  simp only [densityWeylSlope,ContinuousLinearMap.smul_apply,ContinuousLinearMap.sub_apply,
+  simp only [densityWeylSlope,smul_apply,sub_apply,
     ContinuousLinearMap.comp_apply,inner_smul_right,inner_sub_right,inner_smul_left,
-    inner_sub_left,Complex.star_def,map_inv₀,Complex.conj_ofReal]
+    inner_sub_left,map_inv₀,Complex.conj_ofReal]
   rw [joint_weyl_flow_pairing]
 
 /-- The differentiable vectors here are finite original number kets. The
@@ -44,7 +44,7 @@ lemma density_weyl_adjoint_column_limit (rho : FockDensity (ℕ × ℕ))
   convert! hp using 1 <;>
     simp only [Function.comp_def,Pi.neg_apply,zero_add,neg_zero,zero_smul,joint_weyl_zero,
     ContinuousLinearMap.id_apply,id_eq,RCLike.real_smul_eq_coe_smul (K:=ℂ),
-    Complex.ofReal_inv,RCLike.ofReal_inv,map_one,map_neg,map_smul,neg_smul,one_smul,density_weyl_slope_adjoint] <;> rfl
+    RCLike.ofReal_inv,map_one,map_neg,map_smul,neg_smul,one_smul,density_weyl_slope_adjoint] ; rfl
 
 lemma fock_hs_adjoint_square {ι κ : Type*} (A : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) : fockHSSquare A.adjoint=fockHSSquare A := by
@@ -59,7 +59,7 @@ theorem quadrature_root_rows_finite_bound (rho : FockDensity (ℕ × ℕ))
   have hl : Tendsto (fun t : ℝ => ∑ k ∈ s,
         ‖(densityWeylSlope rho (quadratureDirection i) t).adjoint (ket k)‖^2)
       (𝓝[≠] 0) (𝓝 (∑ k ∈ s, ‖CFC.sqrt rho.operator (quadratureProbe i k)‖^2)) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro k hk
     simpa only [norm_smul,norm_neg,Complex.norm_I,one_mul] using
       (density_weyl_adjoint_column_limit rho i k).norm.pow 2

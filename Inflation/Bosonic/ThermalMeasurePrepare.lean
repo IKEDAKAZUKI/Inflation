@@ -45,7 +45,7 @@ lemma thermal_core_noise_matrix (F : OnePhaseMatrix) (t y : ℝ)
       y • (1 : OnePhaseMatrix) := by
   rw [isotropic_coherent_noise F t hF]
   simp only [Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,hF,Matrix.transpose_smul,
-    Matrix.transpose_one,Matrix.one_mul,smul_smul,← add_smul]
+    Matrix.transpose_one,smul_smul,← add_smul]
   have hs : (Real.sqrt (ebPreparationGain t y))^2=ebPreparationGain t y :=
     Real.sq_sqrt (eb_preparation_gain_positive t y ht hy).le
   congr 1

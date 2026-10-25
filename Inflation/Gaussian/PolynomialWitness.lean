@@ -104,7 +104,7 @@ theorem paperDilation_witness_eq_four_oneEnvPolynomial
 interval inclusions; no numerical enclosure is assumed to have been computed. -/
 theorem oneEnvPolynomial_coarse_lower_bound {tau e : ℝ}
     (htlo : (3 : ℝ) / 10 ≤ tau) (hthi : tau ≤ (8 : ℝ) / 25)
-    (helo : (1 : ℝ) / 4 ≤ e) (hehi : e ≤ (251 : ℝ) / 1000) :
+    (_helo : (1 : ℝ) / 4 ≤ e) (hehi : e ≤ (251 : ℝ) / 1000) :
     (29951 : ℝ) / 100000 ≤ oneEnvPolynomial tau e := by
   have hq : (1 - tau) ^ 2 ≤ (49 : ℝ) / 100 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr htlo)

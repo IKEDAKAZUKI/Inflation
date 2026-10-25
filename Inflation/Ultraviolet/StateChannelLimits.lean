@@ -1,34 +1,22 @@
 import Inflation.Ultraviolet.Corollaries
-import Inflation.Gaussian.FiniteEnergy
-import Inflation.Bosonic.GaussianRetainedDilation
-import Inflation.Bosonic.NoiseSplitMeasurement
-import Inflation.Bosonic.RankOneGaussianIntegral
 
-/-! # Main results
+/-!
+# Ultraviolet state and channel limits
 
-The compatibility name theorem1 is an operational entanglement-breaking statement for every input
-and external reference. The compatibility name theorem2 constructs a single ultraviolet fundamental
-matrix and Bunch-Davies mode family, together with state and channel estimates.
-The preparation covariance family and fixed environment are independent.
+The same normalized symplectic flow determines covariance convergence,
+Bunch–Davies modes, and invariant preparation periodicity. The preparation
+covariance and fixed channel environment are independent inputs.
 -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 namespace Inflation
-open Bosonic Bosonic.FockTraceClass MeasureTheory Set Filter Topology
+open MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.L2Operator ComplexOrder ENNReal
 
-/-- Compatibility API for Proposition 1 in the October 10 collaborator manuscript. -/
-theorem theorem1 :
-  ∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)
-    (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)
-    (ht : Matrix.det data.X≤0),
-    ∀ (κ : Type) (T : FockTraceClass (ℕ × κ)),IsDensity T → IsSeparable (C.tensor κ T) :=
-  @Bosonic.original_nonpositive_response_all_reference_separable
-
-/-- Compatibility API for current Theorem 1. Covariance convergence and invariant preparation periodicity.
-All source assumptions and the scope of constants are explicit. -/
-theorem theorem2 :
+/-- Covariance convergence and preparation-periodic channel invariants under
+exact ultraviolet-tail assumptions, with fixed-background constants. -/
+theorem ultraviolet_state_channel_limits :
   ∀ (d : UltravioletData) (a cK : ℝ),
     (0<a) →
     (0≤cK) →
@@ -42,25 +30,25 @@ theorem theorem2 :
     (∀ x≥a,ImproperIntegrableAtTop d.coefficients.KoscRot x) →
     (IntegrableOn d.Krem (Ici a)) →
     (IntegrableOn (fun u => |d.r u-d.rInf|/u) (Ici a)) →
-    (Tendsto d.epsUV atTop (𝓝 (0:ℝ))) →
+    (Tendsto d.epsUV atTop (𝓝 (0 : ℝ))) →
     (∀ u≥a,‖d.P u‖*
     (‖d.coefficients.KoscRot u‖+‖d.coefficients.KremRot u‖)≤d.gK u) →
     (∀ u≥a,0≤d.gK u) →
     (IntegrableOn d.gK (Ici a)) →
     (∀ t≥a,(∫ u in Ici t,d.gK u)≤cK*(d.epsOsc t+d.epsRem t)) →
-    (LocallyIntegrableOn d.coefficients.rawGenerator (Ioi (0:ℝ)) volume) →
+    (LocallyIntegrableOn d.coefficients.rawGenerator (Ioi (0 : ℝ)) volume) →
     (∀ᵐ t,0<t → (d.coefficients.rawGenerator t).transpose*omega4+
     omega4*d.coefficients.rawGenerator t=0) →
     ∃ W : ℝ → Mat4,∃ M : ℝ → PositiveModes,
       (LocallyACMatrixOnIoi W 0) ∧
       (∀ᵐ x,0<x → HasDerivAt W (d.toUV.rawGenerator x*W x) x) ∧
       (∀ x>0,IsPaperSymplectic (W x)) ∧
-      (Tendsto (fun x => (d.toUV.rawFrame x)⁻¹*W x) atTop (𝓝 (1:Mat4))) ∧
+      (Tendsto (fun x => (d.toUV.rawFrame x)⁻¹*W x) atTop (𝓝 (1 : Mat4))) ∧
       (GeneralUVPositiveFrequencyBoundary d.toUV M) ∧
       (∀ B,GeneralUVPositiveFrequencyBoundary d.toUV B → ∀ x>0,B x=M x) ∧
       (∀ x>0,modeCovariance (M x)=symplecticVacuumCovariance (W x)) ∧
       (∀ x>0,
-    (M x).conjTranspose*complexify4 omega4*M x=(-Complex.I) • (1:CMat2) ∧
+    (M x).conjTranspose*complexify4 omega4*M x=(-Complex.I) • (1 : CMat2) ∧
     (M x).transpose*complexify4 omega4*M x=0) ∧
       (RawPropagatorBoundary d.toUV.rawGenerator (fundamentalFlow W)) ∧
       (∀ S,RawPropagatorBoundary d.toUV.rawGenerator S →
@@ -72,8 +60,8 @@ theorem theorem2 :
       (∀ x>0,(covariance4Uncertainty (modeCovariance (M x))).PosSemidef) ∧
       (∀ VE : Mat2,VE.PosSemidef →
     ∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),
-      (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →
-      Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,
+      (∀ t≥a,‖Sigma t-(1/2 : ℝ) • (1 : Mat4)‖≤epsIn t) →
+      Tendsto epsIn atTop (𝓝 (0 : ℝ)) → ∀ x>0,
       ∃ C Cy Csigma t0 : ℝ,0≤C ∧ 0≤Cy ∧ 0≤Csigma ∧ 0<t0 ∧ x≤t0 ∧
         ∀ t≥t0,
           (|flowResponse W x (periodShift d.rInf t)-flowResponse W x t|+
@@ -84,8 +72,8 @@ theorem theorem2 :
           ‖fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose-modeCovariance (M x)‖≤
             Csigma*(d.epsUV t+epsIn t)) ∧
       (∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),
-    (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →
-    Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,
+    (∀ t≥a,‖Sigma t-(1/2 : ℝ) • (1 : Mat4)‖≤epsIn t) →
+    Tendsto epsIn atTop (𝓝 (0 : ℝ)) → ∀ x>0,
     Tendsto (fun t => fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose)
       atTop (𝓝 (modeCovariance (M x)))) ∧
       (∀ VE : Mat2,IsQuantumCovariance VE → ∀ x>0,∀ t>0,
@@ -124,5 +112,6 @@ theorem theorem2 :
     h.uniquePropagator, h.flowComposition, h.exactBDTransport,
     h.uncertainty, h.quantitative, h.covarianceConvergence,
     h.channelPhysicality, hp⟩
+
 
 end Inflation

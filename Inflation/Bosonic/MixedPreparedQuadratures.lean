@@ -80,8 +80,8 @@ lemma mixed_quadrature_column_system
         (fun k => oneModeQuadratureOnSqrt sigma.operator sigma.positive hsigma k (ket p.2.1)) j) := by
   simp only [mixedOutputQuadratures, realHSCombination, Fintype.sum_sum_type,
     preparedMomentCoefficients, mixedMomentBasis, Fintype.sum_prod_type, Fin.sum_univ_two,
-    Prod.fst, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
-    Complex.ofReal_zero, zero_smul, add_zero, zero_add, add_apply, smul_apply,
+    ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
+    Complex.ofReal_zero, zero_smul, add_zero, add_apply, smul_apply,
     mixed_prepared_factor_column, preparedSystemQuadrature, map_add, map_smul]
 
 lemma mixed_quadrature_column_reference

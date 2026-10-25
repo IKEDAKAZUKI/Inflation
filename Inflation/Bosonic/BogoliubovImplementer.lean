@@ -35,7 +35,7 @@ lemma bogoliubov_first_norm (u v : ℂ) (h : ‖u‖^2-‖v‖^2=1) (hv : v ≠ 
   have hc := (bogoliubov_normal_bounds u v h).2
   have hs := norm_pos_iff.mpr hv
   have hz : ‖-u*star v / ((‖u‖:ℂ)*(‖v‖:ℂ))‖ = 1 := by
-    simp [norm_div, norm_mul, hc.ne', hs.ne']
+    simp [hc.ne', hs.ne']
   have hp : ‖bogoliubovFirstPhase u v‖^2 = 1 := by
     rw [← norm_pow, bogoliubov_first_square, hz]
   nlinarith [norm_nonneg (bogoliubovFirstPhase u v)]
@@ -43,7 +43,7 @@ lemma bogoliubov_first_norm (u v : ℂ) (h : ‖u‖^2-‖v‖^2=1) (hv : v ≠ 
 lemma bogoliubov_second_norm (u v : ℂ) (h : ‖u‖^2-‖v‖^2=1) (hv : v ≠ 0) :
     ‖bogoliubovSecondPhase u v‖ = 1 := by
   have hc := (bogoliubov_normal_bounds u v h).2
-  simp [bogoliubovSecondPhase, norm_div, norm_mul, bogoliubov_first_norm u v h hv, hc.ne']
+  simp [bogoliubovSecondPhase, bogoliubov_first_norm u v h hv, hc.ne']
 
 /-- Exact finite coefficient equations for the two constructed unit phases. -/
 theorem bogoliubov_phase_coefficients (u v : ℂ) (h : ‖u‖^2-‖v‖^2=1) (hv : v ≠ 0) :
@@ -59,7 +59,7 @@ theorem bogoliubov_phase_coefficients (u v : ℂ) (h : ‖u‖^2-‖v‖^2=1) (h
   have hs : (‖v‖:ℂ) ≠ 0 := by exact_mod_cast (norm_pos_iff.mpr hv).ne'
   have hps : p^2 * ((‖u‖:ℂ)*(‖v‖:ℂ)) = -u*star v :=
     (eq_div_iff (mul_ne_zero hc hs)).mp (bogoliubov_first_square u v)
-  have hvv : star v*v = (‖v‖:ℂ)^2 := by simp [Complex.star_def, RCLike.conj_mul]
+  have hvv : star v*v = (‖v‖:ℂ)^2 := by simp [RCLike.conj_mul]
   have hrel : (‖u‖:ℂ)*p^2*v = -(‖v‖:ℂ)*u := by
     apply mul_right_cancel₀ hs
     calc

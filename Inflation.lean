@@ -1,5 +1,8 @@
 import Inflation.Cosmology
 
-/-! Inflationary perturbations as quantum channels.
-The entry exposes the current Proposition 1 and Theorem 1, the finite-energy
-criterion, and exact feature-response identities from the collaborator revision. -/
+/-!
+# Inflationary perturbations as quantum channels
+
+Entanglement breaking, ultraviolet state and channel limits, and the
+constant-turn modulation law with quantitative error estimates.
+-/

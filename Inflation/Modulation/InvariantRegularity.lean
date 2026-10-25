@@ -10,8 +10,8 @@ open Features Filter Topology Set
 open scoped NNReal
 
 def rowQuadratic (w : Row4) : ℂ :=
-  ((rowSq (systemRow w)-rowSq (environmentRow w)):ℝ)+
-    ((2*rowDot (systemRow w) (environmentRow w)):ℝ)*Complex.I
+  ((rowSq (systemRow w)-rowSq (environmentRow w)) : ℝ)+
+    ((2*rowDot (systemRow w) (environmentRow w)) : ℝ)*Complex.I
 
 def normalizedQuadratic (w : Row4) : ℂ := (rowMass w)⁻¹ • rowQuadratic w
 

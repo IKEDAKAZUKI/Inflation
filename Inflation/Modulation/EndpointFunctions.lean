@@ -13,7 +13,7 @@ open scoped ENNReal NNReal
 lemma enorm_lt_one_of_norm_lt_one {z : ℂ} (hz : ‖z‖<1) : ‖z‖ₑ<1 := by
   exact ENNReal.coe_lt_coe.mpr (by exact_mod_cast hz)
 
-lemma norm_half_lt_one {z : ℂ} (hz : ‖z‖<2) : ‖z/(2:ℂ)‖<1 := by
+lemma norm_half_lt_one {z : ℂ} (hz : ‖z‖<2) : ‖z/(2 : ℂ)‖<1 := by
   rw [norm_div]
   norm_num
   linarith
@@ -47,14 +47,14 @@ theorem endpointFunction_hasDerivAt (kappa M : ℝ) {z : ℂ} (hz : ‖z‖<2) :
     HasDerivAt (endpointFunction kappa M) (endpointFunctionFirst kappa M z) z := by
   have hg := ((ordinaryHypergeometric_analyticOn (endpointA M) (endpointB M) (endpointC kappa))
     (z/2) (norm_half_lt_one hz)).differentiableAt.hasDerivAt
-  convert! hg.comp z ((hasDerivAt_id z).div_const (2:ℂ)) using 1 <;>
-    simp only [endpointFunction,endpointFunctionFirst,Function.comp_def,one_div,mul_inv_rev,div_eq_mul_inv,one_mul]
+  convert! hg.comp z ((hasDerivAt_id z).div_const (2 : ℂ)) using 1 ;
+    simp only [endpointFunctionFirst,div_eq_mul_inv,one_mul]
 
 theorem endpointFunctionFirst_hasDerivAt (kappa M : ℝ) {z : ℂ} (hz : ‖z‖<2) :
     HasDerivAt (endpointFunctionFirst kappa M) (endpointFunctionSecond kappa M z) z := by
   have hg := ((ordinaryHypergeometric_analyticOn (endpointA M) (endpointB M) (endpointC kappa)).deriv
     (z/2) (norm_half_lt_one hz)).differentiableAt.hasDerivAt
-  convert! ((hg.comp z ((hasDerivAt_id z).div_const (2:ℂ))).div_const (2:ℂ)) using 1
+  convert! ((hg.comp z ((hasDerivAt_id z).div_const (2 : ℂ))).div_const (2 : ℂ)) using 1
   unfold endpointFunctionSecond
   ring
 
@@ -62,7 +62,7 @@ theorem endpointFunctionFirst_hasDerivAt (kappa M : ℝ) {z : ℂ} (hz : ‖z‖
 theorem endpointFunction_equation (kappa M : ℝ) {z : ℂ} (hz : ‖z‖<2) :
     z*(2-z)*endpointFunctionSecond kappa M z+
       2*(1+Complex.I*kappa-z)*endpointFunctionFirst kappa M z+
-      (2-(M:ℂ))*endpointFunction kappa M z=0 := by
+      (2-(M : ℂ))*endpointFunction kappa M z=0 := by
   have h := ordinaryHypergeometric_equation (endpointA M) (endpointB M) (endpointC kappa)
     (endpointC_avoids_poles kappa) (norm_half_lt_one hz)
   obtain ⟨hs,hp⟩ := endpoint_parameters M

@@ -26,7 +26,7 @@ lemma loss_covariance_channel_formula (eta : ℝ) (V : JointPhaseMatrix) :
   ext ⟨i,a⟩ ⟨j,b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
     simp [lossCovariance,lossQuadratureScale,lossJointNoise,channelMomentCovariance,firstModeMatrix,
-      firstModeNoise,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      firstModeNoise,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 /-- Both loss endpoints are included and output energy is derived. -/
 theorem pure_loss_joint_moment_law (eta : ℝ) (h0 : 0 ≤ eta) (h1 : eta ≤ 1) :

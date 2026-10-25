@@ -152,7 +152,7 @@ theorem joint_weyl_exponential_generator (a : JointQuadratureDirection) (z w : �
       exponentialProduct, fock_tensor_product]
     rfl
   · simp only [Fintype.sum_prod_type, Fin.sum_univ_two, exponentialProductQuadrature,
-      ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false, WithLp.ofLp_toLp]
+      ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false]
     simp only [smul_add]
     abel
 

@@ -18,19 +18,19 @@ def kick (g : ℝ) : Mat4 := 1-g • kickGenerator
 theorem kick_generator_square : kickGenerator*kickGenerator=0 := by
   ext ⟨i,j⟩ ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [kickGenerator,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
+    simp [kickGenerator,Matrix.mul_apply]
 
 theorem kick_symplectic (g : ℝ) : IsPaperSymplectic (kick g) := by
   unfold IsPaperSymplectic
   ext ⟨i,j⟩ ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [kick,kickGenerator,omega4,Mat2.omega,Matrix.mul_apply,
-      Matrix.transpose_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      Matrix.transpose_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 theorem kick_inverse (g : ℝ) : kick g*kick (-g)=1 := by
   ext ⟨i,j⟩ ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [kick,kickGenerator,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+    simp [kick,kickGenerator,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 /-- Change of the full propagated covariance in equation (61). -/
 def covarianceChange (S V : Mat4) (g : ℝ) : Mat4 :=
@@ -68,7 +68,7 @@ theorem equation65 (S E : Mat4) :
     responseB S ((1/2:ℝ) • (1:Mat4)+E)=S q q/2+responseB S E ∧
       featureVariance ((1/2:ℝ) • (1:Mat4)+E)=1/2+featureVariance E := by
   constructor
-  · simp [responseB,Matrix.mul_add,Matrix.mul_smul]
+  · simp [responseB,Matrix.mul_add]
     ring
   · simp [featureVariance]
 

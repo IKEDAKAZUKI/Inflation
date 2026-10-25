@@ -46,7 +46,7 @@ lemma position_kernel_modulation (t : ℝ) (z : ℂ) (q : ℝ) :
       positionKernel (z+(t:ℂ)*Complex.I/(Real.sqrt 2:ℂ)) q =
       positionPhase t q * positionKernel z q := by
   have ha : star ((t:ℂ)*Complex.I/(Real.sqrt 2:ℂ)) = -((t:ℂ)*Complex.I/(Real.sqrt 2:ℂ)) := by
-    simp [Complex.star_def,neg_div]
+    simp [neg_div]
   rw [imaginary_displacement_position_kernel _ _ ha]
   have hu : (Real.sqrt 2:ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.mpr (by norm_num : (0:ℝ)<2)).ne'
   have he : (Real.sqrt 2:ℂ)*((t:ℂ)*Complex.I/(Real.sqrt 2:ℂ))*(q:ℂ)=((t*q:ℝ):ℂ)*Complex.I := by

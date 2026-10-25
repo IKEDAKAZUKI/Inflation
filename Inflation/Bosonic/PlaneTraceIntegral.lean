@@ -100,7 +100,7 @@ theorem plane_frame_integrable_bound {ι μ : Type*} (A : PlaneFrame ι μ)
     Integrable (fun p : ℝ × ℝ => planeFrameTerm A p T) ∧
       (∫ p : ℝ × ℝ, ‖planeFrameTerm A p T‖) ≤ ‖T‖ := by
   obtain ⟨S,hc,u,v,hs,hb,ht⟩ := trace_class_countable_nuclear_series T
-  letI : Countable S := hc.to_subtype
+  let : Countable S := hc.to_subtype
   have h := plane_frame_nuclear_integrable A T u v hs ht
   exact ⟨h.1,h.2.trans hb⟩
 

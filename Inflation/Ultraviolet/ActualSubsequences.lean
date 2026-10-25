@@ -47,7 +47,7 @@ lemma constant_theta_preparation (d : UVKernelData) (r : ℝ)
     Real.log_div (ne_of_gt (Real.exp_pos _)) (ne_of_gt hs),Real.log_exp,
     Real.log_div (ne_of_gt hx) (ne_of_gt hs)]
   field_simp
-  <;> ring
+  ; ring
 
 /-- Actual response limit on the manuscript's preparation sequence. -/
 theorem constant_turn_response_subsequence {d : UVKernelData} {F W : ℝ → Mat4}
@@ -84,7 +84,7 @@ lemma systemBlock_mul_freeRotation_left (M : Mat4) (t : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [systemBlock,freeRotation4,freeRotation2,omega4,Mat2.omega,
-      Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 lemma systemDet_mul_freeRotation_left (M : Mat4) (t : ℝ) :
     Matrix.det (systemBlock (freeRotation4 t*M))=Matrix.det (systemBlock M) := by

@@ -60,8 +60,8 @@ lemma mixed_basis_gram_evaluated
   cases i <;> cases j <;>
     simp only [mixedMomentBasis,mixed_prepared_factor_gram,density_sqrt_hs_inner,mul_one,one_mul,
       density_mean_as_complex,density_reverse_mean_as_complex,Complex.mul_re,
-      Complex.ofReal_re,Complex.ofReal_im,zero_mul,mul_zero,sub_zero,
-      one_mode_reverse_mean_re,mixedBasisRawGram,oneModeMean,oneModeRawGram] <;> ring
+      Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,
+      one_mode_reverse_mean_re,mixedBasisRawGram,oneModeMean,oneModeRawGram] ; ring
 
 def mixedBasisCovariance (V : TwoModeQuadratureIndex → TwoModeQuadratureIndex → ℝ)
     (VE : Fin 2 → Fin 2 → ℝ) : PreparedMomentIndex → PreparedMomentIndex → ℝ
@@ -77,7 +77,7 @@ lemma mixed_basis_centering (rho : FockDensity (ℕ × ℕ)) (hrho : HasFiniteFo
       mixedBasisCovariance (finiteEnergyCovariance rho hrho) (oneModeCovariance sigma hsigma) i j := by
   cases i <;> cases j <;>
     simp [mixedBasisRawGram,mixedBasisMean,mixedBasisCovariance,
-      purification_intrinsic_covariance_raw,oneModeCovariance] <;> ring
+      purification_intrinsic_covariance_raw,oneModeCovariance]
 
 /-- Finite bilinear centering, preserving the mean-product terms until subtraction. -/
 lemma finite_covariance_centering {J : Type*} [Fintype J]

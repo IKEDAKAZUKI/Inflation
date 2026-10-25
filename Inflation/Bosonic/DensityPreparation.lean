@@ -49,7 +49,7 @@ lemma right_product_trace_all {ι ε : Type*} (y : FockSpace ε) (T : FockTraceC
     apply trace_map_ext_matrix_units
     intro i j
     simp only [ContinuousLinearMap.comp_apply, right_product_rankOne, rankOneOp_trace,
-      ContinuousLinearMap.smul_apply, fock_product_inner, fock_inner_self, smul_eq_mul]
+      smul_apply, fock_product_inner, fock_inner_self, smul_eq_mul]
     ring
   exact congrArg (fun L : FockTraceClass ι →L[ℂ] ℂ => L T) he
 
@@ -99,12 +99,12 @@ lemma environment_column_weights {ε : Type*} (σ : FockTraceClass ε) (hσ : Is
 
 lemma density_insertion_summable {ι ε : Type*} (σ : FockTraceClass ε) (hσ : IsDensity σ) :
     Summable (fun i => rightProduct (ι:=ι) (environmentColumn σ i)) :=
-  (environment_column_weights σ hσ).summable.of_norm_bounded (fun i => right_product_map_norm_le _)
+  (environment_column_weights σ hσ).summable.of_norm_bounded (fun _i => right_product_map_norm_le _)
 
 lemma density_reference_insertion_summable {ι ε κ : Type*}
     (σ : FockTraceClass ε) (hσ : IsDensity σ) :
     Summable (fun i => referenceInsertion (ι:=ι) (κ:=κ) (environmentColumn σ i)) :=
-  (environment_column_weights σ hσ).summable.of_norm_bounded (fun i => reference_insertion_norm_le _)
+  (environment_column_weights σ hσ).summable.of_norm_bounded (fun _i => reference_insertion_norm_le _)
 
 def densityInsertion {ι ε : Type*} (σ : FockTraceClass ε) :
     FockTraceClass ι →L[ℂ] FockTraceClass (ι × ε) :=
@@ -190,9 +190,9 @@ def prepareEnvironmentFockChannel (ι ε : Type) (σ : FockTraceClass ε) (hσ :
   map := densityInsertion σ
   positive := density_insertion_positive σ hσ
   trace_preserving := density_insertion_trace σ hσ
-  tensor := fun κ => densityReferenceInsertion σ
-  tensor_positive := fun κ => density_reference_insertion_positive σ hσ
-  tensor_trace := fun κ => density_reference_insertion_trace σ hσ
-  tensor_product := fun κ => density_reference_insertion_product σ hσ
+  tensor := fun _κ => densityReferenceInsertion σ
+  tensor_positive := fun _κ => density_reference_insertion_positive σ hσ
+  tensor_trace := fun _κ => density_reference_insertion_trace σ hσ
+  tensor_product := fun _κ => density_reference_insertion_product σ hσ
 
 end Inflation.Bosonic

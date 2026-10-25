@@ -25,7 +25,7 @@ theorem dressedFundamental_ac_and_ae (a : ℝ) (P Ko Kr : ℝ → Mat4)
   · filter_upwards [hdP,hZ.2] with t hp hz
     intro ht
     have hq : HasDerivAt (fun u => (1:Mat4)-P u) (Ko t) t := by
-      convert! (hasDerivAt_const t (1:Mat4)).sub (hp ht) using 1 <;> simp
+      convert! (hasDerivAt_const t (1:Mat4)).sub (hp ht) using 1 ; simp
     have hd := hq.mul (hz ht)
     have he : Ko t*Z t+(1-P t)*(nearIdentityGenerator (P t) (Ko t) (Kr t)*Z t)=
         (Ko t+Kr t)*((1-P t)*Z t) := by

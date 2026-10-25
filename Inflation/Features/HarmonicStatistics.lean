@@ -71,8 +71,8 @@ theorem envelope_period_mean (u v : Row) (hD : 0<rowTotal u v) :
     intervalIntegral.integral_add intervalIntegrable_const (hcos.const_mul _),
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul,hc,hs]
   simp [Real.pi_ne_zero]
-  <;> field_simp [Real.pi_ne_zero]
-  <;> ring
+
+
 
 /-- The exact limiting version of the harmonic form used in the numerical fit (69). -/
 theorem logarithmic_harmonic_form (u v : Row) (hD : 0<rowTotal u v) (r : ℝ) :
@@ -93,14 +93,14 @@ theorem logarithmic_periodicity (u v : Row) (r : ℝ) (hr : r ≠ 0) (x : ℝ) (
   · rw [abs_of_neg hn]
     have ha : r*(Real.log x+2*Real.pi/(-r))/2=r*Real.log x/2-Real.pi := by
       field_simp [hr]
-      <;> ring
+      ; ring
     rw [ha]
     have h := envelope_pi_periodic u v (r*Real.log x/2-Real.pi)
     simpa only [sub_add_cancel] using h.symm
   · rw [abs_of_pos hp]
     have ha : r*(Real.log x+2*Real.pi/r)/2=r*Real.log x/2+Real.pi := by
       field_simp [hr]
-      <;> ring
+
     rw [ha]
     exact envelope_pi_periodic u v _
 

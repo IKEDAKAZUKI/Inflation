@@ -69,7 +69,7 @@ def pairMix (c s : ℝ) (p : ℂ × ℂ) : ℂ × ℂ :=
 lemma pair_mix_inverse (c s : ℝ) (h : c^2+s^2=1) (p : ℂ × ℂ) :
     pairMix c (-s) (pairMix c s p) = p := by
   have hc : (c : ℂ)^2+(s : ℂ)^2=1 := by exact_mod_cast h
-  ext <;> simp only [pairMix, Prod.fst, Prod.snd, Complex.ofReal_neg] <;>
+  ext <;> simp only [pairMix, Complex.ofReal_neg] <;>
     [linear_combination p.1*hc; linear_combination p.2*hc]
 
 def pairMixEquiv (c s : ℝ) (h : c^2+s^2=1) : (ℂ × ℂ) ≃ₗ[ℂ] (ℂ × ℂ) where
@@ -86,7 +86,7 @@ lemma pair_mix_hermitian (c s : ℝ) (h : c^2+s^2=1) (p q : ℂ × ℂ) :
     pairHermitian (pairMixEquiv c s h p) (pairMixEquiv c s h q) = pairHermitian p q := by
   have hc : (c : ℂ)^2+(s : ℂ)^2=1 := by exact_mod_cast h
   change pairHermitian (pairMix c s p) (pairMix c s q) = _
-  simp only [pairHermitian, pairMix, Prod.fst, Prod.snd, star_add, star_mul, star_neg,
+  simp only [pairHermitian, pairMix, star_add, star_mul, star_neg,
     Complex.star_def, Complex.conj_ofReal]
   linear_combination (starRingEnd ℂ p.1*q.1+starRingEnd ℂ p.2*q.2)*hc
 

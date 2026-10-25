@@ -77,7 +77,7 @@ lemma real_centered_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
   have hxq : inner ℂ x q = (a : ℂ) := by
     rw [← inner_conj_symm, hx, Complex.conj_ofReal]
   simp only [inner_sub_left, inner_sub_right, inner_smul_left,
-    inner_smul_right, hx, hy, hxq, hqq, Complex.conj_ofReal,
+    inner_smul_right, hy, hxq, hqq, Complex.conj_ofReal,
     Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
     Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im]
   ring

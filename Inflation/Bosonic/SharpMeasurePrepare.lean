@@ -70,7 +70,7 @@ def sharpMeasurePrepare (out : ℝ → FockSpace ℕ) (hout : Continuous out)
   tensor := sharpReferenceMap out hout hn
   tensor_positive := fun κ => prepared_spectral_positive (positionReferenceIsometry (κ:=κ)) out hout hn
   tensor_trace := fun κ => prepared_spectral_trace (positionReferenceIsometry (κ:=κ)) out hout hn
-  tensor_product := fun κ => sharp_reference_product out hout hn
+  tensor_product := fun _κ => sharp_reference_product out hout hn
 
 /-- Closed separability is derived for every reference and every actual density. -/
 theorem sharp_measure_prepare_eb (out : ℝ → FockSpace ℕ) (hout : Continuous out)

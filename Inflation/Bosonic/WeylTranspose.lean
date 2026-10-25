@@ -53,7 +53,7 @@ lemma fock_conjugate_exponential (z : ℂ) :
     fockConjugate (exponentialVector z)=exponentialVector (star z) := by
   apply lp.ext
   funext n
-  simp [fock_conjugate_apply,exponentialCoefficient,Complex.star_def]
+  simp [fock_conjugate_apply,exponentialCoefficient]
 
 lemma conjugated_fock_displacement (a : ℂ) :
     conjugatedFockOperator (displacement a)=displacement (star a) := by
@@ -63,7 +63,7 @@ lemma conjugated_fock_displacement (a : ℂ) :
     displacement_exponential,displacedExponential,fock_conjugate_smul,star_add,star_star]
   congr 1
   have h2 : (starRingEnd ℂ) (2 : ℂ) = 2 := map_ofNat _ _
-  simp [displacementMultiplier,← Complex.exp_conj,Complex.star_def,h2]
+  simp [displacementMultiplier,← Complex.exp_conj,h2]
 
 lemma original_displacement_adjoint (a : ℂ) : (displacement a).adjoint=displacement (-a) := by
   change (displacementUnitary a : FockOperator ℕ).adjoint = displacement (-a)
@@ -75,7 +75,7 @@ def referenceTransposeParameter (xi : WeylSpace) : WeylSpace :=
 
 lemma reference_transpose_amplitude (xi : WeylSpace) :
     weylAmplitude (referenceTransposeParameter xi) = -star (weylAmplitude xi) := by
-  apply Complex.ext <;> simp [weylAmplitude,referenceTransposeParameter,Complex.star_def] <;> ring
+  apply Complex.ext <;> simp [weylAmplitude,referenceTransposeParameter] ; ring
 
 /-- This is the actual bounded Weyl operator identity, not a covariance relabeling. -/
 theorem original_weyl_transpose (xi : WeylSpace) :

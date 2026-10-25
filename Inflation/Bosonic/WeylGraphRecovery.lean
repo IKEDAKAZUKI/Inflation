@@ -100,7 +100,7 @@ theorem quadrature_graph_of_weyl_derivative (i : Fin 2 × Fin 2)
       funext t
       exact joint_weyl_flow_pairing (quadratureDirection i) t (ket p) y
     rw [heq]
-    simp only [Function.comp_def, id_eq, neg_smul, one_smul,
+    simp only [Function.comp_def, neg_smul, one_smul,
       inner_zero_right, zero_add, inner_neg_left, inner_smul_left,
       Complex.conj_I, neg_mul, neg_neg, quadrature_probe_pairing i p y] at hq
     exact hq

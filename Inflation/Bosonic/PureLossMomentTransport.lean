@@ -32,7 +32,7 @@ theorem pure_loss_complex_lift_hasSum {κ : Type*} {eta : ℝ}
     have hw : (∑ ell : Fin (p.1+1),(pureLossWeight eta p.1 ell^2:ℝ):ℂ)=1 := by
       exact_mod_cast pure_loss_weight_sum_fin h0 h1 p.1
     have hs : (∑ ell : Fin (p.1+1),g ⟨p,ell⟩)=f p := by
-      simp only [g,← Finset.sum_mul,← Complex.ofReal_sum,hw,one_mul]
+      simp only [g,← Finset.sum_mul,hw,one_mul]
     exact hs ▸ hasSum_fintype (fun ell : Fin (p.1+1)=>g ⟨p,ell⟩)
   have hs := HasSum.sigma_of_hasSum hf.hasSum hfiber hg
   exact (pureLossIndexEquiv κ).hasSum_iff.mpr hs

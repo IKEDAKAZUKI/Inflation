@@ -23,7 +23,7 @@ theorem oscKernel_hasDerivAt (x t : ℝ) :
   have hc := (hasDerivAt_id t).ofReal_comp
   convert! (hc.const_mul (-Complex.I*x)).cexp using 1
   dsimp [oscKernel]
-  push_cast
+
   ring
 
 theorem oscIntegral_integrable (S : Set ℝ) (f : ℝ → ℂ)
@@ -34,23 +34,23 @@ theorem oscIntegral_integrable (S : Set ℝ) (f : ℝ → ℂ)
 
 /-- Fourier decay of the same set integral, using its zero extension. -/
 theorem oscIntegral_tends_zero (S : Set ℝ) (hS : MeasurableSet S) (f : ℝ → ℂ) :
-    Tendsto (oscIntegral S f) atTop (𝓝 (0:ℂ)) := by
+    Tendsto (oscIntegral S f) atTop (𝓝 (0 : ℂ)) := by
   let g := S.indicator f
   have ht := (Real.tendsto_integral_exp_smul_cocompact g).mono_left atTop_le_cocompact
   have hs : Tendsto (fun x : ℝ => x/(2*Real.pi)) atTop atTop :=
     Filter.Tendsto.atTop_div_const (by positivity) tendsto_id
   have h := ht.comp hs
   have he (x : ℝ) : (∫ t : ℝ,Real.fourierChar (-(t*(x/(2*Real.pi)))) • g t)=oscIntegral S f x := by
-    have hchar (t : ℝ) : (Real.fourierChar (-(t*(x/(2*Real.pi)))):ℂ)=oscKernel x t := by
+    have hchar (t : ℝ) : (Real.fourierChar (-(t*(x/(2*Real.pi)))) : ℂ)=oscKernel x t := by
       rw [Real.fourierChar_apply]
       unfold oscKernel
       congr 1
       push_cast
       field_simp [Real.pi_ne_zero]
-      <;> ring
+
     simp only [Circle.smul_def,hchar,smul_eq_mul]
     rw [show (fun t => oscKernel x t*g t)=S.indicator (fun t => oscKernel x t*f t) from by
-      funext t;by_cases hmem:t∈S <;> simp [g,hmem]]
+      funext t;by_cases hmem : t∈S <;> simp [g,hmem]]
     rw [integral_indicator hS]
     simp only [oscIntegral,mul_comm]
   simpa only [Function.comp_def,he] using h
@@ -98,7 +98,7 @@ theorem oscIntegral_tail_parts (f fp : ℝ → ℂ) (a : ℝ)
     (hcont : ContinuousWithinAt f (Ici a) a)
     (hf : IntegrableOn f (Ioi a)) (hfp : IntegrableOn fp (Ioi a))
     (hd : ∀ t ∈ Ioi a,HasDerivAt f (fp t) t)
-    (hlim : Tendsto f atTop (𝓝 (0:ℂ))) (x : ℝ) :
+    (hlim : Tendsto f atTop (𝓝 (0 : ℂ))) (x : ℝ) :
     (-Complex.I*x)*oscIntegral (Ioi a) f x=
       -f a*oscKernel x a-oscIntegral (Ioi a) fp x := by
   have hi := (oscIntegral_integrable _ fp hfp x).add
@@ -108,7 +108,7 @@ theorem oscIntegral_tail_parts (f fp : ℝ → ℂ) (a : ℝ)
         (fp t*oscKernel x t+(-Complex.I*x)*(f t*oscKernel x t)) t := by
     convert! (hd t ht).mul (oscKernel_hasDerivAt x t) using 1
     ring
-  have hprodlim : Tendsto (fun t => f t*oscKernel x t) atTop (𝓝 (0:ℂ)) := by
+  have hprodlim : Tendsto (fun t => f t*oscKernel x t) atTop (𝓝 (0 : ℂ)) := by
     rw [tendsto_zero_iff_norm_tendsto_zero]
     simpa only [norm_mul,oscKernel_norm,mul_one,norm_zero] using hlim.norm
   have h := integral_Ioi_of_hasDerivAt_of_tendsto

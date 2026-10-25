@@ -58,7 +58,7 @@ theorem linear_outcome_weyl_phase (F : OnePhaseMatrix) (xi : WeylSpace) (p : ℝ
       coherentPhase (weylAmplitude (oneWeylPullback F xi)) p := by
   rw [coherent_phase_quadratures,coherent_phase_quadratures]
   congr 2
-  simp [linearOutcome,oneWeylPullback,Fin.sum_univ_two] <;> ring
+  simp [linearOutcome,oneWeylPullback,Fin.sum_univ_two] ; ring
 
 /-- The original all-vector L2 weak integral is also its coherent-overlap integral. -/
 theorem coherent_overlap_weak_integral (m : ℝ × ℝ → ℂ)

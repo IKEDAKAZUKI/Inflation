@@ -136,9 +136,10 @@ theorem real_projection_comp (B C : Set ℝ) (hB : MeasurableSet B) (hC : Measur
 end Multipliers
 
 section Hilbert
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [completeE : CompleteSpace E]
 
-lemma real_multiplier_pairing (m : ℝ → ℂ)
+omit completeE in
+lemma real_multiplier_pairing [_completeE : CompleteSpace E] (m : ℝ → ℂ)
     (hm : AEStronglyMeasurable m (volume : Measure ℝ))
     (K : ℝ) (hK : ∀ q, ‖m q‖ ≤ K) (f g : RealL2 E) :
     inner ℂ f (realMultiplier m hm K hK g) = ∫ q : ℝ, m q * inner ℂ (f q) (g q) := by

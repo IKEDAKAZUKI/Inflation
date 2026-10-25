@@ -43,14 +43,14 @@ def sandwich {ι κ : Type*} (A : FockSpace ι →L[ℂ] FockSpace κ)
       change (A.comp (T.val+S.val)).comp B=(A.comp T.val).comp B+(A.comp S.val).comp B
       apply ContinuousLinearMap.ext
       intro x
-      simp only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.add_apply,map_add],
+      simp only [ContinuousLinearMap.comp_apply,add_apply,map_add],
     map_smul' := by
       intro z T
       apply Subtype.ext
       change (A.comp (z • T.val)).comp B=z • (A.comp T.val).comp B
       apply ContinuousLinearMap.ext
       intro x
-      simp only [ContinuousLinearMap.comp_apply,ContinuousLinearMap.smul_apply,map_smul]} :
+      simp only [ContinuousLinearMap.comp_apply,smul_apply,map_smul]} :
     FockTraceClass ι →ₗ[ℂ] FockTraceClass κ).mkContinuous (‖A‖*‖B‖) (by
       intro T
       change fockTraceNorm ((A.comp T.val).comp B)≤(‖A‖*‖B‖)*fockTraceNorm T.val

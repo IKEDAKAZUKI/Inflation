@@ -20,8 +20,7 @@ lemma squeezing_weyl_amplitude_pullback (lam : ℝ) (a : JointQuadratureDirectio
         (jointWeylAmplitude a 0, jointWeylAmplitude a 1) := by
   ext <;>
     simp [jointWeylAmplitude, jointWeylPullback, squeezingSymplectic,
-      squeezingAmplitude, weylAmplitude, Fintype.sum_prod_type, Fin.sum_univ_two,
-      Complex.star_def] <;> ring
+      squeezingAmplitude, weylAmplitude, Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
 
 /-- The bounded Weyl identity is proved from the already constructed unitary. -/
 theorem squeezing_joint_weyl_law (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)
@@ -36,7 +35,7 @@ theorem squeezing_joint_weyl_law (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)
   have ha := squeezing_weyl_amplitude_pullback lam a
   have hleft := congrArg Prod.fst ha
   have hright := congrArg Prod.snd ha
-  simp only [Prod.fst, Prod.snd] at hleft hright
+  simp only at hleft hright
   simpa only [jointWeyl, hleft, hright, ContinuousLinearMap.comp_apply,
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry, p] using he.symm
 

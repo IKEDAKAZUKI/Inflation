@@ -91,10 +91,10 @@ def pureLossFockChannel (eta : ℝ) (he0 : 0≤eta) (he1 : eta≤1) : FockChanne
   map := FockTraceClass.pureLossLocal eta he0 he1
   positive := FockTraceClass.pure_loss_local_positive eta he0 he1
   trace_preserving := FockTraceClass.pure_loss_local_trace eta he0 he1
-  tensor := fun κ=>FockTraceClass.pureLoss eta he0 he1
-  tensor_positive := fun κ=>FockTraceClass.pure_loss_nonneg eta he0 he1
-  tensor_trace := fun κ=>FockTraceClass.pure_loss_trace eta he0 he1
-  tensor_product := fun κ=>FockTraceClass.pure_loss_product_compatibility eta he0 he1
+  tensor := fun _κ=>FockTraceClass.pureLoss eta he0 he1
+  tensor_positive := fun _κ=>FockTraceClass.pure_loss_nonneg eta he0 he1
+  tensor_trace := fun _κ=>FockTraceClass.pure_loss_trace eta he0 he1
+  tensor_product := fun _κ=>FockTraceClass.pure_loss_product_compatibility eta he0 he1
 
 /-- The actual channel record satisfies the full all-reference EB criterion. -/
 theorem pureLossFockChannel_eb_iff (eta : ℝ) (he0 : 0≤eta) (he1 : eta≤1) :

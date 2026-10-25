@@ -33,7 +33,7 @@ theorem row_square_difference_bound (v w : Row4) (a : ℝ) (ha : 0≤a) (ha1 : a
     nlinarith
   have hprod := mul_le_mul hi hsum (abs_nonneg _) (mul_nonneg ha (norm_nonneg w))
   have hcoeff : a*(2+a)≤3*a := by nlinarith
-  have hmass := mul_le_mul_of_nonneg_left (row_norm_sq_le_mass w) (mul_nonneg (by norm_num : (0:ℝ)≤3) ha)
+  have hmass := mul_le_mul_of_nonneg_left (row_norm_sq_le_mass w) (mul_nonneg (by norm_num : (0 : ℝ)≤3) ha)
   have hcoefmul := mul_le_mul_of_nonneg_right hcoeff (sq_nonneg ‖w‖)
   rw [show (v i)^2-(w i)^2=(v i-w i)*(v i+w i) by ring,abs_mul]
   nlinarith only [hprod,hmass,hcoefmul]
@@ -98,7 +98,7 @@ theorem feature_fraction_relative_error (v w : Row4) (hw : w ≠ 0) (a : ℝ)
     have hh := (abs_le.mp hd).1
     dsimp [D] at *
     nlinarith
-  have hb : 1/2+d/(2*D) ≠ 0 := by have hh:=(abs_le.mp hv).1;linarith
+  have hb : 1/2+d/(2*D) ≠ 0 := by have hh := (abs_le.mp hv).1;linarith
   have h := normalized_ratio_error (S/(2*D)) (s/(2*D)) (d/(2*D)) (1/2) (3*a) (6*a) ha0 hn hv hsmall
   have hid : (S/(2*D)+s/(2*D))/(1/2+d/(2*D))-2*(S/(2*D))=
       featureEnvelopeFraction v-featureEnvelopeFraction w := by

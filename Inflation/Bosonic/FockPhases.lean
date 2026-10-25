@@ -8,7 +8,7 @@ open Filter Topology InnerProductSpace
 open scoped ComplexOrder ENNReal CStarAlgebra NonUnitalContinuousFunctionalCalculus
 
 lemma unit_modulus_star_mul {z : ℂ} (hz : ‖z‖=1) : star z*z=1 := by
-  simp [Complex.star_def,RCLike.conj_mul,hz]
+  simp [RCLike.conj_mul,hz]
 
 /-- A literal pointwise multiplier on the actual Fock Hilbert space. -/
 def phaseVector {ι : Type*} (u : ι → ℂ) (hu : ∀ i,‖u i‖=1)

@@ -67,7 +67,7 @@ lemma diagonal_one_amplitude (d : ℝ) (xi : WeylSpace) :
       (((d+d⁻¹)/2 : ℝ):ℂ)*weylAmplitude xi +
         (((d⁻¹-d)/2 : ℝ):ℂ)*star (weylAmplitude xi) := by
   apply Complex.ext <;> simp [weylAmplitude, oneWeylPullback, diagonalOneMatrix,
-    Fin.sum_univ_two, Complex.star_def] <;> ring
+    Fin.sum_univ_two] <;> ring
 
 theorem positive_diagonal_amplitude (d : ℝ) (hd : 0 < d) :
     OneAmplitudeLaw (positiveDiagonalUnitary d hd)

@@ -13,40 +13,40 @@ lemma rankOneOp_add_left {ι : Type*} (u v z : FockSpace ι) :
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp only [rankOneOp_val,val_add,ContinuousLinearMap.add_apply,rankOne_apply,smul_add]
+  simp only [rankOneOp_val,val_add,add_apply,rankOne_apply,smul_add]
 
 lemma rankOneOp_add_right {ι : Type*} (u v z : FockSpace ι) :
     rankOneOp u (v+z) = rankOneOp u v + rankOneOp u z := by
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp only [rankOneOp_val,val_add,ContinuousLinearMap.add_apply,rankOne_apply,inner_add_left,add_smul]
+  simp only [rankOneOp_val,val_add,add_apply,rankOne_apply,inner_add_left,add_smul]
 lemma rankOneOp_smul_left {ι : Type*} (c : ℂ) (u v : FockSpace ι) :
     rankOneOp (c • u) v = c • rankOneOp u v := by
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp only [rankOneOp_val,val_smul,ContinuousLinearMap.smul_apply,rankOne_apply,smul_smul,mul_comm]
+  simp only [rankOneOp_val,val_smul,smul_apply,rankOne_apply,smul_smul,mul_comm]
 
 lemma rankOneOp_smul_right {ι : Type*} (c : ℂ) (u v : FockSpace ι) :
     rankOneOp u (c • v) = star c • rankOneOp u v := by
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp only [rankOneOp_val,val_smul,ContinuousLinearMap.smul_apply,rankOne_apply,inner_smul_left,smul_smul]
+  simp only [rankOneOp_val,val_smul,smul_apply,rankOne_apply,inner_smul_left,smul_smul]
   rfl
 
 @[simp] lemma rankOneOp_zero_left {ι : Type*} (v : FockSpace ι) : rankOneOp 0 v = 0 := by
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp [rankOneOp,rankOne_apply]
+  simp [rankOneOp]
 
 @[simp] lemma rankOneOp_zero_right {ι : Type*} (u : FockSpace ι) : rankOneOp u 0 = 0 := by
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro x
-  simp [rankOneOp,rankOne_apply]
+  simp [rankOneOp]
 lemma rankOneOp_sum_left {ι α : Type*} (s : Finset α) (u : α → FockSpace ι) (v : FockSpace ι) :
     rankOneOp (∑ i ∈ s,u i) v = ∑ i ∈ s,rankOneOp (u i) v := by
   classical
@@ -77,8 +77,8 @@ lemma rankOneOp_sub_decomposition {ι : Type*} (u v x y : FockSpace ι) :
   apply Subtype.ext
   apply ContinuousLinearMap.ext
   intro z
-  simp only [rankOneOp_val,val_sub,val_add,ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.add_apply,rankOne_apply,inner_sub_left,sub_smul,smul_sub]
+  simp only [rankOneOp_val,val_sub,val_add,sub_apply,
+    add_apply,rankOne_apply,inner_sub_left,sub_smul,smul_sub]
   abel
 lemma rankOneOp_difference_bound {ι : Type*} (u v x y : FockSpace ι) :
     ‖rankOneOp u v - rankOneOp x y‖ ≤ ‖u-x‖*‖v‖ + ‖x‖*‖v-y‖ := by

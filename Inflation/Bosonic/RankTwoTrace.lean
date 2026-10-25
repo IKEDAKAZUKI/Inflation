@@ -46,10 +46,9 @@ lemma rank_two_numerator_square {ι : Type*} (u v : FockSpace ι) (huv : inner �
   have hvu : inner ℂ v u=0 := by rw [← inner_conj_symm,huv];simp
   apply operator_ext_ket
   intro i
-  simp only [rankTwoNumerator,rankTwoDifference,ContinuousLinearMap.mul_apply,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
-    rankOne_apply,inner_add_left,inner_add_right,inner_smul_left,inner_smul_right,
-    inner_sub_left,inner_sub_right,map_smul,map_add,map_sub,huv,hvu,mul_zero,zero_mul,add_zero,zero_add]
+  simp only [rankTwoNumerator,rankTwoDifference,mul_apply_eq_comp,
+    smul_apply,add_apply,sub_apply,
+    rankOne_apply,map_smul,map_add,map_sub,huv,hvu]
   simp only [inner_self_eq_norm_sq_to_K,Complex.ofReal_add,Complex.ofReal_mul,Complex.ofReal_pow,
     Complex.ofReal_ofNat]
   module

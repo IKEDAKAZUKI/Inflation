@@ -77,6 +77,6 @@ theorem transported_density_first_derivative (rho sigma : FockDensity (ℕ × �
     funext t
     exact density_gaussian_weyl_line rho sigma K N hW a t
   rw [heq]
-  convert! hd using 1 <;> simp
+  convert! hd using 1 ; simp
 
 end Inflation.Bosonic

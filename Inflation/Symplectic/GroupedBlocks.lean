@@ -48,7 +48,7 @@ theorem qp_blocks (S : Phase) : qp (block S 0 0) (block S 0 1) (block S 1 0) (bl
 
 @[simp] theorem qp_omega : qp 0 1 (-1) 0=omega4 := by
   ext ⟨i,a⟩ ⟨j,b⟩
-  fin_cases a <;> fin_cases b <;> simp [qp,omega4,Mat2.omega,Matrix.one_apply] <;> split_ifs <;> norm_num
+  fin_cases a <;> fin_cases b <;> simp [qp,omega4,Mat2.omega,Matrix.one_apply] ; split_ifs <;> norm_num
 
 theorem qp_mul (A B C D E F G H : Block) :
     qp A B C D * qp E F G H = qp (A*E+B*G) (A*F+B*H) (C*E+D*G) (C*F+D*H) := by

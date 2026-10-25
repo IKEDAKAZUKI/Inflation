@@ -12,13 +12,13 @@ lemma fock_hs_inner_sub_left {ι κ : Type*} (A B C : FockSpace ι →L[ℂ] Foc
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B)
     (hC : IsFockHilbertSchmidt C) :
     fockHSInner (A-B) C=fockHSInner A C-fockHSInner B C := by
-  simpa only [fockHSInner,ContinuousLinearMap.sub_apply,inner_sub_left] using
+  simpa only [fockHSInner,sub_apply,inner_sub_left] using
     (hs_inner_summable A C hA hC).tsum_sub (hs_inner_summable B C hB hC)
 
 lemma fock_hs_inner_smul_left {ι κ : Type*} (z : ℂ) (A B : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) :
     fockHSInner (z • A) B=star z*fockHSInner A B := by
-  simpa only [fockHSInner,ContinuousLinearMap.smul_apply,inner_smul_left,Complex.star_def] using
+  simpa only [fockHSInner,smul_apply,inner_smul_left,Complex.star_def] using
     (hs_inner_summable A B hA hB).tsum_mul_left (star z)
 
 /-- Sum the weak canonical forms with the actual square-root columns.

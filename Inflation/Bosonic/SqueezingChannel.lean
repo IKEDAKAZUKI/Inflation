@@ -34,12 +34,12 @@ theorem squeezing_dilation_displacement_law (lam : ℝ) (h0 : 0 ≤ lam) (h1 : l
       jointDisplacement a 0 := by
     simp only [jointDisplacement, displacement_zero, ContinuousLinearMap.one_def]
   rw [hz, two_mode_squeezing_trace_law]
-  simp only [squeezingAmplitude, Prod.fst, Prod.snd, star_zero, mul_zero, add_zero,
+  simp only [squeezingAmplitude, star_zero, mul_zero, add_zero,
     zero_add, Complex.ofReal_neg]
   rw [jointDisplacement, density_insertion_tensor_pairing sigma hsigma]
   congr 2
   congr 1
-  ring
+  ring_nf
 
 /-- The original number-basis vacuum as a trace-class density. -/
 def numberVacuum : FockTraceClass ℕ := rankOneOp (ket 0) (ket 0)
@@ -75,7 +75,7 @@ theorem vacuum_amplifier_weyl_law (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)
   have he : -star (-(squeezingScale lam : ℂ) * (lam : ℂ) * star (weylAmplitude xi)) *
       (-(squeezingScale lam : ℂ) * (lam : ℂ) * star (weylAmplitude xi)) / 2 =
       (((-(squeezingScale lam * lam) ^ 2 * ‖xi‖ ^ 2 / 4 : ℝ) : ℂ)) := by
-    simp only [star_mul, star_neg, star_star, Complex.star_def, Complex.conj_ofReal, Complex.conj_conj]
+    simp only [star_mul, star_neg, Complex.star_def, Complex.conj_ofReal, Complex.conj_conj]
     have ha := weyl_amplitude_square xi
     simp only [Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_pow,
       Complex.ofReal_div, Complex.ofReal_ofNat, Complex.star_def] at *

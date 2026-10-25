@@ -13,8 +13,8 @@ lemma abs_inner_map {ι : Type*} (T : FockOperator ι) (x y : FockSpace ι) :
     inner ℂ (CFC.abs T x) (CFC.abs T y)=inner ℂ (T x) (T y) := by
   have hs : IsSelfAdjoint (CFC.abs T) := (CFC.abs_nonneg T).isSelfAdjoint
   rw [← ContinuousLinearMap.adjoint_inner_left,← ContinuousLinearMap.star_eq_adjoint,hs.star_eq]
-  rw [← ContinuousLinearMap.mul_apply,CFC.abs_mul_abs]
-  rw [ContinuousLinearMap.mul_apply,ContinuousLinearMap.star_eq_adjoint,
+  rw [← mul_apply_eq_comp,CFC.abs_mul_abs]
+  rw [mul_apply_eq_comp,ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_left]
 
 lemma abs_norm_map {ι : Type*} (T : FockOperator ι) (x : FockSpace ι) :
@@ -48,7 +48,7 @@ theorem exists_fock_polar_contraction {ι : Type*} (T : FockOperator ι) :
     ∃ U : FockOperator ι, ‖U‖≤1 ∧ T=U*CFC.abs T ∧ CFC.abs T=star U*T := by
   let M := LinearMap.range (CFC.abs T).toLinearMap
   let C := M.topologicalClosure
-  letI : CompleteSpace C := M.isClosed_topologicalClosure.completeSpace_coe
+  let : CompleteSpace C := M.isClosed_topologicalClosure.completeSpace_coe
   let e := closureInclusion M
   have hd : DenseRange e := closure_inclusion_dense M
   have he : IsUniformInducing e := (closure_inclusion_isometry M).isUniformInducing

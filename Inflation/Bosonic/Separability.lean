@@ -55,7 +55,7 @@ lemma separable_convex {ι κ : Type*} :
 lemma product_pure_isDensity {ι κ : Type*} {T : FockTraceClass (ι × κ)}
     (h : T ∈ productPureStates ι κ) : IsDensity T := by
   obtain ⟨x,y,hx,hy,rfl⟩ := h
-  exact ⟨rank_one_nonneg _,by simp [rankOneOp_trace,fock_inner_self,hx,hy]⟩
+  exact ⟨rank_one_nonneg _,by simp [rankOneOp_trace,hx,hy]⟩
 
 lemma product_pure_isSeparable {ι κ : Type*} (x : FockSpace ι) (y : FockSpace κ)
     (hx : ‖x‖=1) (hy : ‖y‖=1) : IsSeparable (rankOneOp (fockProduct x y) (fockProduct x y)) :=

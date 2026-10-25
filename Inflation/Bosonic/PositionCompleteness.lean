@@ -31,7 +31,7 @@ lemma position_kernel_imaginary (t q : ℝ) :
     Complex.ofReal_mul]
   rw [he]
   simp only [sub_eq_add_neg,Complex.exp_add]
-  ring
+  ring_nf
 
 lemma position_kernel_pairing (f : PositionL2) (z : ℂ) :
     inner ℂ f (positionKernelL2 z) = ∫ q : ℝ, star (f q)*positionKernel z q := by

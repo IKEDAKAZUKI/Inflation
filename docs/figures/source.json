@@ -1,0 +1,12 @@
+{
+  "authors": [
+    "Kazuki Ikeda",
+    "Yaron Oz"
+  ],
+  "source": "paper/figures/fig5_response.pdf",
+  "source_sha256": "126dc1ad241d1fff174042e8cadd90e8637d06aa383b20120754766c1cd41e93",
+  "manuscript_sha256": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
+  "image": "modulation.png",
+  "image_sha256": "ad4014854e0de8f59697c41e2a1f2e85bda3e380d06d1c40d3a7beebe351546e",
+  "renderer": "PyMuPDF 1.26.7"
+}

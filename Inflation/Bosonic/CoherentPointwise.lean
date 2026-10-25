@@ -26,7 +26,7 @@ lemma coherent_coefficient_exponential (p : ℝ × ℝ) (z : ℂ) :
     coherentCoefficient p (exponentialVector z) = coherentAnalysisKernel z p := by
   let a := planeAmplitude p
   have hsq : star a*a = ((‖a‖^2 : ℝ):ℂ) := by
-    apply Complex.ext <;> simp [Complex.sq_norm,Complex.normSq_apply,Complex.star_def] <;> ring
+    apply Complex.ext <;> simp [Complex.sq_norm,Complex.normSq_apply] ; ring
   have hm : displacementMultiplier a 0 = Complex.exp ((-‖a‖^2/2 : ℝ):ℂ) := by
     simp only [displacementMultiplier,mul_zero,sub_zero,neg_mul,hsq]
     congr 1
@@ -36,7 +36,7 @@ lemma coherent_coefficient_exponential (p : ℝ × ℝ) (z : ℂ) :
     (exponentialVector z) = coherentAnalysisKernel z p
   simp only [normalizedCoherent,displacement_vacuum,hm,inner_smul_left,
     ← Complex.exp_conj,Complex.conj_ofReal,exponential_vector_inner]
-  simp only [coherentAnalysisKernel,planeGaussian,zero_mul,zero_add,add_zero]
+  simp only [coherentAnalysisKernel,planeGaussian,zero_mul,add_zero]
   rw [← Complex.exp_add]
   congr 2
   change ((-‖a‖^2/2 : ℝ):ℂ)+star a*z = -((1/2:ℝ):ℂ)*star a*a+z*star a

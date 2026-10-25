@@ -32,7 +32,7 @@ theorem plane_project_orthogonal (e f : PhaseVec) (he : ‖e‖=1) (hf : ‖f‖
   have hfe : inner ℝ f e=0 := by rw [real_inner_comm,hef]
   rw [act_plane_project]
   simp only [inner_sub_right,inner_smul_right,hee,hff,hef,hfe,mul_one,mul_zero,
-    sub_self,sub_zero,zero_sub]
+    sub_self,sub_zero]
   constructor <;> trivial
 
 theorem plane_project_nonzero (e f : PhaseVec) (he : ‖e‖=1) (hf : ‖f‖=1) :

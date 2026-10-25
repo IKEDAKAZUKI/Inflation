@@ -16,11 +16,12 @@ include h
 theorem exact_osc_nonneg {t : ℝ} (ht : a≤t) : 0≤d.epsOsc t :=
   exactOscillatoryTail_nonneg h.oscillatoryLocallyIntegrable h.oscillatoryPrimitiveExists ht
 
-theorem exact_rem_nonneg (t : ℝ) : 0≤d.epsRem t :=
+omit h in
+theorem exact_rem_nonneg (_h : UltravioletHypotheses d a cK) (t : ℝ) : 0≤d.epsRem t :=
   setIntegral_nonneg measurableSet_Ici (fun u _ => norm_nonneg (d.Krem u))
 
 theorem exact_turn_nonneg {t : ℝ} (ht : a≤t) : 0≤d.epsTurn t :=
-  setIntegral_nonneg measurableSet_Ici (fun u hu =>
+  setIntegral_nonneg measurableSet_Ici (fun _u hu =>
     div_nonneg (abs_nonneg _) ((h.xMin_pos.le.trans ht).trans hu))
 
 theorem exact_osc_antitone : AntitoneOn d.epsOsc (Ici a) :=
@@ -86,8 +87,9 @@ theorem toUVHypotheses : UVHypotheses d.toUV a cK where
   multiplierIntegrable := h.multiplierIntegrable
   multiplierTail := h.multiplierTail
 
+omit h in
 /-- Exact same primitive and exact same raw Hamiltonian after tail substitution. -/
-theorem exact_tail_identity :
+theorem exact_tail_identity (_h : UltravioletHypotheses d a cK) :
     d.toUV.P=d.P ∧ d.toUV.rawGenerator=d.coefficients.rawGenerator ∧
       d.toUV.rawFrame=d.coefficients.rawFrame ∧ d.toUV.epsUV=d.epsUV :=
   ⟨rfl,rfl,rfl,rfl⟩

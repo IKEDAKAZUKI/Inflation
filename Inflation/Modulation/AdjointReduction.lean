@@ -37,7 +37,7 @@ theorem adjoint_pair_reconstruction (x r m a a1 a2 d d1 d2 : ℝ) (hx : x ≠ 0)
   rw [original_adjoint_coordinates]
   funext ⟨i,j⟩
   fin_cases i <;> fin_cases j <;> simp [packRow]
-  all_goals field_simp [hx] at * <;> nlinarith [congrArg (fun y : ℝ => x*y) ha]
+  all_goals field_simp [hx] at * ; nlinarith [congrArg (fun y : ℝ => x*y) ha]
 
 /-- The eliminated fourth-order expression in E4. -/
 def curvatureFourth (x r m a a1 a2 a3 a4 : ℝ) : ℝ :=

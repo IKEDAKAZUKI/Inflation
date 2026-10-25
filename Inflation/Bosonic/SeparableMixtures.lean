@@ -29,7 +29,7 @@ theorem closed_convex_normalized_integral {E : Type*} [NormedAddCommGroup E]
       (Eventually.of_forall (fun p => norm_nonneg (f p)))
     rw [hweight,ENNReal.ofReal_one] at h
     simpa only [w,← ENNReal.ofReal_coe_nnreal,coe_nnnorm] using h.symm
-  letI : IsProbabilityMeasure nu := ⟨hmass⟩
+  let : IsProbabilityMeasure nu := ⟨hmass⟩
   let g : ℝ × ℝ → E := fun p => ‖f p‖⁻¹ • f p
   have hfg : (fun p => w p • g p)=f := by
     funext p
@@ -108,7 +108,7 @@ theorem strongly_measurable_normalized_integral {E : Type*} [NormedAddCommGroup 
       (Eventually.of_forall (fun p => norm_nonneg (f p)))
     rw [hweight,ENNReal.ofReal_one] at h
     simpa only [w,← ENNReal.ofReal_coe_nnreal,coe_nnnorm] using h.symm
-  letI : IsProbabilityMeasure nu := ⟨hmass⟩
+  let : IsProbabilityMeasure nu := ⟨hmass⟩
   let g : ℝ → E := fun p => ‖f p‖⁻¹ • f p
   have hfg : (fun p => w p • g p)=f := by
     funext p

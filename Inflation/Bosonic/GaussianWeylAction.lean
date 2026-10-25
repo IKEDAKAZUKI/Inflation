@@ -23,12 +23,12 @@ lemma one_covariance_form_scalar (y : ℝ) (xi : WeylSpace) :
   have hn := EuclideanSpace.real_norm_sq_eq xi
   simp only [Fin.sum_univ_two] at hn
   simp [oneCovarianceForm, Matrix.one_apply, Fin.sum_univ_two, hn]
-  <;> ring
+  ; ring
 
 lemma one_covariance_form_congruence (X Y : OnePhaseMatrix) (xi : WeylSpace) :
     oneCovarianceForm (X*Y*X.transpose) xi = oneCovarianceForm Y (oneWeylPullback X xi) := by
   simp [oneCovarianceForm, oneWeylPullback, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
-  <;> ring
+  ; ring
 
 lemma one_pullback_scalar (s : ℝ) (xi : WeylSpace) :
     oneWeylPullback (s • (1 : OnePhaseMatrix)) xi = s • xi := by
@@ -50,7 +50,7 @@ theorem actual_gaussian_weyl_comp (C D : FockChannel ℕ ℕ) (XC YC XD YD : One
   rw [hD, hC, one_pullback_mul, ← mul_assoc, ← Complex.exp_add,
     ← Complex.ofReal_add, one_covariance_form_add, one_covariance_form_congruence]
   congr 2
-  ring
+  ring_nf
 
 /-- The all-input characteristic law identifies the full reference-compatible map. -/
 theorem actual_gaussian_weyl_unique (C D : FockChannel ℕ ℕ) (X Y : OnePhaseMatrix)
@@ -76,6 +76,6 @@ lemma canonical_loss_amplifier_gaussian_law (tau y : ℝ) (ht : 0 ≤ tau)
   intro T xi
   rw [canonical_loss_amplifier_weyl, one_covariance_form_scalar, one_pullback_scalar]
   congr 2
-  ring
+  ring_nf
 
 end Inflation.Bosonic

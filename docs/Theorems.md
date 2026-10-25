@@ -1,27 +1,7 @@
-# Current manuscript numbering
-
-The authoritative source is the 28-page generalized manuscript dated October 10, 2026.
-
-| Paper result | Current entry | Compatible earlier entry |
-| :--- | :--- | :--- |
-| Proposition 1, page 6 | `Inflation.Cosmology.proposition1` | `Inflation.theorem1` |
-| Theorem 1, page 8 | `Inflation.Cosmology.theorem1` | `Inflation.theorem2` |
-| Equations (61)-(63), page 10 | `Inflation.Features.equation61` to `equation63` | New |
-| Equations (68)-(70), page 11 | [Feature-response guide](FeatureResponse.md) | Preserved |
-| Theorem 2, page 11 | `Inflation.Cosmology.theorem2` | Complete source statement |
-| Theorem 2, preparation-limit clause | `Inflation.Cosmology.theorem2_preparation_limit` | Proved for the original physical model |
-| Appendix E29 | `Inflation.Cosmology.theorem2_finite_scale` | All strict subgap exponents |
-| Equation (66) | `Inflation.Cosmology.equation66_error` | Same correlated BD covariance and positive denominator |
-| Harmonic envelope error | `Inflation.Cosmology.harmonic_envelope_error` | Physical inverse-preparation error |
-
-The old APIs retain their complete mathematical types. The current names follow
-the collaborator's proposition/theorem numbering. The registered PDF is preserved
-byte for byte, and its numerical calibrations remain identified separately from the new analytic theorem. Equation (71) is now the source Theorem 2, whose full machine-proof status is tracked in `ModulationStatus.json`.
-
 # Theorems and manuscript correspondence
 
 All declarations are available after `import Inflation`.
-The source is the unchanged manuscript identified in `paper/source.json`.
+The source manuscript and its checksums are identified in `paper/source.json`.
 Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 
 ## Main theorems
@@ -30,6 +10,10 @@ Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 | --- | --- |
 | Proposition 1, page 6 | `Inflation.Cosmology.proposition1` |
 | Theorem 1, page 8, equations (45)-(47) | `Inflation.Cosmology.theorem1` |
+| Theorem 2, ordered modulation law | `Inflation.Cosmology.theorem2` |
+| Appendix E29, all strict subgap exponents | `Inflation.Cosmology.theorem2_finite_scale` |
+| Equation (66), correlated feature remainder | `Inflation.Cosmology.equation66_error` |
+| Finite-preparation harmonic envelope | `Inflation.Cosmology.harmonic_envelope_error` |
 | Equation (35), actual partial-transpose trace norm | `Inflation.Bosonic.actual_gaussian_source_log_negativity` |
 | Equations (35)-(36), spectral criterion for the same output | `Inflation.Bosonic.finite_energy_spectral_criterion` |
 | Positive input-Hamiltonian preparation | `Inflation.Bosonic.hamiltonian_energy_spectral_criterion` |
@@ -41,8 +25,8 @@ Proposition 1 quantifies over every reference index type and density input in th
 concrete trace-class model. The equality case $\det X=0$ includes both nonzero
 rank-one response and zero response. The partial transpose in the finite-energy
 criterion is the same number-basis operator used by the source-output
-construction. The parameter restriction $n>0$ is retained. The theorem gives
-no uniform positive detection margin as $n\to0$ or at the EB boundary.
+construction. The criterion is exact at each fixed $n>0$. Detection margins
+depend on the input energy and channel parameters.
 
 ## Channel constructions
 
@@ -77,7 +61,7 @@ of their sum.
 
 `GeneralUVPositiveFrequencyBoundary` independently specifies local absolute
 continuity, the original a.e. mode equation, and the dressed positive-frequency
-limit. It contains no proposed covariance. Existence and uniqueness identify
+limit. Existence and uniqueness identify
 the modes with a single normalized fundamental solution and then prove the
 covariance formula. `RawPropagatorBoundary` independently specifies the raw
 initial-value problem and is identified with $W(x)W(t)^{-1}$.
@@ -93,7 +77,7 @@ everywhere on $x>0$.
 The invariant period is $T=2\pi/|r_\infty|$. The conclusions concern
 one-period differences of $\tau$, $\det Y$, and $y=\sqrt{\det Y}$.
 The single-environment identity $y=\nu_E|1-\tau|$ also controls rank-changing
-points. Raw propagator entries need not be periodic. Background parameters and
+points. Periodicity is stated for the channel invariants. Background parameters and
 the final scale are fixed in this theorem. Uniform bounds over parameter
 families require separately uniform hypotheses.
 
@@ -102,8 +86,23 @@ families require separately uniform hypotheses.
 `ms_state_channel_separation` constructs a finite final scale from normalization
 of the dressed solution, then holds it fixed while the preparation scale tends
 to infinity. Two preparation-phase subsequences have distinct limiting response
-determinants and the same limiting covariance. A prescribed numerical final
-scale or oscillation amplitude is outside this analytic assertion.
+determinants and the same limiting covariance. The proof constructs the final
+scale from the normalized dynamics.
+
+## Constant-turn modulation
+
+The response is the normalized Gram amplitude of the curvature row of
+$S(\ell,t)=W(\ell)W(t)^{-1}$. Theorem 2 quantifies over every nonzero real
+coupling and every nonnegative bare mass, takes the ultraviolet limit first,
+and then takes the positive-sided late-time limit.
+
+The analytic structure `Inflation.Modulation.ConnectionData` records the
+nonzero endpoint coefficient, adjoint normalization, and late functional of the
+same physical flow. `connection_data_exists` constructs it, and
+`ordered_modulation_limit_of_connection` assembles the ordered limit. The
+[Appendix E guide](AppendixE.md) explains the endpoint, Fourier, pairing, and
+sharp stability arguments. The [feature guide](FeatureResponse.md) describes
+the correlated-BD kick and its polynomial and harmonic error bounds.
 
 ## Proof checking
 

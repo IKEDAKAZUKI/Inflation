@@ -14,10 +14,10 @@ def endpointProfile0 (rho : ℝ) (u : EndpointSmooth) (t : ℝ) : ℂ :=
   imaginaryPower rho t*u.value t
 
 def endpointProfile1 (rho : ℝ) (u : EndpointSmooth) (t : ℝ) : ℂ :=
-  (t:ℂ)*imaginaryPower rho t*u.value t
+  (t : ℂ)*imaginaryPower rho t*u.value t
 
 def endpointProfile11 (rho : ℝ) (u : EndpointSmooth) (t : ℝ) : ℂ :=
-  imaginaryPower rho t*((1+Complex.I*rho)*u.value t+(t:ℂ)*u.first t)
+  imaginaryPower rho t*((1+Complex.I*rho)*u.value t+(t : ℂ)*u.first t)
 
 theorem profile0_decomposition (rho : ℝ) (u : EndpointSmooth) (t : ℝ) :
     endpointProfile0 rho u t=endpointRemainder0 rho u t+u.value 0*endpointModel0 rho t := by
@@ -35,8 +35,8 @@ theorem profile11_decomposition (rho : ℝ) (u : EndpointSmooth) (t : ℝ) :
   ring
 
 theorem endpointProfiles_integrable (rho : ℝ) (u : EndpointSmooth) :
-    IntegrableOn (endpointProfile0 rho u) (Icc (0:ℝ) 1) ∧
-    IntegrableOn (endpointProfile1 rho u) (Icc (0:ℝ) 1) := by
+    IntegrableOn (endpointProfile0 rho u) (Icc (0 : ℝ) 1) ∧
+    IntegrableOn (endpointProfile1 rho u) (Icc (0 : ℝ) 1) := by
   have hq := endpointRemainders_integrable rho u
   have hm := endpointModels_integrable_positive rho
   constructor
@@ -48,8 +48,8 @@ theorem endpointProfiles_integrable (rho : ℝ) (u : EndpointSmooth) :
     exact (profile1_decomposition rho u t).symm
 
 theorem endpointModel11_tends_zero (rho : ℝ) :
-    Tendsto (endpointModel11 rho) atTop (𝓝 (0:ℂ)) := by
-  have h := ((tendsto_const_nhds (x := (1+Complex.I*rho:ℂ))).mul (endpointModel0_tends_zero rho)).sub (endpointModel1_tends_zero rho)
+    Tendsto (endpointModel11 rho) atTop (𝓝 (0 : ℂ)) := by
+  have h := ((tendsto_const_nhds (x := (1+Complex.I*rho : ℂ))).mul (endpointModel0_tends_zero rho)).sub (endpointModel1_tends_zero rho)
   have he : endpointModel11 rho=(fun t => (1+Complex.I*rho)*endpointModel0 rho t-endpointModel1 rho t) := by
     funext t
     dsimp [endpointModel11,endpointModel0,endpointModel1]
@@ -58,9 +58,9 @@ theorem endpointModel11_tends_zero (rho : ℝ) :
   simpa only [mul_zero,sub_zero] using h
 
 theorem endpointIntegral0_difference (rho : ℝ) (u : EndpointSmooth) (x : ℝ) :
-    oscIntegral (Icc (0:ℝ) 1) (endpointProfile0 rho u) x-u.value 0*gammaModelTransform rho 0 x=
-      oscIntegral (Icc (0:ℝ) 1) (endpointRemainder0 rho u) x-
-      u.value 0*oscIntegral (Ioi (1:ℝ)) (endpointModel0 rho) x := by
+    oscIntegral (Icc (0 : ℝ) 1) (endpointProfile0 rho u) x-u.value 0*gammaModelTransform rho 0 x=
+      oscIntegral (Icc (0 : ℝ) 1) (endpointRemainder0 rho u) x-
+      u.value 0*oscIntegral (Ioi (1 : ℝ)) (endpointModel0 rho) x := by
   have hq := (endpointRemainders_integrable rho u).1
   have hm := (endpointModels_integrable_positive rho).1
   have hfun := funext (profile0_decomposition rho u)
@@ -70,9 +70,9 @@ theorem endpointIntegral0_difference (rho : ℝ) (u : EndpointSmooth) (x : ℝ) 
   linear_combination (u.value 0)*h
 
 theorem endpointIntegral1_difference (rho : ℝ) (u : EndpointSmooth) (x : ℝ) :
-    oscIntegral (Icc (0:ℝ) 1) (endpointProfile1 rho u) x-u.value 0*gammaModelTransform rho 1 x=
-      oscIntegral (Icc (0:ℝ) 1) (endpointRemainder1 rho u) x-
-      u.value 0*oscIntegral (Ioi (1:ℝ)) (endpointModel1 rho) x := by
+    oscIntegral (Icc (0 : ℝ) 1) (endpointProfile1 rho u) x-u.value 0*gammaModelTransform rho 1 x=
+      oscIntegral (Icc (0 : ℝ) 1) (endpointRemainder1 rho u) x-
+      u.value 0*oscIntegral (Ioi (1 : ℝ)) (endpointModel1 rho) x := by
   have hq := (endpointRemainders_integrable rho u).2.2.1
   have hm := (endpointModels_integrable_positive rho).2
   have hfun := funext (profile1_decomposition rho u)
@@ -82,7 +82,7 @@ theorem endpointIntegral1_difference (rho : ℝ) (u : EndpointSmooth) (x : ℝ) 
   linear_combination (u.value 0)*h
 
 lemma first_parts_algebra (x : ℝ) (D E b : ℂ)
-    (h : (-Complex.I*x)*D=b-E) : (x:ℂ)*D-Complex.I*b= -Complex.I*E := by
+    (h : (-Complex.I*x)*D=b-E) : (x : ℂ)*D-Complex.I*b= -Complex.I*E := by
   have hh := congrArg (fun z : ℂ => Complex.I*z) h
   ring_nf at hh
   simp only [Complex.I_sq] at hh
@@ -90,7 +90,7 @@ lemma first_parts_algebra (x : ℝ) (D E b : ℂ)
 
 lemma second_parts_algebra (x : ℝ) (D E1 E2 b b1 : ℂ)
     (h : (-Complex.I*x)*D=b-E1) (h1 : (-Complex.I*x)*E1=b1-E2) :
-    (x:ℂ)^2*D-Complex.I*x*b-b1= -E2 := by
+    (x : ℂ)^2*D-Complex.I*x*b-b1= -E2 := by
   have hh := congrArg (fun z : ℂ => (-Complex.I*x)*z) h
   rw [mul_sub,h1] at hh
   ring_nf at hh
@@ -100,19 +100,19 @@ lemma second_parts_algebra (x : ℝ) (D E1 E2 b b1 : ℂ)
 /-- Leading endpoint model with a rigorous o(1/x) remainder and the exact
 regular-end boundary term. -/
 theorem endpoint_watson_order_one (rho : ℝ) (u : EndpointSmooth) :
-    Tendsto (fun x : ℝ => (x:ℂ)*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile0 rho u) x-
+    Tendsto (fun x : ℝ => (x : ℂ)*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile0 rho u) x-
       u.value 0*gammaModelTransform rho 0 x)-Complex.I*endpointProfile0 rho u 1*oscKernel x 1)
-      atTop (𝓝 (0:ℂ)) := by
+      atTop (𝓝 (0 : ℂ)) := by
   have hq := endpointRemainders_integrable rho u
   have hl := (endpointRemainders_zero_limits rho u).1
   have hm := endpointModels_integrable_tail rho
-  let E := fun x => oscIntegral (Icc (0:ℝ) 1) (endpointRemainder01 rho u) x-
-    u.value 0*oscIntegral (Ioi (1:ℝ)) (endpointModel01 rho) x
-  have hE : Tendsto E atTop (𝓝 (0:ℂ)) := by
-    have h := (oscIntegral_tends_zero (Icc (0:ℝ) 1) measurableSet_Icc (endpointRemainder01 rho u)).sub
-      ((tendsto_const_nhds (x := u.value 0)).mul (oscIntegral_tends_zero (Ioi (1:ℝ)) measurableSet_Ioi (endpointModel01 rho)))
+  let E := fun x => oscIntegral (Icc (0 : ℝ) 1) (endpointRemainder01 rho u) x-
+    u.value 0*oscIntegral (Ioi (1 : ℝ)) (endpointModel01 rho) x
+  have hE : Tendsto E atTop (𝓝 (0 : ℂ)) := by
+    have h := (oscIntegral_tends_zero (Icc (0 : ℝ) 1) measurableSet_Icc (endpointRemainder01 rho u)).sub
+      ((tendsto_const_nhds (x := u.value 0)).mul (oscIntegral_tends_zero (Ioi (1 : ℝ)) measurableSet_Ioi (endpointModel01 rho)))
     simpa only [E,mul_zero,sub_zero] using h
-  have he (x : ℝ) : (x:ℂ)*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile0 rho u) x-
+  have he (x : ℝ) : (x : ℂ)*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile0 rho u) x-
       u.value 0*gammaModelTransform rho 0 x)-Complex.I*endpointProfile0 rho u 1*oscKernel x 1=
       -Complex.I*E x := by
     have hp := oscIntegral_finite_parts _ _ 0 1 (by norm_num) hq.1 hq.2.1
@@ -123,33 +123,33 @@ theorem endpoint_watson_order_one (rho : ℝ) (u : EndpointSmooth) :
       (endpointModel0_hasDerivAt rho 1 (by norm_num)).continuousAt.continuousWithinAt hm.1 hm.2.1
       (fun t ht => endpointModel0_hasDerivAt rho t (lt_trans (by norm_num) ht))
       (endpointModel0_tends_zero rho) x
-    have hd : (-Complex.I*x)*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile0 rho u) x-
+    have hd : (-Complex.I*x)*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile0 rho u) x-
         u.value 0*gammaModelTransform rho 0 x)=endpointProfile0 rho u 1*oscKernel x 1-E x := by
       rw [endpointIntegral0_difference,profile0_decomposition]
       dsimp [E]
       linear_combination hp-(u.value 0)*ht
     simpa only [mul_assoc] using first_parts_algebra x _ _ _ hd
-  have h := (tendsto_const_nhds (x := (-Complex.I:ℂ))).mul hE
+  have h := (tendsto_const_nhds (x := (-Complex.I : ℂ))).mul hE
   simpa only [← he,mul_zero] using h
 
 /-- The weighted endpoint model has the required second-order remainder.
 Every derivative and both integration-by-parts steps refer to the same u. -/
 theorem endpoint_watson_order_two (rho : ℝ) (u : EndpointSmooth) :
-    Tendsto (fun x : ℝ => (x:ℂ)^2*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile1 rho u) x-
+    Tendsto (fun x : ℝ => (x : ℂ)^2*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile1 rho u) x-
       u.value 0*gammaModelTransform rho 1 x)-Complex.I*x*endpointProfile1 rho u 1*oscKernel x 1-
-      endpointProfile11 rho u 1*oscKernel x 1) atTop (𝓝 (0:ℂ)) := by
+      endpointProfile11 rho u 1*oscKernel x 1) atTop (𝓝 (0 : ℂ)) := by
   have hq := endpointRemainders_integrable rho u
   have hl := endpointRemainders_zero_limits rho u
   have hm := endpointModels_integrable_tail rho
-  let E1 := fun x => oscIntegral (Icc (0:ℝ) 1) (endpointRemainder11 rho u) x-
-    u.value 0*oscIntegral (Ioi (1:ℝ)) (endpointModel11 rho) x
-  let E2 := fun x => oscIntegral (Icc (0:ℝ) 1) (endpointRemainder12 rho u) x-
-    u.value 0*oscIntegral (Ioi (1:ℝ)) (endpointModel12 rho) x
-  have hE : Tendsto E2 atTop (𝓝 (0:ℂ)) := by
-    have h := (oscIntegral_tends_zero (Icc (0:ℝ) 1) measurableSet_Icc (endpointRemainder12 rho u)).sub
-      ((tendsto_const_nhds (x := u.value 0)).mul (oscIntegral_tends_zero (Ioi (1:ℝ)) measurableSet_Ioi (endpointModel12 rho)))
+  let E1 := fun x => oscIntegral (Icc (0 : ℝ) 1) (endpointRemainder11 rho u) x-
+    u.value 0*oscIntegral (Ioi (1 : ℝ)) (endpointModel11 rho) x
+  let E2 := fun x => oscIntegral (Icc (0 : ℝ) 1) (endpointRemainder12 rho u) x-
+    u.value 0*oscIntegral (Ioi (1 : ℝ)) (endpointModel12 rho) x
+  have hE : Tendsto E2 atTop (𝓝 (0 : ℂ)) := by
+    have h := (oscIntegral_tends_zero (Icc (0 : ℝ) 1) measurableSet_Icc (endpointRemainder12 rho u)).sub
+      ((tendsto_const_nhds (x := u.value 0)).mul (oscIntegral_tends_zero (Ioi (1 : ℝ)) measurableSet_Ioi (endpointModel12 rho)))
     simpa only [E2,mul_zero,sub_zero] using h
-  have he (x : ℝ) : (x:ℂ)^2*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile1 rho u) x-
+  have he (x : ℝ) : (x : ℂ)^2*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile1 rho u) x-
       u.value 0*gammaModelTransform rho 1 x)-Complex.I*x*endpointProfile1 rho u 1*oscKernel x 1-
       endpointProfile11 rho u 1*oscKernel x 1= -E2 x := by
     have hq1 := oscIntegral_finite_parts _ _ 0 1 (by norm_num) hq.2.2.1 hq.2.2.2.1
@@ -168,7 +168,7 @@ theorem endpoint_watson_order_two (rho : ℝ) (u : EndpointSmooth) :
       (endpointModel11_hasDerivAt rho 1 (by norm_num)).continuousAt.continuousWithinAt hm.2.2.2.1 hm.2.2.2.2
       (fun t ht => endpointModel11_hasDerivAt rho t (lt_trans (by norm_num) ht))
       (endpointModel11_tends_zero rho) x
-    have hd1 : (-Complex.I*x)*(oscIntegral (Icc (0:ℝ) 1) (endpointProfile1 rho u) x-
+    have hd1 : (-Complex.I*x)*(oscIntegral (Icc (0 : ℝ) 1) (endpointProfile1 rho u) x-
         u.value 0*gammaModelTransform rho 1 x)=endpointProfile1 rho u 1*oscKernel x 1-E1 x := by
       rw [endpointIntegral1_difference,profile1_decomposition]
       dsimp [E1]

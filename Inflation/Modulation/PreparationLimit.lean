@@ -21,7 +21,7 @@ theorem physical_free_row_rotation (S : Mat4) (phi : ℝ) :
     entropyRow (S*freeRotation4 phi)=rotateRow (entropyRow S) phi := by
   constructor <;> funext i <;> fin_cases i <;>
     simp [curvatureRow,entropyRow,freeRotation4,rotateRow,omega4,Mat2.omega,
-      Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 theorem rowInvariant_freeRotation (S : Mat4) (phi : ℝ) :
     rowInvariant (observeRow (S*freeRotation4 phi))=rowInvariant (observeRow S) := by
@@ -54,7 +54,7 @@ theorem normalized_response_identity (d : UVKernelData) (F : ℝ → Mat4)
 normalized W. F and its pointwise inverse are derived from W. -/
 theorem preparation_limit (d : UVKernelData) (W : ℝ → Mat4)
     (hW : ∀ x>0,IsPaperSymplectic (W x))
-    (hnormal : Tendsto (fun t => (d.rawFrame t)⁻¹*W t) atTop (𝓝 (1:Mat4)))
+    (hnormal : Tendsto (fun t => (d.rawFrame t)⁻¹*W t) atTop (𝓝 (1 : Mat4)))
     (ell : ℝ) (hell : 0<ell) :
     Tendsto (relativeResponse W ell) atTop (𝓝 (rowInvariant (observeRow (W ell)))) := by
   let F := fun t => (d.rawFrame t)⁻¹*W t
@@ -76,21 +76,20 @@ theorem preparation_limit (d : UVKernelData) (W : ℝ → Mat4)
 positive one-sided observation limit. -/
 theorem late_invariant_limit (W : ℝ → Mat4) (L : Row4) (hL : L ≠ 0)
     (hW : ∀ x>0,IsPaperSymplectic (W x))
-    (hlate : Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0:ℝ)) (𝓝 L)) :
-    Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0:ℝ)) (𝓝 (rowInvariant L)) := by
+    (hlate : Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0 : ℝ)) (𝓝 L)) :
+    Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0 : ℝ)) (𝓝 (rowInvariant L)) := by
   have h := (rowInvariant_continuousAt L hL).tendsto.comp hlate
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with ell hell
   exact rowInvariant_scale _ (observed_row_ne_zero _ (hW ell hell)) ell (ne_of_gt hell)
 
-/-- Ordered-limit reduction. The remaining analytic identification is exposed
-as the value of A(L), rather than built into the definition of the response. -/
+/-- A nonzero late-row limit determines the outer value of the ordered response limit. -/
 theorem ordered_limit_reduction (d : UVKernelData) (W : ℝ → Mat4) (L : Row4) (hL : L ≠ 0)
     (hW : ∀ x>0,IsPaperSymplectic (W x))
-    (hnormal : Tendsto (fun t => (d.rawFrame t)⁻¹*W t) atTop (𝓝 (1:Mat4)))
-    (hlate : Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0:ℝ)) (𝓝 L)) :
+    (hnormal : Tendsto (fun t => (d.rawFrame t)⁻¹*W t) atTop (𝓝 (1 : Mat4)))
+    (hlate : Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0 : ℝ)) (𝓝 L)) :
     (∀ ell>0,Tendsto (relativeResponse W ell) atTop (𝓝 (rowInvariant (observeRow (W ell))))) ∧
-    Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0:ℝ)) (𝓝 (rowInvariant L)) :=
+    Tendsto (fun ell => rowInvariant (observeRow (W ell))) (𝓝[>] (0 : ℝ)) (𝓝 (rowInvariant L)) :=
   ⟨fun ell hell => preparation_limit d W hW hnormal ell hell,late_invariant_limit W L hL hW hlate⟩
 
 end Inflation.Modulation

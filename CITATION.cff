@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying manuscript when using this formalization."
-title: "Inflation: Gaussian channels and ultraviolet covariance convergence"
+title: "Inflation: Quantum channels, Bunch–Davies limits, and constant-turn modulation"
 type: software
+repository-code: "https://github.com/IKEDAKAZUKI/Inflation"
+version: "0.1.0"
 authors:
   - family-names: Ikeda
     given-names: Kazuki

@@ -16,10 +16,9 @@ theorem lateScaling_hasDerivAt (x : ℝ) :
   apply hasDerivAt_pi.mpr
   rintro ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp only [lateScaling,lateScalingDerivative,Matrix.diagonal,Prod.mk.injEq,
-      and_true,and_false,ite_true,ite_false]
+    simp only [lateScaling,lateScalingDerivative,Matrix.diagonal]
   all_goals first | exact hasDerivAt_const x 0 | exact hasDerivAt_id x |
-    convert! (hasDerivAt_id x).pow 2 using 1 <;> norm_num
+    convert! (hasDerivAt_id x).pow 2 using 1 ; norm_num
 
 def physicalLateMatrix (W : ℝ → Mat4) (s : ℝ) : Mat4 :=
   lateScaling (Real.exp (-s))*W (Real.exp (-s))
@@ -92,9 +91,9 @@ theorem physical_late_column_limit (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4)
 Its eventual nonzero normalization is handled by the adjoint pairing. -/
 theorem physical_late_row_limit_exists (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4)
     (hW : NormalizedPhysicalFlow r m W) :
-    ∃ L : Row4,Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0:ℝ)) (𝓝 L) := by
+    ∃ L : Row4,Tendsto (fun ell => ell • observeRow (W ell)) (𝓝[>] (0 : ℝ)) (𝓝 L) := by
   choose c hc using physical_late_column_limit r m hr W hW
-  have htime : Tendsto (fun ell : ℝ => -Real.log ell) (𝓝[>] (0:ℝ)) atTop :=
+  have htime : Tendsto (fun ell : ℝ => -Real.log ell) (𝓝[>] (0 : ℝ)) atTop :=
     tendsto_neg_atBot_atTop.comp Real.tendsto_log_nhdsGT_zero
   refine ⟨c,?_⟩
   apply tendsto_pi_nhds.mpr
@@ -106,6 +105,6 @@ theorem physical_late_row_limit_exists (r m : ℝ) (hr : r ≠ 0) (W : ℝ → M
   change physicalLateColumn W j (-Real.log ell) q=ell*W ell q j
   dsimp [physicalLateColumn,physicalLateMatrix]
   rw [neg_neg,Real.exp_log hell]
-  simp [lateScaling,observeRow,Matrix.mul_apply,Matrix.diagonal,q]
+  simp [lateScaling,Matrix.mul_apply,Matrix.diagonal,q]
 
 end Inflation.Modulation

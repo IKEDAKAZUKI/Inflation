@@ -9,23 +9,23 @@ open Filter Topology
 open scoped Matrix.Norms.L2Operator
 
 theorem covariance_orthogonal_frame_bound (Q F : Mat4) (hQ : Q.transpose*Q=1) :
-    ‖symplecticVacuumCovariance (Q*F)-(1/2:ℝ) • (1:Mat4)‖≤‖F-1‖+‖F-1‖^2/2 := by
+    ‖symplecticVacuumCovariance (Q*F)-(1/2 : ℝ) • (1 : Mat4)‖≤‖F-1‖+‖F-1‖^2/2 := by
   have hQQ : Q*Q.transpose=1 := mul_eq_one_comm.mp hQ
-  have hv : Q*((1/2:ℝ) • (1:Mat4))*Q.transpose=(1/2:ℝ) • (1:Mat4) := by
-    simp [Matrix.mul_smul,Matrix.smul_mul,hQQ]
-  have he : symplecticVacuumCovariance (Q*F)-(1/2:ℝ) • (1:Mat4)=
-      Q*(F*((1/2:ℝ) • (1:Mat4))*F.transpose-(1/2:ℝ) • (1:Mat4))*Q.transpose := by
+  have hv : Q*((1/2 : ℝ) • (1 : Mat4))*Q.transpose=(1/2 : ℝ) • (1 : Mat4) := by
+    simp [hQQ]
+  have he : symplecticVacuumCovariance (Q*F)-(1/2 : ℝ) • (1 : Mat4)=
+      Q*(F*((1/2 : ℝ) • (1 : Mat4))*F.transpose-(1/2 : ℝ) • (1 : Mat4))*Q.transpose := by
     rw [Matrix.mul_sub,Matrix.sub_mul,hv]
-    simp [symplecticVacuumCovariance,Matrix.transpose_mul,Matrix.mul_smul,Matrix.smul_mul,mul_assoc]
+    simp [symplecticVacuumCovariance,Matrix.transpose_mul,mul_assoc]
   rw [he]
-  have h := covariance_congruence_norm Q (F*((1/2:ℝ) • (1:Mat4))*F.transpose-(1/2:ℝ) • (1:Mat4))
+  have h := covariance_congruence_norm Q (F*((1/2 : ℝ) • (1 : Mat4))*F.transpose-(1/2 : ℝ) • (1 : Mat4))
   rw [orthogonal4_opNorm hQ,one_pow,one_mul] at h
-  exact h.trans (by simpa using covariance_near_identity_bound F (0:Mat4))
+  exact h.trans (by simpa using covariance_near_identity_bound F (0 : Mat4))
 
 theorem physical_bd_covariance_rate (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W) :
     ∃ C b : ℝ,0≤C ∧ 0<b ∧ ∀ t≥b,
-      ‖symplecticVacuumCovariance (W t)-(1/2:ℝ) • (1:Mat4)‖≤C/t := by
+      ‖symplecticVacuumCovariance (W t)-(1/2 : ℝ) • (1 : Mat4)‖≤C/t := by
   obtain ⟨C,b,hC,hb,hbound⟩ := physical_uv_inverse_rate r m hr W hW
   refine ⟨3*C/2,max b (max C 1),by positivity,
     lt_of_lt_of_le (by norm_num) ((le_max_right C 1).trans (le_max_right _ _)),?_⟩

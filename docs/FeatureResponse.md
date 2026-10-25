@@ -1,8 +1,8 @@
 # Localized curvature features
 
-This extension follows the feature identities retained in the current **28-page manuscript**, dated October 10,
-2026. The authoritative PDF is `paper/manuscript.pdf`, registered by
-its SHA-256 in `paper/source.json`.
+This guide describes the correlated feature response in the accompanying
+manuscript. The paper, its source files, and their checksums are identified in
+`paper/source.json`.
 
 ## Exact kick and covariance
 

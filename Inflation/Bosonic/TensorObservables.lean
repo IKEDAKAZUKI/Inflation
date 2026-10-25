@@ -56,7 +56,7 @@ def fockTensorOperator {ι κ : Type*} (A : FockOperator ι) (B : FockOperator �
 @[simp] theorem fock_tensor_product {ι κ : Type*} (A : FockOperator ι) (B : FockOperator κ)
     (x : FockSpace ι) (y : FockSpace κ) :
     fockTensorOperator A B (fockProduct x y) = fockProduct (A x) (B y) := by
-  simp only [fockTensorOperator, ContinuousLinearMap.mul_apply,
+  simp only [fockTensorOperator, mul_apply_eq_comp,
     fock_reference_product, fock_amplify_product]
 
 @[simp] theorem fock_tensor_one {ι κ : Type*} (A : FockOperator ι) :
@@ -64,7 +64,7 @@ def fockTensorOperator {ι κ : Type*} (A : FockOperator ι) (B : FockOperator �
   apply operator_ext_ket
   rintro ⟨i,e⟩
   rw [← fock_product_kets i e]
-  simp only [fock_tensor_product, ContinuousLinearMap.one_apply, fock_amplify_product]
+  simp only [fock_tensor_product, one_apply_eq_self, fock_amplify_product]
 
 /-- The two independently acting bounded factors commute. -/
 theorem fock_tensor_commute {ι κ : Type*} (A : FockOperator ι) (B : FockOperator κ) :
@@ -73,7 +73,7 @@ theorem fock_tensor_commute {ι κ : Type*} (A : FockOperator ι) (B : FockOpera
   apply operator_ext_ket
   rintro ⟨i,e⟩
   rw [← fock_product_kets i e]
-  simp only [ContinuousLinearMap.mul_apply, fock_reference_product, fock_amplify_product]
+  simp only [mul_apply_eq_comp, fock_reference_product, fock_amplify_product]
 
 namespace FockTraceClass
 
@@ -110,7 +110,7 @@ lemma partial_trace_product_dyad {ι κ : Type*} (u v : FockSpace ι) (r s : Foc
     weightedReference A (rankOneOp (fockProduct u r) (fockProduct v s)) =
       (inner ℂ v (A u)) • rankOneOp r s := by
   simp only [weightedReference, ContinuousLinearMap.comp_apply, sandwich_rankOne,
-    ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply, fock_amplify_product,
+    ContinuousLinearMap.adjoint_one, one_apply_eq_self, fock_amplify_product,
     swap_factors_rankOne, fock_swap_product, partial_trace_product_dyad]
 
 /-- Genuine trace-class reduction duality, including off-diagonal coherences. -/
@@ -121,7 +121,7 @@ theorem weighted_reference_pairing {ι κ : Type*} (A : FockOperator ι) (B : Fo
   rw [← fock_product_kets i e, ← fock_product_kets j f]
   simp only [ContinuousLinearMap.comp_apply, weighted_reference_product_dyad, map_smul]
   simp only [boundedPairing, ContinuousLinearMap.comp_apply, sandwich_rankOne,
-    ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply, rankOneOp_trace,
+    ContinuousLinearMap.adjoint_one, one_apply_eq_self, rankOneOp_trace,
     fock_tensor_product, fock_product_inner, smul_eq_mul]
 
 /-- Tensor pairing with a fixed off-diagonal reference factor. -/
@@ -134,8 +134,8 @@ theorem tensor_pairing_cross_product {ι κ : Type*} (A : FockOperator ι)
     apply trace_map_ext_matrix_units
     intro i j
     simp only [ContinuousLinearMap.comp_apply, right_cross_product_rankOne,
-      ContinuousLinearMap.smul_apply, boundedPairing, sandwich_rankOne,
-      ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply,
+      smul_apply, boundedPairing, sandwich_rankOne,
+      ContinuousLinearMap.adjoint_one, one_apply_eq_self,
       rankOneOp_trace, fock_tensor_product, fock_product_inner, smul_eq_mul]
     ring
   exact congrArg (fun L : FockTraceClass ι →L[ℂ] ℂ => L T) he

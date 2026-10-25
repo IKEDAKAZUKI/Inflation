@@ -17,7 +17,7 @@ theorem dressedFundamental_tendsto (a : ℝ) (P Ko Kr : ℝ → Mat4)
     (hP : Tendsto P atTop (𝓝 (0 : Mat4))) :
     Tendsto (dressedFundamental a P Ko Kr hL) atTop (𝓝 (1 : Mat4)) := by
   have hc : Tendsto (fun _ : ℝ => (1 : Mat4)) atTop (𝓝 (1 : Mat4)) := tendsto_const_nhds
-  convert! (hc.sub hP).mul (normalizedHalfLine_tendsto hL) using 1 <;> simp [dressedFundamental]
+  convert! (hc.sub hP).mul (normalizedHalfLine_tendsto hL) using 1 ; simp
 
 theorem dressedFundamental_hasDerivAt (a : ℝ) (P Ko Kr : ℝ → Mat4)
     (hL : IntegrableOn (fun u => nearIdentityGenerator (P u) (Ko u) (Kr u)) (Ioi a))
@@ -29,7 +29,7 @@ theorem dressedFundamental_hasDerivAt (a : ℝ) (P Ko Kr : ℝ → Mat4)
   let Z := normalizedHalfLineSolution a
     (fun u => nearIdentityGenerator (P u) (Ko u) (Kr u)) hL
   have hq : HasDerivAt (fun y => (1 : Mat4) - P y) (Ko x) x := by
-    convert! (hasDerivAt_const x (1 : Mat4)).sub hdP using 1 <;> simp
+    convert! (hasDerivAt_const x (1 : Mat4)).sub hdP using 1 ; simp
   have hz := normalizedHalfLine_hasDerivAt hL hc hx
   have hf := hq.mul hz
   have halg : Ko x * Z x + (1 - P x) *

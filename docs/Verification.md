@@ -1,58 +1,66 @@
-# Verification
+# Verification and reproducibility
 
-Lean and Mathlib are pinned to 4.33.1. `lake-manifest.json` fixes all transitive
-dependencies. The unchanged 28-page manuscript and its nine accompanying files
-are checked against their supplied hashes.
+The package pins Lean 4.33.1 and the complete external dependency graph in
+`lean-toolchain` and `lake-manifest.json`. The primary mathematical entry is
+`import Inflation`. Paper-numbered declarations belong to `Inflation.Cosmology`.
+
+## Fresh project build
+
+Use a fresh clone or extract the source ZIP into a new directory, then run
 
 ```sh
 lake exe cache get
+lake build
 python3 scripts/verify.py
 ```
 
-The accepted package contains 414 library modules and seven test modules.
-The checker requires all library modules to be reachable from `import Inflation`
-in an acyclic graph. It checks 135 mathematical interfaces, preserving the
-previous 94 fingerprints, and exercises 50 mutation and audit regressions.
+The cache command obtains artifacts for the pinned external dependencies. The
+project's Lean modules are compiled from their source files in the fresh tree.
+The verification command also builds the independent specifications and inspects
+transitive axiom dependencies. The accepted foundational dependencies are
+`Classical.choice`, `Quot.sound`, and `propext`.
 
-The transitive axiom audit covers 891 declarations. The accepted set is
-`Classical.choice`, `Quot.sound` and `propext`. Every new declared proof and
-definition is registered together with all earlier audit targets. Public source
-and tests are checked for proof escapes, custom axioms and unsafe evaluation.
+## Mathematical checks
 
-## Complete independent specifications
+`Tests/TheoremStatements.lean` independently states the complete entanglement-
+breaking and ultraviolet results, together with the operator-level supporting
+claims. `Tests/ModulationTheorem.lean` states the complete ordered physical limit,
+the construction of connection data, and the full finite-scale estimate.
+`Tests/FeatureRemainders.lean` states the correlated-BD feature and envelope
+bounds. Each specification is proved by applying the corresponding public
+result directly.
 
-`Tests/Theorem2Completion.lean` applies `Inflation.Cosmology.theorem2` directly
-to an independent complete source type. It separately checks construction of the
-connection evidence, the nonzero normalization, the physical ultraviolet Gram
-limits and E29 with all strict subgap exponents and common scale thresholds.
+The regression modules retain nonpositive determinant boundaries, rank-one
+responses, finite positive input energy, general ultraviolet tails, negative
+coupling, zero mass, repeated stable roots, and zero kick. They preserve the
+order of limits and the independence of preparation covariance and environment.
 
-`Tests/FeatureRemainders.lean` directly checks the physical equation (66), its
-all-strength polynomial error, the harmonic envelope error and the stronger
-uniform fraction estimate. The source signal contains the same correlated BD
-covariance and its positive variance denominator.
+`scripts/verify.py` checks source structure, complete-interface fingerprints,
+source metadata, registered manuscript labels, the import graph, and package
+contents. Mutation tests exercise the mathematical interfaces and audit parser.
+`Tests/Axioms.lean` inspects the actual proofs and their imported dependencies.
 
-Boundary tests retain negative coupling, zero bare mass, the repeated entropy
-root, zero-amplitude Lipschitz regularity, rank-changing channels and zero kick.
-The prior Proposition 1 and Theorem 1 statements remain unchanged.
+## Reports
 
-The completion guard requires the exact public proof of `theorem2Statement`,
-registered full-type fingerprints, direct specification applications and audit
-targets. Completion flags alone cannot satisfy the guard. Regressions reject
-restricted signs, omitted zero mass, altered limit order, assumed connection
-data, restricted decay exponents, dependent cutoffs, changed covariance inputs,
-removed quadratic kick terms and weakened normalization conditions.
+Each verification creates a local `.verification/` directory containing command
+logs, exit codes, the source inventory digest, and its acceptance result. The
+source is fingerprinted before and after execution. The report states whether
+the complete library, specification build, and axiom inspection succeeded.
+Generated objects and local reports remain separate from the source package.
 
-## Reproducibility records
+The compiler can emit style diagnostics independently of proof acceptance.
+Publication verification inspects project diagnostics in addition to successful
+command exits. Changes to declaration fingerprints are accepted after comparison
+of complete types and important definitions, followed by the independent tests.
 
-The verifier builds the public library and all specification modules, then runs
-the transitive axiom inspection. It records exit codes, elapsed times, log
-hashes and the full package inventory before and after verification. A run
-succeeds only when the source inventory is unchanged and every project module
-has a built artifact. Logs and receipts are stored in `.verification/` and are
-excluded from the source distribution.
+## Manuscript and figure
 
-External dependency caches and unchanged project artifacts may be reused.
-The final acceptance run uses a separate publication tree containing only the
-selected package files. The source archive and toolchain pins are preserved.
-Local compilation, axiom inspection and hosted CI are recorded separately.
-No automatic GitHub Actions workflow is included.
+`paper/source.json` identifies the paper, its source files, and the current
+paper-to-declaration map. `paper/build.py` compiles the manuscript with resolved
+cross-references and scholarly PDF metadata. It requires TeX Live and PyMuPDF
+1.26.7.
+
+The README image is rendered from `paper/figures/fig5_response.pdf` by
+`scripts/export_figure.py`. Its source and image checksums are recorded in
+`docs/figures/source.json`. The displayed numerical benchmark illustrates the
+analytic statements described in the theorem and feature-response guides.

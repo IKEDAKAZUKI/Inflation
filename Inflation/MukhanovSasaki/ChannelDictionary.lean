@@ -28,8 +28,7 @@ def msInitialCrossContribution (A B Cse : Mat2) : Mat2 :=
 @[simp] theorem msInitialCrossContribution_zero (A B : Mat2) :
     msInitialCrossContribution A B 0 = 0 := by
   ext i j
-  simp [msInitialCrossContribution, Mat2.transpose, Matrix.mul_apply,
-    Matrix.transpose_apply, Fin.sum_univ_two]
+  simp [msInitialCrossContribution, Mat2.transpose]
 
 /-- Two-mode covariance assembled from system covariance `sigmaS`, retained
 environment covariance `sigmaE`, and system-environment cross covariance
@@ -49,7 +48,7 @@ theorem ms_correlated_system_covariance
         msInitialCrossContribution A B Cse := by
   rw [block11_mul, block11_mul, block12_mul]
   simp [msJointCovariance, msInitialCrossContribution, Matrix.add_mul,
-    Matrix.mul_add, mul_assoc]
+    mul_assoc]
   module
 
 /-- Product replacement protocol: setting the initial cross covariance to zero
@@ -162,8 +161,7 @@ theorem ms_gaussian_cp_factorization
   rw [response_defect_eq_environment h]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.conjTranspose_apply] <;>
+    simp [complexify2, Mat2.omega, Matrix.mul_apply, Fin.sum_univ_two] <;>
     ring
 
 /-- The MS reduced covariance map satisfies the complex Gaussian CP matrix

@@ -78,7 +78,7 @@ theorem uv_theta_ac_and_ae {d : UVKernelData} {xMin cK : ℝ} (h : UVHypotheses 
   · filter_upwards [hd] with x hx
     intro hxa
     have hder := (hx hxa).const_mul (1/2:ℝ)
-    convert! hder using 1 <;> ring
+    convert! hder using 1 ; ring
 
 lemma uv_freeFrame_ac (d : UVKernelData) (a b : ℝ) :
     AbsolutelyContinuousOnInterval d.freeFrame a b := by

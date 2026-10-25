@@ -8,12 +8,12 @@ set_option backward.isDefEq.respectTransparency false
 namespace Inflation.Modulation
 
 def OddAdjointRecurrence (r m : ℝ) (a : ℕ → ℝ) : Prop :=
-  ∀ k : ℕ,indicial r m (2*(k:ℝ)+3)*a (k+1)+
-    (2*(2*(k:ℝ)+1)^2+m^2-2)*a k+(if k=0 then 0 else a (k-1))=0
+  ∀ k : ℕ,indicial r m (2*(k : ℝ)+3)*a (k+1)+
+    (2*(2*(k : ℝ)+1)^2+m^2-2)*a k+(if k=0 then 0 else a (k-1))=0
 
 theorem odd_indicial_nonzero (r m : ℝ) (hr : r ≠ 0) (k : ℕ) :
-    indicial r m (2*(k:ℝ)+3) ≠ 0 :=
-  (indicial_positive r m hr (by have hk : (0:ℝ)≤k := Nat.cast_nonneg k; linarith)).ne'
+    indicial r m (2*(k : ℝ)+3) ≠ 0 :=
+  (indicial_positive r m hr (by have hk : (0 : ℝ)≤k := Nat.cast_nonneg k; linarith)).ne'
 
 /-- The coefficient recurrence has a unique odd sequence for a specified
 linear coefficient. Analytic convergence is an additional source construction. -/
@@ -31,7 +31,7 @@ theorem odd_coefficients_unique (r m : ℝ) (hr : r ≠ 0)
       have h1 := ha k
       have h2 := hb k
       rw [hk,hk1] at h1
-      have hp : indicial r m (2*(k:ℝ)+3)*(a (k+1)-b (k+1))=0 := by linarith
+      have hp : indicial r m (2*(k : ℝ)+3)*(a (k+1)-b (k+1))=0 := by linarith
       exact sub_eq_zero.mp ((mul_eq_zero.mp hp).resolve_left (odd_indicial_nonzero r m hr k))
 
 theorem zero_odd_coefficients (r m : ℝ) : OddAdjointRecurrence r m (fun _ => 0) := by

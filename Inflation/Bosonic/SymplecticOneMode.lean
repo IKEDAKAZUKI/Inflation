@@ -19,7 +19,7 @@ lemma matrix_bogoliubov_defect (M : OnePhaseMatrix) :
   rw [Complex.sq_norm, Complex.sq_norm]
   simp [Complex.normSq_apply, matrixBogoliubovNormal, matrixBogoliubovAnomalous,
     Matrix.det_fin_two]
-  <;> ring
+  ; ring
 
 lemma matrix_bogoliubov_weyl_amplitude (M : OnePhaseMatrix) (xi : WeylSpace) :
     weylAmplitude (oneWeylPullback M xi) =
@@ -27,7 +27,7 @@ lemma matrix_bogoliubov_weyl_amplitude (M : OnePhaseMatrix) (xi : WeylSpace) :
         matrixBogoliubovAnomalous M*star (weylAmplitude xi) := by
   apply Complex.ext <;>
     simp [weylAmplitude, oneWeylPullback, matrixBogoliubovNormal,
-      matrixBogoliubovAnomalous, Fin.sum_univ_two, Complex.star_def] <;> ring
+      matrixBogoliubovAnomalous, Fin.sum_univ_two] <;> ring
 
 /-- A pointwise constructed Hilbert unitary on the original number-basis Fock space. -/
 def symplecticOneUnitary (M : OnePhaseMatrix) (hM : Matrix.det M=1) : OneFockUnitary :=

@@ -52,15 +52,13 @@ theorem exponential_product_creation (side : Fin 2) (z w : ℂ) :
   rcases p with ⟨i,j⟩
   by_cases hs : side = 0
   · cases i with
-    | zero => simp [exponentialProductCreation, hs, exponentialProduct,
-        creationCoefficient, fock_product_apply]
+    | zero => simp [exponentialProductCreation, hs, creationCoefficient, fock_product_apply]
     | succ i =>
       simp only [exponentialProductCreation, hs, if_true, exponentialProduct,
         fock_product_apply, creationCoefficient, exponential_creation_coefficient]
       ring
   · cases j with
-    | zero => simp [exponentialProductCreation, hs, exponentialProduct,
-        creationCoefficient, fock_product_apply]
+    | zero => simp [exponentialProductCreation, hs, creationCoefficient, fock_product_apply]
     | succ j =>
       simp only [exponentialProductCreation, hs, if_false, exponentialProduct,
         fock_product_apply, creationCoefficient, exponential_creation_coefficient]

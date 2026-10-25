@@ -55,9 +55,8 @@ theorem unitary_graph_action_of_weyl_intertwining
     simp [quadratureDirection, Pi.smul_apply, smul_eq_mul, Complex.ofReal_mul, mul_assoc]
   rw [hfun]
   convert! hprod using 1
-  simp only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.coe_coe,
-    zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply, Complex.ofReal_zero,
-    mul_zero, zero_mul, Complex.exp_zero, one_smul, map_smul, map_add,
+  simp only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars', zero_smul, joint_weyl_zero, ContinuousLinearMap.id_apply, Complex.ofReal_zero,
+    mul_zero, zero_mul, Complex.exp_zero, map_smul, map_add,
     smul_add, smul_smul]
   simp only [one_mul]
   rfl

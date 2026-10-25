@@ -95,12 +95,8 @@ lemma real_quadrature_chart {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
       else (if j=0 then -n.im+m.im else n.re-m.re+delta/2) := by
   have hr : Real.sqrt 2^2=2 := Real.sq_sqrt (by norm_num)
   fin_cases i <;> fin_cases j <;> norm_num <;>
-    simp only [inner_smul_left,inner_smul_right,inner_add_left,inner_add_right,
-      inner_sub_left,inner_sub_right,hab,had,hcb,hcd,map_mul,Complex.conj_ofReal,
-      Complex.conj_I,Complex.star_def,Complex.mul_re,Complex.mul_im,Complex.add_re,
-      Complex.add_im,Complex.sub_re,Complex.sub_im,Complex.neg_re,Complex.neg_im,
-      Complex.conj_re,Complex.conj_im,Complex.ofReal_re,Complex.ofReal_im,
-      Complex.I_re,Complex.I_im] <;> ring_nf <;> simp only [hr] <;> ring_nf <;> rfl
+    simp only [hab,had,hcb,hcd,Complex.star_def,Complex.add_re,
+      Complex.add_im,Complex.conj_re,Complex.conj_im,Complex.ofReal_re,Complex.ofReal_im] <;> ring_nf <;> simp only [hr] <;> ring_nf
 
 /-- All real uncentered moments are the actual oscillator chart. -/
 theorem quadrature_raw_moment_chart (rho : FockDensity (ℕ × ℕ))

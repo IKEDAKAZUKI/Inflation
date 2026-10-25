@@ -28,15 +28,15 @@ theorem physical_uv_inverse_rate (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4)
   obtain ⟨a,ha,F,hFAC,hFae,hFsym,hFlim,hFb,hRAC,hRae,hRsym⟩ := uv_L1_tail_exists hUV hham
   have ha0 : 0<a := lt_trans (by norm_num) ha
   let V := restoredFundamental d.rawFrame F
-  have hVlim : Tendsto (fun t => (d.rawFrame t)⁻¹*V t) atTop (𝓝 (1:Mat4)) := by
+  have hVlim : Tendsto (fun t => (d.rawFrame t)⁻¹*V t) atTop (𝓝 (1 : Mat4)) := by
     convert! hFlim using 1
     funext t
     dsimp [V,restoredFundamental]
     rw [← mul_assoc,paperSymplectic_inv_mul (uv_rawFrame_symplectic d t),one_mul]
   have hpair : Tendsto (fun t => (W t).transpose*omega4*V t) atTop (𝓝 omega4) := by
-    have ht : Tendsto (fun t => ((d.rawFrame t)⁻¹*W t).transpose) atTop (𝓝 (1:Mat4)) := by
+    have ht : Tendsto (fun t => ((d.rawFrame t)⁻¹*W t).transpose) atTop (𝓝 (1 : Mat4)) := by
       simpa only [Function.comp_def,transpose4CLM_apply,Matrix.transpose_one] using
-        (transpose4CLM.continuous.tendsto (1:Mat4)).comp hW.2.2.2
+        (transpose4CLM.continuous.tendsto (1 : Mat4)).comp hW.2.2.2
     have hh := (ht.mul (tendsto_const_nhds : Tendsto (fun _ : ℝ => omega4) atTop (𝓝 omega4))).mul hVlim
     simpa only [one_mul,mul_one,raw_pair_eq_dressed] using hh
   have hWAC : LocallyACMatrixOnIoi W a := fun b c hb hc => hW.1 b c (ha0.trans hb) (ha0.trans hc)
@@ -56,9 +56,9 @@ theorem physical_uv_inverse_rate (r m : ℝ) (hr : r ≠ 0) (W : ℝ → Mat4)
     unfold uvLinearConstant
     positivity
   have hC : 0≤C := mul_nonneg hk (add_nonneg (msPrimitiveConstant_nonneg r) (norm_nonneg _))
-  refine ⟨C,max b (a+1),hC,by have hh:=le_max_right b (a+1);linarith,?_⟩
+  refine ⟨C,max b (a+1),hC,by have hh := le_max_right b (a+1);linarith,?_⟩
   intro t ht
-  have hta : a<t := by have hh:=le_max_right b (a+1);linarith
+  have hta : a<t := by have hh := le_max_right b (a+1);linarith
   have hF : physicalDressedFlow r m W t=F t := by
     dsimp [physicalDressedFlow]
     rw [htail t hta]

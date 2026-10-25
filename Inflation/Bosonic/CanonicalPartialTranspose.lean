@@ -16,7 +16,7 @@ lemma hs_partial_transpose_add {ι κ : Type*} (A B : FockOperator (ι × κ))
       hsPartialTranspose A hA + hsPartialTranspose B hB := by
   apply reference_partial_transpose_unique (hs_partial_transpose_correct _ (hs_add A B hA hB).1)
   intro i j k l
-  simp only [ContinuousLinearMap.add_apply,inner_add_right,
+  simp only [add_apply,inner_add_right,
     hs_partial_transpose_correct A hA i j k l,hs_partial_transpose_correct B hB i j k l]
 
 lemma hs_partial_transpose_smul {ι κ : Type*} (z : ℂ) (A : FockOperator (ι × κ))
@@ -24,7 +24,7 @@ lemma hs_partial_transpose_smul {ι κ : Type*} (z : ℂ) (A : FockOperator (ι 
     hsPartialTranspose (z • A) (hs_smul z A hA) = z • hsPartialTranspose A hA := by
   apply reference_partial_transpose_unique (hs_partial_transpose_correct _ (hs_smul z A hA))
   intro i j k l
-  simp only [ContinuousLinearMap.smul_apply,inner_smul_right,
+  simp only [smul_apply,inner_smul_right,
     hs_partial_transpose_correct A hA i j k l]
 
 /-- Canonical PT on the original trace-class subtype, into bounded operators. -/

@@ -80,7 +80,7 @@ theorem two_mode_squeezing_adjoint_displacement (lam : ℝ)
   change (twoModeSqueezing lam h0 h1).toLinearIsometry.toContinuousLinearMap.adjoint
     (jointDisplacement p.1 p.2
       ((twoModeSqueezing lam h0 h1).toLinearIsometry.toContinuousLinearMap x)) = _
-  rw [← hx, ← ContinuousLinearMap.comp_apply, hleft, ContinuousLinearMap.one_apply]
+  rw [← hx, ← ContinuousLinearMap.comp_apply, hleft, one_apply_eq_self]
 
 /-- The exact trace-class characteristic action, including nonpositive complex inputs. -/
 theorem two_mode_squeezing_trace_law (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)

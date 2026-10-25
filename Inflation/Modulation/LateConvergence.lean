@@ -13,7 +13,7 @@ open MeasureTheory Set Filter Topology Features
 theorem late_solution_vector_bounds (r m : ℝ) (hr : r ≠ 0) (y : ℝ → Row4)
     (hy : LatePerturbedSolution r m y) :
     (∃ K : ℝ,0<K ∧ ∀ t≥0,‖y t‖≤K) ∧
-      Tendsto (fun t => stablePart (y t)) atTop (𝓝 (0:Row4)) := by
+      Tendsto (fun t => stablePart (y t)) atTop (𝓝 (0 : Row4)) := by
   have hM := physicalMassSq_pos r m hr
   obtain ⟨⟨H,hH,hbound⟩,hstable⟩ := late_solution_energy_bounds r m hr y hy
   obtain ⟨a,b,ha,hb,henergy⟩ := quadratic_norm_comparison (lyapunovEnergy (physicalMassSq r m))
@@ -28,7 +28,7 @@ theorem late_solution_vector_bounds (r m : ℝ) (hr : r ≠ 0) (y : ℝ → Row4
     apply (Real.le_sqrt (norm_nonneg _) (div_nonneg (stableEnergy_nonneg _ hM _) ha.le)).mpr
     apply (le_div_iff₀ ha).mpr
     simpa only [mul_comm,stablePart_energy] using (henergy (stablePart (y t))).1
-  have hh : Tendsto (fun t => Real.sqrt (stableEnergy (physicalMassSq r m) (y t)/a)) atTop (𝓝 (0:ℝ)) := by
+  have hh : Tendsto (fun t => Real.sqrt (stableEnergy (physicalMassSq r m) (y t)/a)) atTop (𝓝 (0 : ℝ)) := by
     have hs := Real.continuous_sqrt.continuousAt.tendsto.comp (hstable.div_const a)
     simpa only [zero_div,Real.sqrt_zero,Function.comp_def] using hs
   exact squeeze_zero' (Eventually.of_forall (fun _ => norm_nonneg _)) (Eventually.of_forall hnormStable) hh
@@ -66,19 +66,19 @@ theorem late_solution_center_limit (r m : ℝ) (hr : r ≠ 0) (y : ℝ → Row4)
     apply (Real.le_sqrt (abs_nonneg _) (mul_nonneg hC.le hH.le)).mpr
     rw [sq_abs]
     exact (hforcing (y t)).trans (mul_le_mul_of_nonneg_left (hbound t ht) hC.le)
-  have hcont : ContinuousOn fp (Ioi (0:ℝ)) := by
-    have hycont : ContinuousOn y (Ioi (0:ℝ)) := fun t ht => (hy t ht.le).continuousAt.continuousWithinAt
+  have hcont : ContinuousOn fp (Ioi (0 : ℝ)) := by
+    have hycont : ContinuousOn y (Ioi (0 : ℝ)) := fun t ht => (hy t ht.le).continuousAt.continuousWithinAt
     have hpcont := (latePerturbationAction_continuous r m).comp_continuousOn hycont
     dsimp [fp]
     fun_prop
-  have hi : IntegrableOn fp (Ioi (0:ℝ)) := by
-    have hm := (integrableOn_exp_mul_Ioi (by norm_num : (-2:ℝ)<0) 0).mul_const (Real.sqrt (C*H))
+  have hi : IntegrableOn fp (Ioi (0 : ℝ)) := by
+    have hm := (integrableOn_exp_mul_Ioi (by norm_num : (-2 : ℝ)<0) 0).mul_const (Real.sqrt (C*H))
     apply hm.mono' (hcont.aestronglyMeasurable measurableSet_Ioi)
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     dsimp [fp]
     rw [abs_mul,abs_of_pos (Real.exp_pos _)]
     exact mul_le_mul_of_nonneg_left (hforce t ht.le) (Real.exp_pos _).le
-  have hc := tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi (a := (0:ℝ)) (fun t ht => hd t ht.le) hi
+  have hc := tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi (a := (0 : ℝ)) (fun t ht => hd t ht.le) hi
   obtain ⟨_,hst⟩ := late_solution_vector_bounds r m hr y hy
   refine ⟨limUnder atTop f,?_⟩
   apply tendsto_pi_nhds.mpr

@@ -19,7 +19,7 @@ namespace FockTraceClass
 lemma trace_pairing_rank_one_image {ι : Type*} (A : FockOperator ι) (u v : FockSpace ι) :
     boundedPairing A (rankOneOp u v) = inner ℂ v (A u) := by
   simp only [boundedPairing, ContinuousLinearMap.comp_apply, sandwich_rankOne,
-    ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply, rankOneOp_trace]
+    ContinuousLinearMap.adjoint_one, one_apply_eq_self, rankOneOp_trace]
 
 lemma rank_one_observable_pairing {ι : Type*} (u v : FockSpace ι) (T : FockTraceClass ι) :
     boundedPairing (rankOne ℂ u v) T = inner ℂ v (T.val u) := by

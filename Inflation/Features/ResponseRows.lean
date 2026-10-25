@@ -20,7 +20,7 @@ theorem physical_row_mixing (W : Mat4) (theta : ℝ) :
     entropyRow (leadingResponse W theta)=mixedE (curvatureRow W) (entropyRow W) theta := by
   constructor <;> ext i <;> fin_cases i <;>
     simp [curvatureRow,entropyRow,leadingResponse,mixedS,mixedE,BS4.toMat4,
-      BS4.modeMatrix,BS4.rotation,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      BS4.modeMatrix,BS4.rotation,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
 /-- Symplecticity makes the original curvature observation row nonzero. -/
 theorem physical_row_total_pos (W : Mat4) (hW : IsPaperSymplectic W) :

@@ -126,7 +126,7 @@ theorem integrated_displacement_dyad_eq_rankOne (z w : ℂ) :
           (exponentialVector b)) = 0 := by
     intro a
     simp only [inner_sub_right, integrated_displacement_exponential_matrix,
-      ContinuousLinearMap.smul_apply, rankOne_apply, inner_smul_right,
+      smul_apply, rankOne_apply, inner_smul_right,
       exponential_vector_inner, Complex.exp_add]
     ring
   have hzero := eq_zero_of_inner_exponential_vector

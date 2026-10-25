@@ -11,16 +11,16 @@ open scoped Matrix.Norms.L2Operator
 
 theorem normalized_feature_row_error (w : Row4) (hw : w ≠ 0) (E : Mat4) (g e : ℝ)
     (he : 0≤e) (hesmall : e≤1/64) (hE : ∀ i j,|E i j|≤e) :
-    rowMass w/4≤covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E) ∧
-    |featureRowNumerator w ((1/2:ℝ) • (1:Mat4)+E) g /
-      covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E)-vacuumFeatureLeading w g|≤228*e*(|g|+g^2) := by
+    rowMass w/4≤covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E) ∧
+    |featureRowNumerator w ((1/2 : ℝ) • (1 : Mat4)+E) g /
+      covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E)-vacuumFeatureLeading w g|≤228*e*(|g|+g^2) := by
   let D := rowMass w
   have hD : 0<D := rowMass_pos w hw
   have hform := covarianceRowForm_bound w E e he hE
   have hnum := featureRowPerturbation_bound w E g e he hE
   have hnum0 := vacuumFeatureNumerator_bound w g
   have hsmall : 16*D*e≤D/4 := by nlinarith
-  have hden : D/4≤covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E) := by
+  have hden : D/4≤covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E) := by
     rw [covarianceRowForm_vacuum]
     have hh := (abs_le.mp hform).1
     dsimp [D] at *
@@ -45,12 +45,12 @@ theorem normalized_feature_row_error (w : Row4) (hw : w ≠ 0) (E : Mat4) (g e :
     apply (div_le_iff₀ hD).mpr
     nlinarith only [hform]
   have hvrange : 16*e≤1/4 := by linarith
-  have hbpos : 0<1/2+v := by have hh:=(abs_le.mp hv).1;linarith
-  have hdenpos : 0<covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E) := lt_of_lt_of_le (by positivity) hden
+  have hbpos : 0<1/2+v := by have hh := (abs_le.mp hv).1;linarith
+  have hdenpos : 0<covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E) := lt_of_lt_of_le (by positivity) hden
   have hdenform : D/2+covarianceRowForm w E ≠ 0 := by
     simpa only [covarianceRowForm_vacuum] using hdenpos.ne'
-  have heq : featureRowNumerator w ((1/2:ℝ) • (1:Mat4)+E) g /
-      covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E)-vacuumFeatureLeading w g=
+  have heq : featureRowNumerator w ((1/2 : ℝ) • (1 : Mat4)+E) g /
+      covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E)-vacuumFeatureLeading w g=
       (a+n)/(1/2+v)-2*a := by
     rw [featureRowNumerator_vacuum,covarianceRowForm_vacuum]
     change (vacuumFeatureNumerator w g+featureRowPerturbation w E g)/(D/2+covarianceRowForm w E)-

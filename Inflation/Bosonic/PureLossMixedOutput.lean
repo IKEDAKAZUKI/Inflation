@@ -103,7 +103,7 @@ theorem tmsv_loss_zero_pt {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam<1) :
     rw [h.2] at hwR
     rw [if_pos h,hwS,hwR]
     by_cases ha : a=0 <;> by_cases hb : b=0 <;>
-      simp_all [resetTMSVWeight,Prod.mk.injEq,pow_two] <;> aesop
+      simp_all [resetTMSVWeight,Prod.mk.injEq,pow_two] ; aesop
   · rw [if_neg h]
     by_cases hsame : (b,s)=(a,r)
     · have hba : b=a := congrArg Prod.fst hsame

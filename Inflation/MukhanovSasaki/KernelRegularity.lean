@@ -42,7 +42,7 @@ lemma msOscillatoryKernel_hamiltonian (r t : ℝ) :
   fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
     simp [msOscillatoryKernel, msModeTensor, msOscillatoryQuadrature,
       msQuadratureZ, msQuadratureQ, fromBlocks, Mat2.ofEntries, omega4,
-      Mat2.omega, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+      Mat2.omega, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two]
 
 lemma massMSGenerator_hamiltonian (m2 : ℝ) :
     (massMSGenerator m2).transpose * omega4 + omega4 * massMSGenerator m2 = 0 := by
@@ -77,7 +77,7 @@ lemma msUV_kernel_hamiltonian (r m2 xStar ell x : ℝ) :
   simp only [Matrix.transpose_add, Matrix.add_mul, Matrix.mul_add]
   have hh := congrArg₂ (fun A B : Mat4 => A + B) ho hr
   simp only [zero_add] at hh
-  convert hh using 1 <;> abel
+  convert hh using 1 ; abel
 
 lemma msUV_theta_continuous (r m2 xStar ell : ℝ) (he : 0 < ell) :
     ContinuousOn (fun u => (msUVData r m2 xStar ell).r u/u) (Ioi ell) := by

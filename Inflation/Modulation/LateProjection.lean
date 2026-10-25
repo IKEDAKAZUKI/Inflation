@@ -18,7 +18,7 @@ def lateCenter (r m : ℝ) : Mat4 := fun i j => if i=q then lateLeft r m j else 
 def lateStable (r m : ℝ) : Mat4 := 1-lateCenter r m
 
 @[simp] theorem lateLeft_curvature (r m : ℝ) : lateLeft r m q=1 := by
-  simp [lateLeft,phaseIndex,q]
+  simp [lateLeft,phaseIndex]
 
 /-- The manuscript's explicit left zero-eigenvector. -/
 theorem lateLeft_residue_zero (r m : ℝ) (hr : r ≠ 0) :
@@ -37,15 +37,13 @@ theorem lateCenter_idempotent (r m : ℝ) :
     lateCenter r m*lateCenter r m=lateCenter r m := by
   ext ⟨i,j⟩ ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [lateCenter,lateLeft,phaseIndex,q,Matrix.mul_apply,
-      Fintype.sum_prod_type,Fin.sum_univ_two]
+    simp [lateCenter,lateLeft,phaseIndex,q,Matrix.mul_apply]
 
 theorem residue_mul_lateCenter (r m : ℝ) :
     lateResidue r m*lateCenter r m=0 := by
   ext ⟨i,j⟩ ⟨k,l⟩
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
-    simp [lateResidue,lateCenter,phaseIndex,q,Matrix.mul_apply,
-      Fintype.sum_prod_type,Fin.sum_univ_two]
+    simp [lateResidue,lateCenter,phaseIndex,q,Matrix.mul_apply]
 
 theorem lateCenter_mul_residue (r m : ℝ) (hr : r ≠ 0) :
     lateCenter r m*lateResidue r m=0 := by

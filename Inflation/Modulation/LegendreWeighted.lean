@@ -16,7 +16,7 @@ def legendreWeightedFirst (r M x : ℝ) : ℂ :=
     legendreA x^2*(normalizedLegendreCurve r M).first x
 
 def legendreWeightedSecond (r M x : ℝ) : ℂ :=
-  (2*legendreB x^2+((M:ℂ)-6)*legendreA x-(r:ℂ)^2)*(normalizedLegendreCurve r M).value x+
+  (2*legendreB x^2+((M : ℂ)-6)*legendreA x-(r : ℂ)^2)*(normalizedLegendreCurve r M).value x+
     3*legendreB x*(legendreA x*(normalizedLegendreCurve r M).first x)
 
 def legendreBoundaryValue (r M x : ℝ) : ℂ :=
@@ -28,8 +28,8 @@ def legendreBoundaryFirst (r M x : ℝ) : ℂ :=
 
 theorem legendreB_hasDerivAt (x : ℝ) : HasDerivAt legendreB (-2) x := by
   have h := (hasDerivAt_id x).ofReal_comp
-  change HasDerivAt (fun y : ℝ => (-2:ℂ)*(y:ℂ)) (-2) x
-  convert! h.const_mul (-2) using 1 <;> simp
+  change HasDerivAt (fun y : ℝ => (-2 : ℂ)*(y : ℂ)) (-2) x
+  convert! h.const_mul (-2) using 1 ; simp
 
 theorem legendreWeightedValue_hasDerivAt (r M : ℝ) {x : ℝ} (hx : x ∈ Ioo (-1) 1) :
     HasDerivAt (legendreWeightedValue r M) (legendreWeightedFirst r M x) x := by
@@ -37,7 +37,7 @@ theorem legendreWeightedValue_hasDerivAt (r M : ℝ) {x : ℝ} (hx : x ∈ Ioo (
   convert! hd using 1
   dsimp [legendreWeightedFirst]
   norm_num
-  <;> ring
+
 
 theorem legendreWeightedFirst_hasDerivAt (r M : ℝ) {x : ℝ} (hx : x ∈ Ioo (-1) 1) :
     HasDerivAt (legendreWeightedFirst r M) (legendreWeightedSecond r M x) x := by
@@ -66,29 +66,29 @@ theorem legendreBoundaryValue_hasDerivAt (r M : ℝ) {x : ℝ} (hx : x ∈ Ioo (
   dsimp [legendreBoundaryFirst]
   ring
 
-theorem legendre_weighted_operator (r M : ℝ) {x : ℝ} (hx : x ∈ Ioo (-1) 1) :
+theorem legendre_weighted_operator (r M : ℝ) {x : ℝ} (_hx : x ∈ Ioo (-1) 1) :
     legendreWeightedSecond r M x-3*legendreBoundaryFirst r M x+
-      (legendreB x^2-(M:ℂ)*legendreA x+(r:ℂ)^2)*(normalizedLegendreCurve r M).value x=0 := by
+      (legendreB x^2-(M : ℂ)*legendreA x+(r : ℂ)^2)*(normalizedLegendreCurve r M).value x=0 := by
   dsimp [legendreWeightedSecond,legendreBoundaryFirst]
   ring
 
 /-- A bounded continuous coefficient multiplies every integrable source term. -/
 theorem endpoint_integrable_mul_continuous (f g : ℝ → ℂ)
-    (hf : Integrable f endpointMeasure) (hg : ContinuousOn g (Icc (-1:ℝ) 1)) :
+    (hf : Integrable f endpointMeasure) (hg : ContinuousOn g (Icc (-1 : ℝ) 1)) :
     Integrable (fun x => g x*f x) endpointMeasure := by
-  have hf' : IntegrableOn f (Icc (-1:ℝ) 1) volume := hf
+  have hf' : IntegrableOn f (Icc (-1 : ℝ) 1) volume := hf
   have h := hf'.mul_continuousOn hg isCompact_Icc
-  change IntegrableOn (fun x => g x*f x) (Icc (-1:ℝ) 1) volume
+  change IntegrableOn (fun x => g x*f x) (Icc (-1 : ℝ) 1) volume
   simpa only [mul_comm] using h
 
 theorem legendre_weighted_first_integrable (r M : ℝ) (hr : r ≠ 0) :
     Integrable (fun x => legendreA x*(normalizedLegendreCurve r M).first x) endpointMeasure := by
   obtain ⟨C,hC,hbound⟩ := legendre_weighted_derivative_bounded r M hr
-  have hc : ContinuousOn (fun x => legendreA x*(normalizedLegendreCurve r M).first x) (Ioo (-1:ℝ) 1) := by
+  have hc : ContinuousOn (fun x => legendreA x*(normalizedLegendreCurve r M).first x) (Ioo (-1 : ℝ) 1) := by
     intro x hx
     exact ((legendreA_hasDerivAt x).continuousAt.mul
       (normalizedLegendreCurve_solves r M x hx).2.1.continuousAt).continuousWithinAt
-  have hi : IntegrableOn (fun x => legendreA x*(normalizedLegendreCurve r M).first x) (Ioo (-1:ℝ) 1) := by
+  have hi : IntegrableOn (fun x => legendreA x*(normalizedLegendreCurve r M).first x) (Ioo (-1 : ℝ) 1) := by
     apply (integrable_const C).mono' (hc.aestronglyMeasurable measurableSet_Ioo)
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
     exact hbound x hx

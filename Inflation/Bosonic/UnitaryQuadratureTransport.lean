@@ -61,7 +61,7 @@ lemma hs_finite_sum {J ι κ : Type*} (s : Finset J)
   classical
   induction s using Finset.induction_on with
   | empty => simp only [Finset.sum_empty, IsFockHilbertSchmidt,
-      ContinuousLinearMap.zero_apply, norm_zero, zero_pow (by decide : 2 ≠ 0)]
+      zero_apply, norm_zero, zero_pow (by decide : 2 ≠ 0)]
              exact summable_zero
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha]
@@ -72,20 +72,20 @@ lemma hs_inner_finite_sum_right {J ι κ : Type*} (s : Finset J)
     (A : FockSpace ι →L[ℂ] FockSpace κ) (F : J → FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hF : ∀ j ∈ s, IsFockHilbertSchmidt (F j)) :
     fockHSInner A (∑ j ∈ s, F j) = ∑ j ∈ s, fockHSInner A (F j) := by
-  simp only [fockHSInner, ContinuousLinearMap.sum_apply, inner_sum]
+  simp only [fockHSInner, sum_apply, inner_sum]
   exact Summable.tsum_finsetSum (fun j hj => hs_inner_summable A (F j) hA (hF j hj))
 
 lemma hs_inner_finite_sum_left {J ι κ : Type*} (s : Finset J)
     (F : J → FockSpace ι →L[ℂ] FockSpace κ) (A : FockSpace ι →L[ℂ] FockSpace κ)
     (hF : ∀ j ∈ s, IsFockHilbertSchmidt (F j)) (hA : IsFockHilbertSchmidt A) :
     fockHSInner (∑ j ∈ s, F j) A = ∑ j ∈ s, fockHSInner (F j) A := by
-  simp only [fockHSInner, ContinuousLinearMap.sum_apply, sum_inner]
+  simp only [fockHSInner, sum_apply, sum_inner]
   exact Summable.tsum_finsetSum (fun j hj => hs_inner_summable (F j) A (hF j hj) hA)
 
 lemma hs_inner_affine_right {ι κ : Type*} (A B C : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) (hC : IsFockHilbertSchmidt C) :
     fockHSInner A (B + C) = fockHSInner A B + fockHSInner A C := by
-  simpa only [fockHSInner, ContinuousLinearMap.add_apply, inner_add_right] using
+  simpa only [fockHSInner, add_apply, inner_add_right] using
     (hs_inner_summable A B hA hB).tsum_add (hs_inner_summable A C hA hC)
 
 end Inflation.Bosonic

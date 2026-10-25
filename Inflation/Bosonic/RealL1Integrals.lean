@@ -13,7 +13,7 @@ open scoped ENNReal
 abbrev RealL1 (E : Type*) [NormedAddCommGroup E] := Lp E 1 (volume : Measure ℝ)
 
 section Integrals
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [completeE : CompleteSpace E]
 
 def realSetIntegral (B : Set ℝ) : RealL1 E →L[ℂ] E :=
   ({toFun := fun f => ∫ q in B, f q
@@ -33,7 +33,8 @@ def realSetIntegral (B : Set ℝ) : RealL1 E →L[ℂ] E :=
         exact (norm_integral_le_integral_norm _).trans
           (setIntegral_le_integral (L1.integrable_coeFn f).norm (Eventually.of_forall (fun q => norm_nonneg (f q)))))
 
-@[simp] lemma real_set_integral_apply (B : Set ℝ) (f : RealL1 E) :
+omit completeE in
+@[simp] lemma real_set_integral_apply [_completeE : CompleteSpace E] (B : Set ℝ) (f : RealL1 E) :
     realSetIntegral B f=∫ q in B, f q := rfl
 
 /-- Equality of all state-weighted set integrals determines the L1 element. -/

@@ -190,7 +190,7 @@ theorem tmsv_ppt_schur_eq_plusDefectMatrix
     tmsvPPTCrossBlock_eq, tmsvReferenceInverseFormula_eq]
   unfold plusSymplecticDefectMatrix
   simp only [Mat2.mul, Mat2.transpose, complexify2_add,
-    complexify2_mul, complexify2_transpose]
+    complexify2_mul]
   exact tmsvSchurAlgebra
     (complexify2 Φ.X) (complexify2 Mat2.omega) (complexify2 Φ.Y)
     (tmsvC n : ℂ) (tmsvV n : ℂ) (Complex.I / 2) hc0C

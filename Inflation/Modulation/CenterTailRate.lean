@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 namespace Inflation.Modulation
 open Filter Topology Set
 
-theorem scalar_exponential_tail_bound (f fp : ℝ → ℝ) (B c : ℝ) (hB : 0≤B)
+theorem scalar_exponential_tail_bound (f fp : ℝ → ℝ) (B c : ℝ) (_hB : 0≤B)
     (hd : ∀ t≥0,HasDerivAt f (fp t) t)
     (hb : ∀ t≥0,|fp t|≤B*Real.exp (-2*t))
     (hl : Tendsto f atTop (𝓝 c)) :
@@ -23,17 +23,17 @@ theorem scalar_exponential_tail_bound (f fp : ℝ → ℝ) (B c : ℝ) (hB : 0�
     convert! (hd t ht).neg.add ((((hasDerivAt_id t).const_mul (-2)).exp).const_mul (B/2)) using 1
     simp only [id_eq]
     ring
-  have hantiF : AntitoneOn F (Ici (0:ℝ)) :=
+  have hantiF : AntitoneOn F (Ici (0 : ℝ)) :=
     antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
       (fun t ht => (hFder t ht).continuousAt.continuousWithinAt)
       (fun t ht => (hFder t (interior_subset ht)).hasDerivWithinAt)
       (fun t ht => sub_nonpos.mpr ((le_abs_self _).trans (hb t (interior_subset ht))))
-  have hantiG : AntitoneOn G (Ici (0:ℝ)) :=
+  have hantiG : AntitoneOn G (Ici (0 : ℝ)) :=
     antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
       (fun t ht => (hGder t ht).continuousAt.continuousWithinAt)
       (fun t ht => (hGder t (interior_subset ht)).hasDerivWithinAt)
       (fun t ht => sub_nonpos.mpr ((neg_le_abs _).trans (hb t (interior_subset ht))))
-  have he : Tendsto (fun t : ℝ => Real.exp (-2*t)) atTop (𝓝 (0:ℝ)) := by
+  have he : Tendsto (fun t : ℝ => Real.exp (-2*t)) atTop (𝓝 (0 : ℝ)) := by
     simpa only [Real.rpow_zero,one_mul] using
       tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 0 2 (by norm_num)
   have hlF : Tendsto F atTop (𝓝 c) := by simpa only [mul_zero,add_zero] using hl.add (he.const_mul (B/2))

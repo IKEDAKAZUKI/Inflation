@@ -122,7 +122,7 @@ theorem pure_environment_quadratic_tail_bound (VS C VE : Mat2)
   have hh := pure_environment_quadratic_cross_bound VS C VE hE hQ hp
   have hc : block12 (msJointCovariance VS C VE - (1 / 2 : ℝ) • (1 : Mat4)) = C := by
     ext i j
-    simp [block12, msJointCovariance, fromBlocks, Matrix.one_apply]
+    simp [block12, msJointCovariance, fromBlocks]
   have hb := block12_opNorm_le (msJointCovariance VS C VE - (1 / 2 : ℝ) • (1 : Mat4))
   rw [hc] at hb
   refine ⟨hh.1, hh.2.trans ?_⟩

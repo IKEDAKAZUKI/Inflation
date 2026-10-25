@@ -61,7 +61,7 @@ theorem infinite_identity_not_trace_class (ι : Type*) [Infinite ι] :
     ¬IsFockTraceClass (1 : FockOperator ι) := by
   classical
   have ha : CFC.abs (1 : FockOperator ι)=1 := CFC.abs_of_nonneg _ zero_le_one
-  simp only [IsFockTraceClass,ha,ContinuousLinearMap.one_apply,ket_inner]
+  simp only [IsFockTraceClass,ha,one_apply_eq_self,ket_inner]
   have he : ∀ i : ι, (ket i i).re=1 := by intro i; simp
   simp only [he]
   intro hs
@@ -84,7 +84,7 @@ lemma positive_inner_sqrt {ι : Type*} (A : FockOperator ι) (hA : 0≤A) (x : F
   have hprod : star (CFC.sqrt A)*CFC.sqrt A=A := by
     rw [hsa.star_eq,CFC.sqrt_mul_sqrt_self A hA]
   nth_rw 1 [← hprod]
-  rw [ContinuousLinearMap.mul_apply,ContinuousLinearMap.star_eq_adjoint,
+  rw [mul_apply_eq_comp,ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right,inner_self_eq_norm_sq_to_K]
   norm_cast
 

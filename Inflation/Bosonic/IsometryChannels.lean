@@ -81,9 +81,9 @@ def isometryFockChannel {ι μ : Type} (V : FockSpace ι →ₗᵢ[ℂ] FockSpac
   positive := fun T hT => sandwich_nonneg _ T hT
   trace_preserving := isometryPush_trace V
   tensor := fun κ => isometryPush (fockAmplifyIsometry (κ:=κ) V)
-  tensor_positive := fun κ T hT => sandwich_nonneg _ T hT
+  tensor_positive := fun _κ T hT => sandwich_nonneg _ T hT
   tensor_trace := fun κ => isometryPush_trace (fockAmplifyIsometry (κ:=κ) V)
-  tensor_product := fun κ => isometry_push_product V
+  tensor_product := fun _κ => isometry_push_product V
 
 /-- Exchange the environment and reference while keeping the system fixed. -/
 def exchangeEnvironmentReference (ι ε κ : Type*) : ((ι × ε) × κ) ≃ ((ι × κ) × ε) where

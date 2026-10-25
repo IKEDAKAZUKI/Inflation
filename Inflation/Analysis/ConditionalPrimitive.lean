@@ -55,7 +55,7 @@ theorem conditional_tail_bound {K Q E : ℝ → Mat4} {X Cq Ce : ℝ}
   rw [improperIntegralAtTop_eq hp]
   have hdom : IntegrableOn (fun u : ℝ => Ce/u^2) (Ioi X) := by
     change Integrable (fun u : ℝ => Ce/u^2) (volume.restrict (Ioi X))
-    convert (inverse_square_integrable hX).const_mul Ce using 1 <;> ext u <;> ring
+    convert (inverse_square_integrable hX).const_mul Ce using 1 ; ext u ; ring
   have hb : ‖∫ u in Ioi X,E u‖ ≤ Ce/X := by
     calc
       _ ≤ ∫ u in Ioi X,‖E u‖ := norm_integral_le_integral_norm _

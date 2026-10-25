@@ -22,7 +22,7 @@ theorem amplified_frame_square_integral {ι κ : Type*} (A : PlaneFrame ι ι)
   classical
   let S : Set κ := Function.support (fun r => ‖fockSlice r x‖^2)
   have hcount : S.Countable := (fock_slice_square_sum x).summable.countable_support
-  letI : Countable S := hcount.to_subtype
+  let : Countable S := hcount.to_subtype
   have hsrc : HasSum (fun r : S => ‖fockSlice r.val x‖^2) (‖x‖^2) :=
     hasSum_subtype_support.mpr (fock_slice_square_sum x)
   have hz (r : κ) (hr : r ∉ S) : fockSlice r x=0 := by
@@ -35,7 +35,8 @@ theorem amplified_frame_square_integral {ι κ : Type*} (A : PlaneFrame ι ι)
     intro r hr
     by_contra hnot
     have h0 := hz r hnot
-    simpa only [Function.mem_support,h0,map_zero,norm_zero,zero_pow (by norm_num : (2:ℕ)≠0),ne_eq,not_true_eq_false] using hr
+    simp only [Function.mem_support, h0, map_zero, norm_zero,
+      zero_pow (by norm_num : (2 : ℕ) ≠ 0), ne_eq, not_true_eq_false] at hr
   have hint (r : S) : Integrable (fun p : ℝ × ℝ => ‖A.op p (fockSlice r.val x)‖^2) :=
     (memLp_two_iff_integrable_sq_norm (A.memLp _).1).mp (A.memLp _)
   have hnorm : Summable (fun r : S => ∫ p : ℝ × ℝ, ‖‖A.op p (fockSlice r.val x)‖^2‖) := by

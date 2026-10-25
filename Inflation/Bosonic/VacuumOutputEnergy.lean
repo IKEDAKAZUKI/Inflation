@@ -26,7 +26,7 @@ theorem joint_number_vacuum_energy : HasFiniteFockEnergy jointNumberVacuum.opera
     by_cases hp : p=(0,0)
     · subst p
       simp [fockDiagonal,jointNumberVacuum]
-    · simp [fockDiagonal,jointNumberVacuum,rankOne_apply,ket_inner,ket_apply,hp,Ne.symm hp]
+    · simp [fockDiagonal,jointNumberVacuum,rankOne_apply,ket_apply,hp,Ne.symm hp]
   have he : (fun p : ℕ × ℕ => fockEnergyWeight p * fockDiagonal jointNumberVacuum.operator p) =
       fun p : ℕ × ℕ => if p=(0,0) then 1 else 0 := by
     funext p
@@ -41,7 +41,7 @@ theorem partial_trace_right_unit_product {ι κ : Type} (y : FockSpace κ) (hy :
     apply trace_map_ext_matrix_units
     intro i j
     simp only [ContinuousLinearMap.comp_apply,right_product_rankOne,partial_trace_product_dyad,
-      inner_self_eq_norm_sq_to_K,hy,one_pow,Complex.ofReal_one,one_smul,ContinuousLinearMap.id_apply]
+      inner_self_eq_norm_sq_to_K,hy,ContinuousLinearMap.id_apply]
     norm_num
   exact congrArg (fun F : FockTraceClass ι →L[ℂ] FockTraceClass ι => F T) h
 

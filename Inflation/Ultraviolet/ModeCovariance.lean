@@ -39,7 +39,7 @@ theorem positiveFrequency_sesquilinear :
   fin_cases i <;> fin_cases j <;>
     simp [positiveFrequencyFrame,positiveFrequencyColumns,complexify4,omega4,Mat2.omega,
       Matrix.mul_apply,Matrix.conjTranspose_apply,Fintype.sum_prod_type,Fin.sum_univ_two] <;>
-    ring_nf <;> simp only [inv_pow, positiveFrequency_sqrt_sq_complex, Complex.I_sq] <;> norm_num <;> ring
+    ring_nf <;> simp only [inv_pow, positiveFrequency_sqrt_sq_complex] <;> norm_num <;> ring
 
 theorem positiveFrequency_bilinear :
     positiveFrequencyFrame.transpose*complexify4 omega4*positiveFrequencyFrame=0 := by
@@ -55,7 +55,7 @@ theorem positiveFrequency_outer :
   rcases i with ⟨im,iq⟩; rcases j with ⟨jm,jq⟩
   fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
     simp [positiveFrequencyFrame,positiveFrequencyColumns,complexify4,omega4,Mat2.omega,
-      Matrix.mul_apply,Matrix.conjTranspose_apply,Fin.sum_univ_two] <;>
+      Matrix.mul_apply,Matrix.conjTranspose_apply] <;>
     ring_nf <;> simp only [inv_pow, positiveFrequency_sqrt_sq_complex, Complex.I_sq] <;> norm_num <;> ring
 
 /-- The physical covariance is derived from modes, not used to define them. -/

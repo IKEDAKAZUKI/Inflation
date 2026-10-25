@@ -81,7 +81,7 @@ lemma implements_joint_passive_mix (c s : ℝ) (h : c^2+s^2=1) :
   have ha := passive_mix_amplitude c s a
   have h0 := congrArg Prod.fst ha
   have h1 := congrArg Prod.snd ha
-  simp only [Prod.fst, Prod.snd] at h0 h1
+  simp only at h0 h1
   simpa only [jointWeyl, h0, h1, passiveMix, pairMixEquiv,
     LinearEquiv.coe_symm_mk, p] using hf
 

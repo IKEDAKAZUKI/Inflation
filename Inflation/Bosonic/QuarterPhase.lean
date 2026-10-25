@@ -14,8 +14,8 @@ def pairQuarterEquiv : (ℂ × ℂ) ≃ₗ[ℂ] (ℂ × ℂ) where
   invFun p := (p.1,Complex.I*p.2)
   left_inv p := by ext <;> simp [← mul_assoc]
   right_inv p := by ext <;> simp [← mul_assoc]
-  map_add' p q := by ext <;> simp <;> ring
-  map_smul' z p := by ext <;> simp <;> ring
+  map_add' p q := by ext <;> simp ; ring
+  map_smul' z p := by ext <;> simp ; ring
 
 lemma pair_quarter_hermitian (p q : ℂ × ℂ) :
     pairHermitian (pairQuarterEquiv p) (pairQuarterEquiv q) = pairHermitian p q := by
@@ -39,7 +39,7 @@ lemma ancillary_quarter_amplitude (a : JointQuadratureDirection) :
       pairQuarterEquiv.symm (jointWeylAmplitude a 0,jointWeylAmplitude a 1) := by
   ext <;> simp [jointWeylAmplitude, jointWeylPullback, ancillaryQuarterMatrix,
     pairQuarterEquiv, weylAmplitude, phaseOmega, Fintype.sum_prod_type,
-    Fin.sum_univ_two] <;> ring_nf <;> simp only [Complex.I_sq] <;> ring
+    Fin.sum_univ_two] ; ring_nf ; simp only [Complex.I_sq] ; ring
 
 lemma implements_joint_ancillary_quarter :
     ImplementsJoint ancillaryQuarterUnitary ancillaryQuarterMatrix := by
@@ -50,7 +50,7 @@ lemma implements_joint_ancillary_quarter :
   have ha := ancillary_quarter_amplitude a
   have h0 := congrArg Prod.fst ha
   have h1 := congrArg Prod.snd ha
-  simp only [Prod.fst, Prod.snd] at h0 h1
+  simp only at h0 h1
   simpa only [jointWeyl, h0, h1, ancillaryQuarterUnitary] using h
 
 lemma ancillary_quarter_matrix_inverse :

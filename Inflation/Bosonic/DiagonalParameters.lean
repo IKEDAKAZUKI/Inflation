@@ -18,7 +18,7 @@ lemma diagonal_parameter_width (d : ℝ) (hd : 1 ≤ d) :
   have hn : d+1 ≠ 0 := by linarith
   unfold diagonalSqueezingParameter
   field_simp
-  <;> ring
+  ; ring
 
 lemma diagonal_parameter_scale_square (d : ℝ) (hd : 1 ≤ d) :
     (squeezingScale (diagonalSqueezingParameter d))^2 = (d+1)^2/(4*d) := by
@@ -47,14 +47,14 @@ lemma diagonal_parameter_echo_entries (d : ℝ) (hd : 1 ≤ d) :
       diagonal_parameter_scale_square d hd]
     unfold diagonalSqueezingParameter
     field_simp
-    <;> ring
+    ; ring
   · rw [show (squeezingScale (diagonalSqueezingParameter d)-
         squeezingScale (diagonalSqueezingParameter d)*diagonalSqueezingParameter d)^2 =
       (squeezingScale (diagonalSqueezingParameter d))^2*(1-diagonalSqueezingParameter d)^2 by ring,
       diagonal_parameter_scale_square d hd]
     unfold diagonalSqueezingParameter
     field_simp
-    <;> ring
+    ; ring
 
 @[simp] lemma diagonal_squeezing_parameter_one : diagonalSqueezingParameter 1 = 0 := by
   norm_num [diagonalSqueezingParameter]

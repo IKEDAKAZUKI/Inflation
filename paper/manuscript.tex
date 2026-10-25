@@ -104,7 +104,7 @@ Here $N_a<N_b$, and $E_{\mathcal N}$ is the output logarithmic negativity for th
 
 Beyond the distinction between state and channel convergence, we identify a physical manifestation of the ultraviolet response.  A localized curvature interaction, an idealized sharp feature, produces a feature in the primordial power spectrum.  Its oscillatory envelope is modulated by the logarithmically accumulating curvature--entropy rotation, by about $9\%$ for our benchmark (\cref{sec:uv_observable}).  The modulation is absent from the unperturbed Bunch--Davies spectrum.  It connects the channel description directly to conventional observables of inflationary perturbations. For the constant-turn model, \cref{thm:sech_modulation} determines the relative amplitude analytically, independently of the bare entropy mass.
 
-Proposition~\ref{thm:phase_conjugating_eb}, Theorem~\ref{thm:uv_state_channel}, and the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence} are formalized in Lean~4. The Data availability statement identifies the formalized results.
+Proposition~\ref{thm:phase_conjugating_eb}, Theorems~\ref{thm:uv_state_channel} and~\ref{thm:sech_modulation}, and the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence} are formalized in Lean~4, together with the analytic feature-response and finite-scale error estimates. The Data availability statement identifies the formalized results.
 
 \section{Mukhanov--Sasaki curvature modes as Gaussian channels}
 \label{sec:operational}
@@ -1194,9 +1194,8 @@ For Scientific Research \& Development (GIF) Grant No. G-3013-303.7/202,
 the US-Israel Binational Science Foundation (BSF) Grant No. 2022110, and the Israel Ministry of Science.
 
 \section*{Data availability}
-A Lean~4 formalization is available at \url{https://github.com/IKEDAKAZUKI/Quantum-to-Classical-Limit-for-Inflationary-Perturbations}.  It covers \cref{thm:phase_conjugating_eb}; the one-mode CP and EB criteria \eqref{eq:cp_eb_scalar} as used there; the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence}; and \cref{thm:uv_state_channel}, including the Mukhanov--Sasaki tail estimates of \cref{app:uv} and the Bunch--Davies identification \eqref{eq:exact_bd_covariance}.
-The numerical results in \cref{fig:state_process,fig:finite_turn,fig:qsi,fig:qsi_normalization,fig:response}, including Eqs.~\eqref{eq:persistent_nonzero_amplitude}, \eqref{eq:envelope_fit}, \eqref{eq:finite_roots}, and \eqref{eq:qsi_light_hierarchy}, are not formalized.
-
+A Lean~4 formalization is available at \url{https://github.com/IKEDAKAZUKI/Inflation/tree/publication/library}. It covers \cref{thm:phase_conjugating_eb}; the one-mode CP and EB criteria \eqref{eq:cp_eb_scalar} as used there; the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence}; and \cref{thm:uv_state_channel}, including the Mukhanov--Sasaki tail estimates of \cref{app:uv} and the Bunch--Davies identification \eqref{eq:exact_bd_covariance}. It also covers \cref{thm:sech_modulation} and its physical connection proof in \cref{app:sech}, the two-scale bound \eqref{eq:sech_finite_scale_bound}, the analytic remainder in \eqref{eq:feature_signal}, and the finite-preparation harmonic envelope. The public declarations follow the manuscript numbering in the \texttt{Inflation.Cosmology} namespace.
+The numerical figures, fitted coefficients, and parameter scans are presented as computational results. Their analytic foundations and the formalized error estimates are identified in the repository's theorem guide.
 
 \appendix
 

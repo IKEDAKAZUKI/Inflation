@@ -11,7 +11,7 @@ lemma positive_diagonal_le {ι : Type*} (A B : FockOperator ι) (hAB : A≤B) (x
     (inner ℂ x (A x)).re≤(inner ℂ x (B x)).re := by
   have hi := ((ContinuousLinearMap.nonneg_iff_isPositive _).mp (sub_nonneg.mpr hAB)).re_inner_nonneg_right x
   change 0≤(inner ℂ x ((B-A) x)).re at hi
-  simpa only [ContinuousLinearMap.sub_apply,inner_sub_right,Complex.sub_re,sub_nonneg] using hi
+  simpa only [sub_apply,inner_sub_right,Complex.sub_re,sub_nonneg] using hi
 
 /-- Domination by an actual positive trace-class operator supplies the domain. -/
 theorem positive_trace_class_mono {ι : Type*} (A B : FockOperator ι)
@@ -41,7 +41,7 @@ theorem positive_trace_class_add {ι : Type*} (A B : FockOperator ι)
   have hsB := hb
   simp only [IsFockTraceClass,CFC.abs_of_nonneg A hA,CFC.abs_of_nonneg B hB] at hsA hsB
   simpa only [IsFockTraceClass,CFC.abs_of_nonneg (A+B) (add_nonneg hA hB),
-    ContinuousLinearMap.add_apply,inner_add_right,Complex.add_re] using hsA.add hsB
+    add_apply,inner_add_right,Complex.add_re] using hsA.add hsB
 
 theorem positive_trace_norm_add {ι : Type*} (A B : FockOperator ι)
     (hA : 0≤A) (hB : 0≤B) (ha : IsFockTraceClass A) (hb : IsFockTraceClass B) :
@@ -51,7 +51,7 @@ theorem positive_trace_norm_add {ι : Type*} (A B : FockOperator ι)
   simp only [IsFockTraceClass,CFC.abs_of_nonneg A hA,CFC.abs_of_nonneg B hB] at hsA hsB
   simpa only [fockTraceNorm,CFC.abs_of_nonneg (A+B) (add_nonneg hA hB),
     CFC.abs_of_nonneg A hA,CFC.abs_of_nonneg B hB,
-    ContinuousLinearMap.add_apply,inner_add_right,Complex.add_re] using hsA.tsum_add hsB
+    add_apply,inner_add_right,Complex.add_re] using hsA.tsum_add hsB
 
 /-- Both genuine CFC Jordan components stay in the proved trace-class domain. -/
 theorem selfadjoint_jordan_trace_class {ι : Type*} (T : FockOperator ι)
@@ -78,7 +78,7 @@ theorem selfadjoint_trace_jordan {ι : Type*} (T : FockOperator ι)
       inner ℂ (ket i) (T⁺ (ket i))-inner ℂ (ket i) (T⁻ (ket i)) := by
     intro i
     nth_rw 1 [← CFC.posPart_sub_negPart T hT]
-    rw [ContinuousLinearMap.sub_apply,inner_sub_right]
+    rw [sub_apply,inner_sub_right]
   refine ⟨by simpa only [he] using hP.sub hN,?_,?_⟩
   · unfold fockTrace
     rw [tsum_congr he,hP.tsum_sub hN]

@@ -121,7 +121,7 @@ theorem density_image_mem_of_pure {ι μ : Type*}
     (T : FockTraceClass ι) (hT : IsDensity T) : Phi T ∈ C := by
   have hcv : Convex ℝ {S : FockTraceClass ι | Phi S ∈ C} := by
     intro A hA B hB a b ha hb hab
-    simp only [Set.mem_setOf_eq,real_smul_eq,map_add,map_smul]
+    simp only [Set.mem_ofPred_eq,real_smul_eq,map_add,map_smul]
     exact hc hA hB ha hb hab
   exact closedConvexHull_min hpure hcv (hclosed.preimage Phi.continuous)
     (density_mem_closedConvexHull_pure T hT)

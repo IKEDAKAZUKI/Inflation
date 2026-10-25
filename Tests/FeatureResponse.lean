@@ -1,7 +1,7 @@
 import Inflation
 import Tests.TheoremStatements
 
-/-! Independent specifications for the collaborator manuscript's exact feature identities. -/
+/-! Independent complete specifications for the exact correlated feature identities. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -62,7 +62,7 @@ theorem amplitude_extrema_checked : AmplitudeExtremaSpec := @envelope_extrema
 
 def MeanSpec : Prop :=
   ∀ (u v : Row),0<rowTotal u v →
-    (∫ theta in (0:ℝ)..Real.pi,envelope u v theta)/Real.pi=1/2
+    (∫ theta in (0 : ℝ)..Real.pi,envelope u v theta)/Real.pi=1/2
 
 theorem mean_checked : MeanSpec := @envelope_period_mean
 
@@ -96,8 +96,8 @@ theorem correlated_bd_checked : CorrelatedBDSpec := by
   exact bd_variance_change hW x ht g
 
 /-- Manuscript numbering changes preserve the independently specified original types. -/
-theorem current_proposition_checked : InflationTests.Theorem1Spec := @Inflation.Cosmology.proposition1
-theorem current_theorem_checked : InflationTests.Theorem2Spec := @Inflation.Cosmology.theorem1
+theorem current_proposition_checked : InflationTests.Proposition1Spec := @Inflation.Cosmology.proposition1
+theorem current_theorem_checked : InflationTests.UltravioletTheoremSpec := @Inflation.Cosmology.theorem1
 
 theorem balanced_amplitude_zero : envelopeAmplitude ![1,0] ![0,1]=0 := by
   norm_num [envelopeAmplitude,amplitudeRadicand,rowTotal,rowSq,rowDot]

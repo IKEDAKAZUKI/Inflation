@@ -81,7 +81,7 @@ theorem envelope_harmonic (u v : Row) (hD : 0<rowTotal u v) (theta : ℝ) :
   unfold envelope
   rw [equation68]
   field_simp [hD.ne']
-  <;> ring
+
 
 theorem envelope_eq_fraction (u v : Row) (theta : ℝ) :
     envelope u v theta=rowSq (mixedS u v theta)/

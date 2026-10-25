@@ -46,7 +46,7 @@ lemma reference_block_pairing {ι κ : Type*} (A : FockOperator ι) (r s : κ)
     simp only [ContinuousLinearMap.comp_apply]
     rw [hx, reference_block_cross_product, map_smul, tensor_pairing_cross_product]
     by_cases hre : r = e <;> by_cases hsf : s = f <;>
-      simp [rankOne_apply, ket_inner, inner_smul_right, inner_ket, smul_eq_mul,
+      simp [rankOne_apply, inner_ket, smul_eq_mul,
         ket_apply, eq_comm, hre, hsf]
   exact congrArg (fun F : FockTraceClass (ι × κ) →L[ℂ] ℂ => F T) he
 
@@ -79,7 +79,7 @@ theorem eq_zero_of_joint_weyl_characteristic (T : FockTraceClass (ℕ × ℕ))
   rcases p with ⟨a,r⟩
   have he := reference_block_coefficient r s T a b
   rw [hb] at he
-  simpa only [val_zero, ContinuousLinearMap.zero_apply, inner_zero_right,
+  simpa only [val_zero, zero_apply, inner_zero_right,
     ket_inner, lp.coeFn_zero, Pi.zero_apply] using he.symm
 
 /-- The full two-mode characteristic function is injective on the original
@@ -156,7 +156,7 @@ theorem tensor_weyl_action (C : FockChannel ℕ ℕ)
     have hx : rankOneOp (ket (i,e)) (ket (j,f)) =
         rightCrossProduct (ket e) (ket f) (rankOneOp (ket i) (ket j)) := by
       simp only [right_cross_product_rankOne, fock_product_kets]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply]
+    simp only [ContinuousLinearMap.comp_apply, smul_apply]
     rw [hx, tensor_cross_product, tensor_pairing_cross_product, tensor_pairing_cross_product]
     simp_rw [← actual_weyl_characteristic_pairing]
     rw [hC]

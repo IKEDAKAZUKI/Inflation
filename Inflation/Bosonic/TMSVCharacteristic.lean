@@ -43,7 +43,7 @@ lemma tmsv_inner_displaced_integrand (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)
           (-star b * b / 2 - star b * ((lam : ℂ) * star (planeAmplitude p))) +
           (lam : ℂ) * (planeAmplitude p + a) *
             ((lam : ℂ) * star (planeAmplitude p) + b)) := by
-      simp only [Complex.ofReal_one, one_mul, neg_mul, Complex.exp_add]
+      simp only [one_mul, neg_mul, Complex.exp_add]
       ring
     _ = _ := by
       congr 2

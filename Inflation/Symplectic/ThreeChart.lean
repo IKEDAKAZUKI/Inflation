@@ -14,8 +14,8 @@ namespace Inflation.Sp4
   rw [← qp_omega,qp_transpose,qp_mul,qp_mul] at h
   have h00 := congrArg (fun S : Phase => block S 0 0) h
   have h01 := congrArg (fun S : Phase => block S 0 1) h
-  simp only [block_qp_00,block_qp_01,mul_zero,zero_mul,mul_one,mul_neg,
-    zero_add,add_zero,one_mul] at h00 h01
+  simp only [block_qp_00,block_qp_01,mul_zero,mul_one,mul_neg,
+    zero_add,add_zero] at h00 h01
   constructor
   · apply sub_eq_zero.mp
     simpa only [sub_eq_add_neg,neg_mul,add_comm] using h00
@@ -27,8 +27,8 @@ namespace Inflation.Sp4
   rw [← qp_omega,qp_transpose,qp_mul,qp_mul] at hl
   have h00 := congrArg (fun S : Phase => block S 0 0) hl
   have h01 := congrArg (fun S : Phase => block S 0 1) hl
-  simp only [block_qp_00,block_qp_01,mul_zero,zero_mul,mul_one,mul_neg,
-    zero_add,add_zero,one_mul] at h00 h01
+  simp only [block_qp_00,block_qp_01,mul_zero,mul_one,mul_neg,
+    zero_add,add_zero] at h00 h01
   constructor
   · apply sub_eq_zero.mp
     simpa only [sub_eq_add_neg,neg_mul,add_comm] using h00

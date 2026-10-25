@@ -15,7 +15,7 @@ lemma hs_inner_scalar_left {ι κ : Type*} (z : ℂ)
     (A B : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) :
     fockHSInner (z • A) B = star z * fockHSInner A B := by
-  simpa only [fockHSInner, ContinuousLinearMap.smul_apply, inner_smul_left, Complex.star_def] using
+  simpa only [fockHSInner, smul_apply, inner_smul_left, Complex.star_def] using
     (hs_inner_summable A B hA hB).tsum_mul_left (star z)
 
 def realHSCombination {J : Type*} [Fintype J] {ι κ : Type*}
@@ -54,8 +54,7 @@ lemma real_hs_combination_gram {J : Type*} [Fintype J] {ι κ : Type*}
   apply Finset.sum_congr rfl
   intro k _
   simp only [Complex.star_def, Complex.conj_ofReal, Complex.mul_re,
-    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_zero,
-    zero_mul, sub_zero, add_zero]
+    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, add_zero]
   ring
 
 def affineQuadratureMean (S : TwoModeQuadratureIndex → TwoModeQuadratureIndex → ℝ)
@@ -116,8 +115,8 @@ theorem unitary_affine_finite_energy_covariance
     have h := hU (Q (U.symm (ket k))) (fun j => R j (U.symm (ket k)))
       (fun j => quadrature_on_sqrt_domain rho.operator rho.positive he j (U.symm (ket k))) i
     simpa only [hsqrt, raw, realHSCombination, fock_unitary_channel_apply,
-      ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.sum_apply] using h
+      add_apply, smul_apply,
+      sum_apply] using h
   -- The positive spectral energy domain is established before the covariance identity.
   have hout : HasFiniteFockEnergy out.operator :=
     finite_energy_of_quadrature_sqrt_images out.operator out.positive raw hraw hdom

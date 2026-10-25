@@ -59,7 +59,7 @@ theorem rowInvariant_formula (w : Row4) :
   have he : (rowSq (systemRow w)-rowSq (environmentRow w))^2+
       4*(rowDot (systemRow w) (environmentRow w))^2=
       4*amplitudeRadicand (systemRow w) (environmentRow w) := by unfold amplitudeRadicand; ring
-  rw [he,Real.sqrt_mul (by norm_num : (0:ℝ)≤4)]
+  rw [he,Real.sqrt_mul (by norm_num : (0 : ℝ)≤4)]
   norm_num [rowInvariant,envelopeAmplitude,rowMass]
   ring
 

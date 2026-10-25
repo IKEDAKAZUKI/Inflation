@@ -58,7 +58,7 @@ Gaussian characteristic. No unbounded output moment is assumed. -/
   rw [gaussianReferenceDensity,implemented_density_weyl U S hU,joint_number_vacuum_characteristic,
     ← joint_quadratic_form_congruence]
   congr 2
-  simp [symplecticVacuumCovariance,Matrix.mul_smul,Matrix.smul_mul]
+  simp [symplecticVacuumCovariance]
 
  theorem implemented_reference_moments (U : JointFockUnitary) (S : JointPhaseMatrix)
     (hU : ImplementsJoint U S) :

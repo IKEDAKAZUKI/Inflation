@@ -173,7 +173,7 @@ theorem tmsv_PT_not_positive {lam : ℝ} (h0 : 0<lam) (h1 : lam<1) :
   have heval : (inner ℂ v (schmidtPartialTranspose c v)).re = -2*(c 0*c 1) := by
     rw [he,inner_smul_right,hv]
     simp [Complex.mul_re]
-    <;> ring
+    ; ring
   change 0≤(inner ℂ v (schmidtPartialTranspose c v)).re at htest
   rw [heval] at htest
   have hsq : 0<1-lam^2 := by nlinarith

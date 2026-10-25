@@ -16,7 +16,7 @@ lemma real_square_punctured_tendsto :
     Tendsto (fun t : ℝ => t^2) (𝓝[≠] 0) (𝓝[≠] 0) := by
   apply tendsto_nhdsWithin_iff.mpr
   refine ⟨?_,?_⟩
-  · convert! ((continuous_id.pow 2).tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds using 1 <;> simp
+  · convert! ((continuous_id.pow 2).tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds using 1 ; simp
   · filter_upwards [self_mem_nhdsWithin] with t ht
     simpa using pow_ne_zero 2 (show t ≠ 0 from ht)
 
@@ -29,7 +29,7 @@ lemma gaussian_factor_at_zero (q : ℝ) :
 theorem gaussian_factor_quadratic_limit (q : ℝ) :
     Tendsto (fun t : ℝ => 2*(1-Real.exp (-q*t^2/2))/t^2) (𝓝[≠] 0) (𝓝 q) := by
   have hd : HasDerivAt (fun u : ℝ => Real.exp (-q*u/2)) (-q/2) 0 := by
-    convert! (((hasDerivAt_id (0 : ℝ)).const_mul (-q)).div_const 2).exp using 1 <;> simp
+    convert! (((hasDerivAt_id (0 : ℝ)).const_mul (-q)).div_const 2).exp using 1 ; simp
   have hl := (hd.tendsto_slope_zero.comp real_square_punctured_tendsto).const_mul (-2)
   convert! hl using 1
   · funext t

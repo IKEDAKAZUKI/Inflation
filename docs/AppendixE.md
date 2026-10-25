@@ -1,6 +1,6 @@
 # Theorem 2 and Appendix E
 
-The authoritative source is the unchanged 28-page manuscript dated October 10, 2026. Its PDF, matching TeX, bibliography and figures are registered in `paper/source.json`. The formalization proves the physical ordered-limit statement for every real nonzero turn coupling and every finite nonnegative bare mass.
+The mathematical source is the 28-page manuscript dated October 10, 2026. Its PDF, matching TeX, bibliography and figures are registered in `paper/source.json`. The formalization proves the physical ordered-limit statement for every real nonzero turn coupling and every finite nonnegative bare mass.
 
 \[
 \lim_{\ell\to0^+}\lim_{t\to\infty}R(r,m,\ell,t)
@@ -23,7 +23,7 @@ import Inflation
 
 `normalized_physical_flow_exists` constructs a globally defined normalized fundamental matrix for the manuscript Mukhanov–Sasaki generator. Local absolute continuity and the a.e. differential equation are upgraded to pointwise differentiability on the positive half-line in `PhysicalRegularity.lean`.
 
-The endpoint coefficient, Fourier integral, adjoint row, normalization and late functional belong to this same model. `analytic_connection_evidence_exists` constructs every field of `AnalyticConnectionEvidence` from `r`, `m` and `NormalizedPhysicalFlow r m W`. The public theorem takes no additional connection witness as an input.
+The endpoint coefficient, Fourier integral, adjoint row, normalization and late functional belong to this same model. `connection_data_exists` constructs every field of `ConnectionData` from `r`, `m` and `NormalizedPhysicalFlow r m W`. The public theorem constructs its connection data from the original model hypotheses.
 
 | Construction | Main declaration | Module |
 | --- | --- | --- |
@@ -35,9 +35,9 @@ The endpoint coefficient, Fourier integral, adjoint row, normalization and late 
 | Physical ultraviolet Gram limits | `actualAdjoint_gram_limits` | `AdjointUVLimit` |
 | Scaled late fundamental matrix | `physical_scaled_matrix_limit_exists` | `PhysicalPairing` |
 | Removable adjoint limit | `scaledActualAdjoint_limit` | `ScaledAdjoint` |
-| Nonzero normalization | `actualNormalization_ne_zero` | `AnalyticConnectionConstruction` |
-| Complete connection construction | `analytic_connection_evidence_exists` | `AnalyticConnectionConstruction` |
-| Ordered physical limit | `physical_modulation_theorem` | `AnalyticConnectionConstruction` |
+| Nonzero normalization | `actualNormalization_ne_zero` | `ConnectionConstruction` |
+| Complete connection construction | `connection_data_exists` | `ConnectionConstruction` |
+| Ordered physical limit | `physical_modulation_theorem` | `ConnectionConstruction` |
 
 Module paths in this table have prefix `Inflation/Modulation/` and suffix `.lean`.
 
@@ -81,9 +81,9 @@ w_*(x)D(x)^{-1}\longrightarrow N\lambda_0,
 \lambda_0=\left(1,\frac{m^2}{3M},-\frac{3r}{M},-\frac rM\right).
 \]
 
-These are right-sided limits of functions on `x>0`. The totalized division value at `x=0` is never used as a substitute for a removable limit.
+These are right-sided limits of functions on `x>0`. The proof evaluates the removable limits from the positive physical domain.
 
-The physical late construction proves `D(x)W(x)→e_q L`. The conserved pairing is `K=w_*(x)W(x)=NL`. Its nonzero ultraviolet Gram limit proves `K≠0`, hence both `N≠0` and `L≠0`. Multiplication by `W(x)⁻¹` identifies the same adjoint as `w_*(x)=N L W(x)⁻¹`. These identities discharge the connection evidence and the complete ordered `sech` limit.
+The physical late construction proves `D(x)W(x)→e_q L`. The conserved pairing is `K=w_*(x)W(x)=NL`. Its nonzero ultraviolet Gram limit proves `K≠0`, hence both `N≠0` and `L≠0`. Multiplication by `W(x)⁻¹` identifies the same adjoint as `w_*(x)=N L W(x)⁻¹`. These identities construct the connection data and establish the complete ordered `sech` limit.
 
 ## Every strict subgap exponent
 
@@ -129,7 +129,7 @@ The canonical quantitative ultraviolet construction is identified with the same 
 \le\frac{C_1}{t}+C_2\ell^\gamma.
 \]
 
-`physical_two_scale_estimate` quantifies the constants and positive thresholds before both scales. The conclusion holds for every `0<ell≤ell0` and every `t≥t0`. The constants may depend on the fixed model and exponent. The full quantifier order is independently checked in `Tests/Theorem2Completion.lean`.
+`physical_two_scale_estimate` quantifies the constants and positive thresholds before both scales. The conclusion holds for every `0<ell≤ell0` and every `t≥t0`. The constants may depend on the fixed model and exponent. The full quantifier order is independently checked in `Tests/ModulationTheorem.lean`.
 
 ## Feature response and harmonic envelope
 
@@ -153,6 +153,6 @@ Its phase is fixed for each observation scale and its remainder is `C/t`. The st
 
 ## Kernel verification
 
-The public library imports no tests. `Tests/Theorem2Completion.lean` directly assigns the public theorem to an independently stated complete source type. Its additional specifications check the construction of the connection evidence, nonzero normalization, physical Gram limits and the full two-scale bound. Boundary tests retain negative coupling, zero bare mass and all strict subgap exponents at the repeated root.
+The independent specification and regression modules import the public library. `Tests/ModulationTheorem.lean` directly assigns the public theorem to an independently stated complete source type. Its additional specifications check the construction of the connection data, nonzero normalization, physical Gram limits and the full two-scale bound. Boundary tests retain negative coupling, zero bare mass and all strict subgap exponents at the repeated root.
 
 The verification script checks source identities and mathematical-interface hashes, compiles all public sources and tests, exercises mutation regressions, and performs transitive axiom inspection. The accepted foundational axioms are `Classical.choice`, `Quot.sound` and `propext`.

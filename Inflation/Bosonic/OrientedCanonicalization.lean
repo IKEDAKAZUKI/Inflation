@@ -14,7 +14,7 @@ def responseReflection : Mat2 := Matrix.diagonal (fun i : Fin 2 => if i=0 then 1
   norm_num [responseReflection,Matrix.det_fin_two]
 
 @[simp] lemma response_reflection_transpose : Matrix.transpose responseReflection=responseReflection := by
-  simp [responseReflection,Mat2.transpose]
+  simp [responseReflection]
 
 @[simp] lemma response_reflection_square : responseReflection*responseReflection=1 := by
   ext i j

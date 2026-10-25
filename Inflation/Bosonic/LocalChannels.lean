@@ -75,10 +75,10 @@ theorem eb_preprocessing {ι μ ν : Type} (D : FockChannel μ ν) (C : FockChan
 /-- An actual identity channel witnesses nonemptiness of the interface. -/
 def identity (ι : Type) : FockChannel ι ι where
   map := ContinuousLinearMap.id ℂ _
-  positive := fun T hT=>hT
+  positive := fun _T hT=>hT
   trace_preserving := fun _=>rfl
-  tensor := fun κ=>ContinuousLinearMap.id ℂ _
-  tensor_positive := fun κ T hT=>hT
+  tensor := fun _κ=>ContinuousLinearMap.id ℂ _
+  tensor_positive := fun _κ _T hT=>hT
   tensor_trace := fun _ _=>rfl
   tensor_product := fun _ _ _=>rfl
 

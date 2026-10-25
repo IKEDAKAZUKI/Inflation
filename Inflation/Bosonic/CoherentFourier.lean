@@ -20,7 +20,7 @@ lemma coherent_phase_continuous (a : ℂ) : Continuous (coherentPhase a) := by
 lemma coherent_phase_norm (a : ℂ) (p : ℝ × ℝ) : ‖coherentPhase a p‖ = 1 := by
   rw [coherentPhase,Complex.norm_exp]
   have he : (a*star (planeAmplitude p)-star a*planeAmplitude p).re=0 := by
-    simp [Complex.star_def,Complex.mul_re]
+    simp [Complex.mul_re]
   rw [he,Real.exp_zero]
 
 lemma coherent_weak_pairing (m : ℝ × ℝ → ℂ)
@@ -107,6 +107,6 @@ theorem coherent_phase_quadratures (xi : WeylSpace) (p : ℝ × ℝ) :
   have hi : (Real.sqrt 2)⁻¹ = Real.sqrt 2/2 := by
     field_simp
     nlinarith only [hs]
-  apply Complex.ext <;> simp [weylAmplitude,planeAmplitude,Complex.star_def,div_eq_mul_inv,hi] <;> ring
+  apply Complex.ext <;> simp [weylAmplitude,planeAmplitude,div_eq_mul_inv,hi] ; ring
 
 end Inflation.Bosonic

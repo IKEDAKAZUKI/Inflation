@@ -75,7 +75,7 @@ theorem latePerturbationAction_smul (r m c : ℝ) (y : Row4) :
   funext ⟨i,j⟩
   fin_cases i <;> fin_cases j <;>
     simp [latePerturbationAction,lateCoordinates,inverseLateCoordinates,latePerturbation,
-      phaseIndex,packRow,Matrix.mulVec,dotProduct,Fintype.sum_prod_type,Fin.sum_univ_two] <;> ring
+      packRow,Matrix.mulVec,dotProduct] <;> ring
 
 /-- Exact transformed equation for every classical solution of the original residue system. -/
 theorem lateCoordinates_hasDerivAt (r m : ℝ) (hr : r ≠ 0) (z : ℝ → Row4)

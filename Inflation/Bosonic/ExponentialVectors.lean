@@ -117,7 +117,7 @@ theorem eq_zero_of_inner_exponential_vector (x : FockSpace ℕ)
       nlinarith [Real.sqrt_nonneg (m.factorial : ℝ)]
     calc
       ‖c m‖ = ‖x m‖ / Real.sqrt (m.factorial : ℝ) := by
-        simp [c, norm_div, Complex.norm_real, Real.norm_eq_abs,
+        simp [c, Complex.norm_real, Real.norm_eq_abs,
           abs_of_nonneg (Real.sqrt_nonneg _)]
       _ ≤ ‖x m‖ := div_le_self (norm_nonneg _) hs
       _ ≤ ‖x‖ := lp.norm_apply_le_norm (by norm_num) x m
@@ -134,7 +134,7 @@ theorem eq_zero_of_inner_exponential_vector (x : FockSpace ℕ)
       apply h.congr_fun
       intro m
       simp only [p, FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul,
-        map_smul, innerSL_apply_apply, inner_ket, exponentialCoefficient, c]
+        exponentialCoefficient, c]
       ring
   have hpzero : p = 0 := hp.hasFPowerSeriesAt.eq_zero
   have czero : c = 0 := (FormalMultilinearSeries.ofScalars_series_eq_zero ℂ).mp hpzero

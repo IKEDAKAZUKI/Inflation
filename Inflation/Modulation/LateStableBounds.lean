@@ -22,7 +22,7 @@ theorem stablePart_norm_le (y : Row4) : ‖stablePart y‖^2≤ stableDissipatio
     apply (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).mpr
     rintro ⟨i,j⟩
     fin_cases i <;> fin_cases j <;> simp only [stablePart,packRow,Real.norm_eq_abs]
-    all_goals try positivity
+
     all_goals apply (Real.le_sqrt (abs_nonneg _) hQ).mpr
     all_goals simp only [sq_abs]
     all_goals dsimp [stableDissipation]
@@ -95,7 +95,7 @@ finite-dimensional system. The repeated entropy root is included. -/
 theorem late_solution_energy_bounds (r m : ℝ) (hr : r ≠ 0) (y : ℝ → Row4)
     (hy : LatePerturbedSolution r m y) :
     (∃ H : ℝ,0<H ∧ ∀ t≥0,lyapunovEnergy (physicalMassSq r m) (y t)≤H) ∧
-    Tendsto (fun t => stableEnergy (physicalMassSq r m) (y t)) atTop (𝓝 (0:ℝ)) := by
+    Tendsto (fun t => stableEnergy (physicalMassSq r m) (y t)) atTop (𝓝 (0 : ℝ)) := by
   let M := physicalMassSq r m
   have hM : 0<M := physicalMassSq_pos r m hr
   let V := fun t => lateDecoupledAction M (y t)+Real.exp (-2*t) • latePerturbationAction r m (y t)
@@ -117,7 +117,7 @@ theorem late_solution_energy_bounds (r m : ℝ) (hr : r ≠ 0) (y : ℝ → Row4
   have hbound := scalar_integrable_growth_bound H Hp C hC.le hHd (fun t _ => hH0 t) hineqH
   let bound := H 0*Real.exp (C/2)+1
   have hB : 0<bound := by dsimp [bound];nlinarith [hH0 0,Real.exp_pos (C/2)]
-  have hb (t : ℝ) (ht : 0≤t) : H t≤bound := by have hh:=hbound t ht;dsimp [bound];linarith
+  have hb (t : ℝ) (ht : 0≤t) : H t≤bound := by have hh := hbound t ht;dsimp [bound];linarith
   refine ⟨⟨bound,hB,hb⟩,?_⟩
   obtain ⟨a,ha,ha2,hdecay⟩ := stableEnergy_dissipation_bound M hM
   apply scalar_stable_energy_tendsto E Ep a (C*bound) ha ha2 (mul_nonneg hC.le hB.le) hEd

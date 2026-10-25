@@ -20,11 +20,11 @@ theorem quadratic_norm_comparison (f : Row4 → ℝ)
     (hc : Continuous f) (hscale : QuadraticScaling f)
     (hpos : ∀ y : Row4,y ≠ 0 → 0<f y) :
     ∃ a b : ℝ,0<a ∧ 0<b ∧ ∀ y : Row4,a*‖y‖^2≤f y ∧ f y≤b*‖y‖^2 := by
-  have hn : (sphere (0:Row4) 1).Nonempty := by
-    refine ⟨(1:Row4),?_⟩
-    simp [mem_sphere,dist_eq_norm]
-  obtain ⟨v,hv,hmin⟩ := (isCompact_sphere (0:Row4) 1).exists_isMinOn hn hc.continuousOn
-  obtain ⟨w,hw,hmax⟩ := (isCompact_sphere (0:Row4) 1).exists_isMaxOn hn hc.continuousOn
+  have hn : (sphere (0 : Row4) 1).Nonempty := by
+    refine ⟨(1 : Row4),?_⟩
+    simp
+  obtain ⟨v,hv,hmin⟩ := (isCompact_sphere (0 : Row4) 1).exists_isMinOn hn hc.continuousOn
+  obtain ⟨w,hw,hmax⟩ := (isCompact_sphere (0 : Row4) 1).exists_isMaxOn hn hc.continuousOn
   have hvn : ‖v‖=1 := by simpa [mem_sphere,dist_eq_norm] using hv
   have hwn : ‖w‖=1 := by simpa [mem_sphere,dist_eq_norm] using hw
   have hpv : 0<f v := hpos v (by intro he; simp [he] at hvn)
@@ -36,7 +36,7 @@ theorem quadratic_norm_comparison (f : Row4 → ℝ)
   have hy0 : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
   have hunit : ‖‖y‖⁻¹ • y‖=1 := by
     rw [norm_smul,Real.norm_eq_abs,abs_inv,abs_norm,inv_mul_cancel₀ hy0]
-  have hmem : ‖y‖⁻¹ • y ∈ sphere (0:Row4) 1 := by simpa [mem_sphere,dist_eq_norm] using hunit
+  have hmem : ‖y‖⁻¹ • y ∈ sphere (0 : Row4) 1 := by simpa [mem_sphere,dist_eq_norm] using hunit
   have hl := hmin hmem
   have hu := hmax hmem
   change f v≤f (‖y‖⁻¹ • y) at hl

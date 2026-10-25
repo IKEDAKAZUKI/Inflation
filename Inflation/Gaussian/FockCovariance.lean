@@ -31,7 +31,7 @@ noncomputable def sourceTMSVOscillatorEnergy (n omega : ℝ) : ℝ :=
   (omega/2)*((inner ℂ (tmsvQuadratureVector n (0,0)) (tmsvQuadratureVector n (0,0))).re+
     (inner ℂ (tmsvQuadratureVector n (0,1)) (tmsvQuadratureVector n (0,1))).re)
 
-theorem source_tmsv_isotropic_excitation_energy {n omega : ℝ} (hn : 0<n) (homega : 0<omega) :
+theorem source_tmsv_isotropic_excitation_energy {n omega : ℝ} (hn : 0<n) (_homega : 0<omega) :
     sourceTMSVOscillatorEnergy n omega-omega/2=n*omega := by
   change (omega/2)*(tmsvActualCovariance n (0,0) (0,0)+tmsvActualCovariance n (0,1) (0,1))-omega/2=n*omega
   rw [actual_tmsv_covariance_eq_source hn]
@@ -69,7 +69,7 @@ theorem actual_phase_output_covariance_eq_source {n : ℝ} (hn : 0<n)
   rcases j with ⟨j,b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
     norm_num [tmsvV,tmsvC,tmsvZ,Mat2.ofEntries,Mat2.transpose,fockPhaseResponse,Matrix.mul_apply,
-      Fin.sum_univ_two,Matrix.transpose_apply,Matrix.one_apply,Matrix.vecMul,dotProduct] <;> ring
+      Fin.sum_univ_two,Matrix.transpose_apply,Matrix.one_apply,Matrix.vecMul,dotProduct]
 
 /-- The actual channel output density has the literal source output matrix. -/
 theorem source_tmsv_actual_phase_output (n : ℝ) (hn : 0<n) (z : ℂ) (hz : ‖z‖=1) :

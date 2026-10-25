@@ -1,4 +1,4 @@
-import Inflation.Modulation.AnalyticConnectionConstruction
+import Inflation.Modulation.ConnectionConstruction
 import Inflation.Modulation.SharpLateFlow
 import Inflation.Modulation.PhysicalUVRate
 import Inflation.Modulation.RowOperatorBounds
@@ -15,18 +15,18 @@ open scoped Matrix.Norms.L2Operator
 theorem two_scale_thresholds (A B g eps b : ℝ) (hg : 0<g) (heps : 0<eps) :
     ∃ ell0 t0 : ℝ,0<ell0 ∧ ell0≤1 ∧ 0<t0 ∧ b≤t0 ∧
       ∀ ell t : ℝ,0<ell → ell≤ell0 → t0≤t → A/t+B*ell^g<eps := by
-  have hp : Tendsto (fun ell : ℝ => B*ell^g) (𝓝 (0:ℝ)) (𝓝 (0:ℝ)) := by
+  have hp : Tendsto (fun ell : ℝ => B*ell^g) (𝓝 (0 : ℝ)) (𝓝 (0 : ℝ)) := by
     simpa only [mul_zero,id_eq] using!
-      ((tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 (0:ℝ)) (𝓝 (0:ℝ))).rpow_const_nhds_zero hg).const_mul B
-  have hs := hp.eventually (Iio_mem_nhds (by linarith : (0:ℝ)<eps/2))
+      ((tendsto_id : Tendsto (fun x : ℝ => x) (𝓝 (0 : ℝ)) (𝓝 (0 : ℝ))).rpow_const_nhds_zero hg).const_mul B
+  have hs := hp.eventually (Iio_mem_nhds (by linarith : (0 : ℝ)<eps/2))
   obtain ⟨delta,hd,hball⟩ := Metric.mem_nhds_iff.mp hs
-  have hu := (inverse_envelope_tendsto A).eventually (Iio_mem_nhds (by linarith : (0:ℝ)<eps/2))
+  have hu := (inverse_envelope_tendsto A).eventually (Iio_mem_nhds (by linarith : (0 : ℝ)<eps/2))
   obtain ⟨T,hT⟩ := eventually_atTop.mp hu
   refine ⟨min 1 (delta/2),max (max b T) 1,lt_min (by norm_num) (by positivity),min_le_left _ _,
     lt_of_lt_of_le (by norm_num) (le_max_right _ _),
     (le_max_left b T).trans (le_max_left _ _),?_⟩
   intro ell t hell hell0 ht
-  have hdelta : ell<delta := by have hle:=min_le_right (1:ℝ) (delta/2);linarith
+  have hdelta : ell<delta := by have hle := min_le_right (1 : ℝ) (delta/2);linarith
   have hsmall : B*ell^g<eps/2 := hball (by simpa [Metric.mem_ball,Real.dist_eq,abs_of_pos hell] using hdelta)
   have hbig := hT t ((le_max_right b T).trans ((le_max_left _ _).trans ht))
   linarith
@@ -43,7 +43,7 @@ theorem relativeResponse_scaled_dressed (r m : ℝ) (W : ℝ → Mat4) (ell t : 
 
 theorem physical_late_row_invariant_value (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W) (L : Row4)
-    (hL : Tendsto (fun x => lateScaling x*W x) (𝓝[>] (0:ℝ)) (𝓝 (matrixFromRow L))) :
+    (hL : Tendsto (fun x => lateScaling x*W x) (𝓝[>] (0 : ℝ)) (𝓝 (matrixFromRow L))) :
     L ≠ 0 ∧ rowInvariant L=sech (Real.pi*|r|/2) := by
   have hK := physicalPairingRow_ne_zero r m hr W hW
   have he := physicalPairingRow_eq_scaled_late r m hr W hW L hL

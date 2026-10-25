@@ -34,11 +34,11 @@ def residuePolynomial (r m z : ℂ) : ℂ := z*(z-3)*(z^2-3*z+(m^2+r^2))
 
 /-- Direct coordinate elimination proves that every nonzero eigenvector has
 one of the four E13 eigenvalues. -/
-theorem residue_eigenvalue_factors (r m : ℝ) (hr : r ≠ 0)
+theorem residue_eigenvalue_factors (r m : ℝ) (_hr : r ≠ 0)
     (z a b c d : ℂ) (hv : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 ∨ d ≠ 0)
-    (h0 : -b+(r:ℂ)*c=z*a) (h1 : 3*b=z*b)
-    (h2 : -d=z*c) (h3 : -(r:ℂ)*b+(physicalMassSq r m:ℝ)*c+3*d=z*d) :
-    z=0 ∨ z=3 ∨ z^2-3*z+(physicalMassSq r m:ℝ)=0 := by
+    (h0 : -b+(r : ℂ)*c=z*a) (h1 : 3*b=z*b)
+    (h2 : -d=z*c) (h3 : -(r : ℂ)*b+(physicalMassSq r m : ℝ)*c+3*d=z*d) :
+    z=0 ∨ z=3 ∨ z^2-3*z+(physicalMassSq r m : ℝ)=0 := by
   by_cases hz : z=0
   · exact Or.inl hz
   by_cases hz3 : z=3
@@ -55,7 +55,7 @@ theorem residue_eigenvalue_factors (r m : ℝ) (hr : r ≠ 0)
       exact (mul_eq_zero.mp hh).resolve_left hz
     simp_all
   right; right
-  have hp : (z^2-3*z+(physicalMassSq r m:ℝ))*c=0 := by
+  have hp : (z^2-3*z+(physicalMassSq r m : ℝ))*c=0 := by
     rw [hb,hd] at h3
     linear_combination h3
   exact (mul_eq_zero.mp hp).resolve_right hc
@@ -63,7 +63,7 @@ theorem residue_eigenvalue_factors (r m : ℝ) (hr : r ≠ 0)
 /-- Every entropy-sector eigenvalue has positive real part for M²>0.
 The proof includes the double eigenvalue at M²=9/4. -/
 theorem stable_quadratic_root (M : ℝ) (hM : 0<M) (z : ℂ)
-    (hz : z^2-3*z+(M:ℂ)=0) : 0<z.re := by
+    (hz : z^2-3*z+(M : ℂ)=0) : 0<z.re := by
   have hre := congrArg Complex.re hz
   have him := congrArg Complex.im hz
   simp [pow_two,Complex.mul_re,Complex.mul_im] at hre him
@@ -88,8 +88,8 @@ theorem decayGap_bounds (r m : ℝ) (hr : r ≠ 0) :
     0<decayGap r m ∧ decayGap r m≤3/2 := by
   have hp := physicalMassSq_pos r m hr
   have hn := Real.sqrt_nonneg (9/4-physicalMassSq r m)
-  have hs : Real.sqrt (9/4-physicalMassSq r m)<(3/2:ℝ) := by
-    apply (Real.sqrt_lt' (by norm_num : (0:ℝ)<3/2)).mpr
+  have hs : Real.sqrt (9/4-physicalMassSq r m)<(3/2 : ℝ) := by
+    apply (Real.sqrt_lt' (by norm_num : (0 : ℝ)<3/2)).mpr
     nlinarith
   unfold decayGap
   constructor <;> linarith
@@ -101,7 +101,7 @@ theorem heavy_decayGap (r m : ℝ) (h : 9/4≤physicalMassSq r m) : decayGap r m
 /-- E28 uses the principal complex square root. Its real part equals the
 nonnegative real square root, including negative discriminants. -/
 theorem decayGap_principal_square_root (r m : ℝ) :
-    decayGap r m=3/2-(Complex.sqrt ((9/4-physicalMassSq r m:ℝ):ℂ)).re := by
+    decayGap r m=3/2-(Complex.sqrt ((9/4-physicalMassSq r m : ℝ) : ℂ)).re := by
   rw [Complex.re_sqrt_ofReal]
   rfl
 

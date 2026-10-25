@@ -107,7 +107,7 @@ lemma rank_one_real_smul {ι : Type*} (a : ℝ) (x : FockSpace ι) :
   apply ContinuousLinearMap.ext
   intro y
   simp only [rankOneOp_val,val_real_smul,rankOne_apply,inner_smul_left,
-    smul_smul,Complex.star_def,Complex.conj_ofReal,ContinuousLinearMap.smul_apply]
+    smul_smul,Complex.conj_ofReal,smul_apply]
   congr 1
   push_cast
   ring

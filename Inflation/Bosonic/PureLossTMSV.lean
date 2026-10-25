@@ -98,7 +98,7 @@ theorem tmsv_loss_pt_two_ket_block {eta lam : ℝ} (he0 : 0 ≤ eta) (he1 : eta 
   dsimp only [tmsvLossOutputPT,tmsvLossInputPT]
   simp only [pure_loss_schmidt_pt_coefficient he0 he1 _ hc hn]
   norm_num [pureLossWeight,tmsvCoefficient]
-  push_cast
+
   constructor
   · norm_cast
     calc

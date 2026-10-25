@@ -30,8 +30,8 @@ theorem number_phase_ladder_domains (z : ℂ) (hz : ‖z‖=1)
     · cases i with
       | zero => simp [creationCoefficient]
       | succ i =>
-        simp only [creationCoefficient,hU,Nat.succ_eq_add_one,pow_succ]
-        simp only [Fin.zero_eta,Fin.isValue,Fin.reduceFinMk,ite_true]
+        simp only [creationCoefficient,hU,pow_succ]
+        simp only [Fin.zero_eta,Fin.isValue,ite_true]
         have hu := unit_modulus_star_mul hz
         calc
           _ = (star z*z)*(z^i*((Real.sqrt (i+1):ℂ)*psi (i,j))) := by ring
@@ -122,7 +122,7 @@ lemma tmsv_phase_quadrature_linear_combination (n : ℝ) (z : ℂ) (hz : ‖z‖
   rcases i with ⟨i,j⟩
   fin_cases i <;> fin_cases j <;>
     simp only [tmsvPhaseQuadratureVector,tmsvPhaseQuadratureWeights,tmsvAnnihilationVector,tmsvCreationVector,
-      Prod.fst,Prod.snd,Fin.zero_eta,Fin.isValue,Fin.reduceFinMk,ite_true,ite_false,show (1:Fin 2)≠0 by decide,map_smul,map_add] <;> module
+      Fin.zero_eta,Fin.isValue,Fin.reduceFinMk,ite_true,ite_false,show (1:Fin 2)≠0 by decide,map_smul,map_add] <;> module
 
 theorem tmsv_phase_mean_zero {n : ℝ} (hn : 0<n) (z : ℂ) (hz : ‖z‖=1)
     (i : Fin 2 × Fin 2) :
@@ -163,10 +163,10 @@ theorem tmsv_phase_actual_covariance_entries {n : ℝ} (hn : 0<n) (z : ℂ) (hz 
   rcases i with ⟨i,a⟩
   rcases j with ⟨j,b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
-    simp [tmsvPhaseQuadratureWeights,Complex.star_def,Complex.mul_re,Complex.mul_im] <;>
+    simp [tmsvPhaseQuadratureWeights,Complex.mul_re,Complex.mul_im] <;>
     (try ring_nf) <;> (try rw [hs]) <;> (try rw [hre]) <;> (try ring_nf) <;>
     first | (simp; done) | nlinarith [hl,hc] | linear_combination z.re*hc |
-      linear_combination -z.re*hc | linear_combination z.im*hc | linear_combination -z.im*hc
+      linear_combination -z.re*hc | linear_combination z.im*hc
 
 /-- The source density, unitary channel output, unbounded quadrature domains
 and covariance refer to the same actual state. -/

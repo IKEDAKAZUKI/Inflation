@@ -63,7 +63,7 @@ theorem exponential_derivative_inner (w z : ℂ) :
     inner ℂ (exponentialDerivative w) (exponentialVector z) =
       z * Complex.exp (star w * z) := by
   rw [← inner_conj_symm, exponential_inner_derivative]
-  simp [← Complex.exp_conj, Complex.star_def, mul_comm]
+  simp [← Complex.exp_conj, mul_comm]
 
 /-- Exact Gram kernel of the actual creation vectors. -/
 theorem exponential_derivative_inner_derivative (w z : ℂ) :

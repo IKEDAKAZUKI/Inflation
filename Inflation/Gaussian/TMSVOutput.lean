@@ -33,15 +33,14 @@ theorem tmsvOutputPTUncertainty_blocks (Phi : OneModeGaussianData) (n : ℝ) :
       referencePTSign, tmsvOutputCovariance, tmsvCovariance, fromBlocks,
       tmsvPPTSystemBlock, tmsvPPTCrossBlock, tmsvReferenceBlock, complexify2,
       omega4, Mat2.omega, tmsvZ, Mat2.ofEntries, Mat2.transpose,
-      Matrix.mul_apply, Matrix.transpose_apply, Matrix.conjTranspose_apply,
-      Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+      Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
 
 theorem tmsvReferenceBlock_det (n : ℝ) :
     Matrix.det (tmsvReferenceBlock n) = ((n * (n + 1) : ℝ) : ℂ) := by
   simp [tmsvReferenceBlock, complexify2, Mat2.omega, Matrix.det_fin_two, tmsvV]
   ring_nf
   rw [Complex.I_sq]
-  norm_num <;> ring
+  norm_num ; ring
 
 theorem tmsvReferenceBlock_isHermitian (n : ℝ) :
     (tmsvReferenceBlock n).IsHermitian := by
@@ -71,7 +70,7 @@ theorem tmsvOutputPTUncertainty_det (Phi : OneModeGaussianData)
     {n : ℝ} (hn : 0 < n) :
     Matrix.det (tmsvOutputPTUncertainty Phi n) =
       ((-(n * (n + 1) / 4) * gaussianWitness Phi : ℝ) : ℂ) := by
-  letI : Invertible (tmsvReferenceBlock n) :=
+  let : Invertible (tmsvReferenceBlock n) :=
     invertibleOfLeftInverse _ _ (tmsv_reference_inverse_left hn)
   rw [tmsvOutputPTUncertainty_blocks, Matrix.det_fromBlocks₂₂,
     Matrix.invOf_eq_nonsing_inv]
@@ -100,7 +99,7 @@ theorem tmsvOutputPTUncertainty_psd_iff_gaussianEB
     (Phi : GaussianChannel1) (hCP : Phi.Physical) {n : ℝ} (hn : 0 < n) :
     (tmsvOutputPTUncertainty Phi.toOneModeGaussianData n).PosSemidef ↔
       Phi.toOneModeGaussianData.GaussianEBScalar := by
-  letI : Invertible (tmsvReferenceBlock n) :=
+  let : Invertible (tmsvReferenceBlock n) :=
     invertibleOfLeftInverse _ _ (tmsv_reference_inverse_left hn)
   rw [tmsvOutputPTUncertainty_blocks,
     Matrix.PosDef.fromBlocks₂₂ _ _ (tmsvReferenceBlock_posDef hn)]

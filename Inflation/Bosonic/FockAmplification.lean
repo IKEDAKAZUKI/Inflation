@@ -89,16 +89,16 @@ def fockAmplify {ι κ : Type*} : FockOperator ι →⋆ₐ[ℂ] FockOperator (�
   toFun:=fockAmplifyOperator
   map_zero':=by
     apply ContinuousLinearMap.ext;intro x;apply lp.ext;funext p;rcases p with ⟨i,e⟩
-    simp only [fock_amplify_apply,ContinuousLinearMap.zero_apply,lp.coeFn_zero,Pi.zero_apply]
+    simp only [fock_amplify_apply,zero_apply,lp.coeFn_zero,Pi.zero_apply]
   map_one':=by
     apply ContinuousLinearMap.ext;intro x;apply lp.ext;funext p;rcases p with ⟨i,e⟩
-    simp only [fock_amplify_apply,ContinuousLinearMap.one_apply,fock_slice_apply]
+    simp only [fock_amplify_apply,one_apply_eq_self,fock_slice_apply]
   map_add':=by
     intro A B;apply ContinuousLinearMap.ext;intro x;apply lp.ext;funext p;rcases p with ⟨i,e⟩
-    simp only [fock_amplify_apply,ContinuousLinearMap.add_apply,lp.coeFn_add,Pi.add_apply]
+    simp only [fock_amplify_apply,add_apply,lp.coeFn_add,Pi.add_apply]
   map_mul':=by
     intro A B;apply ContinuousLinearMap.ext;intro x;apply lp.ext;funext p;rcases p with ⟨i,e⟩
-    simp only [ContinuousLinearMap.mul_apply,fock_amplify_apply,fock_slice_amplify]
+    simp only [mul_apply_eq_comp,fock_amplify_apply,fock_slice_amplify]
   commutes':=by
     intro z;apply ContinuousLinearMap.ext;intro x;apply lp.ext;funext p;rcases p with ⟨i,e⟩
     simp [fock_amplify_apply,Algebra.algebraMap_eq_smul_one,fock_slice_apply]
@@ -123,10 +123,10 @@ theorem partial_trace_duality {ι κ : Type*} (A : FockOperator ι) (T : FockTra
     have hs' : HasSum (fun e : κ=>inner ℂ (fockSlice e (v i)) (A (fockSlice e (u i))))
         (L (FockTraceClass.rankOneOp (u i) (v i))) := by
       simpa only [L,ContinuousLinearMap.comp_apply,FockTraceClass.sandwich_rankOne,
-        ContinuousLinearMap.adjoint_one,ContinuousLinearMap.one_apply,FockTraceClass.rankOneOp_trace] using hsum
+        ContinuousLinearMap.adjoint_one,one_apply_eq_self,FockTraceClass.rankOneOp_trace] using hsum
     have hr : R (FockTraceClass.rankOneOp (u i) (v i))=inner ℂ (v i) (fockAmplify A (u i)) := by
       simp only [R,ContinuousLinearMap.comp_apply,FockTraceClass.sandwich_rankOne,
-        ContinuousLinearMap.adjoint_one,ContinuousLinearMap.one_apply,FockTraceClass.rankOneOp_trace]
+        ContinuousLinearMap.adjoint_one,one_apply_eq_self,FockTraceClass.rankOneOp_trace]
     rw [hr]
     change L (FockTraceClass.rankOneOp (u i) (v i))=inner ℂ (v i) (fockAmplifyOperator A (u i))
     rw [fock_amplify_inner]

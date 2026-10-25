@@ -35,7 +35,7 @@ lemma fock_raise_lower (side : Fin 2) (p : ℕ × ℕ) (h : fockOccupation side 
 
 lemma fock_occupation_le_energy (side : Fin 2) (p : ℕ × ℕ) :
     (fockOccupation side p:ℝ)+1≤fockEnergyWeight p := by
-  by_cases hs : side=0 <;> simp [fockOccupation,fockEnergyWeight,hs] <;> positivity
+  by_cases hs : side=0 <;> simp [fockOccupation,fockEnergyWeight,hs]
 
 lemma fock_raise_weight (side : Fin 2) (p : ℕ × ℕ) :
     fockEnergyWeight (fockRaise side p)=fockEnergyWeight p+1 := by

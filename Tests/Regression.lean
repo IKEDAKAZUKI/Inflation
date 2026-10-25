@@ -13,7 +13,7 @@ theorem rank_one_boundary (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)
     (hzero : Matrix.det Phi.X = 0) (_hnonzero : Phi.X ≠ 0)
     (κ : Type) (rho : FockTraceClass (ℕ × κ)) (hrho : IsDensity rho) :
     IsSeparable (C.tensor κ rho) :=
-  Inflation.theorem1 C Phi hC hCP hzero.le κ rho hrho
+  Inflation.Bosonic.original_nonpositive_response_all_reference_separable C Phi hC hCP hzero.le κ rho hrho
 
 /-- A zero response is an actual reset on every complex trace-class input. -/
 theorem zero_response_reset (C : FockChannel ℕ ℕ) (Y : Mat2)

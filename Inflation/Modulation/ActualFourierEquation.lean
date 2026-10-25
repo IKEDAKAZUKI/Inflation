@@ -19,14 +19,14 @@ theorem fourierMoment_add (f g : ℝ → ℂ) (hf : Integrable f endpointMeasure
     fourierMoment (fun t => f t+g t) 0 x=fourierMoment f 0 x+fourierMoment g 0 x := by
   unfold fourierMoment
   simp only [fourierIntegrand,pow_zero,one_mul,add_mul]
-  have hIf : Integrable (fun t => f t*Complex.exp (Complex.I*((x*t:ℝ):ℂ))) endpointMeasure := by
+  have hIf : Integrable (fun t => f t*Complex.exp (Complex.I*((x*t : ℝ) : ℂ))) endpointMeasure := by
     apply (fourier_moment_integrable f hf 0 x).congr
     filter_upwards with t
-    simp [fourierIntegrand,Complex.ofReal_mul,mul_assoc]
-  have hIg : Integrable (fun t => g t*Complex.exp (Complex.I*((x*t:ℝ):ℂ))) endpointMeasure := by
+    simp [fourierIntegrand,Complex.ofReal_mul]
+  have hIg : Integrable (fun t => g t*Complex.exp (Complex.I*((x*t : ℝ) : ℂ))) endpointMeasure := by
     apply (fourier_moment_integrable g hg 0 x).congr
     filter_upwards with t
-    simp [fourierIntegrand,Complex.ofReal_mul,mul_assoc]
+    simp [fourierIntegrand,Complex.ofReal_mul]
   simpa only [Complex.ofReal_mul] using integral_add hIf hIg
 
 theorem fourierMoment_sub (f g : ℝ → ℂ) (hf : Integrable f endpointMeasure)
@@ -37,7 +37,7 @@ theorem fourierMoment_sub (f g : ℝ → ℂ) (hf : Integrable f endpointMeasure
   ring
 
 def legendreZerothOperator (r M : ℝ) (t : ℝ) : ℂ :=
-  (legendreB t^2-(M:ℂ)*legendreA t+(r:ℂ)^2)*(normalizedLegendreCurve r M).value t
+  (legendreB t^2-(M : ℂ)*legendreA t+(r : ℂ)^2)*(normalizedLegendreCurve r M).value t
 
 theorem legendre_weighted_fourier_polynomials (r M : ℝ) (hr : r ≠ 0) (x : ℝ) :
     fourierMoment (legendreWeightedValue r M) 0 x=
@@ -48,35 +48,35 @@ theorem legendre_weighted_fourier_polynomials (r M : ℝ) (hr : r ≠ 0) (x : �
       2*Complex.I*(fourierMoment (normalizedLegendreCurve r M).value 1 x+
         fourierMoment (normalizedLegendreCurve r M).value 3 x) ∧
     fourierMoment (legendreZerothOperator r M) 0 x=
-      ((r:ℂ)^2-M)*fourierMoment (normalizedLegendreCurve r M).value 0 x-
+      ((r : ℂ)^2-M)*fourierMoment (normalizedLegendreCurve r M).value 0 x-
       (M+4)*fourierMoment (normalizedLegendreCurve r M).value 2 x := by
   have hh := normalizedLegendreCurve_integrable r M hr
   have h0 := fourier_polynomial_pairing _ hh (![1,0,2,0,1]) x
   have h1 := fourier_polynomial_pairing _ hh (![0,2*Complex.I,0,2*Complex.I,0]) x
-  have h2 := fourier_polynomial_pairing _ hh (![(r:ℂ)^2-M,0,-(M+4),0,0]) x
-  have eq0 : (fun t : ℝ => (∑ k : Fin 5,(![1,0,2,0,1]:Fin 5 → ℂ) k*(Complex.I*(t:ℂ))^(k:ℕ))*(normalizedLegendreCurve r M).value t)=
+  have h2 := fourier_polynomial_pairing _ hh (![(r : ℂ)^2-M,0,-(M+4),0,0]) x
+  have eq0 : (fun t : ℝ => (∑ k : Fin 5,(![1,0,2,0,1] : Fin 5 → ℂ) k*(Complex.I*(t : ℂ))^(k : ℕ))*(normalizedLegendreCurve r M).value t)=
       legendreWeightedValue r M := by
     funext t
-    change (∑ k : Fin 5,(![1,0,2,0,1]:Fin 5 → ℂ) k*(Complex.I*(t:ℂ))^(k:ℕ))*(normalizedLegendreCurve r M).value t=
-      (1-(t:ℂ)^2)^2*(normalizedLegendreCurve r M).value t
+    change (∑ k : Fin 5,(![1,0,2,0,1] : Fin 5 → ℂ) k*(Complex.I*(t : ℂ))^(k : ℕ))*(normalizedLegendreCurve r M).value t=
+      (1-(t : ℂ)^2)^2*(normalizedLegendreCurve r M).value t
     apply congrArg (fun u : ℂ => u*(normalizedLegendreCurve r M).value t)
     norm_num [Fin.sum_univ_succ,mul_pow,Complex.I_sq]
-    <;> ring
-  have eq1 : (fun t : ℝ => (∑ k : Fin 5,(![0,2*Complex.I,0,2*Complex.I,0]:Fin 5 → ℂ) k*(Complex.I*(t:ℂ))^(k:ℕ))*(normalizedLegendreCurve r M).value t)=
+    ; ring
+  have eq1 : (fun t : ℝ => (∑ k : Fin 5,(![0,2*Complex.I,0,2*Complex.I,0] : Fin 5 → ℂ) k*(Complex.I*(t : ℂ))^(k : ℕ))*(normalizedLegendreCurve r M).value t)=
       legendreBoundaryValue r M := by
     funext t
-    change (∑ k : Fin 5,(![0,2*Complex.I,0,2*Complex.I,0]:Fin 5 → ℂ) k*(Complex.I*(t:ℂ))^(k:ℕ))*(normalizedLegendreCurve r M).value t=
-      ((1-(t:ℂ)^2)*(-2*t))*(normalizedLegendreCurve r M).value t
+    change (∑ k : Fin 5,(![0,2*Complex.I,0,2*Complex.I,0] : Fin 5 → ℂ) k*(Complex.I*(t : ℂ))^(k : ℕ))*(normalizedLegendreCurve r M).value t=
+      ((1-(t : ℂ)^2)*(-2*t))*(normalizedLegendreCurve r M).value t
     apply congrArg (fun u : ℂ => u*(normalizedLegendreCurve r M).value t)
     norm_num [Fin.sum_univ_succ,mul_pow,Complex.I_sq]
-    <;> ring_nf <;> simp [Complex.I_sq] <;> ring
-  have eq2 : (fun t : ℝ => (∑ k : Fin 5,(![(r:ℂ)^2-M,0,-(M+4),0,0]:Fin 5 → ℂ) k*(Complex.I*(t:ℂ))^(k:ℕ))*(normalizedLegendreCurve r M).value t)=
+    ; ring_nf ; simp [Complex.I_sq]
+  have eq2 : (fun t : ℝ => (∑ k : Fin 5,(![(r : ℂ)^2-M,0,-(M+4),0,0] : Fin 5 → ℂ) k*(Complex.I*(t : ℂ))^(k : ℕ))*(normalizedLegendreCurve r M).value t)=
       legendreZerothOperator r M := by
     funext t
     unfold legendreZerothOperator legendreA legendreB
     apply congrArg (fun u : ℂ => u*(normalizedLegendreCurve r M).value t)
     norm_num [Fin.sum_univ_succ,mul_pow,Complex.I_sq]
-    <;> ring
+    ; ring
   rw [eq0] at h0
   rw [eq1] at h1
   rw [eq2] at h2
@@ -92,8 +92,8 @@ theorem legendre_weighted_fourier_polynomials (r M : ℝ) (hr : r ≠ 0) (x : �
 theorem actual_legendre_fourier_equation (r m : ℝ) (hr : r ≠ 0) (x : ℝ) :
     let M := physicalMassSq r m
     let F := fourierMoment (normalizedLegendreCurve r M).value
-    (x:ℂ)^2*F 4 x+6*x*F 3 x+(2*(x:ℂ)^2+M+4)*F 2 x+
-      6*x*F 1 x+((x:ℂ)^2+(m:ℂ)^2)*F 0 x=0 := by
+    (x : ℂ)^2*F 4 x+6*x*F 3 x+(2*(x : ℂ)^2+M+4)*F 2 x+
+      6*x*F 1 x+((x : ℂ)^2+(m : ℂ)^2)*F 0 x=0 := by
   let M := physicalMassSq r m
   have hi := legendre_weighted_integrals r M hr
   have hb := legendre_actual_boundary_limits r M hr

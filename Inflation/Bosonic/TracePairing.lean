@@ -32,7 +32,7 @@ theorem trace_cyclic {ι : Type*} (A : FockOperator ι) (T : FockTraceClass ι) 
   have he : ∀ i,L (rankOneOp (u i) (v i))=R (rankOneOp (u i) (v i)) := by
     intro i
     simp only [L,R,boundedPairing,ContinuousLinearMap.comp_apply,sandwich_rankOne,
-      ContinuousLinearMap.adjoint_one,ContinuousLinearMap.one_apply,rankOneOp_trace]
+      ContinuousLinearMap.adjoint_one,one_apply_eq_self,rankOneOp_trace]
     exact (ContinuousLinearMap.adjoint_inner_left _ _ _).symm
   have hL := L.hasSum hT
   have hR := R.hasSum hT

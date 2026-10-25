@@ -32,7 +32,7 @@ lemma cross_shear_system_weyl (r : ℝ) (xi : WeylSpace) :
   have h1 : jointWeylAmplitude (jointWeylPullback (crossShearMatrix r) (systemWeylDirection xi)) 1 =
       weylAmplitude (weylPullback (crossShearEnvironmentBlock r) xi) := by
     simp [jointWeylAmplitude,jointWeylPullback,crossShearMatrix,systemWeylDirection,weylAmplitude,
-      weylPullback,crossShearEnvironmentBlock,Matrix.mulVec,dotProduct,Mat2.transpose,Matrix.transpose_apply,
+      weylPullback,crossShearEnvironmentBlock,Matrix.transpose_apply,
       Fintype.sum_prod_type,Fin.sum_univ_two]
     ring
   simp only [jointWeyl,jointDisplacement,h0,h1,weyl]
@@ -70,8 +70,7 @@ lemma cross_shear_dilation_intertwining (r : ℝ) (xi : WeylSpace) :
 lemma singular_noise_pullback_square (r : ℝ) (xi : WeylSpace) :
     ‖weylPullback (crossShearEnvironmentBlock r) xi‖^2 = r^2*(xi 1)^2 := by
   rw [EuclideanSpace.real_norm_sq_eq]
-  simp [weylPullback,crossShearEnvironmentBlock,Matrix.mulVec,dotProduct,Mat2.transpose,
-    Matrix.transpose_apply,Fin.sum_univ_two]
+  simp [weylPullback,crossShearEnvironmentBlock,Matrix.transpose_apply,Fin.sum_univ_two]
   ring
 
 lemma singular_noise_covariance_form (r : ℝ) (xi : WeylSpace) :

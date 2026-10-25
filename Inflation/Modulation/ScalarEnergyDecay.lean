@@ -12,12 +12,12 @@ open Set Filter Topology
 theorem scalar_nonincreasing_on_halfline (f fp : ℝ → ℝ)
     (hd : ∀ t≥0,HasDerivAt f (fp t) t) (hsign : ∀ t≥0,fp t≤0) :
     ∀ t≥0,f t≤f 0 := by
-  have hanti : AntitoneOn f (Ici (0:ℝ)) :=
+  have hanti : AntitoneOn f (Ici (0 : ℝ)) :=
     antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
       (fun t ht => (hd t ht).continuousAt.continuousWithinAt)
       (fun t ht => (hd t (interior_subset ht)).hasDerivWithinAt)
       (fun t ht => hsign t (interior_subset ht))
-  exact fun t ht => hanti (show (0:ℝ) ∈ Ici (0:ℝ) from by simp) ht ht
+  exact fun t ht => hanti (show (0 : ℝ) ∈ Ici (0 : ℝ) from by simp) ht ht
 
 theorem scalar_integrable_growth_bound (H Hp : ℝ → ℝ) (C : ℝ) (hC : 0≤C)
     (hd : ∀ t≥0,HasDerivAt H (Hp t) t)
@@ -44,7 +44,7 @@ theorem scalar_integrable_growth_bound (H Hp : ℝ → ℝ) (C : ℝ) (hC : 0≤
 
 /-- Stable energy decays exponentially under an exponentially decaying source. -/
 theorem scalar_stable_energy_bound (E Ep : ℝ → ℝ) (a B : ℝ)
-    (ha : 0<a) (ha2 : a<2) (hB : 0≤B)
+    (_ha : 0<a) (ha2 : a<2) (hB : 0≤B)
     (hd : ∀ t≥0,HasDerivAt E (Ep t) t)
     (hineq : ∀ t≥0,Ep t≤-a*E t+B*Real.exp (-2*t)) :
     ∀ t≥0,E t≤(E 0+B/(2-a))*Real.exp (-a*t) := by
@@ -78,15 +78,15 @@ theorem scalar_stable_energy_tendsto (E Ep : ℝ → ℝ) (a B : ℝ)
     (hd : ∀ t≥0,HasDerivAt E (Ep t) t)
     (hE : ∀ t≥0,0≤E t)
     (hineq : ∀ t≥0,Ep t≤-a*E t+B*Real.exp (-2*t)) :
-    Tendsto E atTop (𝓝 (0:ℝ)) := by
-  have he : Tendsto (fun t => Real.exp (-a*t)) atTop (𝓝 (0:ℝ)) := by
+    Tendsto E atTop (𝓝 (0 : ℝ)) := by
+  have he : Tendsto (fun t => Real.exp (-a*t)) atTop (𝓝 (0 : ℝ)) := by
     simpa only [Real.rpow_zero,one_mul] using tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero 0 a ha
-  have ht : Tendsto (fun t => (E 0+B/(2-a))*Real.exp (-a*t)) atTop (𝓝 (0:ℝ)) := by
+  have ht : Tendsto (fun t => (E 0+B/(2-a))*Real.exp (-a*t)) atTop (𝓝 (0 : ℝ)) := by
     simpa only [mul_zero] using tendsto_const_nhds.mul he
   apply squeeze_zero' ?_ ?_ ht
-  · filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+  · filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
     exact hE t ht
-  · filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+  · filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
     exact scalar_stable_energy_bound E Ep a B ha ha2 hB hd hineq t ht
 
 end Inflation.Modulation

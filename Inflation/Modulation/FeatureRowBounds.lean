@@ -39,18 +39,18 @@ theorem row_product_le_mass (w : Row4) (i j : Phase) : |w i*w j|≤rowMass w := 
   nlinarith [sq_abs (w i),sq_abs (w j)]
 
 theorem covarianceRowForm_vacuum (w : Row4) (E : Mat4) :
-    covarianceRowForm w ((1/2:ℝ) • (1:Mat4)+E)=rowMass w/2+covarianceRowForm w E := by
+    covarianceRowForm w ((1/2 : ℝ) • (1 : Mat4)+E)=rowMass w/2+covarianceRowForm w E := by
   simp [covarianceRowForm,rowMass_coordinates,Fintype.sum_prod_type,Fin.sum_univ_two,Matrix.one_apply]
   ring
 
 theorem featureRowNumerator_vacuum (w : Row4) (E : Mat4) (g : ℝ) :
-    featureRowNumerator w ((1/2:ℝ) • (1:Mat4)+E) g=
+    featureRowNumerator w ((1/2 : ℝ) • (1 : Mat4)+E) g=
       vacuumFeatureNumerator w g+featureRowPerturbation w E g := by
   simp [featureRowNumerator,vacuumFeatureNumerator,featureRowPerturbation,p,q,
     Fintype.sum_prod_type,Fin.sum_univ_two,Matrix.one_apply]
   ring
 
-theorem covarianceRowForm_bound (w : Row4) (E : Mat4) (e : ℝ) (he : 0≤e)
+theorem covarianceRowForm_bound (w : Row4) (E : Mat4) (e : ℝ) (_he : 0≤e)
     (hE : ∀ i j,|E i j|≤e) : |covarianceRowForm w E|≤16*rowMass w*e := by
   have hterm (i j : Phase) : |w i*E i j*w j|≤rowMass w*e := by
     calc
@@ -64,7 +64,7 @@ theorem covarianceRowForm_bound (w : Row4) (E : Mat4) (e : ℝ) (he : 0≤e)
       Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hterm i j))
     _ = _ := by simp;ring
 
-theorem feature_cross_bound (w : Row4) (E : Mat4) (e : ℝ) (he : 0≤e)
+theorem feature_cross_bound (w : Row4) (E : Mat4) (e : ℝ) (_he : 0≤e)
     (hE : ∀ i j,|E i j|≤e) : |w p*(∑ i : Phase,w i*E i q)|≤4*rowMass w*e := by
   rw [Finset.mul_sum]
   calc
@@ -86,7 +86,7 @@ theorem featureRowPerturbation_bound (w : Row4) (E : Mat4) (g e : ℝ) (he : 0�
   have h := norm_add_le (-2*g*(w p*(∑ i : Phase,w i*E i q))) (g^2*((w p)^2*E q q))
   simp only [Real.norm_eq_abs,abs_mul,abs_pow,abs_neg,sq_abs] at h
   norm_num at h
-  have h1 := mul_le_mul_of_nonneg_left hc (mul_nonneg (by norm_num : (0:ℝ)≤2) (abs_nonneg g))
+  have h1 := mul_le_mul_of_nonneg_left hc (mul_nonneg (by norm_num : (0 : ℝ)≤2) (abs_nonneg g))
   have h2 := mul_le_mul_of_nonneg_left hs (sq_nonneg g)
   dsimp [featureRowPerturbation]
   simp only [abs_mul,abs_pow,sq_abs] at h1 h2
@@ -114,7 +114,7 @@ theorem normalized_ratio_error (a n v A N V : ℝ)
   have hN : 0≤N := (abs_nonneg _).trans hn
   have hV0 : 0≤V := (abs_nonneg _).trans hv
   have hvlo := (abs_le.mp hv).1
-  have hb : (1/4:ℝ)≤1/2+v := by linarith
+  have hb : (1/4 : ℝ)≤1/2+v := by linarith
   have hbpos : 0<1/2+v := lt_of_lt_of_le (by norm_num) hb
   have he : (a+n)/(1/2+v)-2*a=(n-2*a*v)/(1/2+v) := by
     apply (eq_div_iff hbpos.ne').mpr
@@ -128,7 +128,7 @@ theorem normalized_ratio_error (a n v A N V : ℝ)
     nlinarith only [hh,hn,hp]
   apply (div_le_iff₀ hbpos).mpr
   have hnon : 0≤N+2*A*V := by positivity
-  have hh := mul_le_mul_of_nonneg_left hb (mul_nonneg (by norm_num : (0:ℝ)≤4) hnon)
+  have hh := mul_le_mul_of_nonneg_left hb (mul_nonneg (by norm_num : (0 : ℝ)≤4) hnon)
   nlinarith only [hnum,hh]
 
 end Inflation.Modulation

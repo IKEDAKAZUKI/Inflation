@@ -29,7 +29,7 @@ theorem displacement_characteristic_bound (T : FockTraceClass ℕ) (α : ℂ) :
 lemma displacement_characteristic_rankOne (u v : FockSpace ℕ) (α : ℂ) :
     displacementCharacteristic (rankOneOp u v) α = inner ℂ v (displacement α u) := by
   simp only [displacementCharacteristic, boundedPairing, ContinuousLinearMap.comp_apply,
-    sandwich_rankOne, ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply,
+    sandwich_rankOne, ContinuousLinearMap.adjoint_one, one_apply_eq_self,
     rankOneOp_trace]
 
 /-- Equicontinuity is in the TRACE-CLASS INPUT, not in the amplitude. -/
@@ -58,7 +58,7 @@ theorem displacement_characteristic_continuous (T : FockTraceClass ℕ) :
     | mem S hS =>
       obtain ⟨⟨z,w⟩, rfl⟩ := hS
       simpa only [boundedPairing, ContinuousLinearMap.comp_apply, sandwich_rankOne,
-        ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply, rankOneOp_trace,
+        ContinuousLinearMap.adjoint_one, one_apply_eq_self, rankOneOp_trace,
         Function.comp_def, innerSL_apply_apply] using!
         ((innerSL ℂ (exponentialVector w)).continuous.comp
           (displacement_strongly_continuous (exponentialVector z))).continuousAt (x := α)

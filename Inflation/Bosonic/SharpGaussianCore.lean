@@ -18,7 +18,7 @@ def responseScalar (v : Fin 2 → ℝ) (xi : WeylSpace) : ℝ := v 0*xi 0+v 1*xi
 lemma column_response_pullback (v : Fin 2 → ℝ) (xi : WeylSpace) :
     oneWeylPullback (columnResponse v) xi=positionWeylParameter (responseScalar v xi) := by
   ext i
-  fin_cases i <;> simp [columnResponse,oneWeylPullback,positionWeylParameter,responseScalar,Fin.sum_univ_two] <;> ring
+  fin_cases i <;> simp [columnResponse,oneWeylPullback,positionWeylParameter,responseScalar,Fin.sum_univ_two] ; ring
 
 def sharpCoherentOutput (v : Fin 2 → ℝ) (q : ℝ) : FockSpace ℕ :=
   linearCoherentOutput (columnResponse v) (q/Real.sqrt 2,0)

@@ -118,7 +118,7 @@ lemma msBoundaryTerm_derivative (r : ℝ) {xStar x : ℝ} (hs : 0<xStar) (hx : 0
       msDressedOscillation r xStar x+msDifferentiatedRemainder r xStar x := by
     simp only [msDressedOscillation,msDifferentiatedRemainder,rotateKernel,
       Matrix.mul_smul,Matrix.smul_mul,smul_add,smul_smul]
-    have heq : (1/x)*(r/(2*x))=r/(2*x^2) := by field_simp <;> ring
+    have heq : (1/x)*(r/(2*x))=r/(2*x^2) := by field_simp
     rw [heq]
     abel
   change HasDerivAt ((fun u : ℝ => 1/u) •

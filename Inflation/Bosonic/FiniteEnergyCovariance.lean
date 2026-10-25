@@ -12,13 +12,13 @@ open scoped ComplexOrder ENNReal
 lemma fock_hs_inner_sub_right {ι κ : Type*} (A B C : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) (hC : IsFockHilbertSchmidt C) :
     fockHSInner A (B-C)=fockHSInner A B-fockHSInner A C := by
-  simpa only [fockHSInner,ContinuousLinearMap.sub_apply,inner_sub_right] using
+  simpa only [fockHSInner,sub_apply,inner_sub_right] using
     (hs_inner_summable A B hA hB).tsum_sub (hs_inner_summable A C hA hC)
 
 lemma fock_hs_inner_smul_right {ι κ : Type*} (z : ℂ) (A B : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) :
     fockHSInner A (z • B)=z*fockHSInner A B := by
-  simpa only [fockHSInner,ContinuousLinearMap.smul_apply,inner_smul_right] using
+  simpa only [fockHSInner,smul_apply,inner_smul_right] using
     (hs_inner_summable A B hA hB).tsum_mul_left z
 
 lemma density_sqrt_hs {ι : Type*} (rho : FockDensity ι) : IsFockHilbertSchmidt (CFC.sqrt rho.operator) := by

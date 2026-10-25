@@ -11,18 +11,19 @@ namespace Inflation.Bosonic
 open Filter Topology InnerProductSpace FockTraceClass
 open scoped ENNReal
 
-variable {ι : Type*} [DecidableEq ι]
+variable {ι : Type*} [decEqIota : DecidableEq ι]
 
 def fockFiniteProjection (s : Finset ι) : FockOperator ι := ∑ i ∈ s, matrixUnit i i
 
-lemma fock_finite_projection_apply (s : Finset ι) (x : FockSpace ι) :
+omit decEqIota in
+lemma fock_finite_projection_apply [_decEqIota : DecidableEq ι] (s : Finset ι) (x : FockSpace ι) :
     fockFiniteProjection s x = ∑ i ∈ s, x i • ket i := by
-  simp only [fockFiniteProjection,ContinuousLinearMap.sum_apply,matrixUnit,rankOne_apply,ket_inner]
+  simp only [fockFiniteProjection,sum_apply,matrixUnit,rankOne_apply,ket_inner]
 
 lemma fock_finite_projection_coordinate (s : Finset ι) (x : FockSpace ι) (j : ι) :
     fockFiniteProjection s x j = if j ∈ s then x j else 0 := by
   rw [fock_finite_projection_apply]
-  simp [lp.coeFn_sum,lp.coeFn_smul,ket_apply]
+  simp [lp.coeFn_smul,ket_apply]
 
 lemma fock_finite_projection_norm_apply (s : Finset ι) (x : FockSpace ι) :
     ‖fockFiniteProjection s x‖ ≤ ‖x‖ := by
@@ -36,7 +37,8 @@ lemma fock_finite_projection_norm (s : Finset ι) : ‖fockFiniteProjection s‖
   intro x
   simpa using fock_finite_projection_norm_apply s x
 
-lemma fock_finite_projection_adjoint (s : Finset ι) :
+omit decEqIota in
+lemma fock_finite_projection_adjoint [_decEqIota : DecidableEq ι] (s : Finset ι) :
     (fockFiniteProjection s).adjoint = fockFiniteProjection s := by
   simp [fockFiniteProjection,matrixUnit]
 
@@ -92,9 +94,8 @@ theorem fock_finite_compression_expansion (s : Finset ι) (T : FockTraceClass ι
   apply lp.ext
   funext l
   by_cases hl : l ∈ s <;> by_cases hk : k ∈ s <;>
-    simp [ContinuousLinearMap.mul_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
-      fock_finite_projection_coordinate,fock_finite_projection_apply,rankOne_apply,ket_inner,ket_apply,
-      lp.coeFn_sum,lp.coeFn_smul,hl,hk]
+    simp [fock_finite_projection_apply,rankOne_apply,ket_apply,
+      lp.coeFn_smul,hl,hk]
 
 /-- Finite square projections form a cofinal exhaustion of the two-mode basis. -/
 lemma finite_square_tendsto :

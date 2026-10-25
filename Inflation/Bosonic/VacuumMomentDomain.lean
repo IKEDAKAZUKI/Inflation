@@ -20,7 +20,7 @@ lemma number_vacuum_one_mode_energy : HasFiniteOneModeEnergy numberVacuumDensity
     · subst k
       simp [fockDiagonal, numberVacuumDensity, numberVacuum]
     · simp [fockDiagonal, numberVacuumDensity, numberVacuum, rankOneOp_val, rankOne_apply,
-        ket_inner, ket_apply, h, Ne.symm h]
+        ket_apply, h, Ne.symm h]
   have he : (fun k : ℕ => ((k : ℝ)+1) * fockDiagonal numberVacuumDensity.operator k) =
       fun k : ℕ => if k = 0 then 1 else 0 := by
     funext k

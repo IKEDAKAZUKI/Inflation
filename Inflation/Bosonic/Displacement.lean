@@ -24,7 +24,7 @@ lemma displaced_exponential_inner (α w z : ℂ) :
   simp only [displacedExponential, inner_smul_left, inner_smul_right,
     exponential_vector_inner, displacementMultiplier]
   rw [← Complex.exp_conj]
-  simp only [map_sub, map_neg, map_div₀, map_mul, star_star, map_ofNat]
+  simp only [map_sub, map_neg, map_div₀, map_mul, map_ofNat]
   rw [← Complex.exp_add, ← Complex.exp_add]
   congr 1
   simp only [starRingEnd_apply, star_star, star_add]
@@ -126,7 +126,7 @@ theorem displacement_comp (α β : ℂ) :
     displacedExponential, map_smul, smul_apply, smul_smul]
   rw [displacement_multiplier_cocycle]
   congr 1
-  ring
+  ring_nf
 
 @[simp] theorem displacement_left_inverse (α : ℂ) (x : FockSpace ℕ) :
     displacement (-α) (displacement α x) = x := by

@@ -45,7 +45,7 @@ lemma prepared_system_coefficient
       quadratureCoefficient (0,j) (U (fockProduct (fockSlice r x) q)) (s,e) := by
   fin_cases j <;> cases s <;>
     simp only [quadratureCoefficient, annihilationCoefficient, creationCoefficient,
-      ite_true, Prod.fst, Prod.snd, fock_slice_apply, prepared_joint_component]
+      ite_true, fock_slice_apply, prepared_joint_component]
 
 def referenceAnnihilationSlice (x : FockSpace (ℕ × ℕ)) (r : ℕ) : FockSpace ℕ :=
   (Real.sqrt ((r : ℝ)+1) : ℂ) • fockSlice (r+1) x
@@ -69,7 +69,7 @@ lemma reference_quadrature_slice_formula (j : Fin 2) {x X : FockSpace (ℕ × �
   fin_cases j <;> cases r <;>
     simp [quadratureCoefficient, annihilationCoefficient, creationCoefficient,
       referenceQuadratureSlice, referenceAnnihilationSlice, referenceCreationSlice,
-      lp.coeFn_smul, lp.coeFn_add, lp.coeFn_sub, fock_slice_apply] <;> ring
+      lp.coeFn_smul, fock_slice_apply] ; ring
 
 /-- Reference quadratures commute through the actual system--environment map. -/
 theorem prepared_reference_graph
@@ -83,9 +83,9 @@ theorem prepared_reference_graph
   fin_cases j <;> cases r <;>
     simp [quadratureCoefficient, annihilationCoefficient, creationCoefficient,
       referenceQuadratureSlice, referenceAnnihilationSlice, referenceCreationSlice,
-      fock_slice_apply, prepared_fiber_component, map_smul, map_add, map_sub] <;>
+      fock_slice_apply, map_smul, map_add, map_sub] <;>
     simp only [preparedFiber, ContinuousLinearMap.comp_apply, fock_right_embed_apply,
-      LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry] <;> ring
+      LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry] ; ring
 
 /-- The actual first-system-quadrature image before tracing the environment. -/
 def preparedSystemQuadrature
@@ -122,9 +122,9 @@ theorem prepared_system_graph
   have hu := hU (fockProduct (fockSlice r x) q) Y hY (0,j) (s,e)
   rw [prepared_system_coefficient, ← hu]
   simp only [fock_slice_apply, preparedSystemQuadrature, lp.coeFn_add, Pi.add_apply,
-    lp.coeFn_sum, Finset.sum_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
+    lp.coeFn_smul, Pi.smul_apply, smul_eq_mul,
     prepared_joint_component, Fintype.sum_prod_type, Fin.sum_univ_two,
-    Y, Prod.fst, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
+    Y, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
     map_add, map_smul]
 
 end Inflation.Bosonic

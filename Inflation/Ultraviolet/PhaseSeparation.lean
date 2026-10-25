@@ -46,7 +46,7 @@ lemma phaseOrbit_halfPi_block (theta : ℝ) (F : Mat4) :
 
 lemma environmentBlock_sub_one (M : Mat4) : environmentBlock (M-1)=environmentBlock M := by
   ext i j
-  simp [environmentBlock,Matrix.one_apply]
+  simp [environmentBlock]
 
 /-- Symplectic block identity replaces orientation and singular-value arguments. -/
 theorem phaseOrbit_determinant_gap (theta : ℝ) {F : Mat4} (hF : IsPaperSymplectic F) :

@@ -8,8 +8,8 @@ set_option backward.isDefEq.respectTransparency false
 namespace Inflation.Modulation
 open Filter Topology Features
 
- theorem actualAdjoint_leading_limit (r m : ℝ) (hr : r ≠ 0) :
-    Tendsto (fun x => actualAdjoint r m x-physicalLeadingRow r m x) atTop (𝓝 (0:Row4)) := by
+theorem actualAdjoint_leading_limit (r m : ℝ) (hr : r ≠ 0) :
+    Tendsto (fun x => actualAdjoint r m x-physicalLeadingRow r m x) atTop (𝓝 (0 : Row4)) := by
   have hs0 := physicalFourierJet_scaled_asymptotic r m hr 0 (by omega)
   have hs1 := physicalFourierJet_scaled_asymptotic r m hr 1 (by omega)
   have hs2 := physicalFourierJet_scaled_asymptotic r m hr 2 (by omega)
@@ -17,7 +17,7 @@ open Filter Topology Features
   have hz1 := physicalFourierJet_uv_zero r m hr 1 (by omega)
   obtain ⟨hw0,hw1⟩ := physicalFourierJet_weighted_asymptotics r m hr
   have ha : Tendsto (fun x => adjointCurvature r m x-physicalLeadingRow r m x (0,0))
-      atTop (𝓝 (0:ℝ)) := by
+      atTop (𝓝 (0 : ℝ)) := by
     have h := ((hw0.add (hs1.const_mul 2)).add
       (hz0.const_mul (physicalMassSq r m-2))).div_const (r^2)
     convert! h using 1
@@ -28,7 +28,7 @@ open Filter Topology Features
       ring
     · simp
   have ha1 : Tendsto (fun x => adjointCurvatureFirst r m x+physicalLeadingRow r m x (0,1))
-      atTop (𝓝 (0:ℝ)) := by
+      atTop (𝓝 (0 : ℝ)) := by
     have h := (((hw1.add (hs2.const_mul 4)).add (hs0.const_mul 2)).add
       (hz1.const_mul (physicalMassSq r m))).div_const (r^2)
     convert! h using 1
@@ -47,13 +47,13 @@ open Filter Topology Features
   have ha0 := approx_div_real_zero (adjointCurvature r m)
     (fun x => physicalLeadingRow r m x (0,0)) C ha (fun x => hC x (0,0))
   have hb : Tendsto (fun x => adjointCurvature r m x/x-adjointCurvatureFirst r m x-
-      physicalLeadingRow r m x (0,1)) atTop (𝓝 (0:ℝ)) := by
+      physicalLeadingRow r m x (0,1)) atTop (𝓝 (0 : ℝ)) := by
     convert! ha0.sub ha1 using 1
     · funext x
       ring
     · simp
   have hd : Tendsto (fun x => adjointEntropy r m x-physicalLeadingRow r m x (1,1))
-      atTop (𝓝 (0:ℝ)) := by
+      atTop (𝓝 (0 : ℝ)) := by
     have h := hs0.neg.div_const r
     convert! h using 1
     · funext x
@@ -63,10 +63,10 @@ open Filter Topology Features
       ring
     · simp
   have hc : Tendsto (fun x => adjointEntropyFirst r m x+adjointEntropy r m x/x-
-      physicalLeadingRow r m x (1,0)) atTop (𝓝 (0:ℝ)) := by
+      physicalLeadingRow r m x (1,0)) atTop (𝓝 (0 : ℝ)) := by
     have h := ((hz0.const_mul 2).add hs1).neg.div_const r
     have hh : Tendsto (fun x => -(2*physicalFourierJet r m 0 x+x*physicalFourierJet r m 1 x)/r-
-        physicalLeadingRow r m x (1,0)) atTop (𝓝 (0:ℝ)) := by
+        physicalLeadingRow r m x (1,0)) atTop (𝓝 (0 : ℝ)) := by
       convert! h using 1
       · funext x
         rw [← (physical_leading_real_identities r m x hr).2.2.1]
@@ -74,7 +74,7 @@ open Filter Topology Features
         ring
       · simp
     apply hh.congr'
-    filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
     have hx0 := hx.ne'
     dsimp [adjointEntropy,adjointEntropyFirst]
     field_simp
@@ -87,7 +87,7 @@ open Filter Topology Features
   · exact hc
   · exact hd
 
- theorem actualAdjoint_gram_limits (r m : ℝ) (hr : r ≠ 0) :
+theorem actualAdjoint_gram_limits (r m : ℝ) (hr : r ≠ 0) :
     Tendsto (fun x => rowMass (actualAdjoint r m x)) atTop
       (𝓝 (8*(‖connectionPlus (legendreEndpointCoefficient r (physicalMassSq r m)) r‖^2+
         ‖connectionMinus (legendreEndpointCoefficient r (physicalMassSq r m)) r‖^2))) ∧

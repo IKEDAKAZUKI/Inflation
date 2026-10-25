@@ -25,7 +25,7 @@ theorem weak_same_mode_ccr (side : Fin 2) {psi a c q p : FockSpace (ℕ × ℕ)}
     (hq : HasQuadratureImage (side,0) psi q) (hp : HasQuadratureImage (side,1) psi p) :
     inner ℂ q p-inner ℂ p q=Complex.I*(‖psi‖:ℂ)^2 := by
   rw [quadrature_image_eq (side,0) ha hc hq,quadrature_image_eq (side,1) ha hc hp]
-  simp only [Prod.snd,one_ne_zero,if_false,if_true]
+  simp only [one_ne_zero,if_false,if_true]
   rw [quadrature_pair_skew]
   have hnorm : (‖c‖:ℂ)^2=(‖a‖:ℂ)^2+(‖psi‖:ℂ)^2 := by
     exact_mod_cast ladder_norm_difference side ha hc
@@ -53,9 +53,7 @@ theorem weak_cross_mode_ccr {psi : FockSpace (ℕ × ℕ)}
     quadrature_image_eq (1,d) (ha 1) (hc 1) hv]
   fin_cases b <;> fin_cases d <;>
     norm_num <;>
-    simp only [Prod.snd,↓reduceIte,inner_smul_left,inner_smul_right,
-      inner_add_left,inner_add_right,inner_sub_left,inner_sub_right,
-      map_mul,Complex.conj_ofReal,Complex.conj_I,hcc,hcc',hca,hca'] <;> ring
+    simp only [hcc,hcc',hca,hca'] <;> ring
 
 /-- All sixteen canonical form identities on the actual common ladder domain.
 The RHS contains the norm of the actual vector, not an assumed unit norm. -/

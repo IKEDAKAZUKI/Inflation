@@ -103,7 +103,7 @@ theorem mixed_centered_images_unique (rho : FockOperator (ℕ × ℕ))
   apply operator_ext_ket
   intro k
   have hh := quadrature_image_unique i (hF i k) (hG i k)
-  simpa only [ContinuousLinearMap.add_apply,add_left_inj] using hh
+  simpa only [add_apply,add_left_inj] using hh
 
 theorem mixed_fock_covariance_unique {rho : FockOperator (ℕ × ℕ)}
     {d : (Fin 2 × Fin 2) → ℝ} {V W : (Fin 2 × Fin 2) → (Fin 2 × Fin 2) → ℝ}

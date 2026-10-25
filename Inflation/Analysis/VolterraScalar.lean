@@ -36,7 +36,7 @@ lemma realTail_ae_derivative {g : ℝ → ℝ} (hg : Integrable g) :
     ∀ᵐ x, HasDerivAt (realTail g) (-g x) x := by
   filter_upwards [LocallyIntegrable.ae_hasDerivAt_integral hg.locallyIntegrable] with x hx
   rw [realTail_primitive hg 0]
-  convert! (hasDerivAt_const x (realTail g 0)).sub (hx 0) using 1 <;> simp
+  convert! (hasDerivAt_const x (realTail g 0)).sub (hx 0) using 1 ; simp
 
 lemma realTail_pow_absolutelyContinuous {g : ℝ → ℝ} (hg : Integrable g) (a b : ℝ) (n : ℕ) :
     AbsolutelyContinuousOnInterval (fun x => realTail g x ^ n) a b := by
@@ -58,7 +58,7 @@ lemma realTail_weight_integrable {g : ℝ → ℝ} (hgi : Integrable g)
 nonnegative coefficient. Absolute continuity and a.e. differentiation, not
 classical differentiability of g, justify the fundamental theorem. -/
 theorem realTail_power_interval {g : ℝ → ℝ} (hgi : Integrable g)
-    (hg : ∀ u, 0 ≤ g u) (n : ℕ) (a b : ℝ) :
+    (_hg : ∀ u, 0 ≤ g u) (n : ℕ) (a b : ℝ) :
     ((n + 1 : ℕ) : ℝ) * (∫ u in a..b, g u * realTail g u ^ n) =
       realTail g a ^ (n+1) - realTail g b ^ (n+1) := by
   have hd : ∀ᵐ x, deriv (fun u => realTail g u ^ (n+1)) x =

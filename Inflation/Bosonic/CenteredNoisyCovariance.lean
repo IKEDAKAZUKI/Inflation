@@ -21,7 +21,7 @@ lemma fock_hs_inner_conj_symm {ι κ : Type*} (A B : FockSpace ι →L[ℂ] Fock
 lemma fock_hs_inner_add_right {ι κ : Type*} (A B C : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) (hB : IsFockHilbertSchmidt B) (hC : IsFockHilbertSchmidt C) :
     fockHSInner A (B+C)=fockHSInner A B+fockHSInner A C := by
-  simpa only [fockHSInner,ContinuousLinearMap.add_apply,inner_add_right] using
+  simpa only [fockHSInner,add_apply,inner_add_right] using
     (hs_inner_summable A B hA hB).tsum_add (hs_inner_summable A C hA hC)
 
 lemma annihilation_mean_zero_of_no_adjacent (rho : FockDensity (ℕ × ℕ))

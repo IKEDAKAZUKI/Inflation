@@ -116,7 +116,7 @@ lemma systemBlock_mul_freeRotation (S : Mat4) (t : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [systemBlock, freeRotation4, freeRotation2, omega4, Mat2.omega,
-      Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+      Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two]
 
 /-- Only the local free preparation rotation is removed. This does not assert
 invariance of the full noise matrix for an anisotropic environment. -/

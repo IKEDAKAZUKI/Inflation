@@ -13,25 +13,25 @@ open Features ComplexConjugate
 def sech (x : ℝ) : ℝ := 1/Real.cosh x
 
 def connectionMinus (c : ℂ) (r : ℝ) : ℂ :=
-  -(c*Complex.Gamma (1+Complex.I*(r/2:ℝ)))/(r:ℂ)*(Real.exp (Real.pi*r/4):ℂ)
+  -(c*Complex.Gamma (1+Complex.I*(r/2 : ℝ)))/(r : ℂ)*(Real.exp (Real.pi*r/4) : ℂ)
 
 def connectionPlus (c : ℂ) (r : ℝ) : ℂ :=
-  (conj c*Complex.Gamma (1-Complex.I*(r/2:ℝ)))/(r:ℂ)*(Real.exp (-Real.pi*r/4):ℂ)
+  (conj c*Complex.Gamma (1-Complex.I*(r/2 : ℝ)))/(r : ℂ)*(Real.exp (-Real.pi*r/4) : ℂ)
 
 theorem gamma_pair_conjugate (r : ℝ) :
-    Complex.Gamma (1-Complex.I*(r/2:ℝ))=conj (Complex.Gamma (1+Complex.I*(r/2:ℝ))) := by
+    Complex.Gamma (1-Complex.I*(r/2 : ℝ))=conj (Complex.Gamma (1+Complex.I*(r/2 : ℝ))) := by
   rw [← Complex.Gamma_conj]
   congr 1
   simp only [map_add,map_one,map_mul,Complex.conj_I,Complex.conj_ofReal]
   ring
 
 theorem gamma_pair_nonzero (r : ℝ) :
-    Complex.Gamma (1+Complex.I*(r/2:ℝ)) ≠ 0 := by
+    Complex.Gamma (1+Complex.I*(r/2 : ℝ)) ≠ 0 := by
   apply Complex.Gamma_ne_zero_of_re_pos
   norm_num
 
 def connectionCommonNorm (c : ℂ) (r : ℝ) : ℝ :=
-  ‖c‖*‖Complex.Gamma (1+Complex.I*(r/2:ℝ))‖/|r|
+  ‖c‖*‖Complex.Gamma (1+Complex.I*(r/2 : ℝ))‖/|r|
 
 theorem connection_common_pos (c : ℂ) (r : ℝ) (hc : c ≠ 0) (hr : r ≠ 0) :
     0<connectionCommonNorm c r :=
@@ -82,13 +82,13 @@ theorem coefficient_interference_sech (P Q r : ℝ) (hP : 0<P)
     linarith
   rw [he]
   have hExp := exponential_ratio_sech (Real.pi*r/2)
-  rw [abs_div,abs_mul,abs_of_pos Real.pi_pos,abs_of_pos (by norm_num : (0:ℝ)<2)] at hExp
+  rw [abs_div,abs_mul,abs_of_pos Real.pi_pos,abs_of_pos (by norm_num : (0 : ℝ)<2)] at hExp
   have hexp : Real.exp (2*(Real.pi*r/2))=Real.exp (Real.pi*r/2)^2 := by
     rw [two_mul,Real.exp_add,pow_two]
   rw [hexp] at hExp
   calc
     _ = 2*Real.exp (Real.pi*r/2)/(1+Real.exp (Real.pi*r/2)^2) := by
-      field_simp [hP.ne'] <;> ring
+      field_simp [hP.ne']
     _ = _ := by simpa only [pow_two] using hExp
 
 /-- All endpoint-coefficient and normalization magnitudes cancel in E24. -/

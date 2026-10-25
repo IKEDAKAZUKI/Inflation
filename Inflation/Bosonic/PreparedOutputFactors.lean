@@ -91,8 +91,8 @@ lemma prepared_quadrature_column_system
         (fun k => oneModeQuadratureOnSqrt sigma.operator sigma.positive he k (ket p.1)) j) := by
   simp only [preparedOutputQuadratures, realHSCombination, Fintype.sum_sum_type,
     preparedMomentCoefficients, preparedMomentBasis, Fintype.sum_prod_type, Fin.sum_univ_two,
-    Prod.fst, Prod.snd, ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
-    Complex.ofReal_zero, zero_smul, add_zero, zero_add, add_apply, smul_apply,
+    ite_true, show (1 : Fin 2) ≠ 0 by decide, if_false,
+    Complex.ofReal_zero, zero_smul, add_zero, add_apply, smul_apply,
     prepared_family_factor_column, preparedSystemQuadrature, map_add, map_smul]
 
 lemma prepared_quadrature_column_reference

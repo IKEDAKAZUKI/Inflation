@@ -50,7 +50,7 @@ lemma creation_sqrt_rows_summable {rho : FockOperator (ℕ × ℕ)} (hp : 0≤rh
   apply ((fock_raise_injective side).summable_iff (f:=fun p=>‖creationSqrtRows rho side p‖^2) ?_).mp
   · apply he.of_nonneg_of_le (fun p=>sq_nonneg _)
     intro p
-    change ‖creationSqrtRows rho side (fockRaise side p)‖^2≤_
+
     rw [creation_sqrt_raised_row_square hp]
     exact mul_le_mul_of_nonneg_right (fock_occupation_le_energy side p) (fock_diagonal_nonneg hp p)
   · intro p hnot
@@ -114,8 +114,8 @@ theorem quadrature_on_sqrt_domain (rho : FockOperator (ℕ × ℕ)) (hp : 0≤rh
   unfold quadratureOnSqrt quadratureCoefficient
   have ha := annihilation_on_sqrt_domain rho hp he i.1 x p
   have hc := creation_on_sqrt_domain rho hp he i.1 x p
-  split_ifs <;> simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.sub_apply,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,
+  split_ifs <;> simp only [smul_apply,add_apply,
+    sub_apply,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,
     lp.coeFn_add,Pi.add_apply,lp.coeFn_sub,Pi.sub_apply,ha,hc]
 
 /-- No pure-state or Gaussianity hypothesis is present. -/

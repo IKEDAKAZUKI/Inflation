@@ -45,7 +45,7 @@ theorem signed_gaussian_exponential_action (nu : ℝ) (hn : 0 < nu) (z : ℂ) :
   ring
 
 lemma complex_star_mul_norm_square (z : ℂ) : star z*z = ((‖z‖^2 : ℝ):ℂ) := by
-  apply Complex.ext <;> simp [Complex.sq_norm,Complex.normSq_apply,Complex.star_def] <;> ring
+  apply Complex.ext <;> simp [Complex.sq_norm,Complex.normSq_apply] ; ring
 
 lemma normalized_coherent_exponential (z : ℂ) :
     normalizedCoherent z = Complex.exp ((-‖z‖^2/2 : ℝ):ℂ) • exponentialVector z := by
@@ -74,7 +74,7 @@ theorem coherent_weight_operator_pairing (p : ℝ × ℝ) (T : FockTraceClass �
       star ((Real.sqrt Real.pi : ℂ)⁻¹ * inner ℂ c (ket j)) =
         (Real.pi : ℂ)⁻¹ * (inner ℂ (ket j) c * inner ℂ c (ket i))
     have hc : star (inner ℂ c (ket j)) = inner ℂ (ket j) c := inner_conj_symm _ _
-    simp only [star_mul,star_inv,Complex.star_def,map_inv₀,Complex.conj_ofReal] at hc ⊢
+    simp only [star_mul,Complex.star_def,map_inv₀,Complex.conj_ofReal] at hc ⊢
     rw [hc]
     have hs : (Real.sqrt Real.pi : ℂ)^2 = (Real.pi : ℂ) := by
       exact_mod_cast Real.sq_sqrt Real.pi_pos.le
@@ -98,7 +98,7 @@ theorem signed_gaussian_displaced_coherent_diagonal (nu : ℝ) (hn : 0 < nu) (a 
       ((1-signedGaussianRatio nu : ℝ):ℂ) *
         Complex.exp (-((1-signedGaussianRatio nu : ℝ):ℂ)*star z*z - star a*a/2 +
           (signedGaussianRatio nu : ℂ)*a*star z-star a*z) := by
-  simp only [signedGaussianDisplaced,ContinuousLinearMap.mul_apply,normalized_coherent_exponential,
+  simp only [signedGaussianDisplaced,mul_apply_eq_comp,normalized_coherent_exponential,
     map_smul,displacement_exponential,displacedExponential,signed_gaussian_exponential_action nu hn,
     inner_smul_left,inner_smul_right,exponential_vector_inner,displacementMultiplier,
     ← Complex.exp_conj,Complex.conj_ofReal]
@@ -111,8 +111,8 @@ theorem signed_gaussian_displaced_coherent_diagonal (nu : ℝ) (hn : 0 < nu) (a 
         Complex.exp (-star z*z/2 + (-star z*z/2 + (-star a*a/2-star a*z) +
           star z*((signedGaussianRatio nu : ℂ)*(z+a)))) := by
       simp only [Complex.exp_add]
-      ring
-    _ = _ := by congr 2 <;> ring
+      ring_nf
+    _ = _ := by congr 2 ; ring
 
 end Inflation.Bosonic
 
@@ -250,7 +250,7 @@ lemma fock_tensor_operator_mul {ι κ : Type*} (A C : FockOperator ι) (B D : Fo
   apply operator_ext_ket
   rintro ⟨i,j⟩
   rw [← fock_product_kets i j]
-  simp only [ContinuousLinearMap.mul_apply,fock_tensor_product]
+  simp only [mul_apply_eq_comp,fock_tensor_product]
 
 lemma fock_tensor_trace_product {ι κ : Type*} (A : FockOperator ι) (B : FockOperator κ)
     (hA : IsFockTraceClass A) (hB : IsFockTraceClass B) :

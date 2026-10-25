@@ -28,14 +28,13 @@ theorem modeRealification_mul (A : Mat4) (M : PositiveModes) :
   rcases j with ⟨m,q⟩
   fin_cases q <;>
     simp [modeRealification, complexify4, Matrix.mul_apply, Finset.mul_sum,
-      mul_assoc, mul_left_comm]
+      mul_left_comm]
 
 theorem modeRealification_frame : modeRealification positiveFrequencyFrame = 1 := by
   ext i j
   rcases i with ⟨im,iq⟩; rcases j with ⟨jm,jq⟩
   fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
-    simp [modeRealification, positiveFrequencyFrame, positiveFrequencyColumns,
-      Matrix.one_apply, sqrt_two_ne_zero] <;> nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+    simp [modeRealification, positiveFrequencyFrame, positiveFrequencyColumns] <;> nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
 
 /-- Reconstruction is a genuine inverse, not a restricted Gaussian identity. -/
 theorem modes_reconstruct (M : PositiveModes) :

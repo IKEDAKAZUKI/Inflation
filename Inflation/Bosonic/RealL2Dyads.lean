@@ -12,9 +12,10 @@ open MeasureTheory InnerProductSpace Filter Topology FockTraceClass
 open scoped ENNReal ComplexOrder
 
 section Hilbert
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [innerE : InnerProductSpace ℂ E] [completeE : CompleteSpace E]
 
-theorem real_L2_square_integral (f : RealL2 E) :
+omit completeE in
+theorem real_L2_square_integral [_completeE : CompleteSpace E] (f : RealL2 E) :
     (∫ q : ℝ, ‖f q‖^2)=‖f‖^2 := by
   have hi := Complex.ofRealCLM.integral_comp_comm
     ((memLp_two_iff_integrable_sq_norm (Lp.memLp f).1).mp (Lp.memLp f))
@@ -26,7 +27,8 @@ theorem real_L2_square_integral (f : RealL2 E) :
   rw [hi] at h
   exact_mod_cast h.symm
 
-lemma real_L2_product_integrable (f g : RealL2 E) :
+omit innerE completeE in
+lemma real_L2_product_integrable [_innerE : InnerProductSpace ℂ E] [_completeE : CompleteSpace E] (f g : RealL2 E) :
     Integrable (fun q : ℝ => ‖f q‖*‖g q‖) :=
   memLp_one_iff_integrable.mp ((Lp.memLp g).norm.mul (Lp.memLp f).norm)
 

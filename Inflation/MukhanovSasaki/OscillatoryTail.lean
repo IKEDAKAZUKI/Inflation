@@ -75,6 +75,6 @@ theorem ms_oscillatory_tail (r : ℝ) {xStar X : ℝ} (hs : 0 < xStar) (hX : 0 <
     (msBoundaryTerm_bound r xStar hX)
     (fun u hu => msDifferentiatedRemainder_bound r xStar (hX.trans hu))
   refine ⟨hb.1, improperIntegralAtTop_eq hp, ?_⟩
-  convert hb.2 using 1 <;> ring
+  convert hb.2 using 1 ; ring
 
 end Inflation

@@ -17,7 +17,7 @@ open scoped Matrix.Norms.L2Operator
 def physicalUVData (r m : ℝ) : UVKernelData := msUVData r (physicalMassSq r m) 1 1
 
 theorem physical_generator_continuousOn (r m : ℝ) :
-    ContinuousOn (fun x => msGenerator x r (physicalMassSq r m)) (Ioi (0:ℝ)) := by
+    ContinuousOn (fun x => msGenerator x r (physicalMassSq r m)) (Ioi (0 : ℝ)) := by
   intro x hx
   have hx0 : x ≠ 0 := ne_of_gt hx
   have hInv : ContinuousAt (fun t : ℝ => 1/t) x := continuousAt_const.div continuousAt_id (ne_of_gt hx)
@@ -47,7 +47,7 @@ def NormalizedPhysicalFlow (r m : ℝ) (W : ℝ → Mat4) : Prop :=
   LocallyACMatrixOnIoi W 0 ∧
   (∀ᵐ x,0<x → HasDerivAt W (msGenerator x r (physicalMassSq r m)*W x) x) ∧
   (∀ x>0,IsPaperSymplectic (W x)) ∧
-  Tendsto (fun x => ((physicalUVData r m).rawFrame x)⁻¹*W x) atTop (𝓝 (1:Mat4))
+  Tendsto (fun x => ((physicalUVData r m).rawFrame x)⁻¹*W x) atTop (𝓝 (1 : Mat4))
 
 /-- Construction from the model parameters, prior to any late-mode or
 Legendre connection assumption. -/
@@ -58,7 +58,7 @@ theorem normalized_physical_flow_exists (r m : ℝ) (hr : r ≠ 0) :
   have he (x : ℝ) : (physicalUVData r m).rawGenerator x=msGenerator x r (physicalMassSq r m) :=
     msUVData_rawGenerator _ _ _ _ _
   have hfun : (physicalUVData r m).rawGenerator=(fun x => msGenerator x r (physicalMassSq r m)) := funext he
-  have hloc : LocallyIntegrableOn (physicalUVData r m).rawGenerator (Ioi (0:ℝ)) volume := by
+  have hloc : LocallyIntegrableOn (physicalUVData r m).rawGenerator (Ioi (0 : ℝ)) volume := by
     rw [hfun]
     exact (physical_generator_continuousOn r m).locallyIntegrableOn (μ := volume) measurableSet_Ioi
   have hham : ∀ᵐ x,0<x → ((physicalUVData r m).rawGenerator x).transpose*omega4+

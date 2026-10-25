@@ -39,8 +39,8 @@ theorem pairedEndpoint0_value (r M : ℝ) (p : EndpointSmooth) (z : ℝ) :
   ring
 
 theorem pairedEndpoint1_value (r M : ℝ) (p : EndpointSmooth) (z : ℝ) :
-    pairedEndpoint1 r M p z=(z:ℂ)*p.value z*(normalizedLegendreCurve r M).value (1-z) := by
-  have he : pairedEndpoint1 r M p z=(z:ℂ)*pairedEndpoint0 r M p z := by
+    pairedEndpoint1 r M p z=(z : ℂ)*p.value z*(normalizedLegendreCurve r M).value (1-z) := by
+  have he : pairedEndpoint1 r M p z=(z : ℂ)*pairedEndpoint0 r M p z := by
     dsimp [pairedEndpoint1,pairedEndpoint0,endpointProfile1,endpointProfile0]
     ring
   rw [he,pairedEndpoint0_value]
@@ -56,7 +56,7 @@ theorem pairedEndpoint1_value (r M : ℝ) (p : EndpointSmooth) (z : ℝ) :
 
 theorem endpointProfile1_hasDerivAt_one (rho : ℝ) (u : EndpointSmooth) :
     HasDerivAt (endpointProfile1 rho u) (endpointProfile11 rho u 1) 1 := by
-  have h := ((hasDerivAt_id (1:ℝ)).ofReal_comp.mul (imaginaryPower_hasDerivAt rho 1 (by norm_num))).mul
+  have h := ((hasDerivAt_id (1 : ℝ)).ofReal_comp.mul (imaginaryPower_hasDerivAt rho 1 (by norm_num))).mul
     (u.derivative 1 (by norm_num))
   convert! h using 1
   dsimp [endpointProfile11]
@@ -68,10 +68,10 @@ theorem pairedEndpoint11_one (r M : ℝ) (hr : r ≠ 0) (p : EndpointSmooth) :
   have hpair := (endpointProfile1_hasDerivAt_one (r/2) (weightedEndpointData r M p)).add
     (endpointProfile1_hasDerivAt_one (-r/2) (oppositeWeightedEndpointData r M p))
   have hreal := (normalizedLegendreCurve_solves r M (1-1) (by norm_num)).1.scomp 1
-    ((hasDerivAt_const 1 (1:ℝ)).sub (hasDerivAt_id 1))
+    ((hasDerivAt_const 1 (1 : ℝ)).sub (hasDerivAt_id 1))
   have hfun : (fun z : ℝ => (normalizedLegendreCurve r M).value (1-z))=
       (normalizedLegendreCurve r M).value ∘ (fun z => 1-z) := rfl
-  have hphysical := (((hasDerivAt_id (1:ℝ)).ofReal_comp).mul (p.derivative 1 (by norm_num))).mul hreal
+  have hphysical := (((hasDerivAt_id (1 : ℝ)).ofReal_comp).mul (p.derivative 1 (by norm_num))).mul hreal
   have hf := funext (pairedEndpoint1_value r M p)
   change HasDerivAt (pairedEndpoint1 r M p) (pairedEndpoint11 r M p 1) 1 at hpair
   rw [hf] at hpair
@@ -81,16 +81,16 @@ theorem pairedEndpoint11_one (r M : ℝ) (hr : r ≠ 0) (p : EndpointSmooth) :
     one_mul,zero_sub,neg_smul,one_smul] using he
 
 theorem pairedEndpoint_integrable (r M : ℝ) (p : EndpointSmooth) :
-    IntegrableOn (pairedEndpoint0 r M p) (Icc (0:ℝ) 1) ∧
-    IntegrableOn (pairedEndpoint1 r M p) (Icc (0:ℝ) 1) :=
+    IntegrableOn (pairedEndpoint0 r M p) (Icc (0 : ℝ) 1) ∧
+    IntegrableOn (pairedEndpoint1 r M p) (Icc (0 : ℝ) 1) :=
   ⟨(endpointProfiles_integrable (r/2) (weightedEndpointData r M p)).1.add
       (endpointProfiles_integrable (-r/2) (oppositeWeightedEndpointData r M p)).1,
     (endpointProfiles_integrable (r/2) (weightedEndpointData r M p)).2.add
       (endpointProfiles_integrable (-r/2) (oppositeWeightedEndpointData r M p)).2⟩
 
 theorem pairedGamma_asymptotic (r M : ℝ) (k : ℕ) :
-    Tendsto (fun x : ℝ => (x:ℂ)^(k+1)*pairedGammaModel r M k x-pairedGammaLeading r M k x)
-      atTop (𝓝 (0:ℂ)) := by
+    Tendsto (fun x : ℝ => (x : ℂ)^(k+1)*pairedGammaModel r M k x-pairedGammaLeading r M k x)
+      atTop (𝓝 (0 : ℂ)) := by
   have hp := (tendsto_const_nhds (x := legendreEndpointCoefficient r M)).mul (gammaModel_asymptotic (r/2) k)
   have hm := (tendsto_const_nhds (x := conj (legendreEndpointCoefficient r M))).mul (gammaModel_asymptotic (-r/2) k)
   have h := hp.add hm
@@ -103,20 +103,20 @@ theorem pairedGamma_asymptotic (r M : ℝ) (k : ℕ) :
 /-- The normalized odd solution removes the value boundary term at the
 regular middle point of the integration interval. -/
 theorem paired_watson_order_one (r M : ℝ) (p : EndpointSmooth) :
-    Tendsto (fun x : ℝ => (x:ℂ)*oscIntegral (Icc (0:ℝ) 1) (pairedEndpoint0 r M p) x-
-      p.value 0*pairedGammaLeading r M 0 x) atTop (𝓝 (0:ℂ)) := by
+    Tendsto (fun x : ℝ => (x : ℂ)*oscIntegral (Icc (0 : ℝ) 1) (pairedEndpoint0 r M p) x-
+      p.value 0*pairedGammaLeading r M 0 x) atTop (𝓝 (0 : ℂ)) := by
   have hp := endpoint_watson_order_one (r/2) (weightedEndpointData r M p)
   have hm := endpoint_watson_order_one (-r/2) (oppositeWeightedEndpointData r M p)
   have hG := (tendsto_const_nhds (x := p.value 0)).mul (pairedGamma_asymptotic r M 0)
   have h := (hp.add hm).add hG
   convert! h using 1
   · funext x
-    have he := oscIntegral_add (Icc (0:ℝ) 1) _ _
+    have he := oscIntegral_add (Icc (0 : ℝ) 1) _ _
       (endpointProfiles_integrable (r/2) (weightedEndpointData r M p)).1
       (endpointProfiles_integrable (-r/2) (oppositeWeightedEndpointData r M p)).1 x
-    change (x:ℂ)*oscIntegral _ (fun z => _+_) x-p.value 0*pairedGammaLeading r M 0 x=_
+    change (x : ℂ)*oscIntegral _ (fun z => _+_) x-p.value 0*pairedGammaLeading r M 0 x=_
     rw [he]
-    simp only [weightedEndpointData_zero,oppositeWeightedEndpointData_zero,pow_one]
+    simp only [weightedEndpointData_zero,oppositeWeightedEndpointData_zero]
     have hb := pairedEndpoint0_one r M p
     dsimp [pairedEndpoint0] at hb
     dsimp [pairedGammaModel,pairedGammaLeading]
@@ -127,18 +127,18 @@ theorem paired_watson_order_one (r M : ℝ) (p : EndpointSmooth) :
 boundary term. For the physical real coefficients it vanishes after taking
  the relevant imaginary part. -/
 theorem paired_watson_order_two (r M : ℝ) (hr : r ≠ 0) (p : EndpointSmooth) :
-    Tendsto (fun x : ℝ => (x:ℂ)^2*oscIntegral (Icc (0:ℝ) 1) (pairedEndpoint1 r M p) x-
-      p.value 0*pairedGammaLeading r M 1 x+p.value 1*oscKernel x 1) atTop (𝓝 (0:ℂ)) := by
+    Tendsto (fun x : ℝ => (x : ℂ)^2*oscIntegral (Icc (0 : ℝ) 1) (pairedEndpoint1 r M p) x-
+      p.value 0*pairedGammaLeading r M 1 x+p.value 1*oscKernel x 1) atTop (𝓝 (0 : ℂ)) := by
   have hp := endpoint_watson_order_two (r/2) (weightedEndpointData r M p)
   have hm := endpoint_watson_order_two (-r/2) (oppositeWeightedEndpointData r M p)
   have hG := (tendsto_const_nhds (x := p.value 0)).mul (pairedGamma_asymptotic r M 1)
   have h := (hp.add hm).add hG
   convert! h using 1
   · funext x
-    have he := oscIntegral_add (Icc (0:ℝ) 1) _ _
+    have he := oscIntegral_add (Icc (0 : ℝ) 1) _ _
       (endpointProfiles_integrable (r/2) (weightedEndpointData r M p)).2
       (endpointProfiles_integrable (-r/2) (oppositeWeightedEndpointData r M p)).2 x
-    change (x:ℂ)^2*oscIntegral _ (fun z => _+_) x-p.value 0*pairedGammaLeading r M 1 x+p.value 1*oscKernel x 1=_
+    change (x : ℂ)^2*oscIntegral _ (fun z => _+_) x-p.value 0*pairedGammaLeading r M 1 x+p.value 1*oscKernel x 1=_
     rw [he]
     simp only [weightedEndpointData_zero,oppositeWeightedEndpointData_zero]
     have hb0 := pairedEndpoint1_one r M p

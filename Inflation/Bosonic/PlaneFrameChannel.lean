@@ -83,6 +83,6 @@ def planeFrameChannel {ι : Type} (A : PlaneFrame ι ι) : FockChannel ι ι whe
   tensor := fun κ => planeFrameMap (amplifiedPlaneFrame A κ)
   tensor_positive := fun κ => plane_frame_map_positive (amplifiedPlaneFrame A κ)
   tensor_trace := fun κ => plane_frame_map_trace (amplifiedPlaneFrame A κ)
-  tensor_product := fun κ => plane_frame_reference_product A
+  tensor_product := fun _κ => plane_frame_reference_product A
 
 end Inflation.Bosonic

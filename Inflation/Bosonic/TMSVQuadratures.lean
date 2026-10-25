@@ -53,7 +53,7 @@ lemma lower_diagonal_inner_series (a b : ℕ → ℝ) (ha : Summable a) (hb : Su
     (ket_series_summable b hb (fun k=>(k,k+1))).hasSum
   convert! hs using 1
   funext k
-  simp [inner_smul_right,inner_ket,lower_diagonal_coefficient a ha,mul_comm]
+  simp [inner_ket,lower_diagonal_coefficient a ha,mul_comm]
 
 lemma upper_diagonal_inner_series (a b : ℕ → ℝ) (ha : Summable a) (hb : Summable b) :
     HasSum (fun k=>((a k*b k : ℝ):ℂ)) (inner ℂ (upperDiagonalVector a) (upperDiagonalVector b)) := by
@@ -61,7 +61,7 @@ lemma upper_diagonal_inner_series (a b : ℕ → ℝ) (ha : Summable a) (hb : Su
     (ket_series_summable b hb (fun k=>(k+1,k))).hasSum
   convert! hs using 1
   funext k
-  simp [inner_smul_right,inner_ket,upper_diagonal_coefficient a ha,mul_comm]
+  simp [inner_ket,upper_diagonal_coefficient a ha,mul_comm]
 
 lemma lower_upper_inner_zero (a b : ℕ → ℝ) (ha : Summable a) (hb : Summable b) :
     inner ℂ (lowerDiagonalVector a) (upperDiagonalVector b)=0 := by
@@ -69,7 +69,7 @@ lemma lower_upper_inner_zero (a b : ℕ → ℝ) (ha : Summable a) (hb : Summabl
     (ket_series_summable b hb (fun k=>(k+1,k))).hasSum
   have he : ∀ k,innerSL ℂ (lowerDiagonalVector a) ((b k : ℂ) • ket (k+1,k))=0 := by
     intro k
-    simp [inner_smul_right,inner_ket,lower_diagonal_coefficient a ha,
+    simp [inner_ket,lower_diagonal_coefficient a ha,
       show k≠k+1+1 by omega]
   have hzero := hs.tsum_eq.symm
   simp only [he,tsum_zero] at hzero
@@ -81,7 +81,7 @@ lemma schmidt_lower_inner_zero (c a : ℕ → ℝ) (hc : Summable c) (hn : ∀ k
     (ket_series_summable a ha (fun k=>(k,k+1))).hasSum
   have he : ∀ k,innerSL ℂ (schmidtVector c) ((a k : ℂ) • ket (k,k+1))=0 := by
     intro k
-    simp [inner_smul_right,inner_ket,schmidt_vector_coefficient c hc hn]
+    simp [inner_ket,schmidt_vector_coefficient c hc hn]
   have hzero := hs.tsum_eq.symm
   simp only [he,tsum_zero] at hzero
   exact hzero
@@ -92,7 +92,7 @@ lemma schmidt_upper_inner_zero (c a : ℕ → ℝ) (hc : Summable c) (hn : ∀ k
     (ket_series_summable a ha (fun k=>(k+1,k))).hasSum
   have he : ∀ k,innerSL ℂ (schmidtVector c) ((a k : ℂ) • ket (k+1,k))=0 := by
     intro k
-    simp [inner_smul_right,inner_ket,schmidt_vector_coefficient c hc hn]
+    simp [inner_ket,schmidt_vector_coefficient c hc hn]
   have hzero := hs.tsum_eq.symm
   simp only [he,tsum_zero] at hzero
   exact hzero
@@ -189,7 +189,7 @@ lemma tmsv_parameter_cross {n : ℝ} (hn : 0<n) :
   have hr : (tmsvParameter n*(n+1))^2=n*(n+1) := by
     rw [mul_pow,hsq]
     field_simp
-    <;> ring
+
   have hp : 0≤tmsvParameter n*(n+1) := mul_nonneg (tmsv_parameter_range hn).1.le (by linarith)
   have hroot := Real.sq_sqrt (by positivity : 0≤n*(n+1))
   have hnonneg := Real.sqrt_nonneg (n*(n+1))
@@ -208,27 +208,27 @@ theorem tmsv_ladder_domains {n : ℝ} (hn : 0<n) :
   · rintro ⟨i,j⟩
     simp only [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,tmsvLowerVector,lower_diagonal_coefficient _ ha,
       annihilationCoefficient,ite_true,sourceTMSVVector,schmidt_vector_coefficient _ hc hp]
-    by_cases hij : j=i+1 <;> simp [hij,eq_comm,tmsvRaisingWeight,tmsv_coefficient_succ] <;> ring
+    by_cases hij : j=i+1 <;> simp [hij,eq_comm,tmsvRaisingWeight,tmsv_coefficient_succ] ; ring
   constructor
   · rintro ⟨i,j⟩
     cases i with
     | zero => simp [creationCoefficient,tmsvUpperVector,upper_diagonal_coefficient _ ha]
     | succ i =>
       simp only [creationCoefficient,ite_true,tmsvUpperVector,upper_diagonal_coefficient _ ha,
-        sourceTMSVVector,schmidt_vector_coefficient _ hc hp,Nat.succ_eq_add_one,Nat.add_right_cancel_iff]
+        sourceTMSVVector,schmidt_vector_coefficient _ hc hp,Nat.add_right_cancel_iff]
       by_cases hij : i=j <;> simp [hij,tmsvRaisingWeight]
   constructor
   · rintro ⟨i,j⟩
     simp only [lp.coeFn_smul,Pi.smul_apply,smul_eq_mul,tmsvUpperVector,upper_diagonal_coefficient _ ha,
       annihilationCoefficient,show (1:Fin 2)≠0 by decide,ite_false,sourceTMSVVector,schmidt_vector_coefficient _ hc hp]
-    by_cases hij : i=j+1 <;> simp [hij,eq_comm,tmsvRaisingWeight,tmsv_coefficient_succ] <;> ring
+    by_cases hij : i=j+1 <;> simp [hij,eq_comm,tmsvRaisingWeight,tmsv_coefficient_succ] ; ring
   · rintro ⟨i,j⟩
     cases j with
     | zero => simp [creationCoefficient,tmsvLowerVector,lower_diagonal_coefficient _ ha]
     | succ j =>
       simp only [creationCoefficient,show (1:Fin 2)≠0 by decide,ite_false,tmsvLowerVector,
         lower_diagonal_coefficient _ ha,sourceTMSVVector,schmidt_vector_coefficient _ hc hp,
-        Nat.succ_eq_add_one,Nat.add_right_cancel_iff]
+        Nat.add_right_cancel_iff]
       by_cases hij : i=j <;> simp [hij,eq_comm,tmsvRaisingWeight]
 
 
@@ -288,7 +288,7 @@ lemma tmsv_quadrature_linear_combination (n : ℝ) (i : Fin 2 × Fin 2) :
   rcases i with ⟨i,j⟩
   fin_cases i <;> fin_cases j <;>
     simp only [tmsvQuadratureVector,tmsvAnnihilationVector,tmsvCreationVector,tmsvQuadratureWeights,
-      Prod.fst,Prod.snd,ite_true,ite_false,Fin.zero_eta,Fin.isValue,Fin.reduceFinMk,show (1:Fin 2)≠0 by decide] <;> module
+      ite_true,ite_false,Fin.zero_eta,Fin.isValue,Fin.reduceFinMk,show (1:Fin 2)≠0 by decide] <;> module
 
 lemma tmsv_two_vector_gram {n : ℝ} (hn : 0<n) (a b c d : ℂ) :
     inner ℂ (a • tmsvLowerVector n+b • tmsvUpperVector n)
@@ -353,7 +353,7 @@ theorem tmsv_actual_covariance_entries {n : ℝ} (hn : 0<n)
   rcases i with ⟨i,a⟩
   rcases j with ⟨j,b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;>
-    simp [tmsvQuadratureWeights,Complex.star_def,Complex.mul_re,Complex.mul_im] <;>
+    simp [tmsvQuadratureWeights,Complex.mul_re,Complex.mul_im] <;>
     ring_nf <;> rw [hs] <;> nlinarith [hl,hc]
 
 /-- Density-operator semantics of a pure finite-quadratic-form covariance.

@@ -16,7 +16,7 @@ def shiftedQ (M g : ℝ) : ℝ := (M*g-g+3)/(2*shiftedTau g*shiftedD M g)
 def shiftedS (M g : ℝ) : ℝ := (shiftedD M g+g^2+1)/(2*shiftedTau g*shiftedD M g)
 def shiftedD0 (g : ℝ) : ℝ := 1/(2*(3-g))
 
-theorem shifted_domain (r m g : ℝ) (hr : r ≠ 0) (hg : g<decayGap r m) :
+theorem shifted_domain (r m g : ℝ) (_hr : r ≠ 0) (hg : g<decayGap r m) :
     0<shiftedTau g ∧ 0<shiftedD (physicalMassSq r m) g ∧ g<3/2 := by
   have hs0 := Real.sqrt_nonneg (9/4-physicalMassSq r m)
   have hs : 9/4-physicalMassSq r m≤Real.sqrt (9/4-physicalMassSq r m)^2 := by
@@ -99,8 +99,8 @@ theorem shiftedFullEnergy_positive (M g : ℝ) (ht : 0<shiftedTau g) (hd : 0<shi
   have hh1 : shiftedD0 g*(y (0,1))^2=0 := by linarith
   have hh2 : shiftedP M g*(y (1,0)+shiftedQ M g/shiftedP M g*y (1,1))^2=0 := by linarith
   have hh3 : ((shiftedP M g*shiftedS M g-(shiftedQ M g)^2)/shiftedP M g)*(y (1,1))^2=0 := by linarith
-  have h1 : y (0,1)=0 := by have hh:=(mul_eq_zero.mp hh1).resolve_left hD0.ne';nlinarith
-  have h3 : y (1,1)=0 := by have hh:=(mul_eq_zero.mp hh3).resolve_left hlast.ne';nlinarith
+  have h1 : y (0,1)=0 := by have hh := (mul_eq_zero.mp hh1).resolve_left hD0.ne';nlinarith
+  have h3 : y (1,1)=0 := by have hh := (mul_eq_zero.mp hh3).resolve_left hlast.ne';nlinarith
   have h2 : y (1,0)=0 := by
     simp only [h3,mul_zero,add_zero] at hh2
     have hh := (mul_eq_zero.mp hh2).resolve_left hP.ne'

@@ -140,7 +140,7 @@ theorem integrable_matrix_tail_ae_derivative {f : ℝ → Mat4} (hf : Integrable
     exact eq_sub_iff_add_eq.mpr (by simpa only [add_comm] using h)
   rw [he]
   filter_upwards [LocallyIntegrable.ae_hasDerivAt_integral hf.locallyIntegrable] with x hx
-  convert! (hasDerivAt_const x (∫ u in Ioi (0:ℝ),f u)).sub (hx 0) using 1 <;> simp
+  convert! (hasDerivAt_const x (∫ u in Ioi (0:ℝ),f u)).sub (hx 0) using 1 ; simp
 
 /-- The existing Volterra series solves the ODE a.e. for every L1 matrix
 coefficient. This does not add an ODE property to the definition of the series. -/
@@ -156,7 +156,7 @@ theorem volterraSeries_ac_and_ae (L : ℝ → Mat4) (hL : Integrable L) :
   · intro a b
     exact (ac_constant (1:Mat4) a b).fun_sub (integrable_matrix_tail_ac hp a b)
   · filter_upwards [integrable_matrix_tail_ae_derivative hp] with x hx
-    convert! (hasDerivAt_const x (1:Mat4)).sub hx using 1 <;> simp [← he]
+    convert! (hasDerivAt_const x (1:Mat4)).sub hx using 1 ; simp
 
 /-- The original normalized half-line construction requires only L1, not
 continuous coefficients, for both local AC and the a.e. ODE. -/
@@ -352,7 +352,7 @@ theorem improperMatrixPrimitive_ae_derivative {f : ℝ → Mat4} {a : ℝ}
     constructor <;> linarith
   have hd := (hasDerivAt_const x (improperIntegralAtTop f a)).sub (hx n hmem)
   apply (show HasDerivAt (fun y => improperIntegralAtTop f a-∫ u in a..y,f u) (-f x) x by
-    convert! hd using 1 <;> simp only [zero_sub]).congr_of_eventuallyEq
+    convert! hd using 1 ; simp only [zero_sub]).congr_of_eventuallyEq
   filter_upwards [Ioi_mem_nhds hxa] with y hy
   have h := improperIntegralAtTop_sub_on_Ici hf le_rfl hy.le (hAll a le_rfl) (hAll y hy.le)
   calc

@@ -34,7 +34,7 @@ lemma position_kernel_product (w z : ℂ) (q : ℝ) :
         Complex.exp (-(q : ℂ)^2 + (Real.sqrt 2 : ℂ)*(star w+z)*(q : ℂ) - ((star w)^2+z^2)/2) := by
   have hc : star (positionKernel w q)=positionKernel (star w) q := by
     have hc2 : (starRingEnd ℂ) (2:ℂ)=2 := map_ofNat (starRingEnd ℂ) 2
-    simp [positionKernel,Complex.star_def,← Complex.exp_conj,hc2]
+    simp [positionKernel,← Complex.exp_conj,hc2]
   rw [hc]
   have he : -(q:ℂ)^2+(Real.sqrt 2:ℂ)*(star w+z)*(q:ℂ)-((star w)^2+z^2)/2 =
       (-(q:ℂ)^2/2+(Real.sqrt 2:ℂ)*star w*(q:ℂ)-(star w)^2/2) +
@@ -57,7 +57,7 @@ lemma position_kernel_memLp (z : ℂ) :
   have hs (a : ℂ) : RCLike.re (star a*a)=‖a‖^2 := by
     change (star a*a).re=‖a‖^2
     rw [Complex.sq_norm]
-    simp [Complex.normSq_apply,Complex.star_def,pow_two]
+    simp [Complex.normSq_apply]
   simpa only [hs] using h
 
 /-- The real-line integral has exactly the original exponential-vector Gram. -/

@@ -72,10 +72,10 @@ theorem physical_late_column_sharp_rate (r m g : ℝ) (hr : r ≠ 0)
 theorem physical_late_row_sharp_rate (r m g : ℝ) (hr : r ≠ 0)
     (hg0 : 0<g) (hg : g<decayGap r m) (W : ℝ → Mat4)
     (hW : NormalizedPhysicalFlow r m W) (L : Row4)
-    (hL : Tendsto (fun x => lateScaling x*W x) (𝓝[>] (0:ℝ)) (𝓝 (matrixFromRow L))) :
+    (hL : Tendsto (fun x => lateScaling x*W x) (𝓝[>] (0 : ℝ)) (𝓝 (matrixFromRow L))) :
     ∃ C : ℝ,0<C ∧ ∀ ell : ℝ,0<ell → ell≤1 →
       ‖ell • observeRow (W ell)-L‖≤C*ell^g := by
-  have ht : Tendsto (fun s : ℝ => Real.exp (-s)) atTop (𝓝[>] (0:ℝ)) := by
+  have ht : Tendsto (fun s : ℝ => Real.exp (-s)) atTop (𝓝[>] (0 : ℝ)) := by
     apply tendsto_nhdsWithin_iff.mpr
     constructor
     · simpa only [Function.comp_def] using Real.tendsto_exp_atBot.comp tendsto_neg_atTop_atBot

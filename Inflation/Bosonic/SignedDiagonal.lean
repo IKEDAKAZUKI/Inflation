@@ -24,7 +24,7 @@ theorem signed_diagonal_ket {ι : Type*} [DecidableEq ι]
   change ((ContinuousLinearMap.apply ℂ (FockSpace ι) (ket j))
     (∑' k,(a k : ℂ) • matrixUnit (id k) (id k)))=_
   rw [he]
-  simp only [ContinuousLinearMap.apply_apply,ContinuousLinearMap.smul_apply,
+  simp only [ContinuousLinearMap.apply_apply,smul_apply,
     matrix_unit_ket,smul_ite,smul_zero]
   exact tsum_ite_eq j _
 
@@ -36,10 +36,10 @@ lemma signed_diagonal_adjoint_ket {ι : Type*} [DecidableEq ι]
   rw [← ket_inner k,ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right,signed_diagonal_ket a ha]
   simp only [inner_smul_left,ket_inner,ket_apply,lp.coeFn_smul,Pi.smul_apply,
-    smul_eq_mul,Complex.star_def,Complex.conj_ofReal]
+    smul_eq_mul,Complex.conj_ofReal]
   by_cases h : k=j
   · simp [h]
-  · simp [h,Ne.symm h]
+  · simp [Ne.symm h]
 
 theorem signed_diagonal_selfadjoint {ι : Type*} [DecidableEq ι]
     (a : ι → ℝ) (ha : Summable a) : IsSelfAdjoint (diagonalOperator a) := by
@@ -56,7 +56,7 @@ theorem signed_diagonal_abs {ι : Type*} [DecidableEq ι]
     (diagonal_operator_nonneg _ habs (fun i=>abs_nonneg (a i)))]
   apply operator_ext_ket
   intro j
-  simp only [ContinuousLinearMap.mul_apply,signed_diagonal_ket a ha,
+  simp only [mul_apply_eq_comp,signed_diagonal_ket a ha,
     diagonal_operator_ket _ habs (fun i=>abs_nonneg (a i)),map_smul,
     signed_diagonal_adjoint_ket a ha,smul_smul]
   congr 1
@@ -104,7 +104,7 @@ theorem signed_diagonal_sub {ι : Type*} [DecidableEq ι]
     diagonalOperator a-diagonalOperator b=diagonalOperator (fun i=>a i-b i) := by
   apply operator_ext_ket
   intro j
-  simp only [ContinuousLinearMap.sub_apply,signed_diagonal_ket a ha,
+  simp only [sub_apply,signed_diagonal_ket a ha,
     signed_diagonal_ket b hb,signed_diagonal_ket _ (ha.sub hb),Complex.ofReal_sub,sub_smul]
 
 theorem signed_diagonal_distance {ι : Type*} [DecidableEq ι]
@@ -147,7 +147,7 @@ lemma signed_gaussian_weight_sum {nu : ℝ} (hn : 0<nu) :
   convert! hs using 1
   unfold signedGaussianRatio
   field_simp
-  <;> ring
+  ; ring
 
 lemma signed_gaussian_absolute_weight_sum {nu : ℝ} (hn : 0<nu) :
     HasSum (fun k=>|signedGaussianWeight nu k|)
@@ -179,13 +179,13 @@ theorem signed_gaussian_operator_trace_norm {nu : ℝ} (hn : 0<nu) :
     rw [abs_of_nonneg hq,max_eq_left hb]
     unfold signedGaussianRatio
     field_simp [hn.ne']
-    <;> ring_nf <;> simp [hn.ne']
+    ; ring_nf
   · have hq : signedGaussianRatio nu≤0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
     have hb : 1≤1/(2*nu) := (one_le_div hn2).mpr (by linarith)
     rw [abs_of_nonpos hq,max_eq_right hb]
     unfold signedGaussianRatio
     field_simp [hn.ne']
-    <;> ring_nf <;> simp [hn.ne']
+    ; ring_nf ; simp [hn.ne']
 
 /-- The alternating-sign branch is deliberately not packaged as a density. -/
 theorem signed_gaussian_operator_positive_iff {nu : ℝ} (hn : 0<nu) :

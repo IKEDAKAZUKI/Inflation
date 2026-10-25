@@ -84,7 +84,7 @@ theorem integrable_matrix_tail_hasDerivAt {f : ℝ → Mat4} (hf : Integrable f)
   have hi := intervalIntegral.integral_hasDerivAt_right (a := (0 : ℝ)) hf.intervalIntegrable
     (hc.stronglyMeasurableAtFilter isOpen_Ioi x hx)
     (hc.continuousAt (isOpen_Ioi.mem_nhds hx))
-  convert! (hasDerivAt_const x (∫ u in Ioi (0 : ℝ), f u)).sub hi using 1 <;> simp
+  convert! (hasDerivAt_const x (∫ u in Ioi (0 : ℝ), f u)).sub hi using 1 ; simp
 
 /-- The constructed integral solution satisfies the actual ODE. Continuity
 is needed for this classical derivative, not for existence of the solution. -/

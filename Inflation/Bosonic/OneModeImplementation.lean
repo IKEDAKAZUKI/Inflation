@@ -48,7 +48,7 @@ lemma first_mode_ancilla_pullback (M : OnePhaseMatrix) (xi : WeylSpace) :
   funext ⟨s,j⟩
   fin_cases s <;>
     simp [jointWeylPullback, firstModeMatrix, ancillaWeylDirection, Fintype.sum_prod_type,
-      Fin.sum_univ_two, show ∀ j : Fin 2, j=0 ∨ j=1 from fun j => by fin_cases j <;> simp]
+      Fin.sum_univ_two]
 
 /-- The unchanged ancillary Weyl algebra follows from the implemented block matrix. -/
 theorem first_mode_commutes_ancilla (U : JointFockUnitary) (M : OnePhaseMatrix)

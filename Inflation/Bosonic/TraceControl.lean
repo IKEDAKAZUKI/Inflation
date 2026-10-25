@@ -17,7 +17,7 @@ lemma unit_vector_hilbert_basis {ι : Type*} (x : FockSpace ι) (hx : ‖x‖=1)
     have hi : (i : FockSpace ι)=x := Set.mem_singleton_iff.mp i.property
     have hj : (j : FockSpace ι)=x := Set.mem_singleton_iff.mp j.property
     have hij : i=j := Subtype.ext (hi.trans hj.symm)
-    simp only [hij,ite_true,hj,inner_self_eq_norm_sq_to_K,hx,one_pow]
+    simp only [hij,ite_true,hj,inner_self_eq_norm_sq_to_K,hx]
     norm_num
   obtain ⟨w,b,hw,hb⟩ := horth.exists_hilbertBasis_extension
   have hxw : x∈w := hw (by simp)
@@ -80,7 +80,7 @@ theorem fock_operator_norm_le_trace_norm {ι : Type*} (T : FockOperator ι)
     have he : fockTraceNorm (CFC.abs T)=fockTraceNorm T := by simp only [fockTraceNorm,CFC.cfcAbs_cfcAbs]
     rw [he] at h
     change 0≤(inner ℂ ((algebraMap ℝ (FockOperator ι) (fockTraceNorm T)-CFC.abs T) x) x).re
-    rw [ContinuousLinearMap.sub_apply,inner_sub_left,Complex.sub_re]
+    rw [sub_apply,inner_sub_left,Complex.sub_re]
     have hscalar : (algebraMap ℝ (FockOperator ι) (fockTraceNorm T)) x=(fockTraceNorm T:ℂ) • x := rfl
     have hself : inner ℂ x x=((‖x‖^2 : ℝ):ℂ) := by
       rw [inner_self_eq_norm_sq_to_K]

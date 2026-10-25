@@ -18,8 +18,8 @@ theorem reconstructed_adjoint_hasDerivAt
       (adjointAction x r m (packRow (a x) (a x/x-a1 x) (d1 x+d x/x) (d x))) x := by
   have hb := (ha.div (hasDerivAt_id x) hx).sub ha1
   have hc := hd1.add (hd.div (hasDerivAt_id x) hx)
-  have hbval : (a1 x*x-a x*1)/x^2-a2=a1 x/x-a x/x^2-a2 := by field_simp <;> ring
-  have hcval : d2+(d1 x*x-d x*1)/x^2=d2+d1 x/x-d x/x^2 := by field_simp <;> ring
+  have hbval : (a1 x*x-a x*1)/x^2-a2=a1 x/x-a x/x^2-a2 := by field_simp
+  have hcval : d2+(d1 x*x-d x*1)/x^2=d2+d1 x/x-d x/x^2 := by field_simp ; ring
   simp only [id_eq] at hb hc
   rw [hbval] at hb
   rw [hcval] at hc
@@ -53,7 +53,7 @@ theorem adjoint_pairing_constant (w v : ℝ → Phase → ℝ) (r m : ℝ)
     (hv : ∀ x>0,HasDerivAt v ((msGenerator x r (physicalMassSq r m)).mulVec (v x)) x)
     (x y : ℝ) (hx : 0<x) (hy : 0<y) : rowPairing (w x) (v x)=rowPairing (w y) (v y) := by
   have hd (t : ℝ) (ht : 0<t) := adjoint_pairing_hasDerivAt w v t r m (hw t ht) (hv t ht)
-  exact isOpen_Ioi.is_const_of_deriv_eq_zero (convex_Ioi (0:ℝ)).isPreconnected
+  exact isOpen_Ioi.is_const_of_deriv_eq_zero (convex_Ioi (0 : ℝ)).isPreconnected
     (fun t ht => (hd t ht).differentiableAt.differentiableWithinAt)
     (fun t ht => (hd t ht).deriv) hx hy
 

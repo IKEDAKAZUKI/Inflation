@@ -13,7 +13,7 @@ namespace FockTraceClass
 lemma bounded_pairing_rankOne {ι : Type*} (A : FockOperator ι) (u v : FockSpace ι) :
     boundedPairing A (rankOneOp u v) = inner ℂ v (A u) := by
   simp only [boundedPairing, ContinuousLinearMap.comp_apply, sandwich_rankOne,
-    ContinuousLinearMap.adjoint_one, ContinuousLinearMap.one_apply, rankOneOp_trace]
+    ContinuousLinearMap.adjoint_one, one_apply_eq_self, rankOneOp_trace]
 
 def displacementKernelExponent (α w z : ℂ) : ℂ :=
   -star α*α/2 - star α*z + star w*(z+α)

@@ -8,7 +8,7 @@ namespace Inflation.Modulation
 open Set Filter Topology
 
 theorem scalar_exponential_forcing_bound (E Ep : ℝ → ℝ) (a b B : ℝ)
-    (ha : 0<a) (hab : a<b) (hB : 0≤B)
+    (_ha : 0<a) (hab : a<b) (hB : 0≤B)
     (hd : ∀ t≥0,HasDerivAt E (Ep t) t)
     (hineq : ∀ t≥0,Ep t≤-a*E t+B*Real.exp (-b*t)) :
     ∀ t≥0,E t≤(E 0+B/(b-a))*Real.exp (-a*t) := by

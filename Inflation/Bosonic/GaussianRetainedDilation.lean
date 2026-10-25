@@ -18,7 +18,7 @@ theorem retained_environment_tensor_pairing (A : FockOperator ℕ)
     rintro ⟨i,e⟩ ⟨j,f⟩
     rw [← fock_product_kets i e,← fock_product_kets j f]
     simp only [ContinuousLinearMap.comp_apply,swap_factors_rankOne,fock_swap_product,
-      partial_trace_product_dyad,weighted_reference_product_dyad,ContinuousLinearMap.one_apply]
+      partial_trace_product_dyad,weighted_reference_product_dyad,one_apply_eq_self]
   change ((boundedPairing A).comp (partialTrace.comp swapFactors)) T=_
   rw [he,weighted_reference_pairing]
 
@@ -45,7 +45,7 @@ theorem actual_retained_gaussian_characteristic (rho : FockDensity (ℕ × ℕ))
 theorem original_weyl_pullback_bridge (A : Mat2) (xi : WeylSpace) :
     weylPullback A xi=oneWeylPullback A xi := by
   ext j
-  fin_cases j <;> simp [weylPullback,oneWeylPullback,Matrix.mulVec,dotProduct,Fin.sum_univ_two,mul_comm]
+  fin_cases j <;> simp [weylPullback,oneWeylPullback,Fin.sum_univ_two,mul_comm]
 
 theorem actual_gaussian_retained_dilation (U : JointFockUnitary) (S : JointPhaseMatrix)
     (hU : ImplementsJoint U S) (rho : FockDensity (ℕ × ℕ)) (V : JointPhaseMatrix)

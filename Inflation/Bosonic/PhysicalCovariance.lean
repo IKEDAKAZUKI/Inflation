@@ -18,13 +18,13 @@ lemma complex_psd_pairing_square {J : Type*} [Fintype J]
     (H : Matrix J J ℂ) (hH : H.PosSemidef) (x y : J → ℂ) :
     ‖H.mulVec y ⬝ᵥ star x‖^2 ≤
       (H.mulVec x ⬝ᵥ star x).re*(H.mulVec y ⬝ᵥ star y).re := by
-  letI : SeminormedAddCommGroup (J → ℂ) := Matrix.toSeminormedAddCommGroup H hH
-  letI : InnerProductSpace ℂ (J → ℂ) := Matrix.toInnerProductSpace H hH
+  let : SeminormedAddCommGroup (J → ℂ) := Matrix.toSeminormedAddCommGroup H hH
+  let : InnerProductSpace ℂ (J → ℂ) := Matrix.toInnerProductSpace H hH
   have hp := inner_mul_inner_self_le (𝕜 := ℂ) x y
   rw [norm_inner_symm y x] at hp
   have hi (u v : J → ℂ) : inner ℂ u v = H.mulVec v ⬝ᵥ star u := rfl
   rw [hi x y,hi x x,hi y y] at hp
-  convert! hp using 1 <;> simp only [pow_two] <;> rfl
+  convert! hp using 1 ; simp only [pow_two]
 
 /-- A zero diagonal form of a positive Hermitian matrix gives its actual kernel. -/
 lemma complex_psd_zero_form_kernel {J : Type*} [Fintype J] [DecidableEq J]

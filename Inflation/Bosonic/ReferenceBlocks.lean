@@ -49,7 +49,7 @@ theorem right_cross_product_polarization {ι κ : Type*} (y z : FockSpace κ)
         Complex.I • rightProduct (y-Complex.I • z) T)).val (ket (b,s))) by
     simpa only [ket_inner] using he
   simp only [right_cross_product_coefficient,val_smul,val_add,val_sub,
-    ContinuousLinearMap.smul_apply,ContinuousLinearMap.add_apply,ContinuousLinearMap.sub_apply,
+    smul_apply,add_apply,sub_apply,
     inner_smul_right,inner_add_right,inner_sub_right,right_product_coefficient]
   simp only [lp.coeFn_add,lp.coeFn_sub,lp.coeFn_smul,Pi.add_apply,Pi.sub_apply,
     Pi.smul_apply,smul_eq_mul,star_add,star_sub,star_mul]
@@ -81,7 +81,7 @@ lemma reference_block_cross_product {ι κ : Type*} (r s : κ)
     inner ℂ (ket a) (((star (z s)*y r) • T).val (ket b)) by
     simpa only [ket_inner] using he
   simp only [reference_block_coefficient,right_cross_product_coefficient,val_smul,
-    ContinuousLinearMap.smul_apply,inner_smul_right]
+    smul_apply,inner_smul_right]
 
 /-- Literal partial transpose exchanges the two trace-class reference blocks. -/
 lemma reference_block_pt {ι κ : Type*} (T S : FockTraceClass (ι × κ))

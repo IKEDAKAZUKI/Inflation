@@ -10,13 +10,13 @@ open scoped Matrix.Norms.L2Operator
 
 def rowEmbeddingLinear : Row4 →ₗ[ℝ] Mat4 where
   toFun := matrixFromRow
-  map_add' u v := by ext i j;by_cases hi:i=q <;> simp [matrixFromRow,hi]
-  map_smul' c v := by ext i j;by_cases hi:i=q <;> simp [matrixFromRow,hi]
+  map_add' u v := by ext i j;by_cases hi : i=q <;> simp [matrixFromRow,hi]
+  map_smul' c v := by ext i j;by_cases hi : i=q <;> simp [matrixFromRow,hi]
 
 def rowObservationLinear : Mat4 →ₗ[ℝ] Row4 where
   toFun := observeRow
-  map_add' u v := rfl
-  map_smul' c v := rfl
+  map_add' _u _v := rfl
+  map_smul' _c _v := rfl
 
 def rowProductConstant : ℝ :=
   ‖rowObservationLinear.toContinuousLinearMap‖*‖rowEmbeddingLinear.toContinuousLinearMap‖+1
@@ -51,8 +51,8 @@ theorem row_product_difference (v L : Row4) (A : Mat4) :
 
 def matrixEntryLinear (i j : Phase) : Mat4 →ₗ[ℝ] ℝ where
   toFun A := A i j
-  map_add' A B := rfl
-  map_smul' c A := rfl
+  map_add' _A _B := rfl
+  map_smul' _c _A := rfl
 
 def matrixEntryConstant : ℝ := (∑ i : Phase,∑ j : Phase,‖(matrixEntryLinear i j).toContinuousLinearMap‖)+1
 

@@ -94,7 +94,7 @@ theorem tmsv_inner_joint_exponential (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1)
     inner ℂ (schmidtVector (tmsvCoefficient lam)) (jointExponential (u, v)) =
       (Real.sqrt (1 - lam ^ 2) : ℂ) * Complex.exp ((lam : ℂ) * u * v) := by
   rw [← inner_conj_symm, joint_exponential_inner_tmsv lam h0 h1]
-  simp [← Complex.exp_conj, Complex.star_def]
+  simp [← Complex.exp_conj]
 
 end Inflation.Bosonic
 
@@ -140,7 +140,7 @@ lemma tmsv_coherent_integrand_norm (lam : ℝ) (p : ℝ × ℝ) :
       ‖planeGaussian ((1 - lam ^ 2) / 2) 0 0 0 p‖ := by
   rw [tmsvCoherentIntegrand, norm_smul, plane_gaussian_radial_norm,
     joint_exponential_norm, plane_gaussian_radial_norm]
-  simp only [Prod.fst, Prod.snd, norm_mul, norm_star, Complex.norm_real,
+  simp only [norm_mul, norm_star, Complex.norm_real,
     Real.norm_eq_abs, mul_pow, sq_abs]
   rw [← Real.exp_add]
   congr 1
@@ -165,7 +165,7 @@ lemma joint_exponential_inner_tmsv_integrand (lam : ℝ) (u v : ℂ) (p : ℝ ×
     inner ℂ (jointExponential (u, v)) (tmsvCoherentIntegrand lam p) =
       planeGaussian 1 (star u) ((lam : ℂ) * star v) 0 p := by
   simp only [tmsvCoherentIntegrand, inner_smul_right, joint_exponential_inner,
-    planeGaussian, Prod.fst, Prod.snd, zero_mul, add_zero, ← Complex.exp_add]
+    planeGaussian, zero_mul, add_zero, ← Complex.exp_add]
   congr 1
   ring
 

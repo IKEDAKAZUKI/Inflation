@@ -14,7 +14,7 @@ open InnerProductSpace FockTraceClass Filter Topology
 lemma bounded_pairing_rank_one {ι : Type*} (A : FockOperator ι) (u v : FockSpace ι) :
     boundedPairing A (rankOneOp u v)=inner ℂ v (A u) := by
   simp only [boundedPairing,ContinuousLinearMap.comp_apply,sandwich_rankOne,
-    ContinuousLinearMap.adjoint_one,ContinuousLinearMap.one_apply,rankOneOp_trace]
+    ContinuousLinearMap.adjoint_one,one_apply_eq_self,rankOneOp_trace]
 
 lemma finite_compressed_pairing {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (T : FockTraceClass ι) (A : FockOperator ι) :

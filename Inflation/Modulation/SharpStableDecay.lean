@@ -82,7 +82,7 @@ theorem late_stable_sharp_rate (r m g : ℝ) (hr : r ≠ 0)
     have hh : a*‖stablePart (y t)‖^2≤K*Real.exp (-g*t)^2 := by rw [hex];exact hc.trans hboundE
     have hhdiv : ‖stablePart (y t)‖^2≤(K*Real.exp (-g*t)^2)/a :=
       (le_div_iff₀ ha).mpr (by simpa only [mul_comm] using hh)
-    convert! hhdiv using 1 <;> ring
+    convert! hhdiv using 1 ; ring
   have hs := Real.sq_sqrt (div_nonneg hK.le ha.le)
   have hp := Real.exp_pos (-g*t)
   have hs0 := Real.sqrt_nonneg (K/a)

@@ -1,20 +1,15 @@
 {
+  "schema_version": 1,
   "title": "No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels",
   "authors": [
     "Kazuki Ikeda",
     "Yaron Oz"
   ],
-  "pages": 28,
   "date": "2026-10-10",
-  "sha256": "765539a71edc518b9ca6d01c96a44c2b8ca6a5656320c2182146858e5ab1d526",
-  "source_filename": "manuscript (1).zip / manuscript/manuscript.pdf",
-  "source_archive_sha256": "a740a2697c09243f083d31d4624cabe377fcd1d098b958a93465653a5b2ca155",
-  "status": "authoritative user-supplied generalized manuscript with Theorem 2 and Appendix E",
-  "previous_pdf_sha256": "201c4746b486d621b74c53f07c5acdb02c2a4671cc77152c7e2e828dd4a0b5d4",
-  "previous_commit": "fa6390d73027f114e3851a0ad8ab2b92f2c2775a",
-  "matching_tex_supplied": true,
-  "manuscript_edited": false,
-  "supplied_files": {
+  "pages": 28,
+  "pdf": "manuscript.pdf",
+  "sha256": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
+  "sources": {
     "README.md": "72efcff582e5289d74e7bc5da8bb84f25ae63468c5e9ba03a86db6892cbd0030",
     "build.py": "1f3a35423f276d892937297a5f009278ebd5dcaf13671cfb40dc09817708caa3",
     "figures/fig1_state_process.pdf": "a5f490324934935f5dba45ae22c88e0d02382ddb9cb75bffed0b95c3aa9393b4",
@@ -22,29 +17,45 @@
     "figures/fig3_qsi.pdf": "7325a6da7b20c79d53d3d034a770c26b1dce8f10c8985a716a8037dc94a1ec5a",
     "figures/fig4_qsi_normalization.pdf": "cf57d267d8f7d3b22ab4e9dbc3ff7372a748c3fa0244230898f22e4ca81e72fc",
     "figures/fig5_response.pdf": "126dc1ad241d1fff174042e8cadd90e8637d06aa383b20120754766c1cd41e93",
-    "manuscript.pdf": "765539a71edc518b9ca6d01c96a44c2b8ca6a5656320c2182146858e5ab1d526",
-    "manuscript.tex": "4dc99556daaa13d30f5cb63eb9a22b71759e866d09287764b94c274f42da1ed2",
+    "manuscript.pdf": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
+    "manuscript.tex": "5c23c8bce8b4775f8c67b995cd4e2c948bf0d421054d2898bc324afab172ba98",
     "references.bib": "fa6e75c5587d39bf8357108b0ca26c0c603789df31cd88c7ac5c032a2bb0e586"
   },
-  "numbering": {
-    "Proposition 1": "Inflation.Cosmology.proposition1",
-    "Theorem 1": "Inflation.Cosmology.theorem1",
-    "Theorem 2 source proposition": "Inflation.Modulation.AsymptoticModulationTheorem2",
-    "Theorem 2 preparation-limit clause": "Inflation.Modulation.physical_preparation_limit_exists",
-    "Theorem 2 conditional ordered-limit reduction": "Inflation.Modulation.theorem2_from_analytic_connection"
-  },
-  "new_statement": {
-    "label": "thm:sech_modulation",
-    "main_equation": "eq:sech_law",
-    "appendix": "app:sech",
-    "type": "ordered UV-preparation and late-observation limit for the original constant-turn MS model",
-    "parameters": "real r != 0, finite real m >= 0",
-    "mass_independence": "source theorem conclusion"
-  },
-  "numerical_calibrations": [
-    "Equation (69), finite-scale fitted coefficient 0.043",
-    "displayed numerical figures"
+  "results": [
+    {
+      "number": "Proposition 1",
+      "label": "thm:phase_conjugating_eb",
+      "declaration": "Inflation.Cosmology.proposition1"
+    },
+    {
+      "number": "Theorem 1",
+      "label": "thm:uv_state_channel",
+      "declaration": "Inflation.Cosmology.theorem1"
+    },
+    {
+      "number": "Theorem 2",
+      "label": "thm:sech_modulation",
+      "declaration": "Inflation.Cosmology.theorem2"
+    },
+    {
+      "number": "Equation (36)",
+      "label": "eq:finite_energy_eb_equivalence",
+      "declaration": "Inflation.Bosonic.finite_energy_spectral_criterion"
+    },
+    {
+      "number": "Equation (66)",
+      "label": "eq:feature_signal",
+      "declaration": "Inflation.Cosmology.equation66_error"
+    },
+    {
+      "number": "Equation (E29)",
+      "label": "eq:sech_finite_scale_bound",
+      "declaration": "Inflation.Cosmology.theorem2_finite_scale"
+    }
   ],
-  "formalization_status_file": "docs/ModulationStatus.json",
-  "source_equation71_status": "Analytic theorem asserted in the supplied manuscript. Full machine proof status is tracked separately."
+  "proof_guides": [
+    "docs/Theorems.md",
+    "docs/AppendixE.md",
+    "docs/FeatureResponse.md"
+  ]
 }

@@ -43,7 +43,7 @@ lemma joint_weyl_hs_square (a : JointQuadratureDirection) (Q : FockOperator (ℕ
 
 lemma fock_hs_square_smul {ι κ : Type*} (z : ℂ) (A : FockSpace ι →L[ℂ] FockSpace κ) :
     fockHSSquare (z • A)=‖z‖^2*fockHSSquare A := by
-  simp only [fockHSSquare,ContinuousLinearMap.smul_apply,norm_smul,mul_pow,tsum_mul_left]
+  simp only [fockHSSquare,smul_apply,norm_smul,mul_pow,tsum_mul_left]
 
 /-- A square-root density vector in the existing Hilbert--Schmidt column space. -/
 def densityWeylHS (rho : FockDensity (ℕ × ℕ)) (a : JointQuadratureDirection) :

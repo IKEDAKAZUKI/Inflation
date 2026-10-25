@@ -34,6 +34,6 @@ theorem msGenerator_decomposition
   fin_cases mi <;> fin_cases qi <;> fin_cases mj <;> fin_cases qj <;>
     simp [msGenerator, freeMSGenerator, inverseScaleMSGenerator,
       massMSGenerator, fromBlocks, Mat2.ofEntries] <;>
-    field_simp [hx] <;> ring
+    field_simp [hx]
 
 end Inflation

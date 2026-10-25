@@ -8,9 +8,9 @@ set_option backward.isDefEq.respectTransparency false
 namespace Inflation.Modulation
 open Set Filter Topology ComplexConjugate
 
-def legendreA (x : ℝ) : ℂ := 1-(x:ℂ)^2
+def legendreA (x : ℝ) : ℂ := 1-(x : ℂ)^2
 def legendreB (x : ℝ) : ℂ := -2*x
-def legendreC (r M x : ℝ) : ℂ := 2-(M:ℂ)+(r:ℂ)^2/legendreA x
+def legendreC (r M x : ℝ) : ℂ := 2-(M : ℂ)+(r : ℂ)^2/legendreA x
 
 def endpointLegendreCurve (r M : ℝ) : SecondOrderCurve where
   value x := endpointMode r M (1-x)
@@ -19,15 +19,15 @@ def endpointLegendreCurve (r M : ℝ) : SecondOrderCurve where
 
 theorem legendreA_hasDerivAt (x : ℝ) : HasDerivAt legendreA (legendreB x) x := by
   have hc := (hasDerivAt_id x).ofReal_comp
-  convert! (hasDerivAt_const x (1:ℂ)).sub (hc.pow 2) using 1 <;>
-    dsimp [legendreA,legendreB] <;> ring
+  convert! (hasDerivAt_const x (1 : ℂ)).sub (hc.pow 2) using 1 ;
+    dsimp [legendreA,legendreB] ; ring
 
 theorem endpointLegendreCurve_solves (r M : ℝ) :
     (endpointLegendreCurve r M).Solves legendreA legendreB (legendreC r M) (Ioo (-1) 1) := by
   intro x hx
-  have hz : 1-x ∈ Ioo (0:ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
+  have hz : 1-x ∈ Ioo (0 : ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
   have hc : HasDerivAt (fun t : ℝ => 1-t) (-1) x := by
-    simpa only [Pi.sub_apply,id_eq,zero_sub] using! (hasDerivAt_const x (1:ℝ)).sub (hasDerivAt_id x)
+    simpa only [Pi.sub_apply,id_eq,zero_sub] using! (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
   have h0 := (endpointMode_hasDerivAt r M hz).scomp x hc
   have h1 := ((endpointModeFirst_hasDerivAt r M hz).scomp x hc).neg
   refine ⟨?_,?_,?_⟩
@@ -48,7 +48,7 @@ theorem oppositeLegendreCurve_solves (r M : ℝ) :
 theorem legendre_basis_wronskian (r M x : ℝ) (hx : x ∈ Ioo (-1) 1) :
     weightedWronskian legendreA (endpointLegendreCurve r M) (endpointLegendreCurve (-r) M) x=
       2*Complex.I*r := by
-  have hz : 1-x ∈ Ioo (0:ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
+  have hz : 1-x ∈ Ioo (0 : ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
   have h := endpointWronskian_exact r M hz
   have he : endpointG (1-x)=1-x^2 := by unfold endpointG;ring
   dsimp [endpointWronskian] at h
@@ -89,7 +89,7 @@ theorem normalizedLegendreCurve_solves (r M : ℝ) :
 
 theorem normalizedLegendreCurve_first_zero (r M : ℝ) (hr : r ≠ 0) :
     (normalizedLegendreCurve r M).first 0=1 := by
-  have hD : (2*Complex.I*r:ℂ) ≠ 0 :=
+  have hD : (2*Complex.I*r : ℂ) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) (Complex.ofReal_ne_zero.mpr hr)
   have hW := legendre_basis_wronskian r M 0 (by norm_num)
   dsimp [weightedWronskian,endpointLegendreCurve,legendreA] at hW
@@ -104,7 +104,7 @@ theorem normalizedLegendreCurve_first_zero (r M : ℝ) (hr : r ≠ 0) :
 
 theorem legendreEndpointCoefficient_ne_zero (r M : ℝ) (hr : r ≠ 0) :
     legendreEndpointCoefficient r M ≠ 0 := by
-  have hD : (2*Complex.I*r:ℂ) ≠ 0 :=
+  have hD : (2*Complex.I*r : ℂ) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) (Complex.ofReal_ne_zero.mpr hr)
   intro hc
   have hm : endpointMode (-r) M 1=0 := by
@@ -119,8 +119,8 @@ theorem legendreEndpointCoefficient_ne_zero (r M : ℝ) (hr : r ≠ 0) :
   exact hD (by linear_combination h)
 
 theorem normalizedLegendreCurve_real (r M x : ℝ) (hx : x ∈ Ioo (-1) 1) :
-    ((realOddLegendre r M x:ℝ):ℂ)=(normalizedLegendreCurve r M).value x := by
-  have hz : 1-x ∈ Ioo (0:ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
+    ((realOddLegendre r M x : ℝ) : ℂ)=(normalizedLegendreCurve r M).value x := by
+  have hz : 1-x ∈ Ioo (0 : ℝ) 2 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
   have he : conj ((normalizedLegendreCurve r M).value x)=(normalizedLegendreCurve r M).value x := by
     dsimp [normalizedLegendreCurve,SecondOrderCurve.add,SecondOrderCurve.scale,endpointLegendreCurve]
     rw [endpointMode_conjugate r M hz]
@@ -131,7 +131,7 @@ theorem normalizedLegendreCurve_real (r M x : ℝ) (hx : x ∈ Ioo (-1) 1) :
   apply Complex.ext
   · rfl
   · dsimp [realOddLegendre]
-    change 0=((normalizedLegendreCurve r M).value x).im
+
     linarith
 
 end Inflation.Modulation

@@ -32,12 +32,12 @@ lemma coherent_analysis_kernel_product (w z : ℂ) (p : ℝ × ℝ) :
   have hs : (Real.sqrt Real.pi : ℂ)^2 = (Real.pi : ℂ) := by
     exact_mod_cast Real.sq_sqrt Real.pi_pos.le
   simp only [coherentAnalysisKernel, star_mul, star_inv₀, plane_gaussian_star,
-    star_zero, starRingEnd_apply, Complex.conj_ofReal]
+    star_zero]
   have hstar : star (Real.sqrt Real.pi : ℂ) = (Real.sqrt Real.pi : ℂ) := by simp
   rw [hstar]
   have hp : planeGaussian (1/2) (star w) 0 0 p * planeGaussian (1/2) 0 z 0 p =
       planeGaussian 1 (star w) z 0 p := by
-    simp only [planeGaussian,zero_mul,zero_add,add_zero,← Complex.exp_add]
+    simp only [planeGaussian,zero_mul,add_zero,← Complex.exp_add]
     congr 1
     push_cast
     ring
@@ -50,7 +50,7 @@ lemma coherent_analysis_kernel_square (z : ℂ) (p : ℝ × ℝ) :
     ‖coherentAnalysisKernel z p‖^2 =
       ((Real.pi : ℂ)⁻¹ * planeGaussian 1 (star z) z 0 p).re := by
   rw [← coherent_analysis_kernel_product]
-  simp [Complex.sq_norm, Complex.normSq_apply, Complex.star_def]
+  simp [Complex.sq_norm, Complex.normSq_apply]
 
 theorem coherent_analysis_kernel_memLp (z : ℂ) :
     MemLp (coherentAnalysisKernel z) 2 (volume : Measure (ℝ × ℝ)) := by

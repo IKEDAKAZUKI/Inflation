@@ -48,8 +48,8 @@ lemma density_weyl_slope_column_bound (rho : FockDensity (ℕ × ℕ)) (he : Has
   · subst t
     simp [densityWeylSlope]
   · simpa only [densityWeylSlope,densityRawDirection,realHSCombination,
-      ContinuousLinearMap.smul_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.sum_apply] using
+      smul_apply,sub_apply,ContinuousLinearMap.comp_apply,
+      sum_apply] using
       common_weyl_slope_bound a (CFC.sqrt rho.operator (ket k))
         (fun i => quadratureOnSqrt rho.operator rho.positive he i (ket k))
         (fun i => quadrature_on_sqrt_domain rho.operator rho.positive he i (ket k)) t ht
@@ -61,11 +61,11 @@ lemma density_weyl_slope_column_limit (rho : FockDensity (ℕ × ℕ)) (he : Has
   have h := (joint_weyl_common_generator a (CFC.sqrt rho.operator (ket k))
     (fun i => quadratureOnSqrt rho.operator rho.positive he i (ket k))
     (fun i => quadrature_on_sqrt_domain rho.operator rho.positive he i (ket k))).tendsto_slope_zero
-  convert! h using 1 <;>
-    simp only [zero_add,sub_zero,zero_smul,joint_weyl_zero,ContinuousLinearMap.id_apply,
-    RCLike.real_smul_eq_coe_smul (K:=ℂ),RCLike.ofReal_inv,Complex.ofReal_inv,densityWeylSlope,
-    densityRawDirection,realHSCombination,ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.sub_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.sum_apply] <;> rfl
+  convert! h using 1 ;
+    simp only [zero_add,zero_smul,joint_weyl_zero,ContinuousLinearMap.id_apply,
+    RCLike.real_smul_eq_coe_smul (K:=ℂ),RCLike.ofReal_inv,densityWeylSlope,
+    smul_apply,
+    sub_apply,ContinuousLinearMap.comp_apply] ; rfl
 
 /-- Quadratic characteristic limit obtained by dominated convergence of the
 actual square-root column difference quotients. -/
@@ -120,10 +120,10 @@ theorem finite_energy_weyl_characteristic_derivative (rho : FockDensity (ℕ × 
   change Tendsto (fun t : ℝ => fockHSInner (CFC.sqrt rho.operator) (densityWeylSlope rho a t)) _
     (𝓝 (Complex.I*fockHSInner (CFC.sqrt rho.operator) (densityRawDirection rho he a))) at hl
   rw [hasDerivAt_iff_tendsto_slope_zero]
-  convert! hl using 1 <;>
-    simp only [density_weyl_slope_root_pairing,zero_add,sub_zero,zero_smul,
+  convert! hl using 1 ;
+    simp only [density_weyl_slope_root_pairing,zero_add,zero_smul,
     density_weyl_characteristic_zero,RCLike.real_smul_eq_coe_smul (K:=ℂ),
-    RCLike.ofReal_inv,Complex.ofReal_inv,smul_eq_mul] <;> rfl
+    RCLike.ofReal_inv,smul_eq_mul] ; rfl
 
 lemma density_raw_direction_mean (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator)
     (a : JointQuadratureDirection) :

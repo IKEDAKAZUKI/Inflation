@@ -63,8 +63,7 @@ theorem quadrature_image_inner_real (i : Fin 2 × Fin 2) {psi a b q : FockSpace 
   · rw [if_neg hi,inner_smul_right,inner_sub_right,hpair,hconj]
     simp only [Complex.mul_re,Complex.mul_im,Complex.I_re,Complex.I_im,
       Complex.ofReal_re,Complex.ofReal_im,Complex.sub_re,Complex.sub_im,Complex.star_def,
-      Complex.conj_re,Complex.conj_im,sub_self,one_mul,zero_mul,mul_zero,sub_zero,
-      zero_sub,zero_add,add_zero]
+      Complex.conj_re,Complex.conj_im,sub_self,one_mul,zero_mul,mul_zero,zero_add,add_zero]
 
 /-- First moments of the actual mixed-state quadrature images are real. -/
 theorem quadrature_on_sqrt_mean_real (rho : FockOperator (ℕ × ℕ)) (hp : 0≤rho)

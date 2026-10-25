@@ -39,7 +39,7 @@ theorem physical_feature_polynomial_remainder (r m : ℝ) (hr : r ≠ 0)
   have htK : 64*K≤t := (le_max_right _ _).trans ((le_max_right _ _).trans ht)
   let S := fundamentalFlow W ell t
   let V := symplecticVacuumCovariance (W t)
-  let E := V-(1/2:ℝ) • (1:Mat4)
+  let E := V-(1/2 : ℝ) • (1 : Mat4)
   let w := observeRow S
   let e := K/t
   have he : 0≤e := div_nonneg hK htt.le
@@ -57,7 +57,7 @@ theorem physical_feature_polynomial_remainder (r m : ℝ) (hr : r ≠ 0)
     (paperSymplectic_inverse (hW.2.2.1 t htt))
   have hw : w ≠ 0 := observed_row_ne_zero S hS
   have hV : V.transpose=V := by simp [V,symplecticVacuumCovariance,Matrix.transpose_mul]
-  have hsum : (1/2:ℝ) • (1:Mat4)+E=V := by dsimp [E];abel
+  have hsum : (1/2 : ℝ) • (1 : Mat4)+E=V := by dsimp [E];abel
   obtain ⟨hden,herr⟩ := normalized_feature_row_error w hw E g e he hsmall hE
   rw [hsum] at hden herr
   have hD := rowMass_pos w hw

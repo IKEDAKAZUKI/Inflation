@@ -22,8 +22,8 @@ theorem exponential_vector_first_remainder_sq (z : ℂ) :
   simp [exponential_vector_norm_sq, norm_smul, inner_sub_left,
     inner_smul_right, inner_ket, exponentialCoefficient,
     Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  <;> norm_cast
-  <;> ring
+  ; norm_cast
+  ; ring
 
 /-- A quantitative Hilbert-norm remainder, valid including zero. -/
 theorem exponential_vector_first_remainder_le (z : ℂ) (hz : ‖z‖ ≤ 1) :

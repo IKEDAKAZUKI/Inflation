@@ -138,12 +138,12 @@ lemma diagonal_operator_ket {ι : Type*} [DecidableEq ι] (a : ι → ℝ)
   have he := (ContinuousLinearMap.apply ℂ (FockSpace ι) (ket j)).map_tsum hs
   change ((ContinuousLinearMap.apply ℂ (FockSpace ι) (ket j)) (∑' k, (a k : ℂ) • matrixUnit (id k) (id k))) = _
   rw [he]
-  simp only [ContinuousLinearMap.apply_apply,ContinuousLinearMap.smul_apply,
+  simp only [ContinuousLinearMap.apply_apply,smul_apply,
     matrix_unit_ket,smul_ite,smul_zero]
   exact tsum_ite_eq j _
 
 lemma diagonal_operator_nonneg {ι : Type*} (a : ι → ℝ)
-    (ha : Summable a) (hn : ∀ i, 0≤a i) : 0≤diagonalOperator a := by
+    (_ha : Summable a) (hn : ∀ i, 0≤a i) : 0≤diagonalOperator a := by
   apply tsum_nonneg
   intro i
   exact smul_nonneg ((by exact_mod_cast hn i : (0:ℂ) ≤ (a i : ℂ))) (rank_one_nonneg (ket i))
@@ -173,7 +173,7 @@ lemma weighted_permutation_ket {ι : Type*} [DecidableEq ι] (e : ι ≃ ι)
   change ((ContinuousLinearMap.apply ℂ (FockSpace ι) (ket j))
     (∑' i, (a i : ℂ) • matrixUnit (e i) (id i))) = _
   rw [he]
-  simp only [ContinuousLinearMap.apply_apply,ContinuousLinearMap.smul_apply,
+  simp only [ContinuousLinearMap.apply_apply,smul_apply,
     matrix_unit_ket,smul_ite,smul_zero,id_eq]
   exact tsum_ite_eq j _
 
@@ -185,10 +185,10 @@ lemma weighted_permutation_adjoint_ket {ι : Type*} [DecidableEq ι] (e : ι ≃
   rw [← ket_inner k,ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right,weighted_permutation_ket e a ha hn]
   simp only [inner_smul_left,ket_inner,ket_apply,lp.coeFn_smul,Pi.smul_apply,
-    smul_eq_mul,Complex.star_def,Complex.conj_ofReal]
+    smul_eq_mul,Complex.conj_ofReal]
   by_cases h : k=j
   · simp [h]
-  · simp [h,Ne.symm h,e.injective.ne h]
+  · simp [Ne.symm h]
 
 /-- The absolute value is identified by the positive-square-root uniqueness
 in the actual bounded-operator CFC, not by defining a trace norm from weights. -/
@@ -199,7 +199,7 @@ theorem weighted_permutation_abs {ι : Type*} [DecidableEq ι] (e : ι ≃ ι)
     (diagonal_operator_nonneg a ha hn)]
   apply operator_ext_ket
   intro j
-  simp only [ContinuousLinearMap.mul_apply,diagonal_operator_ket a ha hn,
+  simp only [mul_apply_eq_comp,diagonal_operator_ket a ha hn,
     weighted_permutation_ket e a ha hn,map_smul,weighted_permutation_adjoint_ket e a ha hn]
 
 /-- Concrete trace-class membership and exact trace norm of weighted
@@ -275,9 +275,9 @@ theorem schmidt_partial_transpose_correct (c : ℕ → ℝ) (hc : Summable c) (h
   intro i j k l
   rw [schmidt_partial_transpose_ket c hc hn]
   simp only [inner_smul_right,ket_inner,ket_apply,schmidtDensity,rankOne_apply,
-    schmidt_vector_coefficient c hc hn,inner_ket,lp.coeFn_smul,Pi.smul_apply,smul_eq_mul]
+    schmidt_vector_coefficient c hc hn,inner_ket]
   by_cases hi : i=l <;> by_cases hj : j=k <;>
-    simp [hi,hj,Prod.mk.injEq,eq_comm,Complex.star_def] <;> ring
+    simp [hi,hj,Prod.mk.injEq,eq_comm]
 
 /-- Exact trace norm from the CFC absolute value; not a finite truncation. -/
 theorem schmidt_partial_transpose_trace_class (c : ℕ → ℝ)
@@ -348,7 +348,7 @@ theorem tmsv_partial_transpose_trace_norm {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam
   refine ⟨schmidt_partial_transpose_correct _ hc.summable hn,rank_one_trace_class _,hTC,?_⟩
   rw [hnorm,hc.tsum_eq,div_pow,Real.sq_sqrt (by nlinarith : 0 ≤ 1-lam^2)]
   field_simp [ne_of_gt (by linarith : 0<1-lam)]
-  <;> ring
+  ; ring
 
 
 lemma rank_one_trace {ι : Type*} (x : FockSpace ι) :
@@ -372,7 +372,7 @@ lemma schmidt_vector_norm_square (c : ℕ → ℝ) (hc : Summable c) (hn : ∀ k
   have hr := Complex.reCLM.hasSum hi
   have he : ∀ k, Complex.reCLM (innerSL ℂ (schmidtVector c) ((c k : ℂ) • ket (k,k))) = c k^2 := by
     intro k
-    simp [inner_smul_right,inner_ket,schmidt_vector_coefficient c hc hn,Complex.star_def,pow_two]
+    simp [inner_ket,schmidt_vector_coefficient c hc hn,pow_two]
   simp only [he] at hr
   have hval : Complex.reCLM (innerSL ℂ (schmidtVector c) (schmidtVector c)) =
       ‖schmidtVector c‖^2 := by
@@ -413,7 +413,7 @@ theorem tmsv_source_number_expectation {n : ℝ} (hn : 0<n) :
   have hv : tmsvParameter n^2/(1-tmsvParameter n^2)=n := by
     rw [hs]
     field_simp
-    <;> ring
+    ; ring
   rwa [hv] at he
 
 /-- Logarithmic negativity of the input uses the manuscript's natural log. -/
@@ -467,7 +467,7 @@ lemma weighted_permutation_sub_norm {ι : Type*} [DecidableEq ι] (e : ι ≃ ι
       weightedPermutation e (fun i=>a i-b i) := by
     apply operator_ext_ket
     intro i
-    simp only [ContinuousLinearMap.sub_apply,weighted_permutation_ket e a ha han,
+    simp only [sub_apply,weighted_permutation_ket e a ha han,
       weighted_permutation_ket e b hb hbn,weighted_permutation_ket e _ hd hdn,
       Complex.ofReal_sub,sub_smul]
   rw [he]
@@ -491,7 +491,7 @@ theorem schmidt_partial_transpose_truncation (c : ℕ → ℝ)
   rw [schmidt_product_sum c hc,schmidt_product_sum _ htc,truncate_schmidt_sum c K] at hh
   exact hh
 
-lemma tmsv_coefficient_prefix {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam<1) (K : ℕ) :
+lemma tmsv_coefficient_prefix {lam : ℝ} (_h0 : 0 ≤ lam) (h1 : lam<1) (K : ℕ) :
     (∑ i∈Finset.range K,tmsvCoefficient lam i) =
       (Real.sqrt (1-lam^2)/(1-lam))*(1-lam^K) := by
   have hd : 1-lam ≠ 0 := by linarith
@@ -502,7 +502,7 @@ lemma tmsv_coefficient_prefix {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam<1) (K : ℕ
     unfold tmsvCoefficient
     rw [pow_succ]
     field_simp
-    <;> ring
+    ; ring
 
 lemma tmsv_square_prefix {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam<1) (K : ℕ) :
     (∑ i∈Finset.range K,tmsvCoefficient lam i^2) = 1-(lam^2)^K := by
@@ -529,7 +529,7 @@ theorem tmsv_partial_transpose_truncation_exact {lam : ℝ} (h0 : 0 ≤ lam) (h1
   have hA : (Real.sqrt (1-lam^2)/(1-lam))^2=(1+lam)/(1-lam) := by
     rw [div_pow,Real.sq_sqrt (by nlinarith : 0 ≤ 1-lam^2)]
     field_simp [ne_of_gt (by linarith : 0<1-lam)]
-    <;> ring
+    ; ring
   have he := hh.2
   rw [hc.tsum_eq,tmsv_coefficient_prefix h0 h1,mul_pow,hA] at he
   have hpow : lam^(2*K)=(lam^K)^2 := by rw [mul_comm 2 K,pow_mul]

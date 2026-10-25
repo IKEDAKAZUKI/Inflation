@@ -17,7 +17,7 @@ lemma fock_trace_add_of_summable {ι : Type*} (A B : FockOperator ι)
     (ha : Summable (fun i=>inner ℂ (ket i) (A (ket i))))
     (hb : Summable (fun i=>inner ℂ (ket i) (B (ket i)))) :
     fockTrace (A+B)=fockTrace A+fockTrace B := by
-  simpa only [fockTrace,ContinuousLinearMap.add_apply,inner_add_right] using ha.tsum_add hb
+  simpa only [fockTrace,add_apply,inner_add_right] using ha.tsum_add hb
 
 /-- CFC positivity supplies the diagonal of |A+B|, while the polar factor
 reduces summability to the two already trace-class summands. -/
@@ -31,7 +31,7 @@ theorem fock_trace_class_add {ι : Type*} (A B : FockOperator ι)
   have he : CFC.abs (A+B)=star U*A+star U*B := by rw [hreverse,mul_add]
   have hs : Summable (fun i=>(inner ℂ (ket i) ((star U*A+star U*B) (ket i))).re) := by
     have hc := Complex.reCLM.summable (hsA.add hsB)
-    simpa [ContinuousLinearMap.add_apply,inner_add_right] using hc
+    simpa [add_apply,inner_add_right] using hc
   simpa only [IsFockTraceClass,he] using hs
 
 theorem fock_trace_add {ι : Type*} (A B : FockOperator ι)
@@ -90,15 +90,15 @@ theorem fock_trace_class_sub {ι : Type*} (A B : FockOperator ι)
 theorem fock_trace_smul {ι : Type*} (z : ℂ) (T : FockOperator ι) (ht : IsFockTraceClass T) :
     fockTrace (z • T)=z*fockTrace T := by
   have hs := fock_trace_diagonal_summable T ht
-  simpa only [fockTrace,ContinuousLinearMap.smul_apply,inner_smul_right] using hs.tsum_mul_left z
+  simpa only [fockTrace,smul_apply,inner_smul_right] using hs.tsum_mul_left z
 
 theorem fock_trace_sub {ι : Type*} (A B : FockOperator ι)
     (ha : IsFockTraceClass A) (hb : IsFockTraceClass B) : fockTrace (A-B)=fockTrace A-fockTrace B := by
   have hsA := fock_trace_diagonal_summable A ha
   have hsB := fock_trace_diagonal_summable B hb
-  simpa only [fockTrace,ContinuousLinearMap.sub_apply,inner_sub_right] using hsA.tsum_sub hsB
+  simpa only [fockTrace,sub_apply,inner_sub_right] using hsA.tsum_sub hsB
 
-theorem fock_trace_star {ι : Type*} (T : FockOperator ι) (ht : IsFockTraceClass T) :
+theorem fock_trace_star {ι : Type*} (T : FockOperator ι) (_ht : IsFockTraceClass T) :
     fockTrace (star T)=star (fockTrace T) := by
   have he : ∀ i,inner ℂ (ket i) ((star T) (ket i))=star (inner ℂ (ket i) (T (ket i))) := by
     intro i

@@ -37,17 +37,17 @@ lemma weyl_amplitude_square (ξ : WeylSpace) :
   rw [hn]
   apply Complex.ext
   · simp [weylAmplitude, pow_two, Complex.mul_re, Complex.mul_im]
-    field_simp <;> ring_nf <;> simp [hsq] <;> ring
-  · simp [weylAmplitude, pow_two, Complex.mul_re, Complex.mul_im] <;> ring
+    field_simp ; ring_nf ; simp [hsq]
+  · simp [weylAmplitude, pow_two, Complex.mul_re, Complex.mul_im] ; ring
 
 lemma weyl_amplitude_phase (ξ ζ : WeylSpace) :
     (weylAmplitude ξ * star (weylAmplitude ζ) - star (weylAmplitude ξ) * weylAmplitude ζ) / 2 =
       -Complex.I * (weylSymplectic ξ ζ : ℂ) / 2 := by
   have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   apply Complex.ext
-  · simp [weylAmplitude, weylSymplectic] <;> ring
   · simp [weylAmplitude, weylSymplectic]
-    field_simp <;> ring_nf <;> simp [hsq] <;> ring
+  · simp [weylAmplitude, weylSymplectic]
+    field_simp ; ring_nf ; simp [hsq]
 
 /-- Weyl multiplication with exactly the manuscript's negative phase sign. -/
 theorem weyl_comp (ξ ζ : WeylSpace) :

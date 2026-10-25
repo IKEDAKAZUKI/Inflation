@@ -21,7 +21,7 @@ def hsColumns {ι κ : Type*} (A : FockSpace ι →L[ℂ] FockSpace κ)
   ⟨fun i=>A (ket i),memℓp_gen (by simpa only [IsFockHilbertSchmidt,ENNReal.toReal_ofNat,Real.rpow_two] using hA)⟩
 
 lemma hs_square_nonneg {ι κ : Type*} (A : FockSpace ι →L[ℂ] FockSpace κ) :
-    0≤fockHSSquare A := tsum_nonneg (fun i=>sq_nonneg _)
+    0≤fockHSSquare A := tsum_nonneg (fun _i=>sq_nonneg _)
 
 lemma hs_norm_nonneg {ι κ : Type*} (A : FockSpace ι →L[ℂ] FockSpace κ) :
     0≤fockHSNorm A := Real.sqrt_nonneg _
@@ -115,7 +115,7 @@ lemma hs_add {ι κ : Type*} (A B : FockSpace ι →L[ℂ] FockSpace κ)
     IsFockHilbertSchmidt (A+B) ∧ fockHSNorm (A+B)≤fockHSNorm A+fockHSNorm B := by
   have hmem := lp.memℓp (hsColumns A hA+hsColumns B hB)
   have hs : IsFockHilbertSchmidt (A+B) := by
-    simpa only [IsFockHilbertSchmidt,ContinuousLinearMap.add_apply,lp.coeFn_add,
+    simpa only [IsFockHilbertSchmidt,add_apply,lp.coeFn_add,
       Pi.add_apply,hsColumns,ENNReal.toReal_ofNat,Real.rpow_two] using
       hmem.summable (by norm_num : 0<(2:ℝ≥0∞).toReal)
   have he : hsColumns (A+B) hs=hsColumns A hA+hsColumns B hB := by
@@ -126,7 +126,7 @@ lemma hs_add {ι κ : Type*} (A B : FockSpace ι →L[ℂ] FockSpace κ)
 
 lemma hs_smul {ι κ : Type*} (z : ℂ) (A : FockSpace ι →L[ℂ] FockSpace κ)
     (hA : IsFockHilbertSchmidt A) : IsFockHilbertSchmidt (z • A) := by
-  simpa only [IsFockHilbertSchmidt,ContinuousLinearMap.smul_apply,norm_smul,mul_pow] using
+  simpa only [IsFockHilbertSchmidt,smul_apply,norm_smul,mul_pow] using
     hA.mul_left (‖z‖^2)
 
 lemma hs_sub {ι κ : Type*} (A B : FockSpace ι →L[ℂ] FockSpace κ)

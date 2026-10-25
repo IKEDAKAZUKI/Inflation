@@ -1,11 +1,20 @@
-import Inflation.Theorems
+import Inflation.Ultraviolet.StateChannelLimits
+import Inflation.Gaussian.FiniteEnergy
+import Inflation.Bosonic.GaussianRetainedDilation
+import Inflation.Bosonic.NoiseSplitMeasurement
+import Inflation.Bosonic.RankOneGaussianIntegral
 import Inflation.Modulation
 import Inflation.Features.HarmonicStatistics
 import Inflation.Features.ResponseRows
 import Inflation.Features.CorrelatedState
 
-/-! Public names aligned to the 28-page generalized manuscript dated October 10, 2026.
-The earlier numbered names in Inflation remain available with their original types. -/
+/-!
+# Inflationary quantum-channel theorems
+
+Operational entanglement breaking, ultraviolet covariance and channel limits,
+and the constant-turn modulation law with quantitative feature-response errors.
+The numbered declarations follow the accompanying manuscript.
+-/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -15,10 +24,10 @@ open scoped Matrix.Norms.L2Operator ComplexOrder ENNReal
 
 theorem proposition1 :
   ∀ (C : FockChannel ℕ ℕ) (data : GaussianChannel1)
-    (hC : ActualGaussianWeylLaw C data.X data.Y) (hCP : data.Physical)
-    (ht : Matrix.det data.X≤0),
+    (_hC : ActualGaussianWeylLaw C data.X data.Y) (_hCP : data.Physical)
+    (_ht : Matrix.det data.X≤0),
     ∀ (κ : Type) (T : FockTraceClass (ℕ × κ)),IsDensity T → IsSeparable (C.tensor κ T) :=
-  @Inflation.theorem1
+  @Inflation.Bosonic.original_nonpositive_response_all_reference_separable
 
 theorem theorem1 :
   ∀ (d : UltravioletData) (a cK : ℝ),
@@ -34,25 +43,25 @@ theorem theorem1 :
     (∀ x≥a,ImproperIntegrableAtTop d.coefficients.KoscRot x) →
     (IntegrableOn d.Krem (Ici a)) →
     (IntegrableOn (fun u => |d.r u-d.rInf|/u) (Ici a)) →
-    (Tendsto d.epsUV atTop (𝓝 (0:ℝ))) →
+    (Tendsto d.epsUV atTop (𝓝 (0 : ℝ))) →
     (∀ u≥a,‖d.P u‖*
     (‖d.coefficients.KoscRot u‖+‖d.coefficients.KremRot u‖)≤d.gK u) →
     (∀ u≥a,0≤d.gK u) →
     (IntegrableOn d.gK (Ici a)) →
     (∀ t≥a,(∫ u in Ici t,d.gK u)≤cK*(d.epsOsc t+d.epsRem t)) →
-    (LocallyIntegrableOn d.coefficients.rawGenerator (Ioi (0:ℝ)) volume) →
+    (LocallyIntegrableOn d.coefficients.rawGenerator (Ioi (0 : ℝ)) volume) →
     (∀ᵐ t,0<t → (d.coefficients.rawGenerator t).transpose*omega4+
     omega4*d.coefficients.rawGenerator t=0) →
     ∃ W : ℝ → Mat4,∃ M : ℝ → PositiveModes,
       (LocallyACMatrixOnIoi W 0) ∧
       (∀ᵐ x,0<x → HasDerivAt W (d.toUV.rawGenerator x*W x) x) ∧
       (∀ x>0,IsPaperSymplectic (W x)) ∧
-      (Tendsto (fun x => (d.toUV.rawFrame x)⁻¹*W x) atTop (𝓝 (1:Mat4))) ∧
+      (Tendsto (fun x => (d.toUV.rawFrame x)⁻¹*W x) atTop (𝓝 (1 : Mat4))) ∧
       (GeneralUVPositiveFrequencyBoundary d.toUV M) ∧
       (∀ B,GeneralUVPositiveFrequencyBoundary d.toUV B → ∀ x>0,B x=M x) ∧
       (∀ x>0,modeCovariance (M x)=symplecticVacuumCovariance (W x)) ∧
       (∀ x>0,
-    (M x).conjTranspose*complexify4 omega4*M x=(-Complex.I) • (1:CMat2) ∧
+    (M x).conjTranspose*complexify4 omega4*M x=(-Complex.I) • (1 : CMat2) ∧
     (M x).transpose*complexify4 omega4*M x=0) ∧
       (RawPropagatorBoundary d.toUV.rawGenerator (fundamentalFlow W)) ∧
       (∀ S,RawPropagatorBoundary d.toUV.rawGenerator S →
@@ -64,8 +73,8 @@ theorem theorem1 :
       (∀ x>0,(covariance4Uncertainty (modeCovariance (M x))).PosSemidef) ∧
       (∀ VE : Mat2,VE.PosSemidef →
     ∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),
-      (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →
-      Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,
+      (∀ t≥a,‖Sigma t-(1/2 : ℝ) • (1 : Mat4)‖≤epsIn t) →
+      Tendsto epsIn atTop (𝓝 (0 : ℝ)) → ∀ x>0,
       ∃ C Cy Csigma t0 : ℝ,0≤C ∧ 0≤Cy ∧ 0≤Csigma ∧ 0<t0 ∧ x≤t0 ∧
         ∀ t≥t0,
           (|flowResponse W x (periodShift d.rInf t)-flowResponse W x t|+
@@ -76,37 +85,25 @@ theorem theorem1 :
           ‖fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose-modeCovariance (M x)‖≤
             Csigma*(d.epsUV t+epsIn t)) ∧
       (∀ (Sigma : ℝ → Mat4) (epsIn : ℝ → ℝ),
-    (∀ t≥a,‖Sigma t-(1/2:ℝ) • (1:Mat4)‖≤epsIn t) →
-    Tendsto epsIn atTop (𝓝 (0:ℝ)) → ∀ x>0,
+    (∀ t≥a,‖Sigma t-(1/2 : ℝ) • (1 : Mat4)‖≤epsIn t) →
+    Tendsto epsIn atTop (𝓝 (0 : ℝ)) → ∀ x>0,
     Tendsto (fun t => fundamentalFlow W x t*Sigma t*(fundamentalFlow W x t).transpose)
       atTop (𝓝 (modeCovariance (M x)))) ∧
       (∀ VE : Mat2,IsQuantumCovariance VE → ∀ x>0,∀ t>0,
     (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t))
       (environmentBlock (fundamentalFlow W x t)) VE).PosSemidef) ∧
       (∀ VE : Mat2,VE.PosSemidef → ∀ x>0,InvariantPeriodicity d W VE x) :=
-  @Inflation.theorem2
+  @Inflation.ultraviolet_state_channel_limits
 
-/-- Source statement of the new asymptotic modulation theorem. Its full
-proof status is recorded in docs/ModulationStatus.json. -/
-def theorem2Statement : Prop := Modulation.AsymptoticModulationTheorem2
+/-- The ordered ultraviolet and late-time constant-turn modulation law. -/
+def theorem2Statement : Prop := Modulation.AsymptoticModulationLaw
 
-/-- Completed preparation-limit assertion of the manuscript's Theorem 2. -/
+/-- The preparation limit at every fixed positive observation scale. -/
 theorem theorem2_preparation_limit (r m : ℝ) (hr : r ≠ 0) (_hm : 0 ≤ m) :
     ∃ W : ℝ → Mat4,Modulation.NormalizedPhysicalFlow r m W ∧
       ∀ ell>0,Tendsto (Modulation.relativeResponse W ell) atTop
         (𝓝 (Modulation.rowInvariant (Modulation.observeRow (W ell)))) :=
   Modulation.physical_preparation_limit_exists r m hr
-
-/-- Ordered-limit closure with the Legendre/Fourier and late-projection
-connection evidence explicit in the mathematical interface. -/
-theorem theorem2_with_connection_data (r m : ℝ) (hr : r ≠ 0)
-    (W : ℝ → Mat4) (hW : Modulation.NormalizedPhysicalFlow r m W)
-    (evidence : Modulation.AnalyticConnectionEvidence r W) :
-    (∀ ell>0,Tendsto (Modulation.relativeResponse W ell) atTop
-      (𝓝 (Modulation.rowInvariant (Modulation.observeRow (W ell))))) ∧
-    Tendsto (fun ell => Modulation.rowInvariant (Modulation.observeRow (W ell)))
-      (𝓝[>] (0:ℝ)) (𝓝 (Modulation.sech (Real.pi*|r|/2))) :=
-  Modulation.theorem2_from_analytic_connection r m hr W hW evidence
 
 /-- The complete constant-turn modulation theorem with its source parameter
  domain and ultraviolet-then-late order of limits. -/

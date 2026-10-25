@@ -14,8 +14,8 @@ lemma loss_chart_ann_system (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    if_true,id_eq,Nat.add_zero,
+    mul_one]
 
 lemma loss_chart_ann_reference (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -24,8 +24,8 @@ lemma loss_chart_ann_reference (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    show (1:Fin 2)≠0 by decide,if_false,id_eq,Nat.add_zero,
+    mul_one,one_mul]
 
 lemma loss_chart_normal_system (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -34,8 +34,7 @@ lemma loss_chart_normal_system (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    if_true,id_eq,mul_one] ; push_cast ; ring
 
 lemma loss_chart_normal_reference (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -44,8 +43,8 @@ lemma loss_chart_normal_reference (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    show (1:Fin 2)≠0 by decide,if_false,Nat.add_zero,
+    mul_one,one_mul] ; push_cast ; ring
 
 lemma loss_chart_normal_cross (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -55,7 +54,7 @@ lemma loss_chart_normal_cross (rho : FockDensity (ℕ × ℕ))
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
     show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    mul_one,one_mul] ; push_cast ; ring
 
 lemma loss_chart_anomalous_system (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -64,8 +63,8 @@ lemma loss_chart_anomalous_system (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    if_true,id_eq,Nat.add_zero,
+    Nat.cast_add,Nat.cast_one,mul_one] ; push_cast ; ring
 
 lemma loss_chart_anomalous_reference (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -74,8 +73,8 @@ lemma loss_chart_anomalous_reference (rho : FockDensity (ℕ × ℕ))
   funext p
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
-    show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    show (1:Fin 2)≠0 by decide,if_false,id_eq,Nat.add_zero,
+    Nat.cast_add,Nat.cast_one,mul_one,one_mul] ; push_cast ; ring
 
 lemma loss_chart_anomalous_cross (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
@@ -85,7 +84,7 @@ lemma loss_chart_anomalous_cross (rho : FockDensity (ℕ × ℕ))
   rcases p with ⟨m,n⟩
   simp only [lossMomentSummand,photonLoweringWeight,fockLadderWeight,fockOccupation,fockRaise,
     show (1:Fin 2)≠0 by decide,if_true,if_false,id_eq,Nat.add_zero,
-    Nat.cast_add,Nat.cast_one,mul_one,one_mul] <;> push_cast <;> ring
+    mul_one] ; push_cast ; ring
 
 theorem pure_loss_ann_system_moment (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) (eta : ℝ) (h0 : 0≤eta) (h1 : eta≤1)

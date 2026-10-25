@@ -33,7 +33,7 @@ theorem pure_loss_lowering_weight {eta : ℝ} (h0 : 0≤eta) (h1 : eta≤1) (m e
       Real.sq_sqrt h0,Real.sq_sqrt (by positivity : 0≤((m+ell:ℕ)+1:ℝ)),
       pure_loss_weight_square h0 h1,pure_loss_weight_square h0 h1]
     have he : m+ell+1-ell=m+1 := by omega
-    simp only [he,Nat.add_sub_cancel,pow_succ,Nat.cast_add,Nat.cast_one]
+    simp only [he,Nat.add_sub_cancel,pow_succ,Nat.cast_add]
     linear_combination eta^m*(1-eta)^ell*eta*pure_loss_choose_lowering m ell
   nlinarith
 

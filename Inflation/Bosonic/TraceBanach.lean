@@ -30,7 +30,7 @@ theorem fock_trace_class_of_operator_limit {ι α : Type*} {F : Filter α} [NeBo
   have hs : ∀ s : Finset ι,∑ i∈s,(inner ℂ (ket i) (CFC.abs T (ket i))).re≤C := by
     intro s
     have hc : Continuous (fun B : FockOperator ι=>∑ i∈s,(inner ℂ (ket i) (CFC.abs B (ket i))).re) := by
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro i hi
       exact continuous_fock_abs_diagonal i
     apply le_of_tendsto (hc.tendsto T |>.comp hlim)
@@ -61,7 +61,7 @@ instance {ι : Type*} : Norm (FockTraceClass ι) := ⟨fun T=>fockTraceNorm T.va
 @[simp] theorem val_sub {ι : Type*} (A B : FockTraceClass ι) : (A-B).val=A.val-B.val := rfl
 @[simp] theorem val_smul {ι : Type*} (z : ℂ) (A : FockTraceClass ι) : (z • A).val=z • A.val := rfl
 
-private def traceNormCore (ι : Type*) : NormedSpace.Core ℂ (FockTraceClass ι) where
+private theorem traceNormCore (ι : Type*) : NormedSpace.Core ℂ (FockTraceClass ι) where
   norm_nonneg T := fock_trace_norm_nonneg T.val
   norm_smul z T := fock_trace_norm_smul z T.val T.property
   norm_triangle A B := fock_trace_norm_add_le A.val B.val A.property B.property

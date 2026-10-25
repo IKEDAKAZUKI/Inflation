@@ -81,7 +81,7 @@ theorem toMat4_mul (M N : BS4) :
   rcases j with ⟨jm, jq⟩
   fin_cases im <;> fin_cases iq <;> fin_cases jm <;> fin_cases jq <;>
     simp [toMat4, mul, modeMatrix, Matrix.mul_apply,
-      Fintype.sum_prod_type, Fin.sum_univ_two] <;> ring
+      Fintype.sum_prod_type, Fin.sum_univ_two]
 
 /-- The embedding commutes with transpose. -/
 theorem toMat4_transpose (M : BS4) :
