@@ -103,10 +103,17 @@ def check_interfaces(root: Path, requirements: dict) -> int:
 
 def check_manuscript(root: Path, paper: dict) -> dict:
     """Validate the scholarly source and the independent public specifications."""
-    if paper.get("schema_version") != 1 or paper["pages"] != 28:
-        raise ValueError("Expected the registered 28-page manuscript")
-    if paper["authors"] != ["Kazuki Ikeda", "Yaron Oz"] or paper["date"] != "2026-10-10":
-        raise ValueError("Manuscript attribution or date changed")
+    requirements = json.loads((root / "Tests/requirements.json").read_text())
+    registration = requirements["manuscript_registration"]
+    if paper.get("schema_version") != 1:
+        raise ValueError("Unsupported manuscript registration schema")
+    if not isinstance(paper.get("pages"), int) or paper["pages"] <= 0:
+        raise ValueError("Manuscript registration requires a positive page count")
+    for field in ["pages", "authors", "date"]:
+        if paper[field] != registration[field]:
+            raise ValueError("Registered manuscript metadata changed: " + field)
+    if digest(root / "paper/source.json") != registration["source_manifest_sha256"]:
+        raise ValueError("Registered manuscript manifest changed")
     for name, expected in paper["sources"].items():
         if Path(name).is_absolute() or ".." in Path(name).parts:
             raise ValueError("Unexpected manuscript source path")
@@ -136,6 +143,10 @@ def check_manuscript(root: Path, paper: dict) -> dict:
         ("Tests/ModulationTheorem.lean", "e29_checked", "E29Spec", "@Inflation.Cosmology.theorem2_finite_scale"),
         ("Tests/FeatureRemainders.lean", "equation66_checked", "Equation66Spec", "@Inflation.Cosmology.equation66_error"),
         ("Tests/FeatureRemainders.lean", "harmonic_envelope_checked", "HarmonicEnvelopeSpec", "@Inflation.Cosmology.harmonic_envelope_error"),
+        ("Tests/RetainedEnvironment.lean", "retained_periodicity_checked", "RetainedPeriodicitySpec", "@Inflation.Cosmology.retained_environment_periodicity"),
+        ("Tests/RetainedEnvironment.lean", "inverse_square_checked", "InverseSquareSpec", "@Inflation.Cosmology.retained_environment_inverse_square"),
+        ("Tests/RetainedEnvironment.lean", "physical_period_rate_checked", "PhysicalPeriodRateSpec", "@Inflation.Cosmology.retained_environment_period_rate"),
+        ("Tests/RetainedEnvironment.lean", "uniform_family_checked", "UniformFamilySpec", "@Inflation.Cosmology.uniform_environment_periodicity"),
     ]
     for file, name, specification, proof in direct:
         expected = "theorem " + name + " : " + specification + " := " + proof
@@ -149,6 +160,14 @@ def check_manuscript(root: Path, paper: dict) -> dict:
         "Inflation.Modulation.actualAdjoint_gram_limits",
         "InflationModulationTests.physical_theorem2_checked", "InflationModulationTests.e29_checked",
         "InflationFeatureRemainderTests.equation66_checked", "InflationFeatureRemainderTests.harmonic_envelope_checked",
+        "Inflation.Cosmology.retained_environment_periodicity",
+        "Inflation.Cosmology.retained_environment_inverse_square",
+        "Inflation.Cosmology.retained_environment_period_rate",
+        "Inflation.Cosmology.uniform_environment_periodicity",
+        "InflationRetainedEnvironmentTests.retained_periodicity_checked",
+        "InflationRetainedEnvironmentTests.inverse_square_checked",
+        "InflationRetainedEnvironmentTests.physical_period_rate_checked",
+        "InflationRetainedEnvironmentTests.uniform_family_checked",
     }
     if not required <= set(requirements["axiom_targets"]):
         raise ValueError("A public theorem or supporting construction is absent from the audit")
@@ -342,8 +361,45 @@ def regression_checks(root: Path = ROOT) -> int:
         original = declaration(text, name)
         if original.replace(compact(old), compact(new)) == original:
             raise ValueError("Completion guard missed altered quantifiers or model data: " + name)
+    retained_checks = [
+        ("Tests/RetainedEnvironment.lean", "RetainedPeriodicitySpec", "d.epsUV t + retainedEnvironmentPeriodError W d.rInf t", "d.epsUV t"),
+        ("Tests/RetainedEnvironment.lean", "RetainedPeriodicitySpec", "∃ C b : ℝ", "∀ t : ℝ, ∃ C b : ℝ"),
+        ("Tests/RetainedEnvironment.lean", "InverseSquareSpec", "K ^ 2 / t ^ 2", "K ^ 2 / t"),
+        ("Tests/RetainedEnvironment.lean", "InverseSquareSpec", "r ≠ 0", "0 < r"),
+        ("Tests/RetainedEnvironment.lean", "PhysicalPeriodRateSpec", "C / t", "C"),
+        ("Tests/RetainedEnvironment.lean", "UniformFamilySpec", "∃ C b : ℝ", "∀ p ∈ K, ∃ C b : ℝ"),
+        ("Tests/RetainedEnvironment.lean", "UniformFamilySpec", "∀ x ∈ I, ∀ t ≥ b", "∀ x ∈ I, ∃ b : ℝ, ∀ t ≥ b"),
+        ("Inflation/Gaussian/RetainedEnvironmentBounds.lean", "retainedEnvironmentCovariance", "block22 (symplecticVacuumCovariance (W t))", "block11 (symplecticVacuumCovariance (W t))"),
+        ("Inflation/Gaussian/RetainedEnvironmentBounds.lean", "retainedFlowNoise", "retainedEnvironmentCovariance W t", "retainedEnvironmentCovariance W x"),
+        ("Inflation/Gaussian/RetainedEnvironmentBounds.lean", "retainedEnvironmentPeriodError", "retainedEnvironmentEigenvalue W (periodShift r t)", "retainedEnvironmentEigenvalue W t"),
+        ("Tests/RetainedEnvironment.lean", "VaryingNoiseSpec", "abs (1 - a) * abs (nuS - nuT)", "0"),
+        ("Inflation/Ultraviolet/UniformFamily.lean", "UniformUVHypotheses", "normalizedInverse_bound", "removed_normalizedInverse_bound"),
+        ("Inflation/Ultraviolet/UniformFamily.lean", "UniformUVHypotheses", "tailMajorant_tendsto", "removed_tailMajorant_tendsto"),
+        ("Inflation/Ultraviolet/UniformFamily.lean", "UniformUVHypotheses", "rawODE", "removed_rawODE"),
+    ]
+    requirements = json.loads((root / "Tests/requirements.json").read_text())
+    fingerprints = {(item["file"], item["name"]): item["sha256"] for item in requirements["interfaces"]}
+    for file, name, old, new in retained_checks:
+        original = declaration((root / file).read_text(), name)
+        if compact(old) not in original:
+            raise ValueError("Retained-environment fixture changed: " + name)
+        altered = original.replace(compact(old), compact(new), 1)
+        if hashlib.sha256(altered.encode()).hexdigest() == fingerprints[(file, name)]:
+            raise ValueError("Retained-environment guard accepted altered model or quantifiers: " + name)
+    paper = json.loads((root / "paper/source.json").read_text())
+    metadata_mutations = [("pages", paper["pages"] + 1), ("date", "2000-01-01"),
+                          ("authors", list(reversed(paper["authors"])))]
+    for field, value in metadata_mutations:
+        altered = dict(paper)
+        altered[field] = value
+        try:
+            check_manuscript(root, altered)
+        except ValueError:
+            continue
+        raise ValueError("Manuscript registration guard accepted changed " + field)
     return (1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks)
-            + len(modulation_checks) + len(completion_checks))
+            + len(modulation_checks) + len(completion_checks) + len(retained_checks)
+            + len(metadata_mutations))
 
 
 def inventory(root: Path) -> dict[str, str]:
@@ -361,7 +417,7 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=False)
     checks = []
     commands = [("library", ["lake", "build"]),
-                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Modulation", "Tests.ModulationTheorem", "Tests.FeatureRemainders", "Tests.Axioms"]),
+                ("specifications", ["lake", "build", "Tests.TheoremStatements", "Tests.Regression", "Tests.FeatureResponse", "Tests.Modulation", "Tests.ModulationTheorem", "Tests.FeatureRemainders", "Tests.RetainedEnvironment", "Tests.Axioms"]),
                 ("axioms", ["lake", "env", "lean", "Tests/Axioms.lean"])]
     for name, command in commands:
         started = time.monotonic()

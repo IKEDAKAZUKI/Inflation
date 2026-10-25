@@ -64,3 +64,16 @@ The README image is rendered from `paper/figures/fig5_response.pdf` by
 `scripts/export_figure.py`. Its source and image checksums are recorded in
 `docs/figures/source.json`. The displayed numerical benchmark illustrates the
 analytic statements described in the theorem and feature-response guides.
+
+## Retained-environment specifications
+
+`Tests/RetainedEnvironment.lean` independently states the varying-environment
+period estimate, the inverse-square marginal rate, the physical inverse-linear
+rate, and the common-control family theorem. Its boundary tests preserve the
+actual preparation-time covariance, zero noise at unit response, and negative
+coupling with zero bare mass. Every new public declaration and supporting
+lemma is included in the registered transitive axiom inspection.
+
+The source registration is checked against pinned metadata in the test
+requirements. The registration fixes the actual accompanying files, while
+manuscript revisions have their own PDF and TeX identities.

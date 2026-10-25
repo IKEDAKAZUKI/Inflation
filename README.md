@@ -4,11 +4,11 @@
 
 This library formalizes the principal analytic results of *No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels*, by **Kazuki Ikeda and Yaron Oz**. It connects the coupled curvature–entropy Mukhanov–Sasaki dynamics to concrete bosonic quantum channels and derives quantitative bounds for state covariance, entanglement transmission, and feature-response modulation.
 
-[Download source ZIP](https://github.com/IKEDAKAZUKI/Inflation/releases/download/v0.1.0/Inflation.zip) · [Manuscript](paper/manuscript.pdf) · [Lean theorems](Inflation/Cosmology.lean) · [Proof guide](docs/AppendixE.md) · [Verification](docs/Verification.md)
+[Download source ZIP](https://github.com/IKEDAKAZUKI/Inflation/releases/download/v0.2.0/Inflation.zip) · [Manuscript](paper/manuscript.pdf) · [Lean theorems](Inflation/Cosmology.lean) · [Proof guide](docs/AppendixE.md) · [Verification](docs/Verification.md) · [Mathematical scope](docs/FormalizationScope.md)
 
 ## Get the library
 
-The **[v0.1.0 source release](https://github.com/IKEDAKAZUKI/Inflation/releases/tag/v0.1.0)** contains the complete analytic library, independent theorem tests, verification scripts, the manuscript PDF and TeX, and its figures. Download `Inflation.zip`, extract it, and run the commands in [Build and use](#build-and-use). The release provides SHA-256 checksums for the archive and its source files.
+The **[v0.2.0 source release](https://github.com/IKEDAKAZUKI/Inflation/releases/tag/v0.2.0)** contains the complete analytic library, independent theorem tests, verification scripts, the manuscript PDF and TeX, and its figures. Download `Inflation.zip`, extract it, and run the commands in [Build and use](#build-and-use). The release provides SHA-256 checksums for the archive and its source files.
 
 The source tree is organized around [`Inflation/Cosmology.lean`](Inflation/Cosmology.lean), which exposes the manuscript-numbered results. [`docs/Theorems.md`](docs/Theorems.md) maps paper equations to their Lean declarations, and [`docs/AppendixE.md`](docs/AppendixE.md) follows the construction proving Theorem 2.
 
@@ -41,6 +41,23 @@ The proof constructs the real Legendre solution, its Fourier adjoint, the ultrav
 The finite-positive-energy criterion is available as `Inflation.Bosonic.finite_energy_spectral_criterion`. It identifies the spectral formula and the entanglement-breaking test for the same partially transposed output, including positive input-Hamiltonian preparations.
 
 The ultraviolet theorem keeps the joint preparation covariance and fixed channel environment as independent data. The modulation theorem retains negative coupling, zero mass, and repeated stable eigenvalues. Its finite-scale constants are chosen before the two independent physical scales are quantified.
+
+## The retained BD environment
+
+The entropy marginal changes with the preparation scale. The library derives
+its period-difference estimate from the same normalized BD flow and proves
+that the environmental symplectic-eigenvalue error has inverse-square decay.
+The full replacement-channel invariant difference retains inverse-linear decay.
+Common normalized-tail controls also yield shared constants for parameter
+and observation families. The [retained-environment guide](docs/RetainedEnvironment.md)
+gives the statements and their proof structure.
+
+```lean
+#check Inflation.Cosmology.retained_environment_periodicity
+#check Inflation.Cosmology.retained_environment_inverse_square
+#check Inflation.Cosmology.retained_environment_period_rate
+#check Inflation.Cosmology.uniform_environment_periodicity
+```
 
 ## Build and use
 

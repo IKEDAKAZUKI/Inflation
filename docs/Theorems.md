@@ -18,6 +18,10 @@ Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 | Equations (35)-(36), spectral criterion for the same output | `Inflation.Bosonic.finite_energy_spectral_criterion` |
 | Positive input-Hamiltonian preparation | `Inflation.Bosonic.hamiltonian_energy_spectral_criterion` |
 | Equation (36), every fixed finite $n>0$ | `Inflation.Bosonic.finite_energy_eb_iff` |
+| Equation (52), preparation-dependent BD marginal | `Inflation.Cosmology.retained_environment_periodicity` |
+| Pure BD marginal, inverse-square environmental error | `Inflation.Cosmology.retained_environment_inverse_square` |
+| MS retained-channel invariant error, inverse-linear rate | `Inflation.Cosmology.retained_environment_period_rate` |
+| Explicit common-control parameter-family estimate | `Inflation.Cosmology.uniform_environment_periodicity` |
 | Equation (48), exact BD transport | `Inflation.general_raw_vacuum_transport` |
 | Equations (49), (B39)-(B42), analytic separation | `Inflation.ms_state_channel_separation` |
 
@@ -27,6 +31,16 @@ rank-one response and zero response. The partial transpose in the finite-energy
 criterion is the same number-basis operator used by the source-output
 construction. The criterion is exact at each fixed $n>0$. Detection margins
 depend on the input energy and channel parameters.
+
+## Physicality and proof scope
+
+For symmetric noise matrices, `physical_iff_noisePSD_and_CPScalar` equates the
+Gaussian CP matrix condition with positive-semidefinite noise and the scalar
+CP bound. Operational EB and the actual finite-energy test additionally use
+the explicitly stated Gaussian Weyl law and physicality. The concrete MS
+channels inherit positive trace-preserving reference extensions from their
+unitary dilations. The [scope guide](FormalizationScope.md) distinguishes these
+interfaces, family assumptions, phase conventions, and numerical illustrations.
 
 ## Channel constructions
 
@@ -118,3 +132,12 @@ and the package's structural safeguards.
 Directories group mathematical topics. The finite-energy results in
 `Gaussian/FiniteEnergy.lean` concern concrete Fock channels and retain the
 `Inflation.Bosonic` namespace used by the operator library.
+
+## Retained preparation and uniform families
+
+The [retained-environment guide](RetainedEnvironment.md) follows the actual
+BD marginal at each preparation surface. It proves equation (52), its
+constant-turn inverse-linear specialization, and the stronger inverse-square
+marginal drift. The family theorem has common constants before the parameter
+and observation-scale quantifiers, under the explicit common analytic controls
+in `UniformUVHypotheses`.

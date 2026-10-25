@@ -2,7 +2,7 @@
   "pins": {
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
-    "lakefile.toml": "d4be0f767ae414fb3bbc805f3d0ecd228c6015efbcc9724ef90f86827f10489e"
+    "lakefile.toml": "ee476a6b4b8673e7b8437ae3d0f4645de4bc4ad13b48c69643c3a785924c3432"
   },
   "manuscript_sha256": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
   "axiom_targets": [
@@ -20,12 +20,21 @@
     "Inflation.Bosonic.actual_partial_transpose_log_norm",
     "Inflation.Bosonic.actual_pure_environment_dilation",
     "Inflation.Bosonic.actual_rank_one_state_weighted_integral",
+    "Inflation.Bosonic.actual_retained_reference_flow_law",
     "Inflation.Bosonic.actual_trace_class_williamson",
     "Inflation.Bosonic.actual_zero_gaussian_replacer",
     "Inflation.Bosonic.finite_energy_eb_iff",
     "Inflation.Bosonic.finite_energy_spectral_criterion",
+    "Inflation.Bosonic.flowReferenceDensity",
+    "Inflation.Bosonic.flowReferenceFrame",
+    "Inflation.Bosonic.flowRetainedChannel",
+    "Inflation.Bosonic.flow_reference_density_moments",
+    "Inflation.Bosonic.flow_reference_density_transport",
+    "Inflation.Bosonic.flow_reference_frame_implements",
+    "Inflation.Bosonic.flow_retained_channel_weyl_law",
     "Inflation.Bosonic.hamiltonian_energy_eb_iff",
     "Inflation.Bosonic.hamiltonian_energy_spectral_criterion",
+    "Inflation.Bosonic.ms_retained_environment_weyl_law",
     "Inflation.Bosonic.original_nonpositive_response_all_reference_separable",
     "Inflation.Bosonic.original_positive_hamiltonian_budget_zero_test",
     "Inflation.Bosonic.original_split_measurement_weyl",
@@ -37,11 +46,15 @@
     "Inflation.Cosmology.equation66_error",
     "Inflation.Cosmology.harmonic_envelope_error",
     "Inflation.Cosmology.proposition1",
+    "Inflation.Cosmology.retained_environment_inverse_square",
+    "Inflation.Cosmology.retained_environment_period_rate",
+    "Inflation.Cosmology.retained_environment_periodicity",
     "Inflation.Cosmology.theorem1",
     "Inflation.Cosmology.theorem2",
     "Inflation.Cosmology.theorem2Statement",
     "Inflation.Cosmology.theorem2_finite_scale",
     "Inflation.Cosmology.theorem2_preparation_limit",
+    "Inflation.Cosmology.uniform_environment_periodicity",
     "Inflation.Features.Row",
     "Inflation.Features.amplitudeRadicand",
     "Inflation.Features.amplitude_bounds",
@@ -586,6 +599,10 @@
     "Inflation.Modulation.physical_preparation_limit_exists",
     "Inflation.Modulation.physical_propagator_boundary",
     "Inflation.Modulation.physical_propagator_unique",
+    "Inflation.Modulation.physical_response_period_rate",
+    "Inflation.Modulation.physical_retained_environment_inverse_square",
+    "Inflation.Modulation.physical_retained_environment_period_rate",
+    "Inflation.Modulation.physical_retained_environment_rates",
     "Inflation.Modulation.physical_scaled_matrix_limit_exists",
     "Inflation.Modulation.physical_two_scale_estimate",
     "Inflation.Modulation.physical_uv_inverse_rate",
@@ -748,10 +765,13 @@
     "Inflation.Modulation.zero_odd_coefficients",
     "Inflation.RawPropagatorBoundary",
     "Inflation.StateChannelConclusion",
+    "Inflation.StateChannelConclusion.retained_environment_increments_tendsto",
+    "Inflation.StateChannelConclusion.retained_environment_periodicity",
     "Inflation.UltravioletData.toUV",
     "Inflation.UltravioletHypotheses",
     "Inflation.UltravioletHypotheses.exact_components_tendsto",
     "Inflation.UltravioletHypotheses.toUVHypotheses",
+    "Inflation.UniformUVHypotheses",
     "Inflation.exactOscillatoryTail_antitone",
     "Inflation.exactOscillatoryTail_bound",
     "Inflation.general_positiveFrequency_exact_transport",
@@ -764,13 +784,40 @@
     "Inflation.improper_primitive_tends_zero",
     "Inflation.ms_gaussian_cp_factorization",
     "Inflation.ms_state_channel_separation",
+    "Inflation.normalized_covariance_error_tendsto",
+    "Inflation.normalized_flow_eventually_bounded",
+    "Inflation.normalized_response_eventually_bounded",
+    "Inflation.orthogonal_covariance_error_bound",
+    "Inflation.periodShift_tendsto",
     "Inflation.positiveFrequency_transport_normalization",
     "Inflation.raw_channel_periodic_of_tail",
     "Inflation.raw_generator_of_interaction_identity",
+    "Inflation.response_period_error_of_inverse_bounds",
+    "Inflation.retainedEnvironmentCovariance",
+    "Inflation.retainedEnvironmentCovariance_psd",
+    "Inflation.retainedEnvironmentCovariance_quantum",
+    "Inflation.retainedEnvironmentCovariance_symm",
+    "Inflation.retainedEnvironmentEigenvalue",
+    "Inflation.retainedEnvironmentEigenvalue_ge_half",
+    "Inflation.retainedEnvironmentEigenvalue_inverse_square",
+    "Inflation.retainedEnvironmentEigenvalue_nonneg",
+    "Inflation.retainedEnvironmentEigenvalue_quadratic_tail",
+    "Inflation.retainedEnvironmentEigenvalue_tendsto",
+    "Inflation.retainedEnvironmentPeriodError",
+    "Inflation.retainedEnvironmentPeriodError_tendsto",
+    "Inflation.retainedFlowNoise",
+    "Inflation.retainedFlowNoiseAmplitude",
+    "Inflation.retainedFlowNoiseAmplitude_identity",
+    "Inflation.retained_environment_periodic_bound",
+    "Inflation.symmetric_joint_blocks",
+    "Inflation.ultraviolet_retained_environment",
     "Inflation.ultraviolet_state_channel_limits",
     "Inflation.ultraviolet_state_channel_periodicity",
+    "Inflation.uniform_fixed_environment_periodicity",
+    "Inflation.uniform_response_periodicity",
     "Inflation.uv_L1_global_state_channel",
     "Inflation.uv_L1_normalized_global_unique",
+    "Inflation.varying_environment_noise_difference",
     "InflationFeatureRemainderTests.Equation66Spec",
     "InflationFeatureRemainderTests.HarmonicEnvelopeSpec",
     "InflationFeatureRemainderTests.PolynomialKickErrorSpec",
@@ -894,7 +941,26 @@
     "InflationModulationTests.stableRoots_checked",
     "InflationModulationTests.twoScaleTransfer_checked",
     "InflationModulationTests.unconditionalInnerLimit_checked",
-    "InflationModulationTests.zero_coupling_is_excluded"
+    "InflationModulationTests.zero_coupling_is_excluded",
+    "InflationRetainedEnvironmentTests.InverseSquareSpec",
+    "InflationRetainedEnvironmentTests.PhysicalPeriodRateSpec",
+    "InflationRetainedEnvironmentTests.RetainedOperatorSpec",
+    "InflationRetainedEnvironmentTests.RetainedPeriodicitySpec",
+    "InflationRetainedEnvironmentTests.UniformFamilySpec",
+    "InflationRetainedEnvironmentTests.VaryingNoiseSpec",
+    "InflationRetainedEnvironmentTests.fixed_environment_reduction",
+    "InflationRetainedEnvironmentTests.fixed_response_environment_change",
+    "InflationRetainedEnvironmentTests.inverse_square_checked",
+    "InflationRetainedEnvironmentTests.negative_coupling_massless_inverse_square",
+    "InflationRetainedEnvironmentTests.negative_coupling_massless_period",
+    "InflationRetainedEnvironmentTests.physical_period_rate_checked",
+    "InflationRetainedEnvironmentTests.rank_boundary_zero_noise",
+    "InflationRetainedEnvironmentTests.retained_covariance_is_same_reference_block",
+    "InflationRetainedEnvironmentTests.retained_noise_uses_preparation_time",
+    "InflationRetainedEnvironmentTests.retained_operator_checked",
+    "InflationRetainedEnvironmentTests.retained_periodicity_checked",
+    "InflationRetainedEnvironmentTests.uniform_family_checked",
+    "InflationRetainedEnvironmentTests.varying_noise_checked"
   ],
   "interfaces": [
     {
@@ -1571,6 +1637,336 @@
       "file": "Inflation/Modulation/PhysicalUVRate.lean",
       "name": "physical_uv_inverse_rate",
       "sha256": "dcae477eff6f763ab2acba4de2a678dda81a48780f2ddf3fd705cab600969f52"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "actual_retained_reference_flow_law",
+      "sha256": "212bcd96a2f0171423bc6b0245939c36f3fafedc83c1ffa960d5551474601e79"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "ms_retained_environment_weyl_law",
+      "sha256": "4ef3c95b2c9347981ce44e2ac54d195451a7de6816493eafb47ba2e5d88b9b68"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flowReferenceFrame",
+      "sha256": "415eeaea3520d6d6c9b04acdf979e3255911496de7880897d51399d56cd85fad"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flowReferenceDensity",
+      "sha256": "b420c878de9ff799475e0b961012d34392010d11b1be715c689cfd7169ea9f7b"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flowRetainedChannel",
+      "sha256": "ec828c1b8b0c64e20974c1c669b62760afd1adf6da801dda9d0c7c141a518c65"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flow_reference_frame_implements",
+      "sha256": "e61a69861cf0ff590b46b1914454327868f74b2b7933ceef06cc85d361766628"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flow_reference_density_moments",
+      "sha256": "d1d059cd21eb951add472553d071ae3fe9c341216d6502f024084abe3048e09e"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flow_reference_density_transport",
+      "sha256": "d44aeec9737d0e4289219fab7052d256e60fb60c0d22fbfb75fe19ac7c35e31c"
+    },
+    {
+      "file": "Inflation/Bosonic/RetainedEnvironmentInvariants.lean",
+      "name": "flow_retained_channel_weyl_law",
+      "sha256": "a9b9ce2ba03db4975767a09147ca3d5c9c4ed0058c4c2e4d455c9d52fedf5900"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentCovariance",
+      "sha256": "ecba4152b641e55bd2ae9e0d1535d605a00b1da7c97f8cbd294308d5020aece1"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentEigenvalue",
+      "sha256": "b13db3e958c64ade1de624e641d89620ea0d6f1f323514b3ef7da5e1935d3395"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedFlowNoise",
+      "sha256": "0d3b3bd387bcd8302210dbf48a297c95a53b8473bd98acdb58912a9ffbad9cdd"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedFlowNoiseAmplitude",
+      "sha256": "ba58edba0be2a020d6b37ad92ecd1f92db966c992b138bc158f5b37cb27b3509"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentPeriodError",
+      "sha256": "52abee09ea425a29ef0c058c82442f01549d5e41777be2a4695ebad8a8f0241d"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentCovariance_psd",
+      "sha256": "b6ea72923827c6c8c08c6a019db9705135fb4ad1e0ab94433b9196d55ce481c9"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentCovariance_symm",
+      "sha256": "b29971cd19c65505944492ee53dabd5446eddf772d942bf1fbf050469af816d5"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentCovariance_quantum",
+      "sha256": "38949b97747cd4d457ffc7273bed41fd108e45938feb6d328266890c2be4b04f"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentEigenvalue_nonneg",
+      "sha256": "11fb14bd95b4b631b6ea625f9bd3671bb733c757ac7739ff58ae8c7b0a350303"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentEigenvalue_ge_half",
+      "sha256": "89a5e2dcc5e63278bbff924be320d5272eb19c0d88f6636347722a7e19674ea8"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "symmetric_joint_blocks",
+      "sha256": "76dddd30f102a8045205d7281330913cbbd66ef8157afeece95d8c8502fd3bcd"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentEigenvalue_quadratic_tail",
+      "sha256": "0f37f7e37bf665e5c5ca8b063b4dff3ad9c5b31a84a52a340a48d56d1a1d2775"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedEnvironmentEigenvalue_inverse_square",
+      "sha256": "457d96fcda61f93b9ee18ed2ca885aabb7dfc6392f7c3fff5427c5ee640f819d"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retainedFlowNoiseAmplitude_identity",
+      "sha256": "516759267ea6d70cdaf7d24f35f9d618850501421e1354f081c55b3546e44b47"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "varying_environment_noise_difference",
+      "sha256": "bd99422d92d823935ae2353e18638f10c152fb3a69e14862b3a45386703738b9"
+    },
+    {
+      "file": "Inflation/Gaussian/RetainedEnvironmentBounds.lean",
+      "name": "retained_environment_periodic_bound",
+      "sha256": "98a9c5dfe7092c54edece2e09b29fb62e718ba573e62d31091fb6294149149d2"
+    },
+    {
+      "file": "Inflation/MukhanovSasaki/RetainedEnvironment.lean",
+      "name": "physical_retained_environment_inverse_square",
+      "sha256": "3ab7d3070e3a0301eb3c1c14483d51023d23c78c2504689a2066202e7abd01e6"
+    },
+    {
+      "file": "Inflation/MukhanovSasaki/RetainedEnvironment.lean",
+      "name": "physical_response_period_rate",
+      "sha256": "4e41fdc86f3a4611813b6e6c6f9344b0dbcd24a64377ce9dfd7276ad4b75b7ea"
+    },
+    {
+      "file": "Inflation/MukhanovSasaki/RetainedEnvironment.lean",
+      "name": "physical_retained_environment_period_rate",
+      "sha256": "be01dd05033417518fa974cde9671ce405ef1c958264f9fb8d4d27ae198b35c5"
+    },
+    {
+      "file": "Inflation/MukhanovSasaki/RetainedEnvironment.lean",
+      "name": "physical_retained_environment_rates",
+      "sha256": "472f18e69f137fa42c3c2749309420db93e65b8ccef61c049dd4252b72873658"
+    },
+    {
+      "file": "Inflation/RetainedEnvironment.lean",
+      "name": "retained_environment_periodicity",
+      "sha256": "2416652ec0d93b50ad113ca62012eb54f521195a4b53b25b799cd84f80a01296"
+    },
+    {
+      "file": "Inflation/RetainedEnvironment.lean",
+      "name": "retained_environment_inverse_square",
+      "sha256": "ef3596a0358b07d77a36ca14d35c7b01178773735119762310fb1dc33098207e"
+    },
+    {
+      "file": "Inflation/RetainedEnvironment.lean",
+      "name": "retained_environment_period_rate",
+      "sha256": "f1d2715b7ace1309537817f7ec79d8d3693fdd51f46422278cca7eb71039e659"
+    },
+    {
+      "file": "Inflation/RetainedEnvironment.lean",
+      "name": "uniform_environment_periodicity",
+      "sha256": "d98797b0f1d120227e33cbbb5663f2d6351598351f1a356aa47c44adebe11bda"
+    },
+    {
+      "file": "Inflation/Ultraviolet/ResponseTailEstimate.lean",
+      "name": "response_period_error_of_inverse_bounds",
+      "sha256": "24bfddf88e0a3afead381d7184412e9651384beb0d6325086b24263548e5d64a"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "orthogonal_covariance_error_bound",
+      "sha256": "a7d5679f58d233dc3a82e4f4af17880dcba0ab15436c559a00df89ea36b82db0"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "normalized_covariance_error_tendsto",
+      "sha256": "31bd6bba14018cfeca6db98d2846b5362eb1c37bfabfc699b70d0b1bd1d9d0c1"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "retainedEnvironmentEigenvalue_tendsto",
+      "sha256": "e446b22b3b7061cf2de6fc624803902a4410b943595c246919ba0435653e55a6"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "periodShift_tendsto",
+      "sha256": "e36ae681546973e523d3f5f0049ab425e6b745bf9e3e759e56fc88718012a703"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "retainedEnvironmentPeriodError_tendsto",
+      "sha256": "9532b0e685afcf1d990278d3cce5e5209fb8ba269defe6c5af55b01b02cadb50"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "normalized_flow_eventually_bounded",
+      "sha256": "13b3848a15647bd8d5c81a867a09360fee4fa2a95edcd9b1e688aa4fa812acae"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentLimit.lean",
+      "name": "normalized_response_eventually_bounded",
+      "sha256": "af42dc31b1378346845e0ff5f5eca51f4221e239d871f01841509555fdb9847d"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentPeriodicity.lean",
+      "name": "StateChannelConclusion.retained_environment_periodicity",
+      "sha256": "9a56a68fed6669e74aa0cb4b299fd47ae6cd4b008564ec7e4f04d174f3c2fe29"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentPeriodicity.lean",
+      "name": "StateChannelConclusion.retained_environment_increments_tendsto",
+      "sha256": "acb11cb7b92e65e68447d987463d381cab799111694ba0eaa424550890074df9"
+    },
+    {
+      "file": "Inflation/Ultraviolet/RetainedEnvironmentPeriodicity.lean",
+      "name": "ultraviolet_retained_environment",
+      "sha256": "167a646721294b043bdb781fbbed1bd1416836cdb442464b5ebea64a5029ab16"
+    },
+    {
+      "file": "Inflation/Ultraviolet/UniformFamily.lean",
+      "name": "UniformUVHypotheses",
+      "sha256": "22075184fb42df7f1537fd95573f72b8d37ecd3a80436df4e99e3610afb6fd3c"
+    },
+    {
+      "file": "Inflation/Ultraviolet/UniformFamily.lean",
+      "name": "uniform_response_periodicity",
+      "sha256": "eee9719edf54aa96bdd71c1b04be7faa1ad41580c9685af5458a0a3ac723a627"
+    },
+    {
+      "file": "Inflation/Ultraviolet/UniformFamily.lean",
+      "name": "uniform_fixed_environment_periodicity",
+      "sha256": "c73a9ecb846b1d8b087ea48fb4173d29807c1a9c39569be009817e6e92d2dba2"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "RetainedPeriodicitySpec",
+      "sha256": "225a887a6592699b115d30ade4eadb51958de2723e959157a437ec5443f9a83b"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "retained_periodicity_checked",
+      "sha256": "8b9df37d21083ab13fbeb257fafce380d0b53c32612533b98644a68fc4aa4ff6"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "InverseSquareSpec",
+      "sha256": "2590c308929e59aa1ba251a920ac8cf926d7f63fc0428c8daad1a6a0c57c700d"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "inverse_square_checked",
+      "sha256": "88b44e708393ff54900ca3870ccfb6a26dff421b9cbef6d9bcfc8de8056f5aab"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "PhysicalPeriodRateSpec",
+      "sha256": "dd7811f13a594042be21deb27d49034829e2a8e37162e0a8d429639626a63aa4"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "physical_period_rate_checked",
+      "sha256": "c1abbcadecbbdb57326a9be69bc2b119d11a4003751fd2231ad1a9847eb3a7f3"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "UniformFamilySpec",
+      "sha256": "312001055a26b8751f04c0ca2ab913e80702ebe93f6528f0f86171361b368531"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "uniform_family_checked",
+      "sha256": "24a1e1439dfed415ec2ebbe72cfe1f255bb19558d568a8a2d1ae46aadd61f39c"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "RetainedOperatorSpec",
+      "sha256": "e7342b09d6629910d0ef418bc41190da0b4b4a10b7ad496fb679bc965f6306c5"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "retained_operator_checked",
+      "sha256": "c56fd20e5de91a83a6bd08a18067fc8fe0dc627ad3207b9e7d111171f38c1e21"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "VaryingNoiseSpec",
+      "sha256": "e74e88651d8f0a07d1a87a84ac188ef5e1e32903e451513f425dda040182c97e"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "varying_noise_checked",
+      "sha256": "6e880349fd28d5032fe4b94f687dee712236aa91bdd8aaa0e9ac7a8656eded12"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "retained_covariance_is_same_reference_block",
+      "sha256": "dcc6b0d12aedaff66bba26b380cd4d45b2b433ef62f0d48a3aca566f1ef83305"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "retained_noise_uses_preparation_time",
+      "sha256": "8d1a5be97573cb5081828a56a146fc0bdb6612694d96764b5c4365b497de568e"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "fixed_response_environment_change",
+      "sha256": "2986033ee6c61f4d8e66a4f2135cb1240fd6d24f28c8ec3c6d548d01ad26fc85"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "rank_boundary_zero_noise",
+      "sha256": "adb68416fb3ec859d5dab78138ba8ebe216edb07b1041646c7e5b75b2a0989af"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "fixed_environment_reduction",
+      "sha256": "5f1dba9d709a91ff3b5a4b72ee104438d30c9dccaf9ceb38c66a84a842d18fad"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "negative_coupling_massless_inverse_square",
+      "sha256": "4f6a4f0b6ed75f382e098a3ffc708f0b3ec1f9ad7ef46dd16955aaab0dc44faf"
+    },
+    {
+      "file": "Tests/RetainedEnvironment.lean",
+      "name": "negative_coupling_massless_period",
+      "sha256": "f1b19af0efdfbd58b241d4d2ca567be0e1c6518b47795deac8652ae8daa42591"
     }
   ],
   "paper_results": [
@@ -1604,5 +2000,14 @@
       "label": "eq:sech_finite_scale_bound",
       "declaration": "Inflation.Cosmology.theorem2_finite_scale"
     }
-  ]
+  ],
+  "manuscript_registration": {
+    "pages": 28,
+    "authors": [
+      "Kazuki Ikeda",
+      "Yaron Oz"
+    ],
+    "date": "2026-10-10",
+    "source_manifest_sha256": "e35529c95f36bcc0265877f114d076c1447b7cd7afe68078380ba80aa6cb53fd"
+  }
 }
