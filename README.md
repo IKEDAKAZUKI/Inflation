@@ -4,7 +4,13 @@
 
 This library formalizes the principal analytic results of *No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels*, by **Kazuki Ikeda and Yaron Oz**. It connects the coupled curvature–entropy Mukhanov–Sasaki dynamics to concrete bosonic quantum channels and derives quantitative bounds for state covariance, entanglement transmission, and feature-response modulation.
 
-[Manuscript](paper/manuscript.pdf) · [Theorem guide](docs/Theorems.md) · [Appendix E](docs/AppendixE.md) · [Verification](docs/Verification.md)
+[Download source ZIP](https://github.com/IKEDAKAZUKI/Inflation/releases/download/v0.1.0/Inflation.zip) · [Manuscript](paper/manuscript.pdf) · [Lean theorems](Inflation/Cosmology.lean) · [Proof guide](docs/AppendixE.md) · [Verification](docs/Verification.md)
+
+## Get the library
+
+The **[v0.1.0 source release](https://github.com/IKEDAKAZUKI/Inflation/releases/tag/v0.1.0)** contains the complete analytic library, independent theorem tests, verification scripts, the manuscript PDF and TeX, and its figures. Download `Inflation.zip`, extract it, and run the commands in [Build and use](#build-and-use). The release provides SHA-256 checksums for the archive and its source files.
+
+The source tree is organized around [`Inflation/Cosmology.lean`](Inflation/Cosmology.lean), which exposes the manuscript-numbered results. [`docs/Theorems.md`](docs/Theorems.md) maps paper equations to their Lean declarations, and [`docs/AppendixE.md`](docs/AppendixE.md) follows the construction proving Theorem 2.
 
 ## The constant-turn modulation law
 
@@ -41,7 +47,7 @@ The ultraviolet theorem keeps the joint preparation covariance and fixed channel
 Install the Lean toolchain manager [elan](https://github.com/leanprover/elan), then run
 
 ```sh
-git clone --branch publication/library https://github.com/IKEDAKAZUKI/Inflation.git
+git clone https://github.com/IKEDAKAZUKI/Inflation.git
 cd Inflation
 lake exe cache get
 lake build
