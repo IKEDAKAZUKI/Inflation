@@ -77,3 +77,12 @@ lemma is included in the registered transitive axiom inspection.
 The source registration is checked against pinned metadata in the test
 requirements. The registration fixes the actual accompanying files, while
 manuscript revisions have their own PDF and TeX identities.
+
+## Reference manuscript
+
+The registered reference is the 29-page manuscript accompanying this release.
+Its Data availability statement gives the completed Lean 4 formalization and
+repository link. The theorem-to-file correspondence is maintained in the
+software guides. `paper/source.json` pins the PDF, matching TeX, bibliography,
+figures, and the mathematical proof commit. The independent requirements
+register the same manuscript identity.

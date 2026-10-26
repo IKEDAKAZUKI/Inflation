@@ -2,9 +2,9 @@
   "pins": {
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
-    "lakefile.toml": "ee476a6b4b8673e7b8437ae3d0f4645de4bc4ad13b48c69643c3a785924c3432"
+    "lakefile.toml": "7b56cbfea6e6330f907f8aa8791fd498b849c846029f8e5d5374a62b0ed36bf6"
   },
-  "manuscript_sha256": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
+  "manuscript_sha256": "2f6fd1a9703586d116eecd588b8922e67b911b9d987006373e474ca381d9bc2d",
   "axiom_targets": [
     "Inflation.Bosonic.ActualGaussianWeylLaw",
     "Inflation.Bosonic.FockChannel.IsEntanglementBreaking",
@@ -2002,12 +2002,12 @@
     }
   ],
   "manuscript_registration": {
-    "pages": 28,
+    "pages": 29,
     "authors": [
       "Kazuki Ikeda",
       "Yaron Oz"
     ],
     "date": "2026-10-10",
-    "source_manifest_sha256": "e35529c95f36bcc0265877f114d076c1447b7cd7afe68078380ba80aa6cb53fd"
+    "source_manifest_sha256": "1a155134a7b6059ab43374bda27d30e443767fd315e071eeb6265accf7cee2c2"
   }
 }

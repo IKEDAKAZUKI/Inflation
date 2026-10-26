@@ -6,19 +6,19 @@
     "Yaron Oz"
   ],
   "date": "2026-10-10",
-  "pages": 28,
+  "pages": 29,
   "pdf": "manuscript.pdf",
-  "sha256": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
+  "sha256": "2f6fd1a9703586d116eecd588b8922e67b911b9d987006373e474ca381d9bc2d",
   "sources": {
-    "README.md": "72efcff582e5289d74e7bc5da8bb84f25ae63468c5e9ba03a86db6892cbd0030",
+    "README.md": "5c2b64f5a05407c58bbbec6752f97ce5bade742a7fd8a909eee5f3256a913e18",
     "build.py": "1f3a35423f276d892937297a5f009278ebd5dcaf13671cfb40dc09817708caa3",
     "figures/fig1_state_process.pdf": "a5f490324934935f5dba45ae22c88e0d02382ddb9cb75bffed0b95c3aa9393b4",
     "figures/fig2_finite_turn.pdf": "12fa7eef0da43b428b8007f945d6a3e019428e20c9ede6b3640ed08bf43ea703",
     "figures/fig3_qsi.pdf": "7325a6da7b20c79d53d3d034a770c26b1dce8f10c8985a716a8037dc94a1ec5a",
     "figures/fig4_qsi_normalization.pdf": "cf57d267d8f7d3b22ab4e9dbc3ff7372a748c3fa0244230898f22e4ca81e72fc",
     "figures/fig5_response.pdf": "126dc1ad241d1fff174042e8cadd90e8637d06aa383b20120754766c1cd41e93",
-    "manuscript.pdf": "91db0f8edaad33af196c49dc223e53f3e743d90b8514616dfd5d61148f253a62",
-    "manuscript.tex": "5c23c8bce8b4775f8c67b995cd4e2c948bf0d421054d2898bc324afab172ba98",
+    "manuscript.pdf": "2f6fd1a9703586d116eecd588b8922e67b911b9d987006373e474ca381d9bc2d",
+    "manuscript.tex": "355129198d70eb9a45140cc5d8a9c4e5302f532f43402409fdae6be0a5a301d5",
     "references.bib": "fa6e75c5587d39bf8357108b0ca26c0c603789df31cd88c7ac5c032a2bb0e586"
   },
   "results": [
@@ -56,6 +56,14 @@
   "proof_guides": [
     "docs/Theorems.md",
     "docs/AppendixE.md",
-    "docs/FeatureResponse.md"
-  ]
+    "docs/FeatureResponse.md",
+    "docs/RetainedEnvironment.md",
+    "docs/FormalizationScope.md"
+  ],
+  "formalization": {
+    "repository": "https://github.com/IKEDAKAZUKI/Inflation",
+    "proof_commit": "329dc71165bdd5917e7e0874488027885188c9f1",
+    "entrypoint": "Inflation.Cosmology",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  }
 }

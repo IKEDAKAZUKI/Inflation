@@ -3,7 +3,7 @@ message: "Please cite the accompanying manuscript when using this formalization.
 title: "Inflation: Quantum channels, Bunch–Davies limits, and constant-turn modulation"
 type: software
 repository-code: "https://github.com/IKEDAKAZUKI/Inflation"
-version: "0.2.0"
+version: "0.2.1"
 authors:
   - family-names: Ikeda
     given-names: Kazuki

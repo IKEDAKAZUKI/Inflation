@@ -1,7 +1,8 @@
 # Theorems and manuscript correspondence
 
 All declarations are available after `import Inflation`.
-The source manuscript and its checksums are identified in `paper/source.json`.
+The 29-page reference manuscript and its matching source checksums are identified
+in `paper/source.json`. The formal proof source is pinned separately in that manifest.
 Quadratures are ordered by mode. Vacuum covariance is $I/2$.
 
 ## Main theorems

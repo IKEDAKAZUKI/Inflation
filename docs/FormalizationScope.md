@@ -85,5 +85,6 @@ The software release fixes the Lean toolchain, dependency commits, complete
 public theorem specifications, and source fingerprints. The manuscript is
 versioned independently by its registered PDF and TeX hashes. Updating that
 registration requires the actual corresponding source files, equation-label
-checks, metadata checks, and a fresh verification receipt. This code release
-preserves the registered manuscript files byte for byte.
+checks, metadata checks, and a fresh verification receipt. The 29-page manuscript
+and its matching source package are registered together. The principal proof
+sources are identified by the fixed mathematical commit in `paper/source.json`.

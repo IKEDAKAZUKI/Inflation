@@ -104,7 +104,7 @@ Here $N_a<N_b$, and $E_{\mathcal N}$ is the output logarithmic negativity for th
 
 Beyond the distinction between state and channel convergence, we identify a physical manifestation of the ultraviolet response.  A localized curvature interaction, an idealized sharp feature, produces a feature in the primordial power spectrum.  Its oscillatory envelope is modulated by the logarithmically accumulating curvature--entropy rotation, by about $9\%$ for our benchmark (\cref{sec:uv_observable}).  The modulation is absent from the unperturbed Bunch--Davies spectrum.  It connects the channel description directly to conventional observables of inflationary perturbations. For the constant-turn model, \cref{thm:sech_modulation} determines the relative amplitude analytically, independently of the bare entropy mass.
 
-Proposition~\ref{thm:phase_conjugating_eb}, Theorems~\ref{thm:uv_state_channel} and~\ref{thm:sech_modulation}, and the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence} are formalized in Lean~4, together with the analytic feature-response and finite-scale error estimates. The Data availability statement identifies the formalized results.
+Proposition~\ref{thm:phase_conjugating_eb}, Theorems~\ref{thm:uv_state_channel} and~\ref{thm:sech_modulation}, and the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence} are formalized in Lean~4, together with the finite-scale and feature-response error bounds. The Data availability statement identifies the verified source.
 
 \section{Mukhanov--Sasaki curvature modes as Gaussian channels}
 \label{sec:operational}
@@ -478,7 +478,7 @@ In the covariance convention $\sigma_{\rm vac}=\Id_2/2$, where $\Id_2$ is the $2
  \qquad y\equiv\sqrt{\det Y}.
  \label{eq:invariants}
 \end{equation}
-The sign of $\tau$ records the orientation of the phase-space response: $\tau>0$ preserves orientation, while $\tau<0$ is phase conjugating.  Since $Y\succeq0$, $y\geq0$.  For a physical one-mode Gaussian channel, complete positivity and entanglement breaking are equivalent to, respectively,
+The sign of $\tau$ records the orientation of the phase-space response: $\tau>0$ preserves orientation, while $\tau<0$ is phase conjugating. Since $Y\succeq0$, $y\geq0$. For symmetric positive-semidefinite $Y$, the Gaussian CP matrix condition reduces to the first inequality below. For the channel with the specified Gaussian Weyl action and this physicality condition, the second inequality is equivalent to operational entanglement breaking,
 \begin{equation}
  y\geq\frac{|1-\tau|}{2},
  \qquad
@@ -733,7 +733,7 @@ responses. This establishes the state--channel separation summarized in the Intr
 We next verify that the same asymptotic periodicity extends from the
 fixed-environment channel of Theorem~\ref{thm:uv_state_channel} to the replacement channel
 $\Phi^{\rm marg}$, whose entropy state varies with the preparation surface.
-For $\Phi^{\rm marg}$, the fixed environment is the entropy marginal of the Bunch--Davies evolution.  Let $\nu_E^{\rm marg}(x_0)=\sqrt{\det\sigma_E^{\rm marg}(x_0)}$.  The invariant noise of $\Phi^{\rm marg}$ is
+At each preparation scale $x_0$, $\Phi^{\rm marg}$ retains $\sigma_E^{\rm marg}(x_0)=[\sigma_{\rm BD}(x_0)]_{EE}$ from the same coupled Bunch--Davies trajectory. This environment is independent of the new curvature input and varies with $x_0$. Let $\nu_E^{\rm marg}(x_0)=\sqrt{\det\sigma_E^{\rm marg}(x_0)}$. The invariant noise of $\Phi^{\rm marg}$ is
 \begin{equation}
  y^{\rm marg}(x;x_0)
  =\nu_E^{\rm marg}(x_0)|1-\tau(x;x_0)|.
@@ -754,9 +754,9 @@ The channel $\Phi^{\rm marg}$ obeys
  \end{aligned}
  \label{eq:uv_marginal_environment_main}
 \end{equation}
-where $C'$ is independent of $x_0$.  The invariants of $\Phi^{\rm marg}$ are asymptotically $T$-periodic if $\epsilon_E(x_0)\to0$.
+For fixed background and final $x>0$, one constant $C'\geq0$ and one threshold $x_{0,*}>0$ apply to every $x_0\geq x_{0,*}$. The constructed Bunch--Davies covariance gives $\nu_E^{\rm marg}(x_0)\to1/2$ and $\epsilon_E(x_0)\to0$, so the retained-channel invariants are asymptotically $T$-periodic. The estimate also includes rank-changing and zero-noise points.
 
-For the Mukhanov--Sasaki generator, Appendix~\ref{app:uv} proves $\epsilon_{\rm UV}=\order(x_0^{-1})$ and the exact Bunch--Davies preparation tail $\epsilon_{\rm BD}=\order(x_0^{-1})$.  The latter gives $\epsilon_E=\order(x_0^{-1})$ through \cref{eq:preparation_entropy_tail}.  The state bound has this rate for preparations with $\epsilon_{\rm in}=\order(x_0^{-1})$, including the free-vacuum initialization $\epsilon_{\rm in}=0$.  The fixed-environment and Bunch--Davies $\Phi^{\rm marg}$ bounds have the same rate.
+For the constant-turn de Sitter Mukhanov--Sasaki generator, Appendix~\ref{app:uv} gives $\epsilon_{\rm UV}=\order(x_0^{-1})$ and $\epsilon_{\rm BD}=\order(x_0^{-1})$. Purity of the joint Bunch--Davies state strengthens the retained-environment estimate to $\nu_E^{\rm marg}-1/2=\order(x_0^{-2})$ and $\epsilon_E=\order(x_0^{-2})$ through \cref{eq:preparation_entropy_tail}. The full invariant difference in \cref{eq:uv_marginal_environment_main} remains $\order(x_0^{-1})$. The state bound has the same inverse-linear rate when $\epsilon_{\rm in}=\order(x_0^{-1})$, including free-vacuum initialization with $\epsilon_{\rm in}=0$.
 
 The mechanism behind this separation can now be stated simply: a compact
 curvature--entropy rotation survives in the channel response while leaving
@@ -861,7 +861,7 @@ where
  \qquad
  \bm\beta^\transpose=\bm e_q^\transpose B(x_{\rm late};x_{\rm feat})
 \end{equation}
-be the curvature-field rows of the response and transfer blocks, with components $\bm\alpha=(\alpha_q,\alpha_p)$.  Write $\bm\alpha=\|\bm\alpha\|_2(\cos\vartheta,\sin\vartheta)$, which defines the phase $\vartheta(x_{\rm feat})$ as the polar angle of $\bm\alpha$ in the curvature phase plane.  The coefficients of \cref{eq:feature_exact} are related to $\bm\alpha$ by
+be the curvature-field rows of the response and transfer blocks, with components $\bm\alpha=(\alpha_q,\alpha_p)$. For $\bm\alpha\neq0$, write $\bm\alpha=\|\bm\alpha\|_2(\cos\vartheta,\sin\vartheta)$, with $\vartheta$ defined modulo $2\pi$. At $\bm\alpha=0$, choose $\vartheta=0$ and $f=0$ in \cref{eq:feature_signal}. The coefficients of \cref{eq:feature_exact} are related to $\bm\alpha$ by
 \begin{equation}
  \begin{aligned}
  a_{\rm feat}&=\alpha_p,
@@ -871,13 +871,15 @@ be the curvature-field rows of the response and transfer blocks, with components
 \end{equation}
 where $\delta\sigma_{\rm feat}=\sigma_{\rm feat}-\Id_4/2$.  By \cref{eq:bd_tail_rate_proof}, $\|\delta\sigma_{\rm feat}\|_2=\order(x_{\rm feat}^{-1})$.  The unperturbed late variance is likewise $V_\zeta=\tfrac12(\|\bm\alpha\|_2^2+\|\bm\beta\|_2^2)$ up to a relative correction of order $x_{\rm feat}^{-1}$.  Substituting into \cref{eq:feature_exact} gives
 \begin{equation}
- \begin{gathered}
- \frac{\delta P_\zeta}{P_\zeta}=f(x_{\rm feat})\bigl[-g\sin2\vartheta+g^2\sin^2\vartheta\bigr]+\order(g\,x_{\rm feat}^{-1}),\\
- f\equiv\frac{\|\bm\alpha\|_2^2}{\|\bm\alpha\|_2^2+\|\bm\beta\|_2^2},
- \end{gathered}
+ \begin{aligned}
+ \frac{\delta P_\zeta}{P_\zeta}
+ &=f(x_{\rm feat})\bigl[-g\sin2\vartheta+g^2\sin^2\vartheta\bigr]\\
+ &\quad+\order\!\left(\frac{|g|+g^2}{x_{\rm feat}}\right),\\
+ f&\equiv\frac{\|\bm\alpha\|_2^2}{\|\bm\alpha\|_2^2+\|\bm\beta\|_2^2}.
+ \end{aligned}
  \label{eq:feature_signal}
 \end{equation}
-with corrections of relative order $x_{\rm feat}^{-1}$ at each order in $g$; at this order in $x_{\rm feat}^{-1}$ the expression is exact in $g$.  The normalization factor $f\in[0,1]$ is the fraction of late curvature variance that is traceable to the curvature sector at the feature time.  The phase $\vartheta$ carries the fast dependence.  Since $\mathsf S$ contains the free rotation $\mathsf U_0^{-1}(x_{\rm feat})$ on the preparation side, $\vartheta=x_{\rm feat}+\vartheta_{\rm slow}+\order(x_{\rm feat}^{-1})$ up to orientation, where $\vartheta_{\rm slow}$ varies only logarithmically.  The term $\sin2\vartheta$ is therefore the familiar $\sin(2k|\eta_{\rm feat}|)$ oscillation of a sharp-feature signal, with envelope $gf$ at first order.  The envelope is free of fast oscillations, because $f$ depends only on row norms, which are invariant under the free rotation.
+For fixed model parameters, the remainder is bounded by $C(|g|+g^2)/x_{\rm feat}$, uniformly for all $x_{\rm late}>0$ and real $g$ once $x_{\rm feat}\geq t_0$. The same covariance estimate gives a strictly positive normalization denominator. On a prescribed interval $|g|\leq G$, the bound becomes $C_G|g|/x_{\rm feat}$.  The normalization factor $f\in[0,1]$ is the fraction of late curvature variance that is traceable to the curvature sector at the feature time.  The phase $\vartheta$ carries the fast dependence. On an interval where the leading complex curvature response is bounded away from zero, choose a continuous phase lift. The preparation-side free rotation then gives $\vartheta=x_{\rm feat}+\vartheta_{\rm slow}+\order(x_{\rm feat}^{-1})$ up to orientation, with logarithmically varying $\vartheta_{\rm slow}$. This real-valued expansion uses the continuous lift, while the trigonometric signal is independent of the phase branch. At fixed $r\neq0$, \cref{thm:sech_modulation} gives $2A_f^\infty(\ell)<1$ for sufficiently small $\ell=x_{\rm late}$, so the leading envelope $1/2+A_f^\infty(\ell)\cos(r\ln x_{\rm feat}+\psi_\ell)$ is bounded below by a positive constant. Here $A_f^\infty$ and $\psi_\ell$ are its amplitude and phase, defined below. The term $\sin2\vartheta$ therefore carries the familiar sharp-feature oscillation with first-order envelope $gf$. The row-norm envelope and the response error bound remain valid at zero curvature-row amplitude.
 
 The logarithmic dependence of $f$ follows from \cref{eq:dressed_convergence}.  After the free rotations are removed, the beam-splitter rotation by $\Theta(x_{\rm feat})=(r/2)\ln(x_{\rm feat}/x_*)$ gives
 \begin{equation}
@@ -885,16 +887,24 @@ The logarithmic dependence of $f$ follows from \cref{eq:dressed_convergence}.  A
  \qquad
  \bm\beta\simeq-\bm u_S\sin\Theta+\bm u_E\cos\Theta,
 \end{equation}
-up to the common free rotation, where $(\bm u_S^\transpose,\bm u_E^\transpose)=\bm e_q^\transpose W(x_{\rm late})$ and $W=\mathsf U_0\mathsf U_{\rm BS}F$ is the restored ultraviolet-normalized fundamental matrix. This definition retains the final-time rotations and the original curvature observable.  Hence
+up to the common free rotation, where $(\bm u_S^\transpose,\bm u_E^\transpose)=\bm e_q^\transpose W(x_{\rm late})$ and $W=\mathsf U_0\mathsf U_{\rm BS}F$ is the restored ultraviolet-normalized fundamental matrix. This definition retains the final-time rotations and the original curvature observable. For fixed $x_{\rm late}$, the finite-preparation rows satisfy
 \begin{equation}
  \begin{aligned}
  \|\bm\alpha\|_2^2={}&\frac{\|\bm u_S\|^2+\|\bm u_E\|^2}{2}
  +\frac{\|\bm u_S\|^2-\|\bm u_E\|^2}{2}\cos2\Theta\\
- &+(\bm u_S\!\cdot\!\bm u_E)\sin2\Theta,
+ &+(\bm u_S\!\cdot\!\bm u_E)\sin2\Theta+\order(x_{\rm feat}^{-1}),
  \end{aligned}
  \label{eq:response_amplitude}
 \end{equation}
-while $\|\bm\alpha\|_2^2+\|\bm\beta\|_2^2=\|\bm u_S\|^2+\|\bm u_E\|^2$ does not depend on $\Theta$.  The envelope $f$ is therefore log-periodic in $x_{\rm feat}$ with frequency $r$, and it averages to $\bar f=1/2$ over a period.  Its amplitude is set by the finite response. The specific generator \eqref{eq:ms_generator} determines its late-time limit through the connection coefficients derived in Appendix~\ref{app:sech}.
+and their total squared norm is $\|\bm u_S\|^2+\|\bm u_E\|^2+\order(x_{\rm feat}^{-1})$. Thus, for each fixed $\ell=x_{\rm late}>0$, the physical envelope has the form
+\[
+ \begin{aligned}
+ f(t)&=\frac12+A_f^\infty(\ell)\cos(r\ln t+\psi_\ell)
+       +\varepsilon_\ell(t),\\
+ |\varepsilon_\ell(t)|&\leq C/t\qquad(t\geq t_0),
+ \end{aligned}
+\]
+where $t=x_{\rm feat}$ and $A_f^\infty(\ell)$ is the harmonic amplitude of the fixed rows $(\bm u_S,\bm u_E)$. Its leading mean is $\bar f=1/2$. The specific generator \eqref{eq:ms_generator} determines its late-time limit through the connection coefficients derived in Appendix~\ref{app:sech}.
 
 \emph{Benchmark.} For $r=2$, the asymptotic law proved below gives a nonzero amplitude $A_f=\tfrac12\operatorname{sech}(\pi)\simeq0.04313$. The numerical benchmark uses $m_{\rm bare}/H=0.3$.  Evaluating \cref{eq:feature_exact} at $x_{\rm late}=10^{-3}$, over two periods with $x_{\rm feat}\geq300$, gives
 \begin{equation}
@@ -908,8 +918,13 @@ This is a relative modulation of about $9\%$, with period $\Delta\ln k=2\pi/|r|$
  A_f=\frac{\sqrt{\tfrac14(\|\bm\alpha\|^2-\|\bm\beta\|^2)^2+(\bm\alpha\!\cdot\!\bm\beta)^2}}{\|\bm\alpha\|^2+\|\bm\beta\|^2},
  \label{eq:Af_single}
 \end{equation}
-whose ultraviolet limit is the modulation amplitude of $f$. At the benchmark, evaluation at a deep-ultraviolet feature scale reproduces the two-period fit \eqref{eq:envelope_fit} to within $1\%$. Write $m=m_{\rm bare}/H$, $\ell=x_{\rm late}$, and $t=x_{\rm feat}$, and define $R(r,m,\ell,t)=2A_f(\ell,t)$ using the response rows in \cref{eq:Af_single}. The factor of two divides by the asymptotic mean $\bar f=1/2$.
+whose ultraviolet limit is $A_f^\infty(\ell)$. At the benchmark, evaluation at a deep-ultraviolet feature scale reproduces the two-period fit \eqref{eq:envelope_fit} to within $1\%$. With $m=m_{\rm bare}/H$, $\ell=x_{\rm late}$, $t=x_{\rm feat}$, and the asymptotic mean $\bar f=1/2$, define
+\[
+ \boxed{R(r,m,\ell,t):=\frac{A_f(\ell,t)}{\bar f}=2A_f(\ell,t).}
+\]
+Here $A_f(\ell,t)$ is evaluated from the physical response rows in \cref{eq:Af_single}.
 
+\begin{samepage}
 \begin{theorem}[Asymptotic modulation law]
 \label{thm:sech_modulation}
 For the constant-turn de Sitter generator \eqref{eq:ms_generator}, fix $r\in\mathbb R\setminus\{0\}$ and a finite $m\geq0$. The limit of $R(r,m,\ell,t)$ as $t\to\infty$ exists for every fixed $\ell>0$, and
@@ -920,6 +935,7 @@ For the constant-turn de Sitter generator \eqref{eq:ms_generator}, fix $r\in\mat
 \end{equation}
 The limiting relative amplitude is independent of the bare entropy mass.
 \end{theorem}
+\end{samepage}
 
 The proof in Appendix~\ref{app:sech} constructs the late curvature response as a convergent Fourier integral of a real odd associated-Legendre solution. Its endpoint indices $\pm\ii r/2$ fix the ratio of the two ultraviolet connection amplitudes to $\e^{\pi r/2}$. The mass dependence enters a common factor and cancels from the normalized modulation. The two limits in \cref{eq:sech_law} are taken in the stated order.
 
@@ -928,7 +944,7 @@ The same proof separates the finite-feature and finite-observation corrections. 
  \left|R(r,m,\ell,t)-\operatorname{sech}\!\left(\frac{\pi|r|}{2}\right)\right|
  \leq C_1t^{-1}+C_2\ell^\gamma
 \]
-for sufficiently small $\ell$ and large $t$, at fixed model parameters. Thus the limiting law holds for all masses in the theorem, while light entropy modes can approach it slowly. The condition $M_s^2/H^2\gtrsim9/4$ identifies rapid damping in the finite-time scan.
+with constants $C_1,C_2\geq0$ and thresholds $\ell_0,t_0>0$ chosen at fixed $r,m,\gamma$, uniformly for $0<\ell\leq\ell_0$ and $t\geq t_0$. Thus the limiting law holds for all masses in the theorem, while light entropy modes can approach it slowly. The condition $M_s^2/H^2\gtrsim9/4$ identifies rapid damping in the finite-time scan.
 
 We scanned $0.2\leq r\leq3$ and $0\leq m_{\rm bare}/H\leq1.5$ at $x_{\rm feat}=2\times10^3$ and $x_{\rm late}=10^{-2},10^{-3}$. In the frozen regime, the numerical amplitude agrees with \cref{eq:sech_law} within the finite-scale corrections. Raising $x_{\rm feat}$ to $8\times10^3$ gives deviations of $5\times10^{-6}$ at $r=1$ and $7\times10^{-5}$ at $r=2$. For lighter entropy masses, the absolute amplitude $A_f$ changes by about $2\times10^{-2}$ between the two observation scales, and the relative amplitude in this scan remains within $7\%$ of the limiting law. These finite-time deviations are consistent with the slower decay exponent $\delta$.
 
@@ -958,7 +974,7 @@ evolved reference state continues to lose purity.
 \begin{figure*}[!t]
  \centering
  \includegraphics[width=\textwidth]{fig2_finite_turn.pdf}
- \caption{Entanglement loss and recovery in a coupled Mukhanov--Sasaki system with a finite turn.  (a) Dimensionless turn coupling $r=2\omega_{\rm turn}/H$ and entropy mass.  (b) Response determinant $\tau=\det X$ on the left axis.  On the right axis, the dotted curve is the purity $\gamma_S$ of the curvature marginal of the continuously evolved reference state, and the thin dashed curve is the purity of the channel output $\Phi_N(\rho_S^{\rm ref}(N_\Lambda))$.  Their near coincidence is a numerical result: they differ by less than $5\times10^{-4}$, and both decrease monotonically to within numerical accuracy, with no increment larger than $10^{-6}$.  (c) TMSV output logarithmic negativity at three input energies.  In panels (b) and (c), shading marks the $\tau\leq0$ interval in which \cref{thm:phase_conjugating_eb} guarantees entanglement breaking.  Panel (d) shows the late-time TMSV output negativity for $\mathcal E/\omega_S=1$ at $N_f=6$.  The solid contour shows $\tau(N_f)=0$.  The dashed contour shows $E_{\mathcal N}=0.1$.  Hatching identifies points without two sampled sign changes of $\tau$.  The star gives the parameters used in panels (a)--(c).}
+ \caption{Entanglement loss and recovery in a coupled Mukhanov--Sasaki system with a finite turn.  (a) Dimensionless turn coupling $r=2\omega_{\rm turn}/H$ and entropy mass.  (b) Response determinant $\tau=\det X$ on the left axis.  On the right axis, the dotted curve is the purity $\gamma_S$ of the curvature marginal of the continuously evolved reference state, and the thin dashed curve is the purity of the channel output $\Phi_N(\rho_S^{\rm ref}(N_\Lambda))$.  The two sampled curves differ by less than $5\times10^{-4}$ over $N_\Lambda\leq N\leq6$. Both decrease across the EB interval and subsequent transmission recovery. The product-prepared channel output has a small earlier increase, quantified in the text.  (c) TMSV output logarithmic negativity at three input energies.  In panels (b) and (c), shading marks the $\tau\leq0$ interval in which \cref{thm:phase_conjugating_eb} guarantees entanglement breaking.  Panel (d) shows the late-time TMSV output negativity for $\mathcal E/\omega_S=1$ at $N_f=6$.  The solid contour shows $\tau(N_f)=0$.  The dashed contour shows $E_{\mathcal N}=0.1$.  Hatching identifies points without two sampled sign changes of $\tau$.  The star gives the parameters used in panels (a)--(c).}
  \label{fig:finite_turn}
 \end{figure*}
 
@@ -1063,7 +1079,7 @@ In contrast, let $\sigma_S^{\rm ref}(N)$ denote the curvature marginal of the co
  \gamma_S(N)=\frac{1}{2\sqrt{\det\sigma_S^{\rm ref}(N)}}.
  \label{eq:curvature_purity}
 \end{equation}
-It decreases to $\gamma_S(N_f)\simeq0.40$ without a purity revival.  The reference state is not itself an output of the channel family $\Phi_N$, because the channel discards the curvature--entropy correlations present at $x_\Lambda$.  We therefore also evaluate the purity of the channel output for the reference curvature marginal, $\Phi_N(\rho_S^{\rm ref}(N_\Lambda))$, with covariance $X\sigma_S^{\rm ref}(N_\Lambda)X^\transpose+Y$.  It is likewise nonincreasing in $N$ to numerical precision, ends at $0.40$, and differs from $\gamma_S$ by less than $10^{-3}$ throughout.  The channel $\Phi^{\rm marg}$ therefore again transmits entanglement for a finite-energy input, while neither the continuously evolved curvature marginal nor the channel's own output for the physical input regains purity.  This distinguishes the revival from reduced-state recoherence after an interaction is switched off \cite{Kranas:2025recoherence}.  Recovery of entanglement-transmission capacity does not require recovery of curvature-state purity.  During the EB interval, quantum information about the initial curvature mode can remain encoded in the entropy sector and in curvature--entropy correlations.  Subsequent evolution returns part of it to curvature, and the reduced channel then transmits entanglement again (see also \cref{sec:discussion}).
+The sampled reference trajectory decreases to $\gamma_S(N_f)\simeq0.40$ on $N_\Lambda\leq N\leq6$. We also evaluate the channel output $\Phi_N(\rho_S^{\rm ref}(N_\Lambda))$, whose covariance is $X\sigma_S^{\rm ref}(N_\Lambda)X^\transpose+Y$. Its preparation replaces the curvature--entropy correlations by a product state. Its purity ends at $0.40$ and differs from $\gamma_S$ by less than $5\times10^{-4}$ on the sampled trajectory. The product-prepared output has a small early increase of about $1.87\times10^{-6}$ between $N\simeq-2.90$ and $-2.84$, before the EB interval. This accumulated increase can exceed an individual adjacent-sample increment, so a bound on those increments does not establish continuous-time monotonicity. Across the EB interval and the subsequent transmission recovery, both sampled purity curves decrease. Thus the renewed finite-energy entanglement transmission occurs while the reference and product-prepared curvature outputs continue to lose purity.  This distinguishes the revival from reduced-state recoherence after an interaction is switched off \cite{Kranas:2025recoherence}.  Recovery of entanglement-transmission capacity does not require recovery of curvature-state purity.  During the EB interval, quantum information about the initial curvature mode can remain encoded in the entropy sector and in curvature--entropy correlations.  Subsequent evolution returns part of it to curvature, and the reduced channel then transmits entanglement again (see also \cref{sec:discussion}).
 
 Figure~\ref{fig:finite_turn} displays the coupling in panel~(a), the response and reference-state purity in panel~(b), the probe's output negativity in panel~(c), and its final value across the mass--coupling plane in panel~(d). The shaded interval is EB by \cref{thm:phase_conjugating_eb}. Subsequent positive negativity witnesses renewed entanglement transmission by the same prepared channel while the reference purity continues to decrease. Panel~(d) shows recovery over a finite parameter region. This realizes the second separation summarized in the Introduction.
 
@@ -1194,8 +1210,10 @@ For Scientific Research \& Development (GIF) Grant No. G-3013-303.7/202,
 the US-Israel Binational Science Foundation (BSF) Grant No. 2022110, and the Israel Ministry of Science.
 
 \section*{Data availability}
-A Lean~4 formalization is available at \url{https://github.com/IKEDAKAZUKI/Inflation/tree/publication/library}. It covers \cref{thm:phase_conjugating_eb}; the one-mode CP and EB criteria \eqref{eq:cp_eb_scalar} as used there; the finite-energy criterion \eqref{eq:finite_energy_eb_equivalence}; and \cref{thm:uv_state_channel}, including the Mukhanov--Sasaki tail estimates of \cref{app:uv} and the Bunch--Davies identification \eqref{eq:exact_bd_covariance}. It also covers \cref{thm:sech_modulation} and its physical connection proof in \cref{app:sech}, the two-scale bound \eqref{eq:sech_finite_scale_bound}, the analytic remainder in \eqref{eq:feature_signal}, and the finite-preparation harmonic envelope. The public declarations follow the manuscript numbering in the \texttt{Inflation.Cosmology} namespace.
-The numerical figures, fitted coefficients, and parameter scans are presented as computational results. Their analytic foundations and the formalized error estimates are identified in the repository's theorem guide.
+The principal analytic results of this work have been formalized and verified in Lean~4. The completed formalization is available at \url{https://github.com/IKEDAKAZUKI/Inflation}.
+
+
+
 
 \appendix
 
@@ -1313,7 +1331,7 @@ Define the dressing and tail functions associated with \cref{eq:interaction_gene
  \epsilon_{\rm UV}(x_0)&=\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)+\epsilon_{\rm turn}(x_0).
  \label{eq:tail_functions}
 \end{align}
-We prove \cref{eq:uv_one_period_main} uniformly on compact intervals $I$ of final $x$ values and compact parameter sets $K$ where the theorem's assumptions hold uniformly.
+Theorem~\ref{thm:uv_state_channel} fixes the background and final scale. For a family indexed by $p\in K$ and $x\in I\Subset(0,\infty)$, a uniform estimate uses common constants and a common preparation threshold. The shared analytic controls are specified below.
 
 
 Let $\mathsf S_{\rm raw}(x,x_0)$ denote the fundamental solution generated by $\mathsf G_{\rm raw}$, with $\mathsf S_{\rm raw}(x_0,x_0)=\Id_4$.  Its form in the free interaction picture is
@@ -1375,7 +1393,7 @@ Define the dressed primitive by
  &=\epsilon_{\rm osc}(x_0).
  \label{eq:dressed_primitive}
 \end{align}
-Fix a compact interval $I$ of final $x$ values and a compact parameter set $K$, and set $x_{\min}=\inf I$.  Assume that a nonnegative envelope $g_K\in L^1([x_{\min},\infty))$ and a constant $c_K$ satisfy, uniformly on $K$,
+Let $I\Subset(0,\infty)$ be a nonempty compact interval and let $K$ index a family satisfying the original dynamical and ultraviolet hypotheses. For a single background, take $K$ to be a singleton. Set $x_{\min}=\inf I$. Assume a common nonnegative envelope $g_K\in L^1([x_{\min},\infty))$ and constant $c_K$ satisfying, for every $p\in K$,
 \begin{align}
  &\|\mathsf P_{\rm rot}(u)\|_2
  \bigl(\|\mathsf K_{\rm osc}^{\rm rot}(u)\|_2
@@ -1386,6 +1404,30 @@ Fix a compact interval $I$ of final $x$ values and a compact parameter set $K$, 
  \leq c_K[\epsilon_{\rm osc}(x_0)+\epsilon_{\rm rem}(x_0)].
  \label{eq:uv_multiplier_tail}
 \end{align}
+For uniformity, require the normalized matrices $F_p$ constructed below to satisfy common controls on $u\geq a>0$
+\[
+ \begin{aligned}
+ e_p(u)&:=\epsilon_{{\rm osc},p}(u)+\epsilon_{{\rm rem},p}(u)
+          \leq E(u),\\
+ E(u)&\longrightarrow0,\\
+ \|F_p(u)^{-1}-\Id_4\|_2&\leq A_K e_p(u),\\
+ \sup_{p\in K,\,x\in I}\|W_p(x)\|_2&\leq B_{I,K},\\
+ \sigma_{E,p}&\succeq0,\qquad \det\sigma_{E,p}\leq D_K.
+ \end{aligned}
+\]
+Here $A_K\geq1$ and $B_{I,K},D_K\geq0$ are shared finite constants, $W_p=\mathsf U_{0,p}\mathsf U_{{\rm BS},p}F_p$, and each $\sigma_{E,p}$ is independent of preparation scale. The family estimate assumes this common inverse bound at the Volterra level. Under these controls, the invariant estimate takes the form
+\[
+ \begin{gathered}
+ \exists C\geq0,\ x_{0,*}>0\quad
+ \forall p\in K,\ x\in I,\ x_0\geq x_{0,*},\\
+ |\Delta_{T_p}\tau_p|+|\Delta_{T_p}\det Y_p|
+ \leq C\epsilon_{{\rm UV},p}(x_0),
+ \end{gathered}
+\]
+where $T_p=2\pi/|r_{\infty,p}|$ and
+$\Delta_{T_p}q_p=q_p(x;x_0\e^{T_p})-q_p(x;x_0)$.
+Compact parameter sets satisfying these common controls are included.
+
 
 The limit $\epsilon_{\rm osc}(x)\to0$ allows us to choose $x_L>\sup I$ such that $\|\mathsf P_{\rm rot}(u)\|_2\leq1/2$ for $u\geq x_L$, uniformly on $K$.  Hence $\Id_4-\mathsf P_{\rm rot}(u)$ is invertible there.  For $x_L\leq x\leq x_0$, factor
 \begin{equation}
@@ -1481,10 +1523,10 @@ Write $\bar\sigma_{\rm in}(x_0)=\Id_4/2+\delta\bar\sigma_{\rm in}(x_0)$.  The fa
  \widehat{\mathsf S}^{\transpose}(x,x_0)\mathsf U_{\rm BS}^{\transpose}(x).
  \label{eq:state_factorization_proof}
 \end{align}
-Orthogonality of the beam splitter dressing leaves $\Id_4/2$ invariant.  Add and subtract \cref{eq:state_uv_limit}, apply \cref{eq:dressed_convergence}, and bound the remaining quadratic products uniformly over the bounded propagator family on $I\times K$.  This proves the estimate in the free interaction picture.  Orthogonal conjugation by the fixed matrix $\mathsf U_0(x)$ gives the bound in the original rescaled quadratures in \cref{eq:state_uv_bound}.  For the retained entropy marginal of the exact Bunch--Davies trajectory, set $\epsilon_{\rm BD}(x_0)=\|\sigma_{\rm BD}(x_0)-\Id_4/2\|_2$ and restrict this exact preparation covariance to its entropy principal submatrix.  Its uncertainty relation gives $\nu_E^{\rm marg}\geq1/2$, and its largest ordinary eigenvalue is at most $1/2+\epsilon_{\rm BD}(x_0)$.  Consequently,
+Orthogonality of the beam splitter dressing leaves $\Id_4/2$ invariant.  Add and subtract \cref{eq:state_uv_limit}, apply \cref{eq:dressed_convergence}, and bound the remaining quadratic products uniformly over the bounded propagator family on $I\times K$.  This proves the estimate in the free interaction picture.  Orthogonal conjugation by the fixed matrix $\mathsf U_0(x)$ gives the bound in the original rescaled quadratures in \cref{eq:state_uv_bound}.  For the retained entropy marginal, set $\epsilon_{\rm BD}(x_0)=\|\sigma_{\rm BD}(x_0)-\Id_4/2\|_2$ and let $C_{SE}(x_0)$ be the cross block of the same joint covariance. Purity gives $\det\sigma_E^{\rm marg}+\det C_{SE}=1/4$, while marginal uncertainty gives $\nu_E^{\rm marg}\geq1/2$. Hence $0\leq\nu_E^{\rm marg}-1/2\leq|\det C_{SE}|\leq\|C_{SE}\|_2^2\leq\epsilon_{\rm BD}^2$, and
 \begin{align}
- |\nu_E^{\rm marg}(x_0)-1/2|&\leq \epsilon_{\rm BD}(x_0),\\
- \epsilon_E(x_0)&\leq \epsilon_{\rm BD}(x_0)+\epsilon_{\rm BD}(x_0\e^T).
+ 0\leq\nu_E^{\rm marg}(x_0)-1/2&\leq \epsilon_{\rm BD}(x_0)^2,\\
+ \epsilon_E(x_0)&\leq\max\{\epsilon_{\rm BD}(x_0)^2,\epsilon_{\rm BD}(x_0\e^T)^2\}.
  \label{eq:preparation_entropy_tail}
 \end{align}
 
@@ -1565,7 +1607,7 @@ for sufficiently large $x_0$, uniformly on the compact parameter set.  The ortho
  &\leq\frac{C_{\rm BD}}{x_0}.
  \label{eq:bd_tail_rate_proof}
 \end{align}
-Thus $\epsilon_{\rm BD}(x_0)=\order(x_0^{-1})$, and \cref{eq:preparation_entropy_tail} gives $\epsilon_E(x_0)=\order(x_0^{-1})$.
+Thus $\epsilon_{\rm BD}(x_0)=\order(x_0^{-1})$. The pure-state estimate \eqref{eq:preparation_entropy_tail} gives a common tail with $0\leq\nu_E^{\rm marg}(x_0)-1/2\leq C_{\rm BD}^2/x_0^2$ and $\epsilon_E(x_0)\leq C_{\rm BD}^2/x_0^2$. Combining this with \cref{eq:physical_tail_proof} yields the inverse-linear retained-channel bound.
 The exact covariance is
 \begin{equation}
  \sigma_{\rm BD}(x)=\operatorname{Re}
@@ -1621,7 +1663,7 @@ where $T_0=2\pi/|r|$.  The difference from the de Sitter phase is
  =\frac{(\alpha-1)r}{2}\ln\frac{x_0}{x}.
  \label{eq:slow_roll_phase_difference}
 \end{equation}
-It is not uniformly of order $\epsilon$ over an unbounded ultraviolet interval.  Using the full corrected phase removes this secular difference.  The oscillatory and integrable tails retain their decay rates for fixed $\epsilon$, so Theorem~\ref{thm:uv_state_channel} applies with effective resonant coupling $\alpha r$ and period $T_\epsilon$.
+The difference grows logarithmically over an unbounded ultraviolet interval. Using the full corrected phase removes this secular term. For each fixed $\epsilon$, the rescaled coefficients have the same oscillatory and integrable tail structure, giving the corresponding analytic application of Theorem~\ref{thm:uv_state_channel} with resonant coupling $\alpha r$ and period $T_\epsilon$. The concrete model instance used in the Lean formalization and in Theorem~\ref{thm:sech_modulation} is the de Sitter generator \eqref{eq:ms_generator}.
 
 \FloatBarrier
 
@@ -2126,7 +2168,14 @@ The resulting equation for $\mathcal B$ is
  \end{aligned}
  \label{eq:sech_transformed_ode}
 \end{equation}
-Its left-hand side equals $(\partial_x^2+1)\mathcal J\mathcal B-r^2\mathcal B$. Therefore $a_*''+a_*=\mathcal B$, which, together with \cref{eq:sech_transform}, proves both equations in \cref{eq:sech_adjoint}. The sine transform of a nonzero odd integrable function is nonzero, so $\mathcal B$ and $a_*$ are nonzero. By \cref{eq:sech_indicial}, the first nonzero Taylor term of $a_*$ cannot have odd order $n\geq3$. Hence the real normalization $\mathcal N=a_*'(0)$ is nonzero. Reconstruct $b_*,c_*$ by \cref{eq:sech_adjoint} and write $w_*=(a_*,b_*,c_*,d_*)$. The normalized row $w_0=w_*/\mathcal N$ is the unique solution in \cref{eq:sech_regular}.
+Its left-hand side equals $(\partial_x^2+1)\mathcal J\mathcal B-r^2\mathcal B$. Therefore $a_*''+a_*=\mathcal B$, which, together with \cref{eq:sech_transform}, proves both equations in \cref{eq:sech_adjoint}. Reconstruct $b_*,c_*$ by that equation and write $w_*=(a_*,b_*,c_*,d_*)$. Differentiating \cref{eq:sech_transformed_ode} at zero gives
+\[
+ \begin{gathered}
+ (\mathcal M^2+10)\mathcal B'''(0)+(m^2+6)\mathcal B'(0)=0,\\
+ \mathcal N:=a_*'(0)=\frac{\mathcal M^2\mathcal B'(0)}{r^2}.
+ \end{gathered}
+\]
+These identities determine the removable scaled limits below. Nonzero normalization follows from the ultraviolet mass and the conserved pairing.
 
 \subsection{Selection by the late curvature observable}
 
@@ -2161,7 +2210,15 @@ Zero is simple, with right eigenvector $\bm e_q$, and all other eigenvalues have
 \end{equation}
 The argument includes the repeated stable eigenvalue at $\mathcal M^2=9/4$.
 
-The pairing $w_0(x)\R(x)$ is constant. In the variables $z$, its coefficient row is $(a_0/x,b_0/x^2,c_0/x,d_0/x^2)$, which is bounded at zero and has first component tending to one. Equations \eqref{eq:sech_regular} and \eqref{eq:sech_late_projection} therefore identify this pairing with $C$. Applying the identity to the four standard initial vectors at any fixed $x>0$ proves
+Put $D(x)=\diag(x,x^2,x,x^2)$. Applied to the columns of the same normalized fundamental matrix $W$, \cref{eq:sech_late_projection} gives $D(x)W(x)\to\bm e_qL$ for a row $L$. The Fourier origin identities give the one-sided limit
+\[
+ \begin{gathered}
+ w_*(x)D(x)^{-1}\longrightarrow\mathcal N\lambda_0,\\
+ \lambda_0=\left(1,\frac{m^2}{3\mathcal M^2},
+                      -\frac{3r}{\mathcal M^2},-\frac r{\mathcal M^2}\right).
+ \end{gathered}
+\]
+Since $\lambda_0\bm e_q=1$, the conserved row $K=w_*(x)W(x)$ satisfies $K=\mathcal NL$. The positive ultraviolet mass limit in \cref{eq:sech_row_norm_det} below and invertibility of $W$ imply $K\neq0$, hence both $\mathcal N\neq0$ and $L\neq0$. Thus $w_0=w_*/\mathcal N$ has the normalization in \cref{eq:sech_regular}, and $w_*(x)=\mathcal NLW(x)^{-1}$. The same pairing identifies $w_0(x)\R(x)$ with $C$. Applying this identity to the four standard initial vectors proves
 \begin{equation}
  \lim_{\ell\to0^+}\ell\bm e_q^\transpose\mathsf S(\ell,x)=w_0(x).
  \label{eq:sech_late_functional}
@@ -2182,11 +2239,20 @@ where $\operatorname{Re}\alpha>0$ and $x\to+\infty$. This is the Fourier form of
      \e^{\pi\rho/2}x^{-1-\ii\rho}\\
  &+\overline{\mathfrak c}\Gamma(1-\ii\rho)
      \e^{-\pi\rho/2}x^{-1+\ii\rho}\bigr]
- +\order(x^{-2}).
+ +o(x^{-1}).
  \end{aligned}
  \label{eq:sech_endpoint_contribution}
 \end{equation}
-The other endpoint contributes $-\overline{E_+(x)}$, by oddness and reality, and the interior contribution is rapidly decreasing. Since $\mathcal B=-\ii\widehat h$, this determines its expansion. Expansions with any fixed number of derivatives follow by inserting powers of $\xi$ into the same absolutely convergent integral. In applying $\mathcal J$, retain endpoint terms through $x^{-3}$ with their derivative bounds.
+The other endpoint contributes $-\overline{E_+(x)}$, by oddness and reality. Since $\mathcal B=-\ii\widehat h$, this determines its leading term. Each derivative is obtained by inserting powers of $\xi$ into the same integral. For the reconstructed adjoint, combine the derivatives first,
+\[
+ \begin{aligned}
+ \mathcal B+\mathcal B''
+ &=\int_{-1}^{1}(1-\xi^2)h(\xi)\sin(x\xi)\,\dd\xi,\\
+ \mathcal B'+\mathcal B'''
+ &=\int_{-1}^{1}\xi(1-\xi^2)h(\xi)\cos(x\xi)\,\dd\xi.
+ \end{aligned}
+\]
+After $s=1-\xi$, their weights are $s(2-s)$ and $s(2-3s+s^2)$. The additional endpoint zero permits a second-order endpoint estimate. Subtracting the exponentially damped Gamma model leaves integrable derivative remainders. The regular endpoint term for the first combination is real after restoring the phase and vanishes upon taking the imaginary part. For the second combination it vanishes because $2-3+1=0$. This yields the required differentiated leading terms.
 
 For a leading term,
 \begin{equation}
@@ -2201,9 +2267,9 @@ It follows that, with $\phi_\pm=x\pm\rho\ln x$,
 \begin{equation}
  \begin{aligned}
  a_*&=2\operatorname{Re}\bigl(C_+\e^{\ii\phi_+}
-                   +C_-\e^{\ii\phi_-}\bigr)+\order(x^{-1}),\\
+                   +C_-\e^{\ii\phi_-}\bigr)+o(1),\\
  d_*&=2\operatorname{Re}\bigl(C_+\e^{\ii\phi_+}
-                   -C_-\e^{\ii\phi_-}\bigr)+\order(x^{-1}),
+                   -C_-\e^{\ii\phi_-}\bigr)+o(1),
  \end{aligned}
  \label{eq:sech_coulomb_asymptotics}
 \end{equation}
@@ -2230,11 +2296,11 @@ Set $P=|C_+|$, $Q=|C_-|$, and absorb the coefficient arguments in $\Phi_\pm$. Th
  \end{aligned}
  \label{eq:sech_row_asymptotics}
 \end{equation}
-Each line has an $\order(x^{-1})$ remainder. Therefore
+Each line has an $o(1)$ remainder. Since the leading row is bounded,
 \begin{equation}
  \begin{aligned}
- \|w_*\|^2&=8(P^2+Q^2)+\order(x^{-1}),\\
- a_*d_*-b_*c_*&=4(P^2-Q^2)+\order(x^{-1}).
+ \|w_*\|^2&\longrightarrow8(P^2+Q^2)>0,\\
+ a_*d_*-b_*c_*&\longrightarrow4(P^2-Q^2).
  \end{aligned}
  \label{eq:sech_row_norm_det}
 \end{equation}
@@ -2282,13 +2348,47 @@ For the finite-scale estimate, put
  \delta=\frac32-\operatorname{Re}\sqrt{\frac94-\mathcal M^2}>0,
  \label{eq:sech_decay_exponent}
 \end{equation}
-using the principal square root. For every $0<\gamma<\delta$, the stable semigroup in \cref{eq:sech_late_residue} decays at rate $\gamma$. Its perturbation is $\order(\e^{-2s_0})$, while $\delta\leq3/2$. Variation of constants gives $z(x)=C\bm e_q+\order(x^\gamma)$ and hence $\ell\bm e_q^\transpose W(\ell)=L+\order(\ell^\gamma)$. Since $\mathcal A$ is locally Lipschitz near the nonzero row $L$, combining this estimate with $F(t)^{-1}=\Id_4+\order(t^{-1})$ yields
+using the principal square root. To obtain every $0<\gamma<\delta$, set $\mu=\mathcal M^2$, $\tau_\gamma=3-2\gamma>0$, and $d_\gamma=\mu-3\gamma+\gamma^2>0$. In the stable coordinates
+\[
+ v=(z_2,\ z_3-rz_2/\mu,\ z_4+3rz_2/\mu)^\transpose,
+\]
+the constant generator is $A_s=\diag(-3,A)$, with $A=\left(\begin{smallmatrix}0&1\\-\mu&-3\end{smallmatrix}\right)$. A positive Lyapunov matrix is
+\[
+ \begin{gathered}
+ P_\gamma=\diag\!\left(\frac1{2(3-\gamma)},\widehat P_\gamma\right),\\
+ \widehat P_\gamma=\frac1{2\tau_\gamma d_\gamma}
+ \begin{pmatrix}
+ \mu^2+d_\gamma+(\gamma-3)^2&\mu\gamma-\gamma+3\\
+ \mu\gamma-\gamma+3&d_\gamma+\gamma^2+1
+ \end{pmatrix}.
+ \end{gathered}
+\]
+Its entropy-block determinant is $[(\mu+1)^2+\tau_\gamma^2]/(4\tau_\gamma^2d_\gamma)>0$, and
+\[
+ (A_s+\gamma\Id_3)^\transpose P_\gamma
+ +P_\gamma(A_s+\gamma\Id_3)=-\Id_3.
+\]
+The full solution is bounded. For $E=v^\transpose P_\gamma v$, Young's inequality absorbs the $\e^{-2s_0}$ perturbation and gives
+\[
+ E'\leq-2\gamma E+C\e^{-4s_0},\qquad
+ \|v(s_0)\|\leq C'\e^{-\gamma s_0}.
+\]
+The center derivative is $\order(\e^{-2s_0})$. Since $\gamma<\delta\leq3/2$, these estimates imply $\ell\bm e_q^\transpose W(\ell)=L+\order(\ell^\gamma)$, including the repeated-root case. Combining this with the quantitative ultraviolet inverse bound and local Lipschitz regularity of $\mathcal A$ at $L\neq0$ yields
 \begin{equation}
  \left|R(r,m,\ell,t)-\operatorname{sech}\!\left(\frac{\pi|r|}{2}\right)\right|
  \leq C_1t^{-1}+C_2\ell^\gamma
  \label{eq:sech_finite_scale_bound}
 \end{equation}
-for sufficiently small $\ell$ and large $t$. The constants depend on the fixed model parameters and $\gamma$. Choosing $\gamma<\delta$ also absorbs logarithmic factors at repeated stable eigenvalues. For small positive $\mathcal M^2$, $\delta=\mathcal M^2/3+\order(\mathcal M^4)$, explaining the slower convergence of light entropy modes.
+with $C_1,C_2\geq0$ and $\ell_0,t_0>0$ chosen before the scales, so that the estimate holds for every $0<\ell\leq\ell_0$ and $t\geq t_0$. They depend on the fixed $r,m,\gamma$. The constants are obtained from the same $W$ and $L$ through
+\[
+ \begin{aligned}
+ \|v_\ell F(t)^{-1}-L\|
+ &\leq\|v_\ell-L\|\,\|F(t)^{-1}\|\\
+ &\quad+\|L\|\,\|F(t)^{-1}-\Id_4\|,\\
+ v_\ell&=\ell\bm e_q^\transpose W(\ell).
+ \end{aligned}
+\]
+For small positive $\mathcal M^2$, $\delta=\mathcal M^2/3+\order(\mathcal M^4)$, explaining the slower convergence of light entropy modes.
 
 \FloatBarrier
 \renewcommand{\bibsection}{\section*{References}}
