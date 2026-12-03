@@ -2,15 +2,13 @@
 
 **Lean 4 proofs of entanglement breaking, Bunch–Davies limits, and the constant-turn modulation law.**
 
-This library formalizes the principal analytic results of *No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels*, by **Kazuki Ikeda and Yaron Oz**. It connects the coupled curvature–entropy Mukhanov–Sasaki dynamics to concrete bosonic quantum channels and derives quantitative bounds for state covariance, entanglement transmission, and feature-response modulation.
+This library formalizes the principal analytic results of *Quantum Memory and Classicality during Inflation*, by **Kazuki Ikeda and Yaron Oz**. It connects the coupled curvature–entropy Mukhanov–Sasaki dynamics to concrete bosonic quantum channels and derives quantitative bounds for state covariance, entanglement transmission, and feature-response modulation.
 
 [Download source ZIP](https://github.com/IKEDAKAZUKI/Inflation/releases/download/v0.2.1/Inflation.zip) · [Manuscript](paper/manuscript.pdf) · [Lean theorems](Inflation/Cosmology.lean) · [Proof guide](docs/AppendixE.md) · [Verification](docs/Verification.md) · [Mathematical scope](docs/FormalizationScope.md) · [Companion repository](https://github.com/IKEDAKAZUKI/Quantum-to-Classical-Limit-for-Inflationary-Perturbations)
 
 ## Get the library
 
 The **[v0.2.1 source release](https://github.com/IKEDAKAZUKI/Inflation/releases/tag/v0.2.1)** contains the complete analytic library, independent theorem tests, verification scripts, the manuscript PDF and TeX, and its figures. Download `Inflation.zip`, extract it, and run the commands in [Build and use](#build-and-use). The release provides SHA-256 checksums for the archive and its source files.
-
-The accompanying manuscript is the 29-page reference edition. Its PDF, matching TeX, bibliography, and vector figures are identified by the checksums in [`paper/source.json`](paper/source.json).
 
 The source tree is organized around [`Inflation/Cosmology.lean`](Inflation/Cosmology.lean), which exposes the manuscript-numbered results. [`docs/Theorems.md`](docs/Theorems.md) maps paper equations to their Lean declarations, and [`docs/AppendixE.md`](docs/AppendixE.md) follows the construction proving Theorem 2.
 
