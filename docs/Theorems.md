@@ -4,27 +4,29 @@ All declarations are available after `import Inflation`. This guide identifies
 results by their mathematical content and stable source labels. The accompanying
 manuscript and source checksums are recorded in [`paper/source.json`](../paper/source.json).
 Quadratures are ordered by mode, and the vacuum covariance is $I/2$.
+The parenthesized source labels below identify results in `paper/manuscript.tex`
+independently of their printed numbering.
 
 ## Main theorems
 
 | Mathematical result | Lean declaration |
 | --- | --- |
-| Entanglement breaking for nonpositive response determinant | `Inflation.Bosonic.original_nonpositive_response_all_reference_separable` |
-| Ultraviolet covariance convergence and channel periodicity | `Inflation.ultraviolet_state_channel_limits` |
-| Ordered constant-turn modulation limit | `Inflation.Modulation.physical_modulation_theorem` |
-| Common finite-scale bound for every strict subgap exponent | `Inflation.Modulation.physical_two_scale_estimate` |
-| Correlated feature response for bounded kick strength | `Inflation.Modulation.physical_feature_bounded_strength_remainder` |
-| Finite-preparation harmonic envelope | `Inflation.Modulation.physical_harmonic_envelope_rate` |
-| Trace norm of the physical partial transpose | `Inflation.Bosonic.actual_gaussian_source_log_negativity` |
+| Entanglement breaking for nonpositive response determinant (`thm:phase_conjugating_eb`) | `Inflation.Bosonic.original_nonpositive_response_all_reference_separable` |
+| Ultraviolet covariance convergence and channel periodicity (`thm:uv_state_channel`) | `Inflation.ultraviolet_state_channel_limits` |
+| Ordered constant-turn modulation limit (`thm:sech_modulation`, `eq:sech_law`) | `Inflation.Modulation.physical_modulation_theorem` |
+| Common finite-scale bound for every strict subgap exponent (`eq:sech_finite_scale_bound`) | `Inflation.Modulation.physical_two_scale_estimate` |
+| Correlated feature response for bounded kick strength (`eq:feature_signal`) | `Inflation.Modulation.physical_feature_bounded_strength_remainder` |
+| Finite-preparation harmonic envelope (`eq:feature_uv_envelope`) | `Inflation.Modulation.physical_harmonic_envelope_rate` |
+| Trace norm of the physical partial transpose (`eq:logarithmic_negativity`) | `Inflation.Bosonic.actual_gaussian_source_log_negativity` |
 | Finite-energy spectral criterion for the same output | `Inflation.Bosonic.finite_energy_spectral_criterion` |
 | Positive input-Hamiltonian preparation | `Inflation.Bosonic.hamiltonian_energy_spectral_criterion` |
-| Entanglement-breaking equivalence at every fixed finite $n>0$ | `Inflation.Bosonic.finite_energy_eb_iff` |
+| Entanglement-breaking equivalence at every fixed finite $n>0$ (`eq:finite_energy_eb_equivalence`) | `Inflation.Bosonic.finite_energy_eb_iff` |
 | Preparation-dependent BD entropy marginal | `Inflation.Cosmology.retained_environment_periodicity` |
 | Inverse-square environmental error | `Inflation.Cosmology.retained_environment_inverse_square` |
 | Inverse-linear retained-channel invariant error | `Inflation.Cosmology.retained_environment_period_rate` |
 | Common-control parameter-family estimate | `Inflation.Cosmology.uniform_environment_periodicity` |
-| Exact BD transport | `Inflation.general_raw_vacuum_transport` |
-| Constant-coupling state and channel limits | `Inflation.ms_state_channel_separation` |
+| Exact BD transport (`eq:exact_bd_surface_consistency`) | `Inflation.general_raw_vacuum_transport` |
+| Constant-coupling state and channel limits (`eq:uv_constant_state`, `eq:nontrivial_orbit_main`) | `Inflation.ms_state_channel_separation` |
 
 The entanglement-breaking theorem quantifies over every reference index type and density input in the
 concrete trace-class model. The equality case $\det X=0$ includes both nonzero

@@ -50,8 +50,8 @@ theorem tmsv_cutoff_vector_tail {lam : ℝ} (h0 : 0≤lam) (h1 : lam<1) (K : ℕ
   change ‖v‖=lam^K
   nlinarith [norm_nonneg v]
 
-/-- The source state and its unnormalized cutoff converge in trace norm,
-SEPARATELY from their partial transposes. This is the missing first limit. -/
+/-- The unnormalized TMSV cutoff converges to the source state in trace norm.
+The partial-transpose cutoff has its own trace-norm estimate. -/
 theorem tmsv_density_cutoff_trace_bound {lam : ℝ} (h0 : 0≤lam) (h1 : lam<1) (K : ℕ) :
     IsFockTraceClass (schmidtDensity (tmsvCoefficient lam)-
       schmidtDensity (truncateSchmidt (tmsvCoefficient lam) K)) ∧

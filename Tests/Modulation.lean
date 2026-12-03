@@ -1,7 +1,8 @@
 import Inflation
 
-/-! Independent full-type specifications for Appendix E proof components.
-The complete source target and the conditional closure are kept distinct. -/
+/-! Independent full-type specifications for the asymptotic modulation proof.
+These cover component results, the ordered limit under connection hypotheses,
+and the complete modulation statement. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -274,8 +275,8 @@ def ConditionalOrderedLimitSpec : Prop :=
 theorem conditionalOrderedLimit_checked : ConditionalOrderedLimitSpec :=
   @Inflation.Modulation.ordered_modulation_limit_of_connection
 
-/-- The complete source target is recorded as a proposition. This type equality
-checks its quantifiers and order of limits, rather than asserting its truth. -/
+/-- The complete modulation statement as an independent proposition.
+The type-equality checks below verify its quantifiers and order of limits. -/
 def FullTheorem2SourceSpec : Prop :=
   ∀ (r m : ℝ),r ≠ 0 → 0 ≤ m →
     ∃ W : ℝ → Mat4,NormalizedPhysicalFlow r m W ∧

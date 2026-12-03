@@ -20,11 +20,12 @@ Inflationary perturbations can approach a limiting covariance while their reduce
 For nonzero real turn coupling $r$ and dimensionless bare entropy mass $m=m_{\rm bare}/H\ge0$, the relative envelope amplitude satisfies
 
 $$
-\lim_{\ell\to0^+}\lim_{t\to\infty}R(r,m,\ell,t)
+\lim_{x_{\rm late}\to0^+}\lim_{x_{\rm feat}\to\infty}
+2A_f(x_{\rm late},x_{\rm feat})
 =\operatorname{sech}\!\left(\frac{\pi|r|}{2}\right).
 $$
 
-Here $t$ is the dimensionless feature scale and $\ell$ is the observation scale. The ultraviolet limit is taken first at fixed observation scale. The [modulation guide](docs/Modulation.md) gives the construction and finite-scale error bound. The [numerical methods](docs/Numerics.md) describe the simultaneous restrictions from the effective-field-theory cutoff, observable period range, convergence time, and absolute signal amplitude. The manuscript's weak-feature benchmark lies below current percent-level sensitivity for standard oscillatory templates.
+Here $x_{\rm feat}=k|\eta_{\rm feat}|$ and $x_{\rm late}=k|\eta_{\rm late}|$ are the dimensionless feature and observation scales. The response vectors define $A_f$, and the leading ultraviolet envelope has mean $\bar f=1/2$, so $2A_f$ measures the relative modulation amplitude. The ultraviolet limit is taken first at fixed observation scale. The [modulation guide](docs/Modulation.md) gives the construction and finite-scale error bound. The [numerical methods](docs/Numerics.md) describe the simultaneous restrictions from the effective-field-theory cutoff, observable period range, convergence time, and absolute signal amplitude. The manuscript's section on the physical range of the modulation law gives the weak-feature bounds and their comparison with observational sensitivity.
 
 <a href="paper/manuscript.pdf"><img src="docs/figures/modulation.png" width="670" alt="Localized curvature-feature response, its logarithmic envelope, and the relative modulation amplitude as a function of turn coupling."></a>
 
@@ -32,7 +33,7 @@ The figure compares a finite-scale response with the asymptotic modulation law. 
 
 ### Entanglement during a finite turn
 
-The numerical calculations follow an isolated reference, the curvature mode, and the entropy mode throughout the same evolution. At the final time, the sum of the two pairwise logarithmic negativities is approximately $0.208$, while the joint curvature–entropy output has logarithmic negativity approximately $0.867$ with the reference. These values show the importance of correlations accessible to the joint output. Logarithmic negativity across these overlapping bipartitions is nonadditive. The calculation with a purified environment also evaluates a mutual-information identity.
+The numerical calculations follow an isolated reference, the curvature mode, and the entropy mode throughout the same evolution. Entanglement recovery after an entanglement-breaking interval rules out CP divisibility of the reduced curvature channel. For the benchmark with input occupation $n=0.2$ at the final time $N_f=6$, the sum of the two pairwise logarithmic negativities is approximately $0.208$, while the joint curvature–entropy output has logarithmic negativity approximately $0.867$ with the reference. These values show the importance of correlations accessible to the joint output. Logarithmic negativity across these overlapping bipartitions is nonadditive. The calculation with a purified environment also evaluates a mutual-information identity. [Numerical methods](docs/Numerics.md#finite-turn-entanglement) specifies the background, preparation, and sampling used for these values.
 
 ## Repository contents
 

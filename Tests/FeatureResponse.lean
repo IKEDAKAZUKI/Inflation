@@ -95,7 +95,8 @@ theorem correlated_bd_checked : CorrelatedBDSpec := by
   intro W hW x t ht g
   exact bd_variance_change hW x ht g
 
-/-- Manuscript numbering changes preserve the independently specified original types. -/
+/-- The public entry points satisfy independently specified proposition and
+ultraviolet theorem types. -/
 theorem current_proposition_checked : InflationTests.Proposition1Spec := @Inflation.Cosmology.proposition1
 theorem current_theorem_checked : InflationTests.UltravioletTheoremSpec := @Inflation.Cosmology.theorem1
 

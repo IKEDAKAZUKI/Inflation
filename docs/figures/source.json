@@ -5,7 +5,7 @@
   ],
   "source": "paper/figures/feature_response.pdf",
   "source_sha256": "e98be45f8f0c4e460d82b216689784a2608b6fd66b47e74192c31bc9b1c7eb4e",
-  "manuscript_sha256": "60feb3de565566e8843071211ab9383389d816f4876b03fd613c70b3605cc464",
+  "manuscript_sha256": "cdf9ff2c4d1fb5e67da945e0f5ee6b87417b8adaf74dd9e64428ad56740a5906",
   "image": "modulation.png",
   "image_sha256": "142b10992eb9d7522dc29a5e14209e4b7b539592e335fae44b4998b3dc32acd1",
   "renderer": "PyMuPDF 1.26.6"

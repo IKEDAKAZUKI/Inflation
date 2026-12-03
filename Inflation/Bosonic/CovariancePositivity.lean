@@ -42,8 +42,8 @@ theorem finite_energy_covariance_posSemidef (rho : FockDensity (ℕ × ℕ))
     Matrix.PosSemidef (finiteEnergyCovariance rho he) :=
   mixed_fock_covariance_posSemidef (finite_energy_density_covariance rho he)
 
-/-- This complex Gram has actual centered quadrature images as its entries.
-It is not yet identified with V+i Omega/2; that requires the canonical CCR. -/
+/-- This complex Gram has centered quadrature images as its entries.
+Identification with V+i Omega/2 uses the canonical commutation relations. -/
 theorem finite_energy_complex_moment_posSemidef (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :
     Matrix.PosSemidef (fun i j : Fin 2 × Fin 2 =>

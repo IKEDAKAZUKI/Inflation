@@ -310,7 +310,7 @@ theorem tmsv_quadrature_mean_zero {n : ℝ} (hn : 0<n) (i : Fin 2 × Fin 2) :
   rw [tmsv_quadrature_linear_combination]
   simp only [inner_add_right,inner_smul_right,hL,hU,mul_zero,add_zero]
 
-/-- The missing cross second moment is an actual ladder quadratic form. -/
+/-- The cross second moment is a ladder quadratic form. -/
 theorem source_tmsv_cross_moment {n : ℝ} (hn : 0<n) :
     inner ℂ (tmsvCreationVector n 0) (tmsvAnnihilationVector n 1)=
       ((Real.sqrt (n*(n+1)) : ℝ):ℂ) := by

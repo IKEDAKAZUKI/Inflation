@@ -101,9 +101,9 @@ theorem volterraPicard_contracting (L : ℝ → Mat4) (hL : Integrable L) (hsmal
   rw [he, norm_neg]
   exact volterraOperator_norm L hL (f - g)
 
-/-- An actual normalized solution on a sufficiently small L1 tail, constructed
-by contraction of its integral operator. This theorem does not yet claim the
-sharp exponential tail bound or continuation to an earlier final time. -/
+/-- A normalized solution on a sufficiently small L1 tail, constructed
+by contraction of its integral operator. Sharp exponential tail bounds and
+continuation to earlier observation times are established separately. -/
 theorem volterra_small_mass_exists_unique (L : ℝ → Mat4) (hL : Integrable L)
     (hsmall : volterraMass L < 1) :
     ∃! Z : MatrixBCF, ∀ x : ℝ, Z x = 1 - ∫ u in Ioi x, L u * Z u := by

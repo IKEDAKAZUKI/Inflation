@@ -8,7 +8,7 @@ abbrev Quad := Fin 2
 /-- Mode index, ordered as `(system, environment)`. -/
 abbrev Mode := Fin 2
 
-/-- Paper phase-space ordering `(q_S,p_S,q_E,p_E)`. -/
+/-- Phase-space ordering `(q_ζ,p_ζ,q_s,p_s)` for curvature and entropy. -/
 abbrev Phase := Mode × Quad
 
 /-- Mathlib-native one-mode real matrix. -/

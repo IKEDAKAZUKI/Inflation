@@ -22,7 +22,7 @@ def ofEntries (a11 a12 a21 a22 : ℝ) : Mat2 := !![a11, a12; a21, a22]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [omega]
 
-/-- Paper equation `eq:two_by_two_symplectic_identity`:
+/-- The two-dimensional symplectic determinant identity:
 `X Ω Xᵀ = (det X) Ω`, with no invertibility assumption. -/
 theorem mul_omega_mul_transpose (X : Mat2) :
     mul (mul X omega) (transpose X) = smul (det X) omega := by

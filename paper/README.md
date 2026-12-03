@@ -22,3 +22,13 @@ For Overleaf, upload this directory's contents, select `manuscript.tex` as the m
 ## Source correspondence
 
 [`source.json`](source.json) records source checksums and links mathematical topics to LaTeX labels and Lean declarations. The guides use topic names so that their references remain meaningful when the manuscript is reorganized.
+
+The figures use descriptive filenames. Their LaTeX labels identify the corresponding discussion independently of the printed figure order.
+
+| Topic | Vector figure | LaTeX label |
+| --- | --- | --- |
+| Ultraviolet covariance and channel response | [`ultraviolet_channels.pdf`](figures/ultraviolet_channels.pdf) | `fig:state_process` |
+| Localized curvature-feature modulation | [`feature_response.pdf`](figures/feature_response.pdf) | `fig:response` |
+| Finite-turn entanglement loss, transfer, and recovery | [`finite_turn.pdf`](figures/finite_turn.pdf) | `fig:finite_turn` |
+| Scalar stochastic accuracy and entanglement breaking | [`stochastic_accuracy.pdf`](figures/stochastic_accuracy.pdf) | `fig:qsi` |
+| Normalization dependence of stochastic accuracy | [`stochastic_normalization.pdf`](figures/stochastic_normalization.pdf) | `fig:qsi_normalization` |

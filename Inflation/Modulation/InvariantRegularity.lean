@@ -50,7 +50,7 @@ theorem normalizedQuadratic_contDiffAt (w : Row4) (hw : w ≠ 0) :
     exact hs'.add (ht'.mul contDiffAt_const)
   exact ContDiffAt.smul (𝕜' := ℝ) hd hp
 
-/-- The local Lipschitz assertion used at the end of Appendix E. -/
+/-- Local Lipschitz regularity used in the finite-scale modulation estimate. -/
 theorem rowInvariant_locally_lipschitz (w : Row4) (hw : w ≠ 0) :
     ∃ K : ℝ≥0,∃ s ∈ 𝓝 w,LipschitzOnWith K rowInvariant s := by
   obtain ⟨K,s,hs,hK⟩ := (normalizedQuadratic_contDiffAt w hw).exists_lipschitzOnWith
