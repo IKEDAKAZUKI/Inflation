@@ -96,6 +96,4 @@ See [`paper/README.md`](paper/README.md) for local compilation and Overleaf inst
 
 ## Citation and permissions
 
-Please cite *Quantum Memory and Classicality during Inflation* by Kazuki Ikeda and Yaron Oz when using these results. [`CITATION.cff`](CITATION.cff) provides citation metadata, and [`paper/source.json`](paper/source.json) records the corresponding source checksums and semantic LaTeX labels.
-
-The manuscript, code, and figures retain their authorship and rights. See [`LICENSE`](LICENSE) for permission terms. External dependencies retain their respective licenses.
+Please cite *Quantum Memory and Classicality during Inflation* by Kazuki Ikeda and Yaron Oz when using these results. 
