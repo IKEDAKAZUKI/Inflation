@@ -1,8 +1,7 @@
 # Localized curvature features
 
 This guide describes the correlated feature response in the accompanying
-manuscript. The paper, its source files, and their checksums are identified in
-`paper/source.json`.
+[manuscript](../paper/manuscript.pdf).
 
 ## Exact kick and covariance
 

@@ -2,8 +2,8 @@
 
 The library proves Gaussian-channel criteria, ultraviolet covariance and channel
 bounds, and the constant-turn modulation law. The [theorem guide](Theorems.md)
-links these topics to Lean declarations. The accompanying manuscript and its
-source files are identified in [`paper/source.json`](../paper/source.json).
+links these topics to Lean declarations and the accompanying
+[manuscript](../paper/manuscript.pdf).
 
 ## Gaussian channels
 
@@ -89,5 +89,6 @@ feature response, and modulation estimates.
 The toolchain and dependency commits are fixed in `lean-toolchain` and
 `lake-manifest.json`. Independent theorem specifications, boundary tests, and
 transitive axiom inspection are described in [Verification](Verification.md).
-The manuscript checks use semantic LaTeX labels and source checksums, so that
-correspondence with the formal results follows their content through revisions.
+The public guides identify manuscript results by their mathematical content.
+Verification checks the Lean declarations against independent specifications
+and records the fingerprint of the distributed manuscript PDF.

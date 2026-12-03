@@ -10,7 +10,7 @@ $$
 \qquad r\ne0,\quad m\ge0.
 $$
 
-The notation is $m=m_{\rm bare}/H$, $\ell=x_{\rm late}$, $t=x_{\rm feat}$, and $R=2A_f$, where $A_f$ is the response-row amplitude in the manuscript. The leading ultraviolet envelope has mean $\bar f=1/2$. The result is identified by the LaTeX labels `thm:sech_modulation` and `eq:sech_law` in `paper/manuscript.tex`.
+The notation is $m=m_{\rm bare}/H$, $\ell=x_{\rm late}$, $t=x_{\rm feat}$, and $R=2A_f$, where $A_f$ is the response-row amplitude in the manuscript. The leading ultraviolet envelope has mean $\bar f=1/2$. The manuscript presents this result in its discussion of the asymptotic modulation law.
 
 The Lean definition `relativeResponse` is the row invariant of `S(ell,t)=W(ell)W(t)⁻¹`. Final-side rotations remain in `W` when the curvature-field row is selected. Independent theorem specifications preserve the parameter domain and order of limits.
 

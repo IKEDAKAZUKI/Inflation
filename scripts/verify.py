@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build and verify the Inflation library and its independent specifications."""
 from __future__ import annotations
-from datetime import date
 from pathlib import Path
 import hashlib
 import json
@@ -102,47 +101,42 @@ def check_interfaces(root: Path, requirements: dict) -> int:
     return len(requirements["interfaces"])
 
 
-def check_manuscript(root: Path, paper: dict) -> dict:
-    """Validate the scholarly source and the independent public specifications."""
+def validate_pdf(data: bytes, name: str) -> None:
+    """Check the PDF header, final cross-reference offset, and end marker."""
+    if not re.match(rb"%PDF-\d\.\d(?:\r\n|\r|\n)", data):
+        raise ValueError("Missing PDF header: " + name)
+    trailer = re.search(rb"startxref\s+(\d+)\s+%%EOF\s*$", data)
+    if trailer is None:
+        raise ValueError("Missing PDF cross-reference trailer or end marker: " + name)
+    offset = int(trailer[1])
+    if not 0 < offset < trailer.start():
+        raise ValueError("Invalid PDF cross-reference offset: " + name)
+    target = data[offset:]
+    if not (target.startswith(b"xref") or re.match(rb"\d+\s+\d+\s+obj\b", target)):
+        raise ValueError("Missing PDF cross-reference table or stream: " + name)
+
+
+def check_documents(root: Path) -> dict:
+    """Check the distributed PDF files and README image without source metadata."""
+    figures = (
+        "ultraviolet_channels.pdf", "feature_response.pdf", "finite_turn.pdf",
+        "stochastic_accuracy.pdf", "stochastic_normalization.pdf",
+    )
+    manuscript = root / "paper/manuscript.pdf"
+    paths = [manuscript, *(root / "paper/figures" / name for name in figures)]
+    for path in paths:
+        validate_pdf(path.read_bytes(), str(path.relative_to(root)))
+    image = (root / "docs/figures/modulation.png").read_bytes()
+    if (not image.startswith(b"\x89PNG\r\n\x1a\n")
+            or not image.endswith(b"\x00\x00\x00\x00IEND\xaeB`\x82")):
+        raise ValueError("Invalid README PNG header or end marker")
+    return {"manuscript_sha256": digest(manuscript), "figure_pdfs": len(figures),
+            "readme_image_sha256": hashlib.sha256(image).hexdigest()}
+
+
+def check_mathematics(root: Path) -> dict:
+    """Validate the independent public theorem specifications and audit coverage."""
     requirements = json.loads((root / "Tests/requirements.json").read_text())
-    if paper.get("schema_version") != 1:
-        raise ValueError("Unsupported manuscript registration schema")
-    if type(paper.get("pages")) is not int or paper["pages"] <= 0:
-        raise ValueError("Manuscript registration requires a positive page count")
-    if not isinstance(paper.get("date"), str):
-        raise ValueError("Manuscript source date must use ISO format")
-    date.fromisoformat(paper["date"])
-    if not isinstance(paper.get("title"), str) or not paper["title"].strip():
-        raise ValueError("Manuscript title is required")
-    authors = paper.get("authors")
-    if (not isinstance(authors, list) or not authors
-            or any(not isinstance(name, str) or not name.strip() for name in authors)
-            or len(authors) != len(set(authors))):
-        raise ValueError("Manuscript authors must be a nonempty ordered list")
-    if digest(root / "paper/manuscript.pdf") != paper["sha256"]:
-        raise ValueError("Manuscript PDF fingerprint changed")
-    if paper["sources"].get("manuscript.pdf") != paper["sha256"]:
-        raise ValueError("Manuscript PDF entries disagree")
-    for name, expected in paper["sources"].items():
-        if Path(name).is_absolute() or ".." in Path(name).parts:
-            raise ValueError("Unexpected manuscript source path")
-        if digest(root / "paper" / name) != expected:
-            raise ValueError("Manuscript source fingerprint changed: " + name)
-    tex = (root / "paper/manuscript.tex").read_text()
-    tex = re.sub(r"(?m)(?<!\\)%.*$", "", tex)
-    title = re.search(r"\\title\s*\{([^{}]*)\}", tex)
-    normalize = lambda value: " ".join(value.split())
-    if title is None or normalize(title[1]) != normalize(paper["title"]):
-        raise ValueError("Manuscript title differs from its TeX source")
-    tex_authors = [normalize(name) for name in re.findall(r"\\author\s*\{([^{}]*)\}", tex)]
-    if tex_authors != [normalize(name) for name in authors]:
-        raise ValueError("Manuscript authors differ from their TeX source")
-    for item in paper["results"]:
-        if "\\label{" + item["label"] + "}" not in tex:
-            raise ValueError("Manuscript label missing: " + item["label"])
-    requirements = json.loads((root / "Tests/requirements.json").read_text())
-    if paper["results"] != requirements["paper_results"]:
-        raise ValueError("Paper-to-declaration map changed")
     check_interfaces(root, requirements)
     code = lean_code((root / "Inflation/Modulation/OrderedLimit.lean").read_text())
     if not re.search(r"(?m)^def AsymptoticModulationLaw\s*:\s*Prop", code):
@@ -188,15 +182,7 @@ def check_manuscript(root: Path, paper: dict) -> dict:
     }
     if not required <= set(requirements["axiom_targets"]):
         raise ValueError("A public theorem or supporting construction is absent from the audit")
-    figure = json.loads((root / "docs/figures/source.json").read_text())
-    if figure["manuscript_sha256"] != paper["sha256"]:
-        raise ValueError("Figure provenance differs from the registered manuscript")
-    if digest(root / figure["source"]) != figure["source_sha256"]:
-        raise ValueError("Vector figure fingerprint changed")
-    if digest(root / "docs/figures" / figure["image"]) != figure["image_sha256"]:
-        raise ValueError("Rendered figure fingerprint changed")
-    return {"pages": paper["pages"], "source_files": len(paper["sources"]),
-            "independent_direct_specifications": len(direct), "paper_results": len(paper["results"])}
+    return {"independent_direct_specifications": len(direct)}
 
 
 def check_source(root: Path = ROOT) -> dict:
@@ -204,10 +190,8 @@ def check_source(root: Path = ROOT) -> dict:
     for name, expected in req["pins"].items():
         if digest(root / name) != expected:
             raise ValueError("Pinned dependency configuration changed: " + name)
-    paper = json.loads((root / "paper/source.json").read_text())
-    if digest(root / "paper/manuscript.pdf") != paper["sha256"]:
-        raise ValueError("Manuscript identity mismatch")
-    mathematics = check_manuscript(root, paper)
+    documents = check_documents(root)
+    mathematics = check_mathematics(root)
     count = check_interfaces(root, req)
     sources = sorted((root / "Inflation").rglob("*.lean")) + [root / "Inflation.lean"]
     graph = {}
@@ -260,7 +244,7 @@ def check_source(root: Path = ROOT) -> dict:
         hit = forbidden.search(lean_code(path.read_text()))
         if hit:
             raise ValueError("Unverified test proof in " + str(path.relative_to(root)))
-    return {"library_modules": len(sources), "test_modules": len(tests), "interfaces": count, "manuscript_sha256": paper["sha256"], "acyclic": True, "mathematics": mathematics}
+    return {"library_modules": len(sources), "test_modules": len(tests), "interfaces": count, "manuscript_sha256": documents["manuscript_sha256"], "acyclic": True, "mathematics": mathematics, "documents": documents}
 
 
 def audit_axioms(text: str, targets: list[str]) -> dict:
@@ -403,21 +387,21 @@ def regression_checks(root: Path = ROOT) -> int:
         altered = original.replace(compact(old), compact(new), 1)
         if hashlib.sha256(altered.encode()).hexdigest() == fingerprints[(file, name)]:
             raise ValueError("Retained-environment guard accepted altered model or quantifiers: " + name)
-    paper = json.loads((root / "paper/source.json").read_text())
-    metadata_mutations = [("pages", 0), ("date", "invalid-date"),
-                          ("authors", list(reversed(paper["authors"]))),
-                          ("title", "Unrelated manuscript"), ("sha256", "0" * 64)]
-    for field, value in metadata_mutations:
-        altered = dict(paper)
-        altered[field] = value
+    pdf_prefix = b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n"
+    pdf = pdf_prefix + b"xref\n0 1\n0000000000 65535 f \ntrailer\n<< /Size 1 >>\n"
+    pdf += b"startxref\n" + str(len(pdf_prefix)).encode() + b"\n%%EOF\n"
+    validate_pdf(pdf, "guard fixture")
+    invalid_pdfs = [pdf.replace(b"%PDF-", b"%TXT-", 1), pdf.replace(b"%%EOF", b""),
+                    pdf.replace(b"startxref\n" + str(len(pdf_prefix)).encode(), b"startxref\n0")]
+    for invalid_pdf in invalid_pdfs:
         try:
-            check_manuscript(root, altered)
+            validate_pdf(invalid_pdf, "guard fixture")
         except ValueError:
             continue
-        raise ValueError("Manuscript registration guard accepted changed " + field)
+        raise ValueError("PDF guard accepted a malformed document")
     return (1 + len(failures) + len(mutations) + len(source_checks) + len(feature_checks)
             + len(modulation_checks) + len(completion_checks) + len(retained_checks)
-            + len(metadata_mutations))
+            + 1 + len(invalid_pdfs))
 
 
 def inventory(root: Path) -> dict[str, str]:

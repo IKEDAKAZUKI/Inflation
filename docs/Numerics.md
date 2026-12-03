@@ -61,7 +61,7 @@ The grid is the union of 4001 logarithmic nodes across the full interval and 200
 
 The fundamental matrix is set to the identity at $x=1$ to choose a basis of classical solutions. Propagators between physical times are obtained from this common basis.
 
-For fixed physical feature strength $\lambda$, the coupling $g=\lambda/k$ decreases across the wavenumber interval. With $|g(k_{\min})|\leq0.05$, optimization of the asymptotic high-wavenumber harmonic over the turn coupling gives bounds of approximately $9.32\times10^{-5}$ over one complete logarithmic period and $6.92\times10^{-6}$ over two periods. The manuscript discusses these amplitudes alongside the feature duration, the effective-field-theory cutoff, and observational resolution.
+For fixed physical feature strength $\lambda$, the coupling $g=\lambda/k$ decreases across the wavenumber interval. With $|g(k_{\min})|\leq0.05$, optimization over the turn coupling of the asymptotic envelope modulation amplitude at the highest wavenumber gives bounds of approximately $9.32\times10^{-5}$ over one complete logarithmic period and $6.92\times10^{-6}$ over two periods. The manuscript discusses these amplitudes alongside the feature duration, the effective-field-theory cutoff, and observational resolution.
 
 The program writes [modulation_regime_results.json](../numerics/modulation/modulation_regime_results.json), [modulation_regime_data.csv](../numerics/modulation/modulation_regime_data.csv), and a PDF/PNG summary in the same directory.
 

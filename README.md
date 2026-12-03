@@ -13,7 +13,7 @@ Inflationary perturbations can approach a limiting covariance while their reduce
 | Ultraviolet memory | Convergence to the coupled Bunch–Davies covariance coexists with preparation-time dependence of the reduced channel. A fixed thermal input detects different limiting outputs. |
 | Feature modulation | Constant-turn dynamics produce an exact asymptotic law for the relative amplitude of a logarithmic feature envelope. The law is independent of the bare entropy mass, while the mass affects convergence at finite scales. |
 | Entanglement transfer and recovery | During a finite turn, the entropy mode retains correlations with an isolated reference. Curvature–reference entanglement subsequently recovers while the continuously evolved curvature state loses purity. |
-| Stochastic accuracy | The accuracy of a scalar stochastic approximation depends on the error tolerance, input energy, normalization, and observation interval. The approximation can be accurate before entanglement breaking, while explicit probes can retain errors above tolerance over an interval beginning at entanglement breaking. |
+| Stochastic accuracy | The accuracy of a scalar stochastic approximation depends on the error tolerance, input energy, normalization, and observation interval. The approximation can be accurate before entanglement breaking, while explicit probes can show that the tolerance is not satisfied uniformly over an interval beginning at entanglement breaking. |
 
 ### Constant-turn modulation
 
@@ -39,7 +39,7 @@ The numerical calculations follow an isolated reference, the curvature mode, and
 
 | Path | Contents |
 | --- | --- |
-| [`paper/`](paper) | Manuscript PDF, LaTeX, bibliography, and vector figures |
+| [`paper/`](paper) | Manuscript PDF and vector figure PDFs |
 | [`numerics/`](numerics) | Python calculations and saved numerical data |
 | [`Inflation/`](Inflation) | Lean library for bosonic channels, ultraviolet limits, feature response, and modulation |
 | [`Tests/`](Tests) | Independent theorem specifications, boundary cases, and axiom inspection |
@@ -48,7 +48,7 @@ The numerical calculations follow an isolated reference, the curvature mode, and
 
 ## Build and use
 
-Clone the repository to obtain the manuscript and source files.
+Clone the repository to obtain the manuscript PDF, Lean library, and numerical calculations.
 
 ```sh
 git clone https://github.com/IKEDAKAZUKI/Inflation.git
@@ -92,7 +92,7 @@ The [theorem guide](docs/Theorems.md) maps mathematical topics to declarations. 
 
 ### Manuscript
 
-See [`paper/README.md`](paper/README.md) for local compilation and Overleaf instructions.
+Read the [manuscript PDF](paper/manuscript.pdf). The [manuscript guide](paper/README.md) lists the accompanying vector figures.
 
 ## Citation and permissions
 

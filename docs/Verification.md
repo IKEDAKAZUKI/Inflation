@@ -6,7 +6,7 @@ The package pins Lean 4.33.1 and the complete external dependency graph in
 
 ## Fresh project build
 
-Use a fresh clone or extract the source ZIP into a new directory, then run
+Use a fresh clone, then run
 
 ```sh
 lake exe cache get
@@ -35,9 +35,10 @@ responses, finite positive input energy, general ultraviolet tails, negative
 coupling, zero mass, repeated stable roots, and zero kick. They preserve the
 order of limits and the independence of preparation covariance and environment.
 
-`scripts/verify.py` checks source structure, complete-interface fingerprints,
-source metadata, registered manuscript labels, the import graph, and package
-contents. Mutation tests exercise the mathematical interfaces and audit parser.
+`scripts/verify.py` checks Lean source structure, complete-interface fingerprints,
+independent specifications, pinned dependencies, the import graph, and package
+contents. It also checks the distributed PDF and image files. Mutation tests
+exercise the mathematical interfaces, audit parser, and basic PDF checks.
 `Tests/Axioms.lean` inspects the actual proofs and their imported dependencies.
 
 ## Reports
@@ -54,14 +55,20 @@ independent specifications.
 
 ## Manuscript and figures
 
-`paper/source.json` identifies the paper, its source files, and the semantic
-map from manuscript results to Lean declarations. `paper/build.py` compiles the manuscript with resolved
-cross-references and scholarly PDF metadata. It requires TeX Live and PyMuPDF.
+The repository publishes the [manuscript](../paper/manuscript.pdf) and its
+vector figure PDFs. The manuscript source and bibliography are not included.
+The [theorem guide](Theorems.md) relates the paper to Lean declarations by topic.
+
+Verification checks that the manuscript and five figure PDFs have PDF headers,
+final cross-reference offsets, and end markers. It also checks the README PNG
+header and end marker. The report records the SHA-256 fingerprints of the actual
+manuscript PDF and README image. These are file-structure checks and do not
+check typesetting or infer mathematical correspondence from the PDF.
 
 The README image is rendered from `paper/figures/feature_response.pdf` by
-`scripts/export_figure.py`. Its source and image checksums are recorded in
-`docs/figures/source.json`. The displayed numerical benchmark illustrates the
-analytic statements described in the theorem and feature-response guides.
+`scripts/export_figure.py`, which requires Python 3 with PyMuPDF. The displayed
+numerical benchmark illustrates the analytic statements described in the
+theorem and feature-response guides.
 
 ## Retained-environment specifications
 
