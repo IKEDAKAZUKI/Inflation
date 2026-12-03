@@ -1,9 +1,9 @@
 import Inflation.Bosonic.RankOneGaussian
 import Inflation.Gaussian.EntanglementBreaking
 
-/-! Current Proposition 1 for every nonpositive response determinant.
-The nonzero rank-one boundary, rank-zero reset and negative determinant are
-all discharged by actual all-reference channel constructions. -/
+/-! Entanglement breaking for every nonpositive response determinant.
+Channel constructions cover the nonzero rank-one boundary, the rank-zero reset
+and negative determinants for arbitrary reference states. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -32,7 +32,7 @@ theorem actual_phase_conjugating_eb (C : FockChannel ℕ ℕ) (data : GaussianCh
   rw [abs_one_sub_eq_one_add_abs_of_nonpos ht] at hs
   exact hs
 
-/-- Literal all-reference-state form of current Proposition 1. -/
+/-- A nonpositive response determinant gives a separable output for every reference state. -/
 theorem original_nonpositive_response_all_reference_separable (C : FockChannel ℕ ℕ)
     (data : GaussianChannel1) (hC : ActualGaussianWeylLaw C data.X data.Y)
     (hCP : data.Physical) (ht : Matrix.det data.X ≤ 0)

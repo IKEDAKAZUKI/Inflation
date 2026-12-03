@@ -241,7 +241,7 @@ theorem ac_normalized_pair_form {F G K : ℝ → Mat4} {a : ℝ}
   exact tendsto_nhds_unique hlim hJ
 
 /-- Actual normalized, locally AC Hamiltonian solutions are symplectic at
-EVERY point of the open half-line, although their ODE holds only a.e. -/
+every point of the open half-line, although their ODE holds only a.e. -/
 theorem ac_normalized_symplectic {F K : ℝ → Mat4} {a : ℝ}
     (hF : LocallyACMatrixOnIoi F a)
     (hdF : ∀ᵐ t, a<t → HasDerivAt F (K t*F t) t)
@@ -457,7 +457,7 @@ lemma acPatchCoefficient_hamiltonian {K : ℝ → Mat4} (a : ℝ)
   · simp [acPatchCoefficient,hm]
 
 /-- One locally AC Hamiltonian fundamental matrix on the entire positive
-half-line, agreeing with the SAME given ultraviolet tail. A countable cover
+half-line, agreeing with the same given ultraviolet tail. A countable cover
 keeps all almost-everywhere exceptional sets measurable and null. -/
 theorem hamiltonian_L1_global_fundamental {F K : ℝ → Mat4} {a : ℝ}
     (ha : 0<a) (hKloc : ∀ b>0,∀ c>0,IntervalIntegrable K volume b c)

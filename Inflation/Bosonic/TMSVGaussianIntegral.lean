@@ -202,7 +202,7 @@ lemma eq_of_joint_exponential_inner (x y : FockSpace (ℕ × ℕ))
   rw [ho, Submodule.mem_bot] at hz
   exact sub_eq_zero.mp hz
 
-/-- The integral reconstructs the ORIGINAL normalized Schmidt vector. -/
+/-- The integral reconstructs the original normalized Schmidt vector. -/
 theorem tmsv_coherent_integral (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam < 1) :
     (Real.sqrt (1 - lam ^ 2) / Real.pi : ℂ) •
         (∫ p : ℝ × ℝ, tmsvCoherentIntegrand lam p) =

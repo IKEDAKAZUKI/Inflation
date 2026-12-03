@@ -1,7 +1,7 @@
 import Inflation.Ultraviolet.Tails
 
-/-! Exact B5 tails instantiate every envelope field of the reusable UV theorem.
-Only the convergence of their nonnegative SUM is a source hypothesis. -/
+/-! Exact ultraviolet tails instantiate each envelope bound.
+Their nonnegative sum is assumed to converge to zero. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

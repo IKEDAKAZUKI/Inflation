@@ -1,0 +1,69 @@
+{
+  "parameters": {
+    "mu": 0.2,
+    "sigma_c": 0.1,
+    "n": 1.0,
+    "Nmax": 15.0,
+    "eta_W": 0.001,
+    "eta_N": 0.01
+  },
+  "drift": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      -0.04000000000000001,
+      -3.0
+    ]
+  ],
+  "diffusion": [
+    [
+      1397.3886609115057,
+      -32.86857275808604
+    ],
+    [
+      -32.86857275808604,
+      0.7747258192630738
+    ]
+  ],
+  "det_D": 2.2500000000002407,
+  "slow_exponent": -0.013393125268149397,
+  "fast_exponent": -2.9866068747318506,
+  "stationary_variance": 10363.297319925668,
+  "a_n1": 1.3157525403664747e-06,
+  "b": 5.298013191076452e-08,
+  "N_EB": 0.2832229797517763,
+  "N_TMSV": 0.2719471649605019,
+  "N_acc_stationary": 0.04817253257972038,
+  "N_acc_noise": 2.0302012863390058,
+  "coherent_n10_at_EB": {
+    "normalized_error": 0.0012865013172627974,
+    "input_mean": [
+      -0.2988101433814645,
+      -4.462142142313752
+    ],
+    "input_covariance": [
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.5
+      ]
+    ],
+    "exact_variance": 79.18072621581209,
+    "approximate_variance": 78.82165243451223
+  },
+  "EB_equation_residual": 2.581268532253489e-13,
+  "TMSV_threshold_residual": -3.6051023277750005e-14,
+  "n1_upper_at_EB": 0.000534395515071814,
+  "n10_upper_at_EB": 0.0013189851204314625,
+  "checks": {
+    "accuracy_before_EB": true,
+    "noise_accuracy_after_EB": true,
+    "n10_probe_above_tolerance": true,
+    "det_D_close_to_9_over_4": true
+  }
+}

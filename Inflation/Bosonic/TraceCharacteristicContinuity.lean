@@ -1,6 +1,6 @@
 import Inflation.Bosonic.ExponentialTraceDensity
 
-/-! Continuity of the actual characteristic function for EVERY trace-class
+/-! Continuity of the actual characteristic function for every trace-class
 input. Positivity, normalization, finite energy and Gaussianity are not required.
 The proof uses a uniform trace-pairing bound and trace-norm density; it does not
 replace strong continuity by a false operator-norm continuity assertion.

@@ -16,7 +16,7 @@ namespace Inflation.Cosmology
 open Filter Topology Set
 open scoped Matrix.Norms.L2Operator
 
-/-- Equation (52) for a general UV profile and its constructed BD marginal. -/
+/-- The period-error bound for a general ultraviolet profile and its Bunch-Davies marginal. -/
 theorem retained_environment_periodicity (d : UltravioletData) {a cK : ℝ}
     (h : UltravioletHypotheses d a cK) :
     ∃ W : ℝ → Mat4, ∃ M : ℝ → PositiveModes, StateChannelConclusion d a W M ∧

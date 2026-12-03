@@ -1,28 +1,24 @@
 # Manuscript
 
-**No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels**  
+**Quantum Memory and Classicality during Inflation**  
 Kazuki Ikeda and Yaron Oz
 
-`manuscript.pdf` is the compiled paper. The matching LaTeX source, bibliography,
-and vector figures are in `manuscript.tex`, `references.bib`, and `figures/`.
+[`manuscript.pdf`](manuscript.pdf) is the compiled paper. The matching LaTeX source, bibliography, and vector figures are in `manuscript.tex`, `references.bib`, and `figures/`.
 
-Proposition 1, Theorems 1 and 2, the finite-energy criterion, and the analytic
-response and finite-scale error bounds are accompanied by Lean 4 proofs.
-The manuscript's Data availability statement identifies the verified source.
+The [theorem guide](../docs/Theorems.md) describes the Lean proofs of Gaussian-channel criteria, ultraviolet limits, and the asymptotic modulation law. The [numerical methods](../docs/Numerics.md) give commands, parameter choices, and data for the finite-scale and finite-turn calculations.
 
 ## Build
 
-Install TeX Live with `revtex4-2` and BibTeX, and Python 3 with PyMuPDF.
-From this directory run
+Install TeX Live with REVTeX 4.2, BibTeX, and Python 3 with PyMuPDF. From this directory run
 
 ```sh
-python3 -m pip install pymupdf==1.26.7
 python3 build.py
 ```
 
-The build resolves references and citations in a temporary directory and
-writes `manuscript.pdf`. Scholarly metadata contains the title and both authors.
-The visible date is set in the LaTeX source.
+The script compiles in a temporary directory, checks references and citations, and writes `manuscript.pdf`. It reads the title and authors from the TeX source and refreshes `source.json`. Within the complete repository, it also refreshes the README figure and its metadata.
 
-For Overleaf, upload this directory's contents and select `manuscript.tex`
-as the main document with the pdfLaTeX compiler.
+For Overleaf, upload this directory's contents, select `manuscript.tex` as the main document, and use the pdfLaTeX compiler.
+
+## Source correspondence
+
+[`source.json`](source.json) records source checksums and links mathematical topics to LaTeX labels and Lean declarations. The guides use topic names so that their references remain meaningful when the manuscript is reorganized.

@@ -5,7 +5,7 @@ import Inflation.Ultraviolet.Corollaries
 # Periodicity of the BD replacement channel
 
 The retained entropy covariance is evaluated separately at each preparation
-scale. Equation (52) follows from the response estimate and the environmental
+scale. The period-error bound follows from the response estimate and the environmental
 increment of that same normalized BD flow.
 -/
 noncomputable section
@@ -15,7 +15,7 @@ namespace Inflation
 open Filter Topology Set
 open scoped Matrix.Norms.L2Operator ComplexOrder
 
-/-- Equation (52), for the actual retained marginal and the original UV tails. -/
+/-- The period-error bound for the retained marginal and the ultraviolet tails. -/
 theorem StateChannelConclusion.retained_environment_periodicity
     {d : UltravioletData} {a cK : ℝ} {W : ℝ → Mat4} {M : ℝ → PositiveModes}
     (h : UltravioletHypotheses d a cK) (hW : StateChannelConclusion d a W M)

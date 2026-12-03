@@ -175,7 +175,7 @@ theorem ms_gaussian_cp_matrix_posSemidef
   rw [ms_gaussian_cp_factorization hAB]
   exact hE.mul_mul_conjTranspose_same (complexify2 B)
 
-/-- Same CP result, now discharged from the full 4x4 symplectic propagator. -/
+/-- Complete positivity follows from the full symplectic propagator. -/
 theorem ms_gaussian_cp_of_paperSymplectic
     {S : Mat4} {sigmaE : Mat2}
     (hS : IsPaperSymplectic S)

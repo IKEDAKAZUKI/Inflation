@@ -5,7 +5,7 @@ import Inflation.Bosonic.TraceMatrixUnits
 section
 
 
-/-! Factorial-normalized action of the ORIGINAL binomial loss weights.
+/-! Factorial-normalized action of the original binomial loss weights.
 Both endpoints are retained: no division by sqrt(eta) is used. -/
 noncomputable section
 namespace Inflation.Bosonic
@@ -85,7 +85,7 @@ theorem pure_loss_kraus_exponential_product {κ : Type*}
 
 namespace FockTraceClass
 
-/-- The actual Kraus dyad series is absolutely summable in the ORIGINAL trace
+/-- The actual Kraus dyad series is absolutely summable in the original trace
 norm, even for arbitrary infinite-support vectors. -/
 theorem pure_loss_rankOne_absolute {κ : Type*} (η : ℝ) (h0 : 0 ≤ η) (h1 : η ≤ 1)
     (u v : FockSpace (ℕ × κ)) :
@@ -121,7 +121,7 @@ lemma pure_loss_exponential_scalar_sum (η : ℝ) (h1 : η ≤ 1) (z w : ℂ) :
   rw [he] at ht
   exact ht
 
-/-- The SAME original pureLoss map on every off-diagonal exponential dyad,
+/-- The same original pureLoss map on every off-diagonal exponential dyad,
 with arbitrary reference factors. The channel is not redefined by this formula. -/
 theorem pure_loss_exponential_dyad {κ : Type*} (η : ℝ) (h0 : 0 ≤ η) (h1 : η ≤ 1)
     (z w : ℂ) (u v : FockSpace κ) :

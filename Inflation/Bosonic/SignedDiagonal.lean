@@ -1,6 +1,6 @@
 import Inflation.Bosonic.FockTrace
 
-/-! Signed summable spectra on the ACTUAL infinite Fock space.
+/-! Signed summable spectra on the actual infinite Fock space.
 The absolute-value formula is proved with CFC; negative weights are never
 reinterpreted as positive density operators. -/
 noncomputable section
@@ -47,7 +47,7 @@ theorem signed_diagonal_selfadjoint {ι : Type*} [DecidableEq ι]
   intro j
   rw [signed_diagonal_adjoint_ket a ha,signed_diagonal_ket a ha]
 
-/-- The signed spectrum has the expected ACTUAL positive absolute value. -/
+/-- The signed spectrum has the expected actual positive absolute value. -/
 theorem signed_diagonal_abs {ι : Type*} [DecidableEq ι]
     (a : ι → ℝ) (ha : Summable a) :
     CFC.abs (diagonalOperator a)=diagonalOperator (fun i=>|a i|) := by

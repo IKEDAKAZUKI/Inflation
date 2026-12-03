@@ -42,7 +42,7 @@ theorem physical_row_total_pos (W : Mat4) (hW : IsPaperSymplectic W) :
   simp [Matrix.mul_apply,Matrix.transpose_apply,Fintype.sum_prod_type,
     Fin.sum_univ_two,hz.1,hz.2.1,hz.2.2.1,hz.2.2.2,omega4,Mat2.omega] at h
 
-/-- Equation (70) computed from one exact leading response equals the intrinsic amplitude. -/
+/-- The amplitude computed from a leading response equals the intrinsic row invariant. -/
 theorem physical_amplitude_single_phase (W : Mat4) (theta : ℝ) :
     envelopeAmplitude (curvatureRow (leadingResponse W theta))
       (entropyRow (leadingResponse W theta))=

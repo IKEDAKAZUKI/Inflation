@@ -7,7 +7,7 @@ import Inflation.Bosonic.Weyl
 The proof reconstructs all off-diagonal exponential dyads by a convergent
 strong-vector Gaussian integral, transports the identity by trace-norm density,
 and uses totality in the original Hilbert space. It applies to every complex
-trace-class input, with NO positivity, trace-one, finite-energy or Gaussianity
+trace-class input, with no positivity, trace-one, finite-energy or Gaussianity
 assumption. This is not a moment-law uniqueness claim.
 -/
 noncomputable section
@@ -148,7 +148,7 @@ theorem weyl_amplitude_surjective : Function.Surjective weylAmplitude := by
   have hs : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)).ne'
   apply Complex.ext <;> simp [weylAmplitude, ξ, hs]
 
-/-- Constructive injectivity in EXACTLY the original Weyl convention. -/
+/-- Constructive injectivity in exactly the original Weyl convention. -/
 theorem actual_weyl_characteristic_injective :
     Function.Injective actualWeylCharacteristic := by
   intro T S h

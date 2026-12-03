@@ -1,6 +1,6 @@
 import Inflation.Ultraviolet.NormalizedUniqueness
 
-/-! Oscillatory and integrable tails in equations (B5) and (B13).
+/-! Oscillatory and absolutely integrable tails of the ultraviolet generator.
 The oscillatory primitive is a limit of finite interval integrals. Its
 boundedness is proved from local integrability and improper convergence. -/
 noncomputable section
@@ -62,7 +62,7 @@ theorem improper_primitive_norm_bddAbove {f : ℝ → Mat4} {a t : ℝ}
   · exact (hM ⟨z,⟨ht.trans hz,hzc⟩,rfl⟩).trans (le_max_left _ _)
   · exact (hb z ((le_max_left b t).trans (le_of_not_ge hzc))).le.trans (le_max_right _ _)
 
-/-- The literal supremum from B5. -/
+/-- The supremum norm of the oscillatory primitive on the remaining half-line. -/
 def exactOscillatoryTail (f : ℝ → Mat4) (t : ℝ) : ℝ :=
   sSup ((fun z => ‖improperIntegralAtTop f z‖) '' Ici t)
 
@@ -132,9 +132,8 @@ def UltravioletData.epsUV (d : UltravioletData) (t : ℝ) : ℝ :=
 def UltravioletData.toUV (d : UltravioletData) : UVKernelData :=
   { d.coefficients with epsOsc := d.epsOsc, epsRem := d.epsRem, epsTurn := d.epsTurn }
 
-/-- B5/B14 with explicit local-L1 regularity of the original symplectic ODE.
-No normalized solution, covariance limit, separate tail convergence or
-pointwise continuity is assumed. -/
+/-- Ultraviolet tail and regularity hypotheses for the symplectic evolution.
+The physical generator is locally integrable and the combined tail tends to zero. -/
 structure UltravioletHypotheses (d : UltravioletData) (xMin cK : ℝ) : Prop where
   xMin_pos : 0<xMin
   cK_nonneg : 0≤cK

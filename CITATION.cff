@@ -1,15 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying manuscript when using this formalization."
-title: "Inflation: Quantum channels, Bunch–Davies limits, and constant-turn modulation"
+message: "Please cite the accompanying manuscript when using these results."
+title: "Quantum Memory and Classicality during Inflation"
 type: software
 repository-code: "https://github.com/IKEDAKAZUKI/Inflation"
-version: "0.2.1"
 authors:
   - family-names: Ikeda
     given-names: Kazuki
 preferred-citation:
   type: generic
-  title: "No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels"
+  title: "Quantum Memory and Classicality during Inflation"
   authors:
     - family-names: Ikeda
       given-names: Kazuki

@@ -2,7 +2,7 @@ import Inflation.Bosonic.PartialTransposeCovariance
 import Inflation.Gaussian.TMSVOutput
 
 /-! Actual positive partial transpose implies the manuscript matrix threshold.
-The covariance identification is an explicit hypothesis for GENERAL X,Y.
+The covariance identification is an explicit hypothesis for general X,Y.
 No Gaussian channel realization or converse separability is assumed proved. -/
 noncomputable section
 namespace Inflation
@@ -30,8 +30,8 @@ theorem actual_positive_pt_implies_gaussian_threshold
   rw [actual_pt_uncertainty_eq_source] at hs
   exact (tmsvOutputPTUncertainty_psd_iff_gaussianEB Phi hCP hn).mp hs
 
-/-- Root-free matrix violation now excludes positive actual bounded PT.
-Only n is strictly positive; no inverse or rank restriction on X is used. -/
+/-- A determinant witness proves that the bounded partial transpose has
+negative spectrum for every n > 0 and every response rank. -/
 theorem actual_existing_pt_npt_of_witness
     (rho : FockDensity (ℕ × ℕ)) (he : HasFiniteFockEnergy rho.operator)
     (Phi : OneModeGaussianData) {n : ℝ} (hn : 0<n)

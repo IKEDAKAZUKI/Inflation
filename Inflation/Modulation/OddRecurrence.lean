@@ -1,7 +1,7 @@
 import Inflation.Modulation.AdjointReduction
 
-/-! Coefficient uniqueness for the odd analytic adjoint branch in E5-E6.
-The recurrence comes from the original fourth-order expression E4. -/
+/-! Coefficient uniqueness for the odd analytic adjoint solution.
+The recurrence follows from the fourth-order curvature equation. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -47,11 +47,11 @@ theorem odd_linear_coefficient_nonzero (r m : ℝ) (hr : r ≠ 0) (a : ℕ → �
   obtain ⟨k,hk⟩ := ha0
   exact hk (congrFun he k)
 
-/-- The coefficient of x^(n-2) from the lower-order E4 terms. -/
+/-- The coefficient of x^(n-2) from the lower-order terms in the curvature equation. -/
 theorem fourth_lower_coefficient (n m : ℝ) :
     2*(n-2)*(n-3)+2*(n-2)+(m^2-2)=2*(n-2)^2+m^2-2 := by ring
 
-/-- The first recurrence entry yields the exact cubic coefficient of E6. -/
+/-- The first recurrence entry yields the cubic coefficient of the regular solution. -/
 theorem odd_normalized_cubic (r m : ℝ) (hr : r ≠ 0) (a : ℕ → ℝ)
     (ha : OddAdjointRecurrence r m a) (h0 : a 0=1) :
     a 1= -m^2/(6*physicalMassSq r m) := by

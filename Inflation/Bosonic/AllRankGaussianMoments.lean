@@ -43,7 +43,7 @@ lemma first_mode_noise_symmetric (Y : OnePhaseMatrix) (hY : Y.IsSymm) :
   by_cases hi : i.1=0 <;> by_cases hj : j.1=0 <;>
     simp [firstModeNoise,hi,hj,hY.apply i.2 j.2]
 
-/-- Bounded characteristic transport for the SAME channel on the SAME joint input. -/
+/-- Bounded characteristic transport for the same channel on the same joint input. -/
 theorem actual_gaussian_joint_density_weyl (C : FockChannel ℕ ℕ) (X Y : OnePhaseMatrix)
     (hC : ActualGaussianWeylLaw C X Y) (rho : FockDensity (ℕ × ℕ)) (a : JointQuadratureDirection) :
     densityWeylCharacteristic (channelOutputDensity C rho) a =
@@ -82,7 +82,7 @@ theorem actual_gaussian_mixed_spectral_energy (C : FockChannel ℕ ℕ) (Phi : G
   spectral_energy_of_covariance (channelOutputDensity C rho) _ _
     (actual_gaussian_all_rank_moment_law C Phi hC hCP rho he).2
 
-/-- The ORIGINAL source output has its finite energy and literal covariance,
+/-- The original source output has its finite energy and literal covariance,
 including identity, singular-noise, rank-one, reset and negative-determinant cases. -/
 theorem actual_gaussian_all_rank_source_moments (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)
     (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical) (n : ℝ) (hn : 0 < n) :

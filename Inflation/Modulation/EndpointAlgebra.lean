@@ -1,6 +1,6 @@
 import Inflation.Modulation.AdjointReduction
 
-/-! Algebraic steps in the Legendre/Fourier construction, E7-E11 and E18.
+/-! Algebraic identities in the Legendre and Fourier construction.
 Endpoint solution existence and the Fourier remainder estimates are tracked
 separately from these exact differential-operator computations. -/
 noncomputable section
@@ -32,7 +32,7 @@ theorem endpoint_indices_nonresonant (r : ℝ) (hr : r ≠ 0) (n : ℤ) :
   exact hr (by linarith)
 
 /-- The formal integration-by-parts coefficient multiplying exp(i x xi).
-Its boundary justification is supplied by the endpoint estimates in E8. -/
+The endpoint estimates justify the boundary terms. -/
 def legendreFourierKernel (r m x xi : ℝ) : ℂ :=
   let A : ℂ := 1-(xi : ℂ)^2
   let A1 : ℂ := -2*xi
@@ -59,7 +59,7 @@ theorem fourier_moment_polynomial (r m x : ℝ) (B B1 B2 B3 B4 : ℂ) :
   simp [Complex.I_sq]
   ring
 
-/-- E18 after inserting the two explicitly differentiated oscillatory powers.
+/-- The connection relation after inserting the two differentiated oscillatory powers.
 The three arguments are their actual value and first two derivative values. -/
 theorem phase_operator_jet (x : ℝ) (q f : ℂ) (M : ℝ) (hx : x ≠ 0) :
     (x : ℂ)^2*(f*((Complex.I+q/x)^2-q/(x : ℂ)^2))+

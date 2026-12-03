@@ -34,7 +34,7 @@ lemma density_gaussian_weyl_real_line (rho sigma : FockDensity (ℕ × ℕ)) (K 
   rw [density_gaussian_weyl_line rho sigma K N hW]
   simp only [← Complex.ofReal_exp,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero]
 
-/-- Finite limits of the SAME output's bounded difference quotients are derived. -/
+/-- Finite limits of the same output's bounded difference quotients are derived. -/
 theorem transported_density_quadratic_limit (rho sigma : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) (K N : JointPhaseMatrix)
     (hW : ∀ a : JointQuadratureDirection, densityWeylCharacteristic sigma a =

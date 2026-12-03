@@ -107,7 +107,7 @@ theorem separable_partial_transpose_nonneg {ι κ : Type*} {T : FockTraceClass (
   rw [show (inner ℂ (S v) v).re=(inner ℂ v (S v)).re from inner_re_symm (𝕜:=ℂ) (S v) v]
   exact hn
 
-/-- A domain-safe consequence for the ACTUAL logarithmic trace norm. -/
+/-- A domain-safe consequence for the actual logarithmic trace norm. -/
 theorem separable_partial_transpose_log_zero {ι κ : Type*} {T S : FockTraceClass (ι × κ)}
     (hT : IsSeparable T) (hPT : HasReferencePartialTranspose T.val S.val) : Real.log ‖S‖=0 := by
   have hd := separable_isDensity hT

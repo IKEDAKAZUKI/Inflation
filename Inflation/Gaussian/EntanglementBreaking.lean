@@ -131,9 +131,8 @@ theorem cp_and_ppt_iff_gaussianEB (Φ : OneModeGaussianData) :
       have htri : |1 + Φ.tau| ≤ 1 + |Φ.tau| := abs_one_add_le_one_add_abs _
       linarith
 
-/-- Criterion-level form of current Proposition 1 (`thm:phase_conjugating_eb`).
-The all-reference-state semantic closure is kept separate from this scalar
-Gaussian layer. -/
+/-- A nonpositive response determinant satisfies the scalar Gaussian
+entanglement-breaking criterion under complete positivity. -/
 theorem phase_conjugating_cp_implies_gaussianEB
     (Φ : OneModeGaussianData)
     (hCP : Φ.CPScalar)

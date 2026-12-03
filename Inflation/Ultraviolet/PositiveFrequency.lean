@@ -1,9 +1,8 @@
 import Inflation.Ultraviolet.NormalizedUniqueness
 import Inflation.Ultraviolet.ModeCovariance
 
-/-! Independent Bunch-Davies boundary problem for the general locally-L1
-raw UV Hamiltonian. Neither the real fundamental matrix nor its covariance
-appears in the boundary predicate. Source B32-B38 and equation 48. -/
+/-! The Bunch-Davies boundary problem for a locally integrable ultraviolet
+Hamiltonian. The boundary condition is imposed directly on the complex modes. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -99,7 +98,7 @@ theorem general_positiveFrequency_unique_on_domain (d : UVKernelData)
     _ = complexify4 (modeRealification (N x))*positiveFrequencyFrame := by rw [he x hx]
     _ = N x := modes_reconstruct _
 
-/-- Equation 48 is exact transport of the same independently characterized modes. -/
+/-- Exact covariance transport for the modes characterized by their boundary condition. -/
 theorem general_positiveFrequency_exact_transport (d : UVKernelData) {W : ℝ → Mat4}
     (hW : LocallyACMatrixOnIoi W 0)
     (hdW : ∀ᵐ x,0<x → HasDerivAt W (d.rawGenerator x*W x) x)

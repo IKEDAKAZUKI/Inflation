@@ -1,8 +1,8 @@
 import Inflation.Features.ResponseRows
 import Inflation.Ultraviolet.Rotations
 
-/-! Appendix E, E1-E2. The invariant belongs to the same physical four-component
-row and agrees with twice the preceding feature-envelope amplitude. -/
+/-! The invariant of the physical four-component response row equals twice
+the feature-envelope amplitude. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -46,12 +46,12 @@ theorem rowInvariant_bounds (w : Row4) (hw : w ≠ 0) :
   unfold rowInvariant
   constructor <;> linarith [h.1,h.2]
 
-/-- E2, with the actual four coordinates. -/
+/-- The Gram identity for the four response coordinates. -/
 theorem rowInvariant_gram (w : Row4) (hw : w ≠ 0) :
     (rowInvariant w)^2=1-4*(rowDet w)^2/(rowMass w)^2 :=
   relative_amplitude_gram _ _ (rowMass_pos w hw)
 
-/-- E1 in the manuscript's square-root normalization. -/
+/-- The row invariant in square-root normalization. -/
 theorem rowInvariant_formula (w : Row4) :
     rowInvariant w=Real.sqrt
       ((rowSq (systemRow w)-rowSq (environmentRow w))^2+

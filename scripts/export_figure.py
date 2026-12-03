@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the manuscript's vector feature-response figure for the README.
 
-Use Python 3 with PyMuPDF 1.26.7. The rendering preserves the original curves,
+Use Python 3 with PyMuPDF. The rendering preserves the curves,
 labels, and panel arrangement. Source fingerprints are recorded beside the PNG.
 """
 from pathlib import Path
@@ -17,7 +17,7 @@ def digest(path: Path) -> str:
 
 
 def main() -> None:
-    source = ROOT / "paper/figures/fig5_response.pdf"
+    source = ROOT / "paper/figures/feature_response.pdf"
     output = ROOT / "docs/figures"
     output.mkdir(parents=True, exist_ok=True)
     image = output / "modulation.png"
@@ -32,7 +32,7 @@ def main() -> None:
         "manuscript_sha256": digest(ROOT / "paper/manuscript.pdf"),
         "image": image.name,
         "image_sha256": digest(image),
-        "renderer": "PyMuPDF 1.26.7",
+        "renderer": "PyMuPDF " + pymupdf.VersionBind,
     }
     (output / "source.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(image.name, metadata["image_sha256"])

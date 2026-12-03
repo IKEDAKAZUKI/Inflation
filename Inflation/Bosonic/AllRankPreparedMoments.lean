@@ -22,7 +22,7 @@ theorem actual_gaussian_mixed_intrinsic_moments (C : FockChannel ℕ ℕ) (Phi :
   obtain ⟨ho,hV⟩ := actual_gaussian_all_rank_moment_law C Phi hC hCP rho he
   exact ⟨ho,mixed_fock_moments_unique (finite_energy_density_covariance _ ho) hV⟩
 
-/-- The SAME output square root lands in each original coefficient graph
+/-- The same output square root lands in each original coefficient graph
 on every vector, with bounded Hilbert--Schmidt images constructed from that root. -/
 theorem actual_gaussian_output_whole_root_domain (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)
     (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical)
@@ -66,8 +66,8 @@ theorem actual_hamiltonian_prepared_output_energy (C : FockChannel ℕ ℕ) (Phi
   rw [← hamiltonian_input_same_output C h hh n hn]
   exact channel_source_spectral_energy _ _ (actual_hamiltonian_input_all_rank_moment_law C Phi hC hCP h hh) n hn
 
-/-- Direct necessity now uses the moments of the ORIGINAL output.
-No isotropic postprocessing or limit of unbounded output moments is required. -/
+/-- Positivity of the output partial transpose implies the Gaussian threshold
+through the output moment law. -/
 theorem actual_gaussian_direct_pt_threshold (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)
     (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical)
     (n : ℝ) (hn : 0 < n) (hp : 0 ≤ (C.sourceTMSVOutputPT n hn).val) :

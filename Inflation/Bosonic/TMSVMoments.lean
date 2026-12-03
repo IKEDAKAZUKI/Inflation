@@ -98,7 +98,7 @@ lemma tmsv_weighted_schmidt_summable {lam : ℝ} (h0 : 0≤lam) (h1 : lam<1) :
   simp only [tmsvCoefficient,pow_one]
   ring
 
-/-- Weighted absolute-value diagonals of the ACTUAL partial transpose are
+/-- Weighted absolute-value diagonals of the actual partial transpose are
 summable. Ordinary trace-class membership alone was not used to infer this. -/
 theorem tmsv_PT_weighted_absolute_moment {lam : ℝ} (h0 : 0≤lam) (h1 : lam<1) :
     Summable (fun p : ℕ × ℕ => (p.1+1:ℝ)^2*(p.2+1:ℝ)^2*

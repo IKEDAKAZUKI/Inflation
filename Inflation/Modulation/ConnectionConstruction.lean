@@ -89,8 +89,8 @@ theorem physical_ordered_modulation_limit (r m : ℝ) (hr : r ≠ 0)
   obtain ⟨evidence⟩ := connection_data_exists r m hr W hW
   exact ordered_modulation_limit_of_connection r m hr W hW evidence
 
- /-- The complete source Theorem 2, retaining the original parameter domain
- and the ultraviolet-then-late order of limits. -/
+ /-- The constant-turn modulation law for nonzero coupling and nonnegative mass,
+ with the preparation limit taken before the late-time limit. -/
 theorem physical_modulation_theorem : AsymptoticModulationLaw := by
   intro r m hr _hm
   obtain ⟨W,hW⟩ := normalized_physical_flow_exists r m hr

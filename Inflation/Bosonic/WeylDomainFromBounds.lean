@@ -72,7 +72,7 @@ theorem quadrature_root_rows_finite_bound (rho : FockDensity (ℕ × ℕ))
     rw [fock_hs_adjoint_square _ hh,density_weyl_slope_square] at hb
     exact hb)
 
-/-- Row summability of the SAME original positive square root is derived. -/
+/-- Row summability of the same original positive square root is derived. -/
 theorem quadrature_root_rows_summable (rho : FockDensity (ℕ × ℕ))
     (i : TwoModeQuadratureIndex) (B : ℝ)
     (hB : Tendsto (fun t : ℝ => 2*(1-(densityWeylCharacteristic rho (t • quadratureDirection i)).re)/t^2)

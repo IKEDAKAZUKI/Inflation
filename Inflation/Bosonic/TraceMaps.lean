@@ -85,7 +85,7 @@ def isometryPush {ι κ : Type*} (V : FockSpace ι →ₗᵢ[ℂ] FockSpace κ) 
   simp only [isometryPush,sandwich_rankOne,ContinuousLinearMap.adjoint_adjoint]
   rfl
 
-/-- Trace preservation for EVERY trace-class input of an actual isometry. -/
+/-- Trace preservation for every trace-class input of an actual isometry. -/
 theorem isometryPush_trace {ι κ : Type*} (V : FockSpace ι →ₗᵢ[ℂ] FockSpace κ)
     (T : FockTraceClass ι) : trace (isometryPush V T)=trace T := by
   obtain ⟨u,v,hs,hb,hT⟩ := fock_trace_class_nuclear_series T

@@ -214,7 +214,7 @@ lemma displacement_equicontinuous :
   intro x y α
   simp only [dist_eq_norm, ← map_sub, displacement_norm, le_refl]
 
-/-- The constructed unitary representation is strongly continuous on EVERY
+/-- The constructed unitary representation is strongly continuous on every
 Fock vector, with no finite-support or finite-energy assumption. -/
 theorem displacement_strongly_continuous (x : FockSpace ℕ) :
     Continuous (fun α : ℂ => displacement α x) := by

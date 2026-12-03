@@ -2,7 +2,7 @@ import Inflation.Bosonic.CharacteristicUniqueness
 import Inflation.Bosonic.ReferenceBlocks
 
 /-! The local characteristic action identifies the entire actual channel,
-INCLUDING every reference extension. Tensor uniqueness follows from the
+including every reference extension. Tensor uniqueness follows from the
 product compatibility, complex polarization and trace-norm matrix-unit density.
 It is not a covariance-level equality or an assumed tensor uniqueness field.
 -/

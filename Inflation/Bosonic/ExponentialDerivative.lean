@@ -67,7 +67,7 @@ def exponentialDerivative (z : ℂ) : FockSpace ℕ :=
   Complex.exp (star z * z / 2) • displacement z (ket 1) +
     star z • exponentialVector z
 
-/-- Translation identity using the SAME bounded displacement as the Weyl law. -/
+/-- Translation identity using the same bounded displacement as the Weyl law. -/
 theorem exponential_vector_translate (z h : ℂ) :
     exponentialVector (z + h) =
       Complex.exp (star z * z / 2 + star z * h) •
@@ -77,7 +77,7 @@ theorem exponential_vector_translate (z h : ℂ) :
   have he : star z * z / 2 + star z * h + (-star z * z / 2 - star z * h) = 0 := by ring
   rw [he, Complex.exp_zero, one_smul, add_comm]
 
-/-- Strong complex differentiability at EVERY amplitude, obtained by translating
+/-- Strong complex differentiability at every amplitude, obtained by translating
 the controlled vacuum remainder through an actual continuous linear operator. -/
 theorem exponential_vector_hasDerivAt (z : ℂ) :
     HasDerivAt exponentialVector (exponentialDerivative z) z := by

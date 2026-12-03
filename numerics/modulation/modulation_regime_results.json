@@ -1,0 +1,48 @@
+{
+  "r": 1.5,
+  "m_bare_over_H": 0.3,
+  "M_s_squared_over_H_squared": 2.34,
+  "t_min": 100.0,
+  "t_max": 10000.0,
+  "late_to_feature_conformal_time_ratio": 1e-07,
+  "e_folds_feature_to_observation": 16.11809565095832,
+  "sample_count": 6001,
+  "sampling": "4001 log-spaced scales plus 2001 linear scales in [100,400]",
+  "log_period_count": 1.0994033983191418,
+  "asymptotic_relative_modulation": 0.18787273423771703,
+  "sampled_max_absolute_error_in_2Af": 0.017738549760420552,
+  "scale_at_sampled_max_error": 102.85,
+  "sampled_max_fractional_error_in_2Af": 0.09441790386664523,
+  "two_Af_at_t_min": 0.2049850613685616,
+  "two_Af_at_t_max": 0.18787266671417827,
+  "max_change_2Af_under_tolerance_refinement": 5.1291831892896766e-11,
+  "max_change_f_under_tolerance_refinement": 1.2439593799484783e-10,
+  "max_change_2Af_after_2p3_more_e_folds": 2.7100699444781995e-05,
+  "max_change_f_after_2p3_more_e_folds": 2.203480218010423e-05,
+  "fit_mean_f": 0.5000815882753066,
+  "fit_relative_harmonic": 0.18770751149432577,
+  "fit_max_abs_residual_f": 0.005104580822539617,
+  "uv_symplectic_defect_refined": 2.0305544206865717e-10,
+  "endpoint_row_direct_check_max_relative_error": 2.1227486583037616e-10,
+  "g_at_t_min": 0.05,
+  "g_at_t_max": 0.0005,
+  "log_harmonic_amplitude_at_t_min": 0.004696818355942926,
+  "log_harmonic_amplitude_at_t_max": 4.6968183559429255e-05,
+  "feature_width_H_delta_t": 1e-05,
+  "gaussian_feature_min_carrier_factor": 0.9801986733067553,
+  "gaussian_ln_k_resolution_for_90pct_carrier": 2.2952180251321037e-05,
+  "fixed_lambda_period_optima": [
+    {
+      "number_of_periods": 1,
+      "optimal_abs_r": 2.00369519226541,
+      "maximum_factor": 0.003727964074817012,
+      "maximum_high_k_harmonic_for_gmax_point05": 9.31991018704253e-05
+    },
+    {
+      "number_of_periods": 2,
+      "optimal_abs_r": 2.828817968032147,
+      "maximum_factor": 0.00027665012260100403,
+      "maximum_high_k_harmonic_for_gmax_point05": 6.9162530650251015e-06
+    }
+  ]
+}

@@ -19,7 +19,7 @@ lemma fock_slice_product_vector {ι κ : Type*} (e : κ) (x : FockSpace ι) (y :
   simp only [fock_slice_apply, fock_product_apply, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- The original amplification acts on the SAME coefficient tensor product. -/
+/-- The original amplification acts on the same coefficient tensor product. -/
 theorem fock_amplify_product_vector {ι κ : Type*} (A : FockOperator ι)
     (x : FockSpace ι) (y : FockSpace κ) :
     fockAmplifyOperator A (fockProduct x y) = fockProduct (A x) y := by
@@ -83,7 +83,7 @@ lemma weyl_generator_qp_algebra (ξ : WeylSpace) (a c : FockSpace (ℕ × ℕ)) 
   simp only [Complex.I_sq]
   ring
 
-/-- Literal Hilbert-norm derivative of the SAME Weyl amplification, with image
+/-- Literal Hilbert-norm derivative of the same Weyl amplification, with image
 expressed through the EXISTING q/p graphs. It includes zero direction/amplitudes. -/
 theorem exponential_product_weyl_generator (ξ : WeylSpace) (z w : ℂ) :
     HasDerivAt (fun t : ℝ => fockAmplifyOperator (weyl (t • ξ)) (exponentialProduct z w))

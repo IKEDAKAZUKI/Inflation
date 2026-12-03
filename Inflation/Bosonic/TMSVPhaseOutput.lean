@@ -139,7 +139,7 @@ def tmsvPhaseActualCovariance (n : ℝ) (z : ℂ) (hz : ‖z‖=1) :
     (Fin 2 × Fin 2) → (Fin 2 × Fin 2) → ℝ :=
   fun i j=>(inner ℂ (tmsvPhaseQuadratureVector n z hz i) (tmsvPhaseQuadratureVector n z hz j)).re
 
-/-- All sixteen entries of the SAME physical output covariance. In the
+/-- All sixteen entries of the same physical output covariance. In the
 system block X=[[re z,-im z],[im z,re z]], Y=0, and the cross block is c X Z. -/
 theorem tmsv_phase_actual_covariance_entries {n : ℝ} (hn : 0<n) (z : ℂ) (hz : ‖z‖=1)
     (i j : Fin 2 × Fin 2) :

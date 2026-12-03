@@ -1,6 +1,6 @@
 import Inflation.Bosonic.TwoModeGateWords
 
-/-! A constructed implementer for EVERY original real two-mode symplectic matrix.
+/-! A constructed implementer for every original real two-mode symplectic matrix.
 The proof assembles a finite word after a proved three-chart choice. -/
 noncomputable section
 set_option autoImplicit false
@@ -28,7 +28,7 @@ No global continuity or selected-word multiplication rule is asserted. -/
     ImplementsJoint (symplecticTwoUnitary S hS) S :=
   (exists_original_two_mode_implementer S hS).choose_spec
 
-/-- Unrestricted original Weyl action on EVERY Fock vector. -/
+/-- Unrestricted original Weyl action on every Fock vector. -/
  theorem original_two_mode_weyl (S : JointPhaseMatrix) (hS : S*omega4*S.transpose=omega4)
     (a : JointQuadratureDirection) (x : FockSpace (ℕ × ℕ)) :
     jointWeyl a (symplecticTwoUnitary S hS x)=

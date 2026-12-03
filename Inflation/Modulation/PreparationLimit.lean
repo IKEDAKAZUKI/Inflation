@@ -3,7 +3,7 @@ import Inflation.Symplectic.NormalizedLimit
 import Inflation.Symplectic.LocalEvolution
 import Inflation.Ultraviolet.InteractionFrame
 
-/-! E25-E27. The inner preparation limit follows from the same normalized
+/-! The inner preparation limit follows from the normalized
 fundamental matrix. The outer limit is transferred from the independently
 specified late response row, with the order of limits kept explicit. -/
 noncomputable section
@@ -39,7 +39,7 @@ theorem free_rotation_inverse (phi : ℝ) :
   rw [← ht]
   exact freeRotation4_orthogonal phi
 
-/-- Exact cancellation of both preparation-side compact rotations in E26. -/
+/-- Both compact rotations at preparation cancel in the row invariant. -/
 theorem normalized_response_identity (d : UVKernelData) (F : ℝ → Mat4)
     (W : ℝ → Mat4) (hW : ∀ t,W t=d.rawFrame t*F t) (ell t : ℝ) :
     relativeResponse W ell t=rowInvariant (observeRow (W ell*(F t)⁻¹)) := by
@@ -72,7 +72,7 @@ theorem preparation_limit (d : UVKernelData) (W : ℝ → Mat4)
   have hA := (rowInvariant_continuousAt _ (observed_row_ne_zero _ (hW ell hell))).tendsto.comp hrow
   simpa only [Function.comp_def,← normalized_response_identity d F W hF ell] using hA
 
-/-- E27 transfers a nonzero late-row limit to the UV amplitude, keeping the
+/-- A nonzero late-time row limit determines the ultraviolet amplitude with the
 positive one-sided observation limit. -/
 theorem late_invariant_limit (W : ℝ → Mat4) (L : Row4) (hL : L ≠ 0)
     (hW : ∀ x>0,IsPaperSymplectic (W x))

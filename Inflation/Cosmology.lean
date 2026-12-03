@@ -13,7 +13,7 @@ import Inflation.Features.CorrelatedState
 
 Operational entanglement breaking, ultraviolet covariance and channel limits,
 and the constant-turn modulation law with quantitative feature-response errors.
-The numbered declarations follow the accompanying manuscript.
+The documentation maps these results to the manuscript by mathematical content.
 -/
 noncomputable section
 set_option autoImplicit false
@@ -109,8 +109,8 @@ theorem theorem2_preparation_limit (r m : ℝ) (hr : r ≠ 0) (_hm : 0 ≤ m) :
  domain and ultraviolet-then-late order of limits. -/
 theorem theorem2 : theorem2Statement := Modulation.physical_modulation_theorem
 
-/-- Appendix E29, with common thresholds for both scales and every strict
- subgap decay exponent. -/
+/-- The finite-scale modulation bound has common thresholds for both scales
+ and every decay exponent strictly below the spectral gap. -/
 theorem theorem2_finite_scale (r m gamma : ℝ) (hr : r ≠ 0)
     (hg0 : 0<gamma) (hg : gamma<Modulation.decayGap r m) (W : ℝ → Mat4)
     (hW : Modulation.NormalizedPhysicalFlow r m W) :
@@ -119,8 +119,8 @@ theorem theorem2_finite_scale (r m gamma : ℝ) (hr : r ≠ 0)
         |Modulation.relativeResponse W ell t-Modulation.sech (Real.pi*|r|/2)|≤C1/t+C2*ell^gamma :=
   Modulation.physical_two_scale_estimate r m gamma hr hg0 hg W hW
 
-/-- Equation 66 with its original correlated covariance and a proved positive
- denominator, uniformly for kick strengths in a prescribed bounded interval. -/
+/-- The feature-response remainder retains the correlated covariance and a
+ positive denominator, uniformly for kick strengths in a bounded interval. -/
 theorem equation66_error (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : Modulation.NormalizedPhysicalFlow r m W) (G : ℝ) (hG : 0≤G) :
     ∃ C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ ell t g : ℝ,0<ell → t0≤t → |g|≤G →

@@ -4,9 +4,9 @@ import Inflation.MukhanovSasaki.UVHypotheses
 import Inflation.Ultraviolet.GlobalStateChannel
 import Inflation.Ultraviolet.Propagator
 
-/-! The first clause of the new Theorem 2 for the actual constant-turn MS
-family. Its normalized global W is constructed from r and m, with every
-local integrability and Hamiltonian condition discharged. -/
+/-! The preparation limit for the constant-turn Mukhanov-Sasaki family.
+The normalized global flow is constructed from r and m using the local
+integrability and Hamiltonian properties of the physical generator. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -67,8 +67,8 @@ theorem normalized_physical_flow_exists (r m : ℝ) (hr : r ≠ 0) :
   obtain ⟨W,hAC,hODE,hSym,hNorm,_⟩ := uv_L1_global_state_channel hUV hloc hham
   exact ⟨W,hAC,by simpa only [he] using hODE,hSym,hNorm⟩
 
-/-- Completed first assertion of the new Theorem 2. The preparation limit
-exists at every positive fixed observation scale of the actual MS family. -/
+/-- The preparation limit exists at every positive fixed observation scale
+of the constant-turn Mukhanov-Sasaki family. -/
 theorem physical_preparation_limit_exists (r m : ℝ) (hr : r ≠ 0) :
     ∃ W : ℝ → Mat4,NormalizedPhysicalFlow r m W ∧
       ∀ ell>0,Tendsto (relativeResponse W ell) atTop (𝓝 (rowInvariant (observeRow (W ell)))) := by

@@ -332,7 +332,7 @@ def ConstantCouplingAnalyticSeparationSpec : Prop :=
 theorem constantCouplingAnalyticSeparation_specification : ConstantCouplingAnalyticSeparationSpec :=
   @Inflation.ms_state_channel_separation
 
-/-- Equation (35) with the same partially transposed trace-class operator. -/
+/-- The spectral trace-norm formula for the partially transposed output. -/
 theorem spectral_negativity_specification (C : FockChannel ℕ ℕ) (Phi : GaussianChannel1)
     (hC : ActualGaussianWeylLaw C Phi.X Phi.Y) (hCP : Phi.Physical)
     (n : ℝ) (hn : 0 < n) :

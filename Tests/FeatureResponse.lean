@@ -8,7 +8,7 @@ set_option backward.isDefEq.respectTransparency false
 namespace InflationFeatureTests
 open Inflation Inflation.Features MeasureTheory
 
-/-- Same original full covariance before and after the kick, equation (61). -/
+/-- The full correlated covariance before and after the curvature kick. -/
 def CovarianceChangeSpec : Prop :=
   ∀ (S V : Mat4) (g : ℝ),
     (S*kick g)*V*(S*kick g).transpose-S*V*S.transpose=

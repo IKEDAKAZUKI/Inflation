@@ -100,7 +100,7 @@ theorem adjointEntropyFirst_hasDerivAt (r m : ℝ) (hr : r ≠ 0) (x : ℝ) :
   dsimp [adjointEntropySecond]
   ring
 
-/-- E3 holds for the original actual Fourier-constructed adjoint. -/
+/-- The Fourier construction satisfies the adjoint differential equations. -/
 theorem actualAdjoint_hasDerivAt (r m : ℝ) (hr : r ≠ 0) (x : ℝ) (hx : 0<x) :
     HasDerivAt (actualAdjoint r m) (adjointAction x r m (actualAdjoint r m x)) x := by
   have hODE := fourier_adjoint_reconstruction x r m

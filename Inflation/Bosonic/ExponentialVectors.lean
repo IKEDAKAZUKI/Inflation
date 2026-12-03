@@ -15,7 +15,7 @@ namespace Inflation.Bosonic
 open Filter Topology InnerProductSpace
 open scoped ENNReal
 
-/-- The coefficient in the SAME photon-number basis used by pureLoss. -/
+/-- The coefficient in the same photon-number basis used by pureLoss. -/
 def exponentialCoefficient (z : ℂ) (m : ℕ) : ℂ :=
   z^m / (Real.sqrt (m.factorial : ℝ) : ℂ)
 
@@ -96,7 +96,7 @@ end
 section
 
 
-/-! Totality of the original coefficient exponential family is PROVED,
+/-! Totality of the original coefficient exponential family is proved,
 using scalar power-series uniqueness. This is not a totality field. -/
 noncomputable section
 namespace Inflation.Bosonic
@@ -146,7 +146,7 @@ theorem eq_zero_of_inner_exponential_vector (x : FockSpace ℕ)
   have hz : star (x m) = 0 := (div_eq_zero_iff.mp hcm).resolve_right hden
   simpa using congrArg star hz
 
-/-- The concrete coherent family spans a dense subspace of the SAME Fock space. -/
+/-- The concrete coherent family spans a dense subspace of the same Fock space. -/
 theorem exponential_vector_total :
     (Submodule.span ℂ (Set.range exponentialVector)).topologicalClosure = ⊤ := by
   let K := Submodule.span ℂ (Set.range exponentialVector)

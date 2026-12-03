@@ -1,9 +1,9 @@
 import Inflation.Modulation.FeatureNormalizedError
 import Inflation.Modulation.BDCovarianceRate
 
-/-! Equation 66 with the full correlated BD covariance of the same physical
-flow. The denominator is proved positive before normalization. The error
-retains both kick orders and is uniform on every bounded kick interval. -/
+/-! The feature response with the full correlated Bunch-Davies covariance.
+The normalization denominator is positive. The error retains both kick orders
+and is uniform on every bounded interval of kick strengths. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -71,7 +71,7 @@ theorem physical_feature_polynomial_remainder (r m : ℝ) (hr : r ≠ 0)
     dsimp [e]
     ring
 
-/-- Equation 66 in its bounded-strength O(|g|/t) form. The strength bound is
+/-- The feature-response error in its bounded-strength O(|g|/t) form. The strength bound is
 chosen before both physical scales, and g=0 is included. -/
 theorem physical_feature_bounded_strength_remainder (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W) (G : ℝ) (hG : 0≤G) :

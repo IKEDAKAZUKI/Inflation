@@ -1,0 +1,9 @@
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+
+# For symbolic identity checks
+sympy==1.14.0
+
+# For manuscript builds and figure previews
+PyMuPDF>=1.26

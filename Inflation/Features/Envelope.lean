@@ -1,8 +1,7 @@
 import Mathlib
 
-/-! Exact row-envelope algebra for Cosmology.pdf, equations (68)-(70).
-Rows use the Euclidean sum of squares explicitly. Equation (69)'s numerical
-coefficient is recorded separately from the exact harmonic identity. -/
+/-! Exact algebra of the feature envelope under row rotation.
+The harmonic coefficients are determined by Euclidean norms and inner products. -/
 noncomputable section
 set_option autoImplicit false
 namespace Inflation.Features
@@ -58,7 +57,7 @@ theorem mixed_area (u v : Row) (theta : ℝ) :
       ring
     _ = _ := by rw [Real.sin_sq_add_cos_sq]; ring
 
-/-- Equation (68) for the exact limiting row rotation. -/
+/-- The squared curvature-row norm under the limiting rotation. -/
 theorem equation68 (u v : Row) (theta : ℝ) :
     rowSq (mixedS u v theta)=rowTotal u v/2+
       (rowSq u-rowSq v)/2*Real.cos (2*theta)+rowDot u v*Real.sin (2*theta) := by
@@ -73,7 +72,7 @@ theorem equation68 (u v : Row) (theta : ℝ) :
       ring
     _ = _ := by dsimp [rowTotal]; nlinarith [hu,hv]
 
-/-- The exact harmonic form underlying (69), with its model-dependent coefficients. -/
+/-- The exact harmonic form of the envelope with model-dependent coefficients. -/
 theorem envelope_harmonic (u v : Row) (hD : 0<rowTotal u v) (theta : ℝ) :
     envelope u v theta=1/2+
       (rowSq u-rowSq v)/(2*rowTotal u v)*Real.cos (2*theta)+
@@ -106,7 +105,7 @@ theorem amplitude_gram (u v : Row) :
   dsimp [amplitudeRadicand,rowTotal]
   nlinarith
 
-/-- Equation (70) is invariant under the mixing phase. -/
+/-- The envelope amplitude is invariant under the mixing phase. -/
 theorem equation70 (u v : Row) (theta : ℝ) :
     envelopeAmplitude (mixedS u v theta) (mixedE u v theta)=envelopeAmplitude u v := by
   have ht : rowTotal (mixedS u v theta) (mixedE u v theta)=rowTotal u v := mixed_total u v theta

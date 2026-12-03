@@ -123,7 +123,7 @@ end
 section
 
 
-/-! Characteristic function of the SAME signed infinite spectral operator.
+/-! Characteristic function of the same signed infinite spectral operator.
 The trace-class coherent resolution and a convergent plane integral retain
 all nu > 0, including negative odd-number eigenvalues. -/
 noncomputable section

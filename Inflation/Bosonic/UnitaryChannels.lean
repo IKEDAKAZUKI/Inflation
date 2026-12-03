@@ -28,7 +28,7 @@ def fockUnitaryCP {ι κ : Type*} (U : FockSpace ι ≃ₗᵢ[ℂ] FockSpace κ)
     (U : FockSpace ι ≃ₗᵢ[ℂ] FockSpace κ) (T : FockOperator ι) :
     fockUnitaryCP U T=fockUnitaryChannel U T := rfl
 
-/-- Positive square-root uniqueness gives covariance of the ACTUAL absolute value. -/
+/-- Positive square-root uniqueness gives covariance of the actual absolute value. -/
 theorem fock_unitary_absolute_value {ι κ : Type*}
     (U : FockSpace ι ≃ₗᵢ[ℂ] FockSpace κ) (T : FockOperator ι) :
     CFC.abs (fockUnitaryChannel U T)=fockUnitaryChannel U (CFC.abs T) := by
@@ -36,7 +36,7 @@ theorem fock_unitary_absolute_value {ι κ : Type*}
     (map_nonneg (fockUnitaryChannel U) (CFC.abs_nonneg T))]
   rw [← map_mul,CFC.abs_mul_abs,map_mul,map_star]
 
-/-- Pull the canonical output basis back along the ACTUAL unitary. -/
+/-- Pull the canonical output basis back along the actual unitary. -/
 def unitaryPullbackBasis {ι κ : Type*} (U : FockSpace ι ≃ₗᵢ[ℂ] FockSpace κ) :
     HilbertBasis κ ℂ (FockSpace ι) := HilbertBasis.ofRepr (U.trans (fockBasis κ).repr)
 

@@ -1,7 +1,7 @@
 import Inflation.Bosonic.FiniteEnergyQuadratures
 import Inflation.Bosonic.PureLossLimits
 
-/-! Finite-energy preservation by the ACTUAL infinite pure-loss channel.
+/-! Finite-energy preservation by the actual infinite pure-loss channel.
 Nonnegative weighted sums are controlled before rearrangement; trace-norm
 convergence alone is not asserted to preserve unbounded moments. -/
 noncomputable section

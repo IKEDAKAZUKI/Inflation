@@ -2,7 +2,7 @@ import Inflation.Bosonic.ChannelCharacteristicUniqueness
 import Inflation.Bosonic.PureLossWeyl
 
 /-! Actual composition of the existing infinite-Kraus pure-loss channels.
-The matrix/characteristic composition is returned to equality of the ORIGINAL
+The matrix/characteristic composition is returned to equality of the original
 maps, including all reference extensions. This is a calibration example, not
 an assertion that the general manuscript MS/QSI channel has been constructed.
 -/
@@ -61,7 +61,7 @@ theorem pure_loss_local_one : pureLossLocal 1 (by norm_num) (by norm_num) = Cont
 end FockTraceClass
 open FockTraceClass
 
-/-- Full channel equality, NOT just equality of one-time covariance matrices. -/
+/-- Full channel equality, not just equality of one-time covariance matrices. -/
 theorem pure_loss_channel_composition (η θ : ℝ) (hη0 : 0 ≤ η) (hη1 : η ≤ 1)
     (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
     (pureLossFockChannel η hη0 hη1).comp (pureLossFockChannel θ hθ0 hθ1) =

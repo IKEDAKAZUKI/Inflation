@@ -1,29 +1,31 @@
-# Theorem 2 and Appendix E
+# Constant-turn modulation
 
-The mathematical source is the 28-page manuscript dated October 10, 2026. Its PDF, matching TeX, bibliography and figures are registered in `paper/source.json`. The formalization proves the physical ordered-limit statement for every real nonzero turn coupling and every finite nonnegative bare mass.
+The formalization constructs the asymptotic feature-envelope amplitude for every
+nonzero real turn coupling and finite nonnegative bare entropy mass. The
+[manuscript](../paper/manuscript.pdf) presents the result and its physical regime.
 
-\[
+$$
 \lim_{\ell\to0^+}\lim_{t\to\infty}R(r,m,\ell,t)
  =\operatorname{sech}\!\left(\frac{\pi|r|}{2}\right),
 \qquad r\ne0,\quad m\ge0.
-\]
+$$
 
-Here `relativeResponse` is the original row invariant of `S(ell,t)=W(ell)W(t)⁻¹`. Final-side rotations remain in `W` when the curvature-field row is selected. The public theorem has exactly the independently stated source proposition as its type.
+Here `relativeResponse` is the original row invariant of `S(ell,t)=W(ell)W(t)⁻¹`. Final-side rotations remain in `W` when the curvature-field row is selected. Independent theorem specifications preserve the parameter domain and order of limits.
 
 ```lean
 import Inflation
 
-#check Inflation.Cosmology.theorem2
-#check Inflation.Cosmology.theorem2_finite_scale
-#check Inflation.Cosmology.equation66_error
-#check Inflation.Cosmology.harmonic_envelope_error
+#check Inflation.Modulation.physical_modulation_theorem
+#check Inflation.Modulation.physical_two_scale_estimate
+#check Inflation.Modulation.physical_feature_bounded_strength_remainder
+#check Inflation.Modulation.physical_harmonic_envelope_rate
 ```
 
 ## The physical construction
 
 `normalized_physical_flow_exists` constructs a globally defined normalized fundamental matrix for the manuscript Mukhanov–Sasaki generator. Local absolute continuity and the a.e. differential equation are upgraded to pointwise differentiability on the positive half-line in `PhysicalRegularity.lean`.
 
-The endpoint coefficient, Fourier integral, adjoint row, normalization and late functional belong to this same model. `connection_data_exists` constructs every field of `ConnectionData` from `r`, `m` and `NormalizedPhysicalFlow r m W`. The public theorem constructs its connection data from the original model hypotheses.
+The endpoint coefficient, Fourier integral, adjoint row, normalization and late functional belong to this same model. `connection_data_exists` constructs every field of `ConnectionData` from `r`, `m` and `NormalizedPhysicalFlow r m W`. The modulation theorem constructs its connection data from the model hypotheses.
 
 | Construction | Main declaration | Module |
 | --- | --- | --- |
@@ -51,11 +53,11 @@ The damped Gamma integral is evaluated from its integrability and differentiatio
 
 `actualAdjoint_leading_limit` proves convergence of the difference between the constructed adjoint and its oscillating Coulomb leading row. The individual oscillatory phases remain in the formulas. The two Gram quantities have limits
 
-\[
+$$
 \|w_*(t)\|_2^2\longrightarrow8\bigl(|C_+|^2+|C_-|^2\bigr),
 \qquad
 \det w_*(t)\longrightarrow4\bigl(|C_+|^2-|C_-|^2\bigr).
-\]
+$$
 
 The coefficients are the manuscript Gamma expressions with the coefficient of this same normalized endpoint solution. Their norm ratio is `exp(πr/2)` for both signs of `r`. The shared mass-dependent factor cancels in the normalized row invariant.
 
@@ -63,23 +65,23 @@ The coefficients are the manuscript Gamma expressions with the coefficient of th
 
 Write `M=m²+r²` and let `B_n` be the real Fourier jet of order `n`. The removable normalization is
 
-\[
+$$
 N=a_*'(0)=\frac{M B_1(0)}{r^2}.
-\]
+$$
 
 The actual Fourier equation gives `(M+10) B₃(0)+(m²+6) B₁(0)=0`. Differentiability and L'Hopital's rule establish the one-sided quotients required by the rescaled adjoint. In particular,
 
-\[
+$$
 \frac{B_0(x)-xB_1(x)}{x^3}\longrightarrow-\frac{B_3(0)}3.
-\]
+$$
 
 Consequently,
 
-\[
+$$
 w_*(x)D(x)^{-1}\longrightarrow N\lambda_0,
 \qquad
 \lambda_0=\left(1,\frac{m^2}{3M},-\frac{3r}{M},-\frac rM\right).
-\]
+$$
 
 These are right-sided limits of functions on `x>0`. The proof evaluates the removable limits from the positive physical domain.
 
@@ -89,34 +91,34 @@ The physical late construction proves `D(x)W(x)→e_q L`. The conserved pairing 
 
 For
 
-\[
+$$
 0<\gamma<\delta,
 \qquad
 \delta=\frac32-\operatorname{Re}\sqrt{\frac94-M},
-\]
+$$
 
 the shifted entropy block has
 
-\[
+$$
 \tau_\gamma=3-2\gamma>0,
 \qquad d_\gamma=M-3\gamma+\gamma^2>0.
-\]
+$$
 
 `ShiftedLyapunov.lean` constructs a positive form with
 
-\[
+$$
 P=\frac{M^2+d_\gamma+(\gamma-3)^2}{2\tau_\gamma d_\gamma},\quad
 Q=\frac{M\gamma-\gamma+3}{2\tau_\gamma d_\gamma},\quad
 S=\frac{d_\gamma+\gamma^2+1}{2\tau_\gamma d_\gamma}.
-\]
+$$
 
 Its determinant is `((M+1)²+τγ²)/(4τγ²dγ)>0`. Along the stable dynamics, the energy derivative is `-2γ E` minus a positive square sum. Young's inequality absorbs the coupling to the exponentially small perturbation and leaves an `exp(-4s)` forcing term. The resulting energy bound has exponent `2γ`, and the vector norm bound has exponent `γ`.
 
 The center derivative has an integrable `exp(-2s)` bound. Together these estimates prove
 
-\[
+$$
 \|\ell e_q^{\mathsf T}W(\ell)-L\|\le C\ell^\gamma.
-\]
+$$
 
 The argument covers the light-mass range and the repeated root `M=9/4` with the same strict exponent condition.
 
@@ -124,10 +126,10 @@ The argument covers the light-mass range and the repeated root `M=9/4` with the 
 
 The canonical quantitative ultraviolet construction is identified with the same normalized physical flow by the conserved symplectic pairing. Both its dressed matrix and inverse have `C/t` errors. Local Lipschitz regularity of the row invariant at nonzero `L`, including zero-amplitude rows, then gives
 
-\[
+$$
 \left|R(r,m,\ell,t)-\operatorname{sech}(\pi|r|/2)\right|
 \le\frac{C_1}{t}+C_2\ell^\gamma.
-\]
+$$
 
 `physical_two_scale_estimate` quantifies the constants and positive thresholds before both scales. The conclusion holds for every `0<ell≤ell0` and every `t≥t0`. The constants may depend on the fixed model and exponent. The full quantifier order is independently checked in `Tests/ModulationTheorem.lean`.
 
@@ -135,21 +137,21 @@ The canonical quantitative ultraviolet construction is identified with the same 
 
 The same physical flow has a quantitative BD-to-vacuum covariance bound. Applied to the exact correlated quadratic kick, it gives a positive lower bound for the normalization denominator and
 
-\[
+$$
 |\text{signal}-f(-g\sin2\vartheta+g^2\sin^2\vartheta)|
 \le \frac{C(|g|+g^2)}t.
-\]
+$$
 
 On any prescribed interval `|g|≤G`, this becomes `C_G |g|/t`, including `g=0`. The proof preserves the complete correlated BD input.
 
 `physical_harmonic_envelope_rate` also proves the error between the actual finite-preparation fraction and
 
-\[
+$$
 \frac12+\frac{\mathcal A(e_q^{\mathsf T}W(\ell))}{2}
 \cos(r\log t+\psi).
-\]
+$$
 
-Its phase is fixed for each observation scale and its remainder is `C/t`. The stronger fraction estimate is uniform over all positive observation scales. These analytic statements have direct independent specifications in `Tests/FeatureRemainders.lean`. The manuscript's fitted coefficient 0.043 and its numerical parameter scans retain their numerical status.
+Its phase is fixed for each observation scale and its remainder is `C/t`. The stronger fraction estimate is uniform over all positive observation scales. These analytic statements have direct independent specifications in `Tests/FeatureRemainders.lean`. The fitted amplitudes and finite-scale parameter scans are described in the [numerical methods](Numerics.md).
 
 ## Kernel verification
 

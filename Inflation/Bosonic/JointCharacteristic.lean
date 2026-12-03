@@ -2,7 +2,7 @@ import Inflation.Bosonic.TensorObservables
 import Inflation.Bosonic.CharacteristicUniqueness
 import Inflation.Bosonic.LocalChannelTMSV
 
-/-! Joint characteristic functions on the SAME two-mode trace class.
+/-! Joint characteristic functions on the same two-mode trace class.
 A bounded weighted partial trace reduces uniqueness to the proved one-mode
 strong-integral reconstruction. No operator-norm Bochner integral is used. -/
 noncomputable section
@@ -175,7 +175,7 @@ theorem source_tmsv_joint_weyl_action (C : FockChannel ℕ ℕ)
       g ξ * jointWeylCharacteristic (ofDensity (sourceTMSV n hn)) (F ξ) ζ :=
   tensor_weyl_action C F g hC _ ξ ζ
 
-/-- A separately constructed joint candidate is the SAME source output once
+/-- A separately constructed joint candidate is the same source output once
 its full characteristic law is established, without a covariance shortcut. -/
 theorem source_tmsv_output_eq_of_joint_weyl (C : FockChannel ℕ ℕ)
     (F : WeylSpace → WeylSpace) (g : WeylSpace → ℂ)

@@ -1,7 +1,7 @@
 import Inflation.Symplectic.Omega
 
-/-! Exact localized curvature kick in Cosmology.pdf, equations (60)-(65).
-The full correlated covariance and the same subsequent propagator are retained. -/
+/-! A localized curvature kick and its exact propagated response.
+The covariance includes curvature-entropy correlations. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -32,7 +32,7 @@ theorem kick_inverse (g : ℝ) : kick g*kick (-g)=1 := by
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [kick,kickGenerator,Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two]
 
-/-- Change of the full propagated covariance in equation (61). -/
+/-- The change of the full propagated covariance under a curvature kick. -/
 def covarianceChange (S V : Mat4) (g : ℝ) : Mat4 :=
   S*(kick g*V*(kick g).transpose-V)*S.transpose
 
@@ -42,7 +42,7 @@ theorem equation61 (S V : Mat4) (g : ℝ) :
   rw [Matrix.transpose_mul]
   noncomm_ring
 
-/-- Coefficients from equation (63), including curvature-entropy correlations. -/
+/-- The linear and quadratic response coefficients, including curvature-entropy correlations. -/
 def responseA (S : Mat4) : ℝ := S q p
 def responseB (S V : Mat4) : ℝ := (S*V) q q
 def featureVariance (V : Mat4) : ℝ := V q q
@@ -53,7 +53,7 @@ theorem equation63 (S V : Mat4) :
     featureVariance V=V (0,0) (0,0) := by
   exact ⟨rfl,rfl,rfl⟩
 
-/-- Equation (62) holds for every real g and every symmetric full covariance. -/
+/-- The curvature-variance response holds for every real kick strength and symmetric covariance. -/
 theorem equation62 (S V : Mat4) (hV : V.transpose=V) (g : ℝ) :
     covarianceChange S V g q q=
       -2*g*responseA S*responseB S V+g^2*(responseA S)^2*featureVariance V := by

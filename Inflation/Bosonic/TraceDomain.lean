@@ -2,7 +2,7 @@ import Inflation.Bosonic.TMSVMoments
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 /-! Domain-safe actual trace-class operators. The raw real-valued selector
-is NOT a norm on all bounded operators. No Banach/triangle/ideal instance is
+is not a norm on all bounded operators. No Banach/triangle/ideal instance is
 asserted before its analytic obligations have been proved. -/
 noncomputable section
 namespace Inflation.Bosonic
@@ -47,7 +47,7 @@ lemma nonnegative_tsum_finite_iff {ι : Type*} (f : ι → ℝ) (hf : ∀ i,0≤
     simpa only [ENNReal.toReal_ofReal (hf _)] using hs
   · exact Summable.tsum_ofReal_ne_top
 
-/-- The extended selector is finite EXACTLY on the existing source domain. -/
+/-- The extended selector is finite exactly on the existing source domain. -/
 theorem extended_trace_norm_finite_iff {ι : Type*} (T : FockOperator ι) :
     extendedFockTraceNorm T≠∞ ↔ IsFockTraceClass T :=
   nonnegative_tsum_finite_iff _ (fock_abs_diagonal_nonneg T)
@@ -77,7 +77,7 @@ theorem infinite_identity_extended_trace_norm_top (ι : Type*) [Infinite ι] :
   by_contra h
   exact infinite_identity_not_trace_class ι ((extended_trace_norm_finite_iff _).mp h)
 
-/-- The positive quadratic form is the norm square of the ACTUAL square root. -/
+/-- The positive quadratic form is the norm square of the actual square root. -/
 lemma positive_inner_sqrt {ι : Type*} (A : FockOperator ι) (hA : 0≤A) (x : FockSpace ι) :
     inner ℂ x (A x)=((‖CFC.sqrt A x‖^2 : ℝ):ℂ) := by
   have hsa : IsSelfAdjoint (CFC.sqrt A) := (CFC.sqrt_nonneg A).isSelfAdjoint

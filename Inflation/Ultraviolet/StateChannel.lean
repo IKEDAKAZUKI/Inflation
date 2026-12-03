@@ -1,9 +1,9 @@
 import Inflation.Ultraviolet.TailBounds
 import Inflation.Ultraviolet.Propagator
 
-/-! Ultraviolet covariance convergence and channel periodicity, equations (45)-(47).
-The exact B5 tails, general coupling profile, independent BD boundary
-problem and both state/channel estimates refer to ONE constructed raw flow. -/
+/-! Ultraviolet covariance convergence and channel periodicity.
+The tail bounds, general coupling profile, Bunch-Davies boundary condition
+and state and channel estimates refer to one constructed physical flow. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -56,8 +56,8 @@ structure StateChannelConclusion (d : UltravioletData) (a : ℝ)
     (msGaussianCPMatrix (systemBlock (fundamentalFlow W x t))
       (environmentBlock (fundamentalFlow W x t)) VE).PosSemidef
 
-/-- Complete fixed-background/fixed-final current Theorem 1 with exact tails and
-independently characterized unique BD modes. General locally-L1 raw dynamics. -/
+/-- Ultraviolet convergence and channel periodicity at a fixed background and
+observation time, with unique Bunch-Davies modes and locally integrable dynamics. -/
 theorem ultraviolet_state_channel (d : UltravioletData) {a cK : ℝ}
     (h : UltravioletHypotheses d a cK) :
     ∃ W : ℝ → Mat4,∃ M : ℝ → PositiveModes,StateChannelConclusion d a W M := by

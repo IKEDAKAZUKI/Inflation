@@ -2,7 +2,7 @@ import Inflation.Bosonic.TMSVPhaseOutput
 import Inflation.Bosonic.TMSVCutoff
 import Inflation.Bosonic.TraceControl
 
-/-! Both independent trace-norm limits are transported through an ACTUAL
+/-! Both independent trace-norm limits are transported through an actual
 all-reference local unitary channel. The PT of the same output is recovered
 from the finite-cutoff coefficient relations and the closed graph theorem.
 This unitary special case does not assert arbitrary noisy Gaussian outputs. -/
@@ -73,7 +73,7 @@ theorem tmsv_phase_two_cutoff_limits (n : ℝ) (hn : 0<n) (z : ℂ) (hz : ‖z�
     exact (fock_unitary_trace_distance (numberPhaseUnitary z hz) _ _ (tmsv_partial_transpose_truncation_exact h0.le h1 K).1).2
   simpa only [hρ,hpt] using h
 
-/-- A second, independent derivation of the ACTUAL output PT relation: it
+/-- A second, independent derivation of the actual output PT relation: it
 passes through the two trace-norm limits and the finite-cutoff relations.
 No globally bounded/continuous partial transpose is used. -/
 theorem tmsv_phase_PT_via_two_limits (n : ℝ) (hn : 0<n) (z : ℂ) (hz : ‖z‖=1) :

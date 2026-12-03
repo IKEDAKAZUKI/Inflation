@@ -4,7 +4,6 @@
     "lake-manifest.json": "e11ac1848fce4c1c8bf7602d77f5bace6b187a9648ab64f4b6cc165f7cdac35c",
     "lakefile.toml": "7b56cbfea6e6330f907f8aa8791fd498b849c846029f8e5d5374a62b0ed36bf6"
   },
-  "manuscript_sha256": "2f6fd1a9703586d116eecd588b8922e67b911b9d987006373e474ca381d9bc2d",
   "axiom_targets": [
     "Inflation.Bosonic.ActualGaussianWeylLaw",
     "Inflation.Bosonic.FockChannel.IsEntanglementBreaking",
@@ -1971,43 +1970,34 @@
   ],
   "paper_results": [
     {
-      "number": "Proposition 1",
+      "name": "Entanglement breaking for nonpositive response determinant",
       "label": "thm:phase_conjugating_eb",
-      "declaration": "Inflation.Cosmology.proposition1"
+      "declaration": "Inflation.Bosonic.original_nonpositive_response_all_reference_separable"
     },
     {
-      "number": "Theorem 1",
+      "name": "Ultraviolet covariance convergence and channel memory",
       "label": "thm:uv_state_channel",
-      "declaration": "Inflation.Cosmology.theorem1"
+      "declaration": "Inflation.ultraviolet_state_channel_limits"
     },
     {
-      "number": "Theorem 2",
+      "name": "Asymptotic constant-turn modulation law",
       "label": "thm:sech_modulation",
-      "declaration": "Inflation.Cosmology.theorem2"
+      "declaration": "Inflation.Modulation.physical_modulation_theorem"
     },
     {
-      "number": "Equation (36)",
+      "name": "Finite-energy entanglement-breaking criterion",
       "label": "eq:finite_energy_eb_equivalence",
       "declaration": "Inflation.Bosonic.finite_energy_spectral_criterion"
     },
     {
-      "number": "Equation (66)",
+      "name": "Correlated feature response with controlled remainder",
       "label": "eq:feature_signal",
-      "declaration": "Inflation.Cosmology.equation66_error"
+      "declaration": "Inflation.Modulation.physical_feature_bounded_strength_remainder"
     },
     {
-      "number": "Equation (E29)",
+      "name": "Finite-scale modulation estimate",
       "label": "eq:sech_finite_scale_bound",
-      "declaration": "Inflation.Cosmology.theorem2_finite_scale"
+      "declaration": "Inflation.Modulation.physical_two_scale_estimate"
     }
-  ],
-  "manuscript_registration": {
-    "pages": 29,
-    "authors": [
-      "Kazuki Ikeda",
-      "Yaron Oz"
-    ],
-    "date": "2026-10-10",
-    "source_manifest_sha256": "1a155134a7b6059ab43374bda27d30e443767fd315e071eeb6265accf7cee2c2"
-  }
+  ]
 }

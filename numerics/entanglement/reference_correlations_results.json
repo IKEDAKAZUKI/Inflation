@@ -1,0 +1,245 @@
+{
+  "parameters": {
+    "n": 0.2,
+    "rtol": 1e-11,
+    "atol": 1e-13,
+    "samples": 1201,
+    "N_final": 6.0
+  },
+  "entropy_covariance": [
+    [
+      0.5029940294641949,
+      -0.024450729042256147
+    ],
+    [
+      -0.024450729042256147,
+      0.4982128897227404
+    ]
+  ],
+  "entropy_symplectic_eigenvalue": 0.5000002707818706,
+  "h_n": 0.5406734506395656,
+  "two_h_n": 1.0813469012791312,
+  "final": {
+    "N": 6.0,
+    "E_SR": 0.06580268888477894,
+    "E_ER": 0.14222148451463953,
+    "E_SER": 0.8670147265073022,
+    "pairwise_negativity_sum": 0.20802417339941848,
+    "negativity_difference": 0.6589905531078837,
+    "I_RS": 0.5192379307577359,
+    "I_RE": 0.5621086226751784,
+    "I_R_SE": 1.0813469011453605,
+    "I_RP": 0.0,
+    "I_RP_given_E": 3.478430694592305e-07,
+    "I_RE_given_S": 0.5621089703876222,
+    "I_RS_given_E": 0.5192382784701821,
+    "S_P": 4.365532423368927e-06,
+    "S_R": 0.5406734506395658,
+    "total_information_identity_error": -1.337707722370851e-10,
+    "pair_information_identity_error": -3.1474822748123188e-12,
+    "chain_rule_error": -2.220446049250313e-15,
+    "purity_spectrum": [
+      0.4999999999702682,
+      0.4999999999995388,
+      0.5000000000000001,
+      0.5000000000078269
+    ],
+    "entropy_purification": 2.0799068987766009e-10
+  },
+  "initial": {
+    "N": -2.9959318617398316,
+    "E_SR": 0.8670147264905678,
+    "E_ER": 0.0,
+    "E_SER": 0.8670147264905672,
+    "pairwise_negativity_sum": 0.8670147264905678,
+    "negativity_difference": -5.551115123125783e-16,
+    "I_RS": 1.0813469012791233,
+    "I_RE": 0.0,
+    "I_R_SE": 1.0813469012791233,
+    "I_RP": 0.0,
+    "I_RP_given_E": 0.0,
+    "I_RE_given_S": -3.7464267257057704e-18,
+    "I_RS_given_E": 1.0813469012791235,
+    "S_P": 4.365532423368927e-06,
+    "S_R": 0.5406734506395658,
+    "total_information_identity_error": -7.993605777301127e-15,
+    "pair_information_identity_error": -7.993605777301127e-15,
+    "chain_rule_error": 0.0,
+    "purity_spectrum": [
+      0.5000000000000001,
+      0.5000000000000001,
+      0.5000000000000001,
+      0.5000000000000002
+    ],
+    "entropy_purification": 2.0794222842209286e-14
+  },
+  "maxima": {
+    "total_information_identity_error": 4.4726067294220684e-10,
+    "pair_information_identity_error": 2.6464808122739214e-10,
+    "chain_rule_error": 4.39648317751562e-14,
+    "I_RP": 0.0,
+    "entropy_purification": 7.266466477884321e-10
+  },
+  "tight_final": {
+    "N": 6.0,
+    "E_SR": 0.0658026888811545,
+    "E_ER": 0.14222148451636574,
+    "E_SER": 0.8670147265101644,
+    "pairwise_negativity_sum": 0.20802417339752022,
+    "negativity_difference": 0.6589905531126442,
+    "I_RS": 0.5192379307402191,
+    "I_RE": 0.5621086226688716,
+    "I_R_SE": 1.0813469011230847,
+    "I_RP": 0.0,
+    "I_RP_given_E": 3.4786674518727523e-07,
+    "I_RE_given_S": 0.5621089703828636,
+    "I_RS_given_E": 0.5192382784542132,
+    "S_P": 4.365803208362074e-06,
+    "S_R": 0.5406734506395658,
+    "total_information_identity_error": -1.5604650904776918e-10,
+    "pair_information_identity_error": -3.2953639816923896e-12,
+    "chain_rule_error": -1.9984014443252818e-15,
+    "purity_spectrum": [
+      0.49999999996812805,
+      0.49999999999997885,
+      0.5000000000000001,
+      0.5000000000128447
+    ],
+    "entropy_purification": 3.349700642670262e-10
+  },
+  "tight_final_changes": {
+    "E_SR": 3.624447963979094e-12,
+    "E_ER": 1.726202514262809e-12,
+    "E_SER": 2.862265979786116e-12,
+    "pairwise_negativity_sum": 1.8982593275040927e-12,
+    "negativity_difference": 4.760525307290209e-12,
+    "I_RS": 1.7516876837930795e-11,
+    "I_RE": 6.306732913685664e-12,
+    "I_R_SE": 2.2275736810684066e-11,
+    "I_RP": 0.0,
+    "I_RP_given_E": 2.3675728044736388e-11,
+    "I_RE_given_S": 4.758637928148346e-12,
+    "I_RS_given_E": 1.596889287469594e-11,
+    "S_P": 2.7078499314668673e-10,
+    "S_R": 0.0,
+    "total_information_identity_error": 2.2275736810684066e-11,
+    "pair_information_identity_error": 1.4788170688007085e-13,
+    "chain_rule_error": 2.220446049250313e-16,
+    "entropy_purification": 1.2697937438936614e-10
+  },
+  "information_balance_bounds": {
+    "max_I_RP_given_E": 4.01111692438505e-06,
+    "twice_environment_entropy": 8.731064846737855e-06
+  },
+  "verification": {
+    "absolute_tolerance": 1e-08,
+    "maximum_errors": {
+      "joint_information": 4.4726067294220684e-10,
+      "purification_information_balance": 2.6464808122739214e-10,
+      "chain_rule": 4.39648317751562e-14,
+      "reference_purifier_independence": 0.0,
+      "total_negativity": 3.8043013184108077e-11,
+      "global_purity_spectrum": 5.249262136075572e-11,
+      "conditional_information_lower_bound": 0.0,
+      "conditional_information_upper_bound": 0.0
+    },
+    "passed": true
+  },
+  "tight_verification": {
+    "absolute_tolerance": 1e-08,
+    "maximum_errors": {
+      "joint_information": 1.5604650904776918e-10,
+      "purification_information_balance": 3.2953639816923896e-12,
+      "chain_rule": 1.9984014443252818e-15,
+      "reference_purifier_independence": 0.0,
+      "total_negativity": 1.95993221652202e-11,
+      "global_purity_spectrum": 3.1871949524031606e-11,
+      "conditional_information_lower_bound": 0.0,
+      "conditional_information_upper_bound": 0.0
+    },
+    "passed": true
+  },
+  "passive_beam_splitter_same_input": {
+    "transmissivity": 0.3058535025727313,
+    "E_SR": 0.35397223231072217,
+    "E_ER": 0.6532844823068893,
+    "E_SER": 0.8670147264905651,
+    "pairwise_negativity_sum": 1.0072567146176115,
+    "negativity_difference": -0.14024198812704636,
+    "I_RS": 0.3525833265230166,
+    "I_RE": 0.7287593748056596,
+    "I_R_SE": 1.0813469012791226,
+    "I_RP": 0.0,
+    "I_RP_given_E": 4.1999504489242945e-06,
+    "I_RE_given_S": 0.7287635747560955,
+    "I_RS_given_E": 0.35258752647346303,
+    "S_P": 4.365532423368927e-06,
+    "S_R": 0.5406734506395658,
+    "total_information_identity_error": -8.659739592076221e-15,
+    "pair_information_identity_error": -5.995204332975845e-15,
+    "chain_rule_error": -1.0436096431476471e-14,
+    "purity_spectrum": [
+      0.49999999999999967,
+      0.49999999999999994,
+      0.5000000000000001,
+      0.5000000000000002
+    ],
+    "entropy_purification": 1.241496986858064e-14
+  },
+  "passive_beam_splitter_after_system_squeeze": {
+    "transmissivity": 0.3058535025727313,
+    "squeeze_parameter": 2.0,
+    "E_SR": 0.03482750971329559,
+    "E_ER": 0.0771170524893369,
+    "E_SER": 0.867014726490563,
+    "pairwise_negativity_sum": 0.11194456220263249,
+    "negativity_difference": 0.7550701642879305,
+    "I_RS": 0.5295046480776144,
+    "I_RE": 0.5518420698715891,
+    "I_R_SE": 1.0813469012791552,
+    "I_RP": 0.0,
+    "I_RP_given_E": 1.833299239084596e-07,
+    "I_RE_given_S": 0.5518422532015244,
+    "I_RS_given_E": 0.5295048314075657,
+    "S_P": 4.365532423368927e-06,
+    "S_R": 0.5406734506395658,
+    "total_information_identity_error": 2.398081733190338e-14,
+    "pair_information_identity_error": -3.774758283725532e-15,
+    "chain_rule_error": -1.6431300764452317e-14,
+    "purity_spectrum": [
+      0.49999999999999967,
+      0.4999999999999998,
+      0.5,
+      0.500000000000003
+    ],
+    "entropy_purification": 1.0324030741406141e-13
+  },
+  "passive_beam_splitter_n1_vacuum": {
+    "n": 1.0,
+    "transmissivity": 0.5,
+    "E_SR": 0.824515914124211,
+    "E_ER": 0.824515914124211,
+    "E_SER": 1.7627471740390876,
+    "pairwise_negativity_sum": 1.649031828248422,
+    "negativity_difference": 0.11371534579066567,
+    "I_RS": 1.3862943611198908,
+    "I_RE": 1.3862943611198908,
+    "I_R_SE": 2.7725887222397896,
+    "I_RP": 0.0,
+    "I_RP_given_E": 3.9968028886505635e-15,
+    "I_RE_given_S": 1.3862943611198988,
+    "I_RS_given_E": 1.3862943611198988,
+    "S_P": 4.189626486814324e-15,
+    "S_R": 1.3862943611198904,
+    "total_information_identity_error": 8.43769498715119e-15,
+    "pair_information_identity_error": 4.440892098500626e-15,
+    "chain_rule_error": 0.0,
+    "purity_spectrum": [
+      0.4999999999999993,
+      0.4999999999999997,
+      0.5000000000000001,
+      0.5000000000000002
+    ],
+    "entropy_purification": 1.241496986858064e-14
+  }
+}

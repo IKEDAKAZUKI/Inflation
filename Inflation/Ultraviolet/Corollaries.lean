@@ -52,8 +52,7 @@ theorem ultraviolet_state_channel_periodicity (d : UltravioletData) {a cK : ℝ}
   obtain ⟨W,M,hM⟩ := ultraviolet_state_channel d h
   exact ⟨W,M,hM,fun VE hVE x hx => invariant_periodicity_of_estimates hM h.epsUV_tends VE hVE hx⟩
 
-/-- Recover the given raw generator from the source interaction-picture
-identity, equation 43. No independent raw coefficient is silently substituted. -/
+/-- Recover the physical generator from the interaction-picture identity. -/
 theorem raw_generator_of_interaction_identity (d : UltravioletData) (G : ℝ → Mat4)
     (hG : ∀ x>0,d.Gtilde x=(d.toUV.freeFrame x)⁻¹*(G x+omega4)*d.toUV.freeFrame x) :
     ∀ x>0,G x=d.toUV.rawGenerator x := by

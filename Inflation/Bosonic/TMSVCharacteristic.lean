@@ -1,7 +1,7 @@
 import Inflation.Bosonic.TMSVGaussianIntegral
 import Inflation.Bosonic.JointCharacteristic
 
-/-! The closed Gaussian characteristic of the ORIGINAL TMSV density.
+/-! The closed Gaussian characteristic of the original TMSV density.
 The full Hilbert-valued integral is evaluated before passing to the bounded
 trace pairing. No Gaussianity or output covariance is an input premise. -/
 noncomputable section

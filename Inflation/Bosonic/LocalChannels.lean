@@ -2,7 +2,7 @@ import Inflation.Bosonic.ProductStates
 
 /-! Operator-level local channels with actual trace-class tensor extensions.
 The laws say positivity, trace preservation and literal product compatibility.
-They do NOT assume separability preservation or entanglement breaking. Those
+They do not assume separability preservation or entanglement breaking. Those
 are derived below for the full trace-norm-closed separable set. -/
 noncomputable section
 namespace Inflation.Bosonic
@@ -32,7 +32,7 @@ lemma tensor_density {ι μ κ : Type} (C : FockChannel ι μ) (T : FockTraceCla
     (hT : IsDensity T) : IsDensity (C.tensor κ T) :=
   ⟨C.tensor_positive κ T hT.1,(C.tensor_trace κ T).trans hT.2⟩
 
-/-- Preservation of closed separability is PROVED from local tensor action
+/-- Preservation of closed separability is proved from local tensor action
 and continuity. It is not a post-processing axiom attached to the channel. -/
 theorem tensor_preserves_separable {ι μ κ : Type} (C : FockChannel ι μ)
     (T : FockTraceClass (ι × κ)) (hT : IsSeparable T) : IsSeparable (C.tensor κ T) := by

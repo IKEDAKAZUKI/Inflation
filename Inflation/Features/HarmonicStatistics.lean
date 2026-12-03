@@ -10,7 +10,7 @@ theorem rowSq_euclidean (u : EuclideanSpace ℝ (Fin 2)) : rowSq u=‖u‖^2 := 
   rw [EuclideanSpace.real_norm_sq_eq]
   exact rowSq_eq_sum u
 
-/-- A phase representation with the amplitude from equation (70), including zero amplitude. -/
+/-- The phase representation of the envelope, including zero amplitude. -/
 theorem envelope_phase (u v : Row) (hD : 0<rowTotal u v) :
     ∃ psi : ℝ,∀ theta : ℝ,
       envelope u v theta=1/2+envelopeAmplitude u v*Real.cos (2*theta+psi) := by
@@ -50,7 +50,7 @@ theorem envelope_extrema (u v : Row) (hD : 0<rowTotal u v) :
     rw [hpsi,show 2*((Real.pi-psi)/2)+psi=Real.pi by ring,Real.cos_pi]
     ring
 
-/-- The exact period mean in equation (69) is one half. -/
+/-- The exact period mean of the envelope is one half. -/
 theorem envelope_period_mean (u v : Row) (hD : 0<rowTotal u v) :
     (∫ theta in (0:ℝ)..Real.pi,envelope u v theta)/Real.pi=1/2 := by
   have hc : (∫ t in (0:ℝ)..Real.pi,Real.cos (2*t))=0 := by
@@ -74,7 +74,7 @@ theorem envelope_period_mean (u v : Row) (hD : 0<rowTotal u v) :
 
 
 
-/-- The exact limiting version of the harmonic form used in the numerical fit (69). -/
+/-- The exact limiting harmonic form in logarithmic preparation time. -/
 theorem logarithmic_harmonic_form (u v : Row) (hD : 0<rowTotal u v) (r : ℝ) :
     ∃ psi : ℝ,∀ x : ℝ,
       envelope u v (r*Real.log x/2)=1/2+

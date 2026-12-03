@@ -3,7 +3,7 @@ import Inflation.Bosonic.AllRankPreparedMoments
 section
 
 
-/-! Strict positivity of the SAME physical two-mode covariance and its real
+/-! Strict positivity of the same physical two-mode covariance and its real
 reference-momentum reversal. The reversed matrix is positive definite as a real
 matrix, without assuming the partially transposed operator is positive. -/
 noncomputable section

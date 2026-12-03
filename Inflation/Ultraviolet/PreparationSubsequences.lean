@@ -38,8 +38,7 @@ theorem preparationSubsequence_eq_normalized
     field_simp [hr]
     ring
 
-/-- The explicit preparation subsequences used in Theorem 3 really run to
-arbitrarily ultraviolet preparation scales. -/
+/-- The preparation subsequences tend to arbitrarily large ultraviolet scales. -/
 theorem preparationSubsequence_tendsto_atTop
     {x rInf phi : ℝ} (hx : 0 < x) (hr : rInf ≠ 0) :
     Tendsto (preparationSubsequence x rInf phi) atTop atTop := by

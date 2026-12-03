@@ -2,7 +2,7 @@ import Inflation.Bosonic.HSPartialTranspose
 import Inflation.Bosonic.SeparablePPT
 
 /-! The canonical reference PT exists for every trace-class input as an
-actual bounded Hilbert--Schmidt operator. Its codomain is NOT trace class.
+actual bounded Hilbert--Schmidt operator. Its codomain is not trace class.
 Closed separability supplies positivity without an externally provided PT. -/
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

@@ -58,7 +58,7 @@ theorem general_raw_flow_composition {W : ℝ → Mat4}
     _ = W x*((W t)⁻¹*W t)*(W u)⁻¹ := by noncomm_ring
     _ = _ := by rw [paperSymplectic_inv_mul (hSym t ht)]; simp
 
-/-- Exact Bunch-Davies covariance transport, source equation 48. -/
+/-- Exact transport of the Bunch-Davies covariance. -/
 theorem general_raw_vacuum_transport {W : ℝ → Mat4}
     (hSym : ∀ x>0,IsPaperSymplectic (W x)) (x : ℝ) {t : ℝ} (ht : 0<t) :
     fundamentalFlow W x t*symplecticVacuumCovariance (W t)*(fundamentalFlow W x t).transpose=

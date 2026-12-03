@@ -5,9 +5,8 @@ namespace Inflation
 open Filter
 open scoped Topology
 
-/-- Generic topological core of Theorem 3: two preparation subsequences
-escaping to the ultraviolet with distinct response limits rule out a common
-ultraviolet response limit. -/
+/-- Two preparation subsequences with unequal response limits establish
+persistent dependence on the ultraviolet preparation time. -/
 theorem no_common_limit_of_two_subsequences
     {f : ℝ → ℝ}
     {s0 s1 : ℕ → ℝ}

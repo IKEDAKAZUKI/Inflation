@@ -2,7 +2,7 @@ import Inflation.Bosonic.GaussianPhysicalSpectrum
 import Inflation.Bosonic.SourceGaussianCharacteristic
 import Inflation.Bosonic.PhysicalCovariance
 
-/-! Exact logarithmic negativity of the SAME physical source-output partial
+/-! Exact logarithmic negativity of the same physical source-output partial
 transpose, including singular response/noise and coincident symplectic roots. -/
 noncomputable section
 set_option autoImplicit false

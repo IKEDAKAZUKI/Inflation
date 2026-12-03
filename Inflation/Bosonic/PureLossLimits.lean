@@ -36,7 +36,7 @@ theorem pure_loss_one {κ : Type*} (T : FockTraceClass (ℕ × κ)) :
   · intro ell hell
     simp [pure_loss_one_weight,hell]
 
-/-- Transmission zero resets the system and retains the ACTUAL reference
+/-- Transmission zero resets the system and retains the actual reference
 marginal. This is distinct from the rank-one singular response problem. -/
 theorem pure_loss_zero_coefficient {κ : Type*} (T : FockTraceClass (ℕ × κ)) (a b : ℕ) (r s : κ) :
     inner ℂ (ket (a,r)) ((pureLoss 0 (by norm_num) (by norm_num) T).val (ket (b,s)))=

@@ -60,7 +60,7 @@ lemma quadrature_image_unique (i : Fin 2 × Fin 2) {psi u v : FockSpace (ℕ × 
   exact (hu p).trans (hv p).symm
 
 /-- Mixed-state second moments. The mean d is real, all centered
-quadrature/square-root images are ACTUAL Hilbert--Schmidt operators,
+quadrature/square-root images are actual Hilbert--Schmidt operators,
 and the Gram entries are attached to the same density rho. -/
 def HasFockCovariance (rho : FockOperator (ℕ × ℕ))
     (d : (Fin 2 × Fin 2) → ℝ) (V : (Fin 2 × Fin 2) → (Fin 2 × Fin 2) → ℝ) : Prop :=

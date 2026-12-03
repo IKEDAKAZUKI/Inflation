@@ -13,7 +13,7 @@ lemma hs_product_diagonal {ι κ : Type*} (P Q : FockSpace ι →L[ℂ] FockSpac
       inner ℂ (P (ket i)) (Q (ket i)) := by
   rw [ContinuousLinearMap.comp_apply,ContinuousLinearMap.adjoint_inner_right]
 
-/-- A product of two actual Hilbert--Schmidt maps is in the ORIGINAL
+/-- A product of two actual Hilbert--Schmidt maps is in the original
 CFC trace-class domain, with the sharp product norm estimate. -/
 theorem hs_product_trace_class_norm {ι κ : Type*} (P Q : FockSpace ι →L[ℂ] FockSpace κ)
     (hP : IsFockHilbertSchmidt P) (hQ : IsFockHilbertSchmidt Q) :
@@ -117,7 +117,7 @@ theorem fock_trace_class_two_sided_ideal {ι : Type*} (A T B : FockOperator ι)
   have hR := fock_trace_class_right_ideal (A*T) B hL.1
   exact ⟨hR.1,hR.2.trans (mul_le_mul_of_nonneg_right hL.2 (norm_nonneg B))⟩
 
-/-- The bounded-observable trace pairing for the SAME CFC trace norm. -/
+/-- The bounded-observable trace pairing for the same CFC trace norm. -/
 theorem fock_trace_pairing_bound {ι : Type*} (A T : FockOperator ι)
     (ht : IsFockTraceClass T) : ‖fockTrace (A*T)‖≤‖A‖*fockTraceNorm T := by
   have h := fock_trace_class_left_ideal A T ht

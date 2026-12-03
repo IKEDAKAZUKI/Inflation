@@ -3,7 +3,7 @@ import Inflation.Bosonic.PureLossEB
 
 /-! The concrete noisy loss family realizes the operator channel interface.
 The local map is extracted by an actual unit-reference isometry. Tensor
-compatibility is proved by the convergent Kraus coefficients for EVERY
+compatibility is proved by the convergent Kraus coefficients for every
 trace-class input, not inserted as an existence or Gaussian-matrix field. -/
 noncomputable section
 namespace Inflation.Bosonic

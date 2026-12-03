@@ -78,7 +78,7 @@ lemma singular_noise_covariance_form (r : ℝ) (xi : WeylSpace) :
   simp [oneCovarianceForm,singularMomentumNoise,Fin.sum_univ_two]
   ring
 
-/-- Full complex trace-class Weyl law of the SAME constructed singular channel. -/
+/-- Full complex trace-class Weyl law of the same constructed singular channel. -/
 theorem singular_noise_channel_weyl (r : ℝ) :
     ActualGaussianWeylLaw (singularNoiseChannel r) 1 (singularMomentumNoise r) := by
   intro T xi

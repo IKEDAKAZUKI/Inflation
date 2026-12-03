@@ -1,7 +1,7 @@
 import Inflation.Bosonic.Displacement
 import Inflation.Bosonic.TraceMatrixUnits
 
-/-! Off-diagonal exponential dyads determine maps on the ORIGINAL trace norm.
+/-! Off-diagonal exponential dyads determine maps on the original trace norm.
 This is a consequence of Hilbert totality and actual rank-one continuity,
 not an axiom about coherent states. -/
 noncomputable section

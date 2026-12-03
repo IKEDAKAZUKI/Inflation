@@ -88,7 +88,7 @@ theorem legendre_weighted_fourier_polynomials (r M : ℝ) (hr : r ≠ 0) (x : �
     norm_num [Fin.sum_univ_succ]
     ring
 
-/-- E10 for the constructed h and all real Fourier frequencies. -/
+/-- The Legendre Fourier equation holds for the constructed profile at all real frequencies. -/
 theorem actual_legendre_fourier_equation (r m : ℝ) (hr : r ≠ 0) (x : ℝ) :
     let M := physicalMassSq r m
     let F := fourierMoment (normalizedLegendreCurve r M).value

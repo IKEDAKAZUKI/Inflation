@@ -105,7 +105,7 @@ def localPhaseUnitary {ι κ : Type*} (u : ι → ℂ) (hu : ∀ i,‖u i‖=1) 
     FockSpace (ι × κ) ≃ₗᵢ[ℂ] FockSpace (ι × κ) :=
   fockPhaseUnitary (fun p=>u p.1) (fun p=>hu p.1)
 
-/-- The tensor extension is CONSTRUCTED for every reference, not assumed.
+/-- The tensor extension is constructed for every reference, not assumed.
 The coefficient formula fixes its identity action on reference matrix units. -/
 theorem local_phase_tensor_coefficients {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
     (u : ι → ℂ) (hu : ∀ i,‖u i‖=1) (T : FockOperator (ι × κ)) (i j : ι) (k l : κ) :

@@ -2,7 +2,7 @@ import Inflation.Bosonic.ProductStates
 import Inflation.Bosonic.ExponentialVectors
 
 /-! Totality of coherent products in the original two-mode Fock space.
-This reuses the ORIGINAL tensor insertion maps, not a replacement tensor model.
+This reuses the original tensor insertion maps, not a replacement tensor model.
 -/
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

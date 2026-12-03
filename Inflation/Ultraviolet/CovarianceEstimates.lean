@@ -5,7 +5,7 @@ namespace Inflation
 open MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.L2Operator ComplexOrder
 
-/-- The state estimate is assembled from a quantified estimate for the SAME F.
+/-- The state estimate is assembled from a quantified estimate for the same F.
 This helper does not assert that a separately supplied F was constructed. -/
 theorem raw_state_bound_of_normalized_tail
     (d : UVKernelData) {F : ℝ → Mat4} {xMin cK a C0 : ℝ}

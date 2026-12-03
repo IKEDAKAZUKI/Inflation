@@ -1,6 +1,6 @@
 import Inflation.Bosonic.TMSVMoments
 
-/-! Actual ladder-operator domains and quadratic-form covariance of the SAME
+/-! Actual ladder-operator domains and quadratic-form covariance of the same
 infinite source TMSV vector. Sparse coordinate graphs are used for the
 unbounded operators; no bounded annihilation operator or moment-continuity
 under arbitrary channels is assumed. -/
@@ -365,7 +365,7 @@ def HasPureFockCovariance (rho : FockOperator (ℕ × ℕ))
     (∀ i,HasQuadratureImage i psi (R i)) ∧ (∀ i,inner ℂ psi (R i)=0) ∧
     (∀ i j,V i j=(inner ℂ (R i) (R j)).re)
 
-/-- The covariance is attached to the SAME source density operator. No
+/-- The covariance is attached to the same source density operator. No
 unproved arbitrary Gaussian-channel moment preservation is used. -/
 theorem source_tmsv_actual_covariance {n : ℝ} (hn : 0<n) :
     HasPureFockCovariance (sourceTMSV n hn).operator (tmsvActualCovariance n) := by

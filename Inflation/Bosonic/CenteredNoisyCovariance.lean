@@ -117,7 +117,7 @@ theorem pure_loss_no_adjacent (eta : ℝ) (h0 : 0≤eta) (h1 : eta≤1)
 
 end FockTraceClass
 
-/-- The SAME source TMSV and actual noisy output have a centered intrinsic
+/-- The same source TMSV and actual noisy output have a centered intrinsic
 mixed covariance; no matrix assignment substitutes for the quadrature domains. -/
 theorem source_tmsv_loss_centered_covariance (n eta : ℝ) (hn : 0<n) (h0 : 0≤eta) (h1 : eta≤1) :
     ∃ V,HasFockCovariance (pureLossDensity eta h0 h1 (sourceTMSV n hn)).operator 0 V := by

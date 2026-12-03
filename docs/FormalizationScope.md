@@ -1,9 +1,9 @@
-# Mathematical scope and source identity
+# Scope of the formal proofs
 
-The library exposes the manuscript-numbered results through
-`Inflation.Cosmology`. `paper/source.json` identifies the accompanying PDF,
-matching TeX, figures, authors, date, and equation labels. The verification
-requirements pin that registration and its file fingerprints.
+The library proves Gaussian-channel criteria, ultraviolet covariance and channel
+bounds, and the constant-turn modulation law. The [theorem guide](Theorems.md)
+links these topics to Lean declarations. The accompanying manuscript and its
+source files are identified in [`paper/source.json`](../paper/source.json).
 
 ## Gaussian channels
 
@@ -21,16 +21,15 @@ and the trace norm of the same output partial transpose. The constructed
 Mukhanov–Sasaki channels obtain their positive, trace-preserving reference
 extensions through unitary dilation and partial trace. Their Gaussian CP
 matrix condition follows from symplecticity and environmental uncertainty.
-These interfaces distinguish the scalar reduction of a matrix condition from
-the concrete operator-channel construction.
+The scalar reduction and the operator-channel construction supply the
+corresponding matrix and operational conclusions.
 
 ## Ultraviolet limits
 
-Theorem 1 constructs the same normalized fundamental matrix and independent
+The ultraviolet theorem constructs the same normalized fundamental matrix and independent
 BD modes for covariance convergence and fixed-environment channel periodicity.
 `retained_environment_periodicity` additionally uses the entropy marginal at
-each preparation scale and proves the retained-channel estimate of equation
-(52). The constant-turn model has an inverse-square environmental increment
+each preparation scale and proves its retained-channel period-difference estimate. The constant-turn model has an inverse-square environmental increment
 and an inverse-linear complete invariant increment.
 
 `UniformUVHypotheses` specifies shared control for a parameter family. It
@@ -43,7 +42,7 @@ inverse estimate remains an explicit family hypothesis. The companion
 pointwise estimates expose the quantitative route from those controls to
 channel invariants.
 
-The concrete normalized model instance in this release is the constant-turn
+The concrete normalized model is the constant-turn
 de Sitter Mukhanov–Sasaki generator. Other background families can use the
 general UV interface after establishing their coefficient and frame hypotheses.
 
@@ -58,33 +57,37 @@ $|g|\le G$. The harmonic-envelope error is also controlled at finite preparation
 is through trigonometric identities in the observable. A real-valued phase
 expansion on an interval uses a nonvanishing leading complex response and a
 chosen continuous phase lift. Observable and envelope estimates are the
-phase-related conclusions supplied by the current public interfaces.
+phase-related conclusions supplied by these interfaces.
 
 ## Constant-turn modulation
 
-Theorem 2 constructs the physical connection data and proves the UV-then-late
+The modulation theorem constructs the physical connection data and proves the UV-then-late
 ordered sech limit for every nonzero real coupling and nonnegative bare mass.
-The Appendix E29 estimate retains every strict subgap exponent, including the
+The finite-scale estimate retains every strict subgap exponent, including the
 repeated-root case. Its constants and thresholds precede both independent
-physical scales. The [Appendix E guide](AppendixE.md) explains the complete
+physical scales. The [modulation guide](Modulation.md) explains the complete
 construction.
 
-## Numerical and model-dependent content
+## Numerical calculations and background models
 
-The paper's figures, fitted coefficients, parameter scans, and finite-turn
-purity curves are computational illustrations. The general implication from
-EB revival to failure of CP divisibility is an operator theorem. Pointwise
-finite-turn roots and continuous-time purity behavior require separate
-numerical certificates for their specified initialization and time domain.
-Covariant background completion and stochastic-inflation Wasserstein analyses
-are separate mathematical parts of the manuscript.
+The Python calculations in [`numerics/`](../numerics) evaluate ultraviolet
+channel discrimination, feature modulation over specified finite scales,
+entanglement transfer, and quantum stochastic inflation benchmarks. The
+[Numerical methods](Numerics.md) guide identifies their inputs, saved data,
+and relation to the supplied figure artwork. The operator theorem relating
+entanglement recovery to failure of CP divisibility supplies the analytic
+interpretation of the finite-turn calculation. The reported crossing times and
+purity trends are evaluated for the specified preparation and time interval.
 
-## Source maintenance
+The covariant completion of the background and the stochastic-inflation
+Wasserstein analysis are additional mathematical parts of the manuscript. The
+Lean scope described above concerns the Gaussian channels, ultraviolet limits,
+feature response, and modulation estimates.
 
-The software release fixes the Lean toolchain, dependency commits, complete
-public theorem specifications, and source fingerprints. The manuscript is
-versioned independently by its registered PDF and TeX hashes. Updating that
-registration requires the actual corresponding source files, equation-label
-checks, metadata checks, and a fresh verification receipt. The 29-page manuscript
-and its matching source package are registered together. The principal proof
-sources are identified by the fixed mathematical commit in `paper/source.json`.
+## Reproducible verification
+
+The toolchain and dependency commits are fixed in `lean-toolchain` and
+`lake-manifest.json`. Independent theorem specifications, boundary tests, and
+transitive axiom inspection are described in [Verification](Verification.md).
+The manuscript checks use semantic LaTeX labels and source checksums, so that
+correspondence with the formal results follows their content through revisions.

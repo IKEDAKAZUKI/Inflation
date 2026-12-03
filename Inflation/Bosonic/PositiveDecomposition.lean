@@ -1,7 +1,7 @@
 import Inflation.Bosonic.Separability
 import Mathlib.Analysis.Convex.Combination
 
-/-! Positive trace-class states are limits, in the SAME trace norm, of
+/-! Positive trace-class states are limits, in the same trace norm, of
 convex combinations of actual normalized pure states. The positive series is
 constructed from columns of the CFC square root, not assumed spectrally. -/
 noncomputable section

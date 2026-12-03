@@ -90,7 +90,7 @@ lemma reference_insertion_product {ι ε κ : Type*} (y : FockSpace ε)
       exchange_environment_reference_product]
   exact congrArg (fun L : FockTraceClass ι →L[ℂ] FockTraceClass ((ι × ε) × κ) => L T) he
 
-/-- Columns of the SAME environment state, without replacing it by a vacuum. -/
+/-- Columns of the same environment state, without replacing it by a vacuum. -/
 def environmentColumn {ε : Type*} (σ : FockTraceClass ε) (i : ε) : FockSpace ε :=
   CFC.sqrt σ.val (ket i)
 
@@ -164,7 +164,7 @@ lemma density_reference_insertion_product {ι ε κ : Type*}
   simp only [reference_insertion_product] at hl
   exact hl.unique hr
 
-/-- Pairing identifies the prepared factor as the ORIGINAL mixed density. -/
+/-- Pairing identifies the prepared factor as the original mixed density. -/
 theorem density_insertion_tensor_pairing {ι ε : Type*}
     (σ : FockTraceClass ε) (hσ : IsDensity σ) (A : FockOperator ι) (B : FockOperator ε)
     (T : FockTraceClass ι) :

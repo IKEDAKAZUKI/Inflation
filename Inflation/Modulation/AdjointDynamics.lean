@@ -1,6 +1,6 @@
 import Inflation.Modulation.AdjointReduction
 
-/-! Actual derivative and conserved-pairing statements behind E3 and E15.
+/-! Adjoint derivatives and conservation of the pairing with the physical flow.
 The source derivatives and coefficient domains are explicit. -/
 noncomputable section
 set_option autoImplicit false

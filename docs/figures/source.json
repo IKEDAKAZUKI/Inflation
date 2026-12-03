@@ -3,10 +3,10 @@
     "Kazuki Ikeda",
     "Yaron Oz"
   ],
-  "source": "paper/figures/fig5_response.pdf",
-  "source_sha256": "126dc1ad241d1fff174042e8cadd90e8637d06aa383b20120754766c1cd41e93",
-  "manuscript_sha256": "2f6fd1a9703586d116eecd588b8922e67b911b9d987006373e474ca381d9bc2d",
+  "source": "paper/figures/feature_response.pdf",
+  "source_sha256": "e98be45f8f0c4e460d82b216689784a2608b6fd66b47e74192c31bc9b1c7eb4e",
+  "manuscript_sha256": "60feb3de565566e8843071211ab9383389d816f4876b03fd613c70b3605cc464",
   "image": "modulation.png",
-  "image_sha256": "ad4014854e0de8f59697c41e2a1f2e85bda3e380d06d1c40d3a7beebe351546e",
-  "renderer": "PyMuPDF 1.26.7"
+  "image_sha256": "142b10992eb9d7522dc29a5e14209e4b7b539592e335fae44b4998b3dc32acd1",
+  "renderer": "PyMuPDF 1.26.6"
 }

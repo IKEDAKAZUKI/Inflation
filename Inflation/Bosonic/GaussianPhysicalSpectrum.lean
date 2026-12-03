@@ -1,7 +1,7 @@
 import Inflation.Bosonic.ActualWilliamson
 import Inflation.Symplectic.SpectrumInvariants
 
-/-! Physical symplectic lower bounds from positivity of the SAME conjugated
+/-! Physical symplectic lower bounds from positivity of the same conjugated
 infinite-dimensional density and its identified signed spectrum. -/
 noncomputable section
 set_option autoImplicit false

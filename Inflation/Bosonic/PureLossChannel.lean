@@ -107,7 +107,7 @@ theorem pure_loss_coefficient {κ : Type*} (eta : ℝ) (h0 : 0 ≤ eta) (h1 : et
     (inner ℂ (ket (a,r)) ((pureLoss eta h0 h1 T).val (ket (b,s)))) at h
   simpa only [pure_loss_term_coefficient] using h
 
-/-- Reference transposition commutes ON ITS PROVED DOMAIN with this actual
+/-- Reference transposition commutes ON ITS proved DOMAIN with this actual
 local channel. Both resulting operators are in the same Banach trace class. -/
 theorem pure_loss_partial_transpose {eta : ℝ} (h0 : 0 ≤ eta) (h1 : eta ≤ 1)
     (T S : FockTraceClass (ℕ × ℕ)) (hTS : HasReferencePartialTranspose T.val S.val) :

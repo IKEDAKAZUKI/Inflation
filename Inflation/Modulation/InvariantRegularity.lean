@@ -1,6 +1,6 @@
 import Inflation.Modulation.RowInvariant
 
-/-! Regularity of E1, including isotropic rows with zero modulation. Expressing
+/-! Regularity of the row invariant, including zero modulation. Expressing
 the invariant as the norm of a smooth complex quotient handles that boundary. -/
 noncomputable section
 set_option autoImplicit false

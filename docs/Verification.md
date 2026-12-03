@@ -1,8 +1,8 @@
 # Verification and reproducibility
 
 The package pins Lean 4.33.1 and the complete external dependency graph in
-`lean-toolchain` and `lake-manifest.json`. The primary mathematical entry is
-`import Inflation`. Paper-numbered declarations belong to `Inflation.Cosmology`.
+`lean-toolchain` and `lake-manifest.json`. The mathematical entry point is
+`import Inflation`. The [theorem guide](Theorems.md) identifies declarations by topic.
 
 ## Fresh project build
 
@@ -48,19 +48,17 @@ source is fingerprinted before and after execution. The report states whether
 the complete library, specification build, and axiom inspection succeeded.
 Generated objects and local reports remain separate from the source package.
 
-The compiler can emit style diagnostics independently of proof acceptance.
-Publication verification inspects project diagnostics in addition to successful
-command exits. Changes to declaration fingerprints are accepted after comparison
-of complete types and important definitions, followed by the independent tests.
+The verification also inspects project diagnostics. Complete theorem types and
+important definitions are checked against their registered fingerprints and
+independent specifications.
 
-## Manuscript and figure
+## Manuscript and figures
 
-`paper/source.json` identifies the paper, its source files, and the current
-paper-to-declaration map. `paper/build.py` compiles the manuscript with resolved
-cross-references and scholarly PDF metadata. It requires TeX Live and PyMuPDF
-1.26.7.
+`paper/source.json` identifies the paper, its source files, and the semantic
+map from manuscript results to Lean declarations. `paper/build.py` compiles the manuscript with resolved
+cross-references and scholarly PDF metadata. It requires TeX Live and PyMuPDF.
 
-The README image is rendered from `paper/figures/fig5_response.pdf` by
+The README image is rendered from `paper/figures/feature_response.pdf` by
 `scripts/export_figure.py`. Its source and image checksums are recorded in
 `docs/figures/source.json`. The displayed numerical benchmark illustrates the
 analytic statements described in the theorem and feature-response guides.
@@ -71,18 +69,13 @@ analytic statements described in the theorem and feature-response guides.
 period estimate, the inverse-square marginal rate, the physical inverse-linear
 rate, and the common-control family theorem. Its boundary tests preserve the
 actual preparation-time covariance, zero noise at unit response, and negative
-coupling with zero bare mass. Every new public declaration and supporting
-lemma is included in the registered transitive axiom inspection.
+coupling with zero bare mass. The public declarations and supporting
+lemmas are included in the registered transitive axiom inspection.
 
-The source registration is checked against pinned metadata in the test
-requirements. The registration fixes the actual accompanying files, while
-manuscript revisions have their own PDF and TeX identities.
+## Numerical reproduction
 
-## Reference manuscript
-
-The registered reference is the 29-page manuscript accompanying this release.
-Its Data availability statement gives the completed Lean 4 formalization and
-repository link. The theorem-to-file correspondence is maintained in the
-software guides. `paper/source.json` pins the PDF, matching TeX, bibliography,
-figures, and the mathematical proof commit. The independent requirements
-register the same manuscript identity.
+The [numerical guide](Numerics.md) gives commands for the ultraviolet-memory,
+modulation, entanglement, and stochastic calculations. Saved arrays, tabulated
+results, and parameter settings accompany the scripts. Numerical validation
+checks the specified computations and their agreement with the manuscript.
+The Lean checks establish the analytic statements under their explicit hypotheses.

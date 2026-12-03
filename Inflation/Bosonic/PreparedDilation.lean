@@ -102,7 +102,7 @@ theorem retained_dilation_weyl_law
         actualWeylCharacteristic (retainedEnvironment reference) (weylPullback B ξ) :=
   prepared_dilation_weyl_law U _ (retained_environment_density reference h) A B hU T ξ
 
-/-- The SAME constructed replacement map acting on the SAME source TMSV. -/
+/-- The same constructed replacement map acting on the same source TMSV. -/
 theorem retained_dilation_source_tmsv_joint_law
     (U : FockSpace (ℕ × ℕ) ≃ₗᵢ[ℂ] FockSpace (ℕ × ℕ))
     (reference : FockTraceClass (ℕ × ℕ)) (h : IsDensity reference)

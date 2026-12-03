@@ -34,7 +34,7 @@ $$
 y_{\rm marg}(x,t)=\nu_E(t)|1-\tau(x,t)|.
 $$
 
-At the two distinct preparation scales,
+At the two preparation scales,
 
 $$
 |y_{\rm marg}(x,s)-y_{\rm marg}(x,t)|
@@ -53,8 +53,8 @@ $$
 $$
 
 For each positive fixed $x$, the constant and positive threshold precede the
-universal preparation-scale quantifier. The UV error is the original exact
-sum of the three tails from Appendix B. The same construction proves
+universal preparation-scale quantifier. The UV error is the exact sum of the oscillatory, integrable-remainder,
+and coupling-drift tails. The same construction proves
 $\nu_E(t)\to1/2$, $\epsilon_E(t)\to0$, and vanishing of both invariant increments.
 The estimate covers all response ranks and the zero-noise boundary.
 

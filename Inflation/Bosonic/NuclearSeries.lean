@@ -1,6 +1,6 @@
 import Inflation.Bosonic.TraceBanach
 
-/-! Rank-one trace norms and convergent nuclear representations of the SAME
+/-! Rank-one trace norms and convergent nuclear representations of the same
 trace-class operators. These representations imply finite-rank density. -/
 noncomputable section
 namespace Inflation.Bosonic

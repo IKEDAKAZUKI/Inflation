@@ -26,8 +26,7 @@ theorem realOddLegendre_integrable (r M : ℝ) (hr : r ≠ 0) :
     Integrable (realOddLegendre r M) endpointMeasure :=
   Complex.reCLM.integrable_comp (normalizedLegendreCurve_integrable r M hr)
 
-/-- The source's Fourier integral and every differentiated moment now have
-an explicitly constructed input function and discharged L1 hypotheses. -/
+/-- The constructed profile and each differentiated Fourier integrand are integrable. -/
 theorem actual_legendre_fourier_hasDerivAt (r M : ℝ) (hr : r ≠ 0) (n : ℕ) (x : ℝ) :
     HasDerivAt (fourierMoment (normalizedLegendreCurve r M).value n)
       (fourierMoment (normalizedLegendreCurve r M).value (n+1) x) x :=

@@ -121,7 +121,7 @@ def purificationCovariance {κ : Type*} (T : FockSpace κ →L[ℂ] FockSpace (�
     (i j : Fin 2 × Fin 2) : ℝ :=
   (fockHSInner (R i) (R j)).re - purificationMean T R i * purificationMean T R j
 
-/-- The SAME density obtains both finite spectral energy and its original
+/-- The same density obtains both finite spectral energy and its original
 HS-Gram covariance from actual purification and first-quadrature images. -/
 theorem purification_finite_energy_covariance {κ : Type*}
     (rho : FockDensity (ℕ × ℕ))

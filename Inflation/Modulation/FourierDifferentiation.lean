@@ -1,6 +1,6 @@
 import Inflation.Modulation.EndpointAlgebra
 
-/-! The convergent Fourier integral in E9 and differentiation of every fixed
+/-! The convergent Fourier representation and differentiation of every fixed
 order. The endpoint solution enters through its explicit L1 hypothesis. -/
 noncomputable section
 set_option autoImplicit false

@@ -1,0 +1,102 @@
+{
+  "parameters": {
+    "r": 2.0,
+    "m_bare_over_H": 0.3
+  },
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "basis_reference": 1.0,
+    "maximum_x": 321301.2765001659,
+    "nfev": 12042853,
+    "seconds": 93.47156226199968
+  },
+  "peak_protocol": {
+    "observation_x": 0.001,
+    "window_count": 48,
+    "samples_per_window": 41,
+    "window_length": 3.141592653589793,
+    "window_start_min": 300.0,
+    "window_start_max": 160647.49665742938,
+    "vacuum_preparation_x": 321301.2765001659
+  },
+  "peak_fit": {
+    "mean": 0.49932236604083474,
+    "amplitude": 0.04312069966811608,
+    "maximum_absolute_residual": 0.0009467232598675546,
+    "coefficients": [
+      0.49932236604083474,
+      0.0251776140545173,
+      -0.035006892041277236
+    ]
+  },
+  "direct_vacuum_peak_fit": {
+    "mean": 0.4998386077146943,
+    "amplitude": 0.043428810041452985,
+    "maximum_absolute_residual": 0.002169832131347582,
+    "coefficients": [
+      0.4998386077146943,
+      0.025627809386916806,
+      -0.035061045729476846
+    ]
+  },
+  "peak_amplitude_relative_initialization_change": 0.0071453008812081865,
+  "ultraviolet_response_fits": {
+    "30.0": {
+      "mean": 0.4999860778763293,
+      "amplitude": 0.5020999594828315,
+      "maximum_absolute_residual": 0.0016379764224733195,
+      "coefficients": [
+        0.4999860778763293,
+        -0.05391087589269036,
+        -0.49919734251410425,
+        0.008294067703712483
+      ],
+      "tau_min": -0.0029475338880907173,
+      "tau_max": 1.002291679022811,
+      "sample_count": 1201
+    },
+    "300.0": {
+      "mean": 0.5000001873597806,
+      "amplitude": 0.5020643151802112,
+      "maximum_absolute_residual": 0.00015639099162934045,
+      "coefficients": [
+        0.5000001873597806,
+        -0.05391001363772602,
+        -0.4991615840656758,
+        0.00953222974716953
+      ],
+      "tau_min": -0.0020492112180150483,
+      "tau_max": 1.002069294182014,
+      "sample_count": 1201
+    }
+  },
+  "envelope_fit": {
+    "mean": 0.4999810627359511,
+    "amplitude": 0.04337538845405637,
+    "maximum_absolute_residual": 0.01584307190320544,
+    "coefficients": [
+      0.4999810627359511,
+      0.025586774476397428,
+      -0.03502486681536796,
+      0.206001442275621
+    ]
+  },
+  "envelope_fit_above_300": {
+    "mean": 0.5000061047480842,
+    "amplitude": 0.04340533574827625,
+    "maximum_absolute_residual": 0.0017029450403972524,
+    "coefficients": [
+      0.5000061047480842,
+      0.025598118935167433,
+      -0.03505366569135974,
+      0.17258000952571534
+    ]
+  },
+  "feature_coefficient_range": [
+    -0.49049726923701353,
+    0.48894248294841763
+  ],
+  "terminal_symplectic_defect": 5.223903638148262e-07
+}

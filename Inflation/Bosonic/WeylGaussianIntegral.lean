@@ -2,7 +2,7 @@ import Inflation.Bosonic.ComplexPlaneGaussian
 import Inflation.Bosonic.Displacement
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! Constructive rank-one reconstruction from the SAME actual displacement.
+/-! Constructive rank-one reconstruction from the same actual displacement.
 The integral is taken separately in the original Hilbert space for each vector.
 No operator-norm measurability or operator-norm continuity of the Weyl family is
 postulated.  This avoids an invalid Bochner integral into bounded operators.
@@ -98,7 +98,7 @@ lemma displacement_weight_matrix_element (z w a b : ℂ) (p : ℝ × ℝ) :
   ring
 
 /-- The scalar Gaussian calculation is connected to a strong-vector integral
-of the SAME Weyl representation. -/
+of the same Weyl representation. -/
 theorem integrated_displacement_exponential_matrix (z w a b : ℂ) :
     inner ℂ (exponentialVector a) (integratedDisplacementDyad z w (exponentialVector b)) =
       (Real.pi : ℂ) * Complex.exp (star a*z+star w*b) := by

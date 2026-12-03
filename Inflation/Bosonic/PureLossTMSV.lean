@@ -83,7 +83,7 @@ theorem pure_loss_schmidt_pt_coefficient {eta : ℝ} (he0 : 0 ≤ eta) (he1 : et
     have h : ¬(a+ell=s ∧ r=b+ell) := by omega
     simp only [h,ite_false,mul_zero]
 
-/-- Literal compression of the ACTUAL output PT onto |0,1>,|1,0>. -/
+/-- Literal compression of the actual output PT onto |0,1>,|1,0>. -/
 theorem tmsv_loss_pt_two_ket_block {eta lam : ℝ} (he0 : 0 ≤ eta) (he1 : eta ≤ 1)
     (h0 : 0 ≤ lam) (h1 : lam<1) :
     let S := (tmsvLossOutputPT eta he0 he1 lam h0 h1).val
@@ -132,7 +132,7 @@ theorem tmsv_loss_npt_expectation {eta lam : ℝ} (he0 : 0 ≤ eta) (he1 : eta �
   rw [he]
   ring
 
-/-- NPT and strictly positive actual logarithmic negativity at EVERY
+/-- NPT and strictly positive actual logarithmic negativity at every
 nonzero transmission, including 0<eta<1, with the trace-class domain proved. -/
 theorem tmsv_loss_npt_log_positive {eta lam : ℝ} (he0 : 0<eta) (he1 : eta ≤ 1)
     (h0 : 0<lam) (h1 : lam<1) :

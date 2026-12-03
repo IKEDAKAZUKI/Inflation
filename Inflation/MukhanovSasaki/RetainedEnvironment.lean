@@ -78,7 +78,7 @@ theorem physical_response_period_rate (r m : ℝ) (hr : r ≠ 0)
     _ ≤ 4 * ‖W x‖ ^ 2 * (C / t + C / t + 0 / 2) := h
     _ = _ := by ring
 
-/-- Equation (52) specializes to O(1/t), with the environmental drift O(1/t²). -/
+/-- The retained-environment period error is O(1/t), with environmental drift O(1/t²). -/
 theorem physical_retained_environment_period_rate (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W) (x : ℝ) (hx : 0 < x) :
     ∃ C b : ℝ, 0 ≤ C ∧ 0 < b ∧ x ≤ b ∧ ∀ t ≥ b,

@@ -3,7 +3,7 @@ import Inflation.Modulation.SharpLateFlow
 import Inflation.Modulation.PhysicalUVRate
 import Inflation.Modulation.RowOperatorBounds
 
-/-! Appendix E29 for every strict subgap exponent. Constants and both
+/-! The finite-scale modulation estimate for every exponent below the decay gap. Constants and both
 thresholds are chosen before either physical scale is quantified. -/
 noncomputable section
 set_option autoImplicit false
@@ -52,7 +52,7 @@ theorem physical_late_row_invariant_value (r m : ℝ) (hr : r ≠ 0)
   have hlim := late_invariant_limit W L hL0 hW.2.2.1 (scaled_matrix_curvature_limit W L hL)
   exact tendsto_nhds_unique hlim (physical_ordered_modulation_limit r m hr W hW).2
 
-/-- E29 with common independent positive cutoffs and the full exponent range. -/
+/-- The finite-scale estimate with independent positive cutoffs and the full exponent range. -/
 theorem physical_two_scale_estimate (r m g : ℝ) (hr : r ≠ 0)
     (hg0 : 0<g) (hg : g<decayGap r m) (W : ℝ → Mat4)
     (hW : NormalizedPhysicalFlow r m W) :

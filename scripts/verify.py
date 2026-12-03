@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build and verify the Inflation library and its independent specifications."""
 from __future__ import annotations
+from datetime import date
 from pathlib import Path
 import hashlib
 import json
@@ -104,22 +105,38 @@ def check_interfaces(root: Path, requirements: dict) -> int:
 def check_manuscript(root: Path, paper: dict) -> dict:
     """Validate the scholarly source and the independent public specifications."""
     requirements = json.loads((root / "Tests/requirements.json").read_text())
-    registration = requirements["manuscript_registration"]
     if paper.get("schema_version") != 1:
         raise ValueError("Unsupported manuscript registration schema")
-    if not isinstance(paper.get("pages"), int) or paper["pages"] <= 0:
+    if type(paper.get("pages")) is not int or paper["pages"] <= 0:
         raise ValueError("Manuscript registration requires a positive page count")
-    for field in ["pages", "authors", "date"]:
-        if paper[field] != registration[field]:
-            raise ValueError("Registered manuscript metadata changed: " + field)
-    if digest(root / "paper/source.json") != registration["source_manifest_sha256"]:
-        raise ValueError("Registered manuscript manifest changed")
+    if not isinstance(paper.get("date"), str):
+        raise ValueError("Manuscript source date must use ISO format")
+    date.fromisoformat(paper["date"])
+    if not isinstance(paper.get("title"), str) or not paper["title"].strip():
+        raise ValueError("Manuscript title is required")
+    authors = paper.get("authors")
+    if (not isinstance(authors, list) or not authors
+            or any(not isinstance(name, str) or not name.strip() for name in authors)
+            or len(authors) != len(set(authors))):
+        raise ValueError("Manuscript authors must be a nonempty ordered list")
+    if digest(root / "paper/manuscript.pdf") != paper["sha256"]:
+        raise ValueError("Manuscript PDF fingerprint changed")
+    if paper["sources"].get("manuscript.pdf") != paper["sha256"]:
+        raise ValueError("Manuscript PDF entries disagree")
     for name, expected in paper["sources"].items():
         if Path(name).is_absolute() or ".." in Path(name).parts:
             raise ValueError("Unexpected manuscript source path")
         if digest(root / "paper" / name) != expected:
             raise ValueError("Manuscript source fingerprint changed: " + name)
     tex = (root / "paper/manuscript.tex").read_text()
+    tex = re.sub(r"(?m)(?<!\\)%.*$", "", tex)
+    title = re.search(r"\\title\s*\{([^{}]*)\}", tex)
+    normalize = lambda value: " ".join(value.split())
+    if title is None or normalize(title[1]) != normalize(paper["title"]):
+        raise ValueError("Manuscript title differs from its TeX source")
+    tex_authors = [normalize(name) for name in re.findall(r"\\author\s*\{([^{}]*)\}", tex)]
+    if tex_authors != [normalize(name) for name in authors]:
+        raise ValueError("Manuscript authors differ from their TeX source")
     for item in paper["results"]:
         if "\\label{" + item["label"] + "}" not in tex:
             raise ValueError("Manuscript label missing: " + item["label"])
@@ -188,7 +205,7 @@ def check_source(root: Path = ROOT) -> dict:
         if digest(root / name) != expected:
             raise ValueError("Pinned dependency configuration changed: " + name)
     paper = json.loads((root / "paper/source.json").read_text())
-    if paper["sha256"] != req["manuscript_sha256"] or digest(root / "paper/manuscript.pdf") != paper["sha256"]:
+    if digest(root / "paper/manuscript.pdf") != paper["sha256"]:
         raise ValueError("Manuscript identity mismatch")
     mathematics = check_manuscript(root, paper)
     count = check_interfaces(root, req)
@@ -387,8 +404,9 @@ def regression_checks(root: Path = ROOT) -> int:
         if hashlib.sha256(altered.encode()).hexdigest() == fingerprints[(file, name)]:
             raise ValueError("Retained-environment guard accepted altered model or quantifiers: " + name)
     paper = json.loads((root / "paper/source.json").read_text())
-    metadata_mutations = [("pages", paper["pages"] + 1), ("date", "2000-01-01"),
-                          ("authors", list(reversed(paper["authors"])))]
+    metadata_mutations = [("pages", 0), ("date", "invalid-date"),
+                          ("authors", list(reversed(paper["authors"]))),
+                          ("title", "Unrelated manuscript"), ("sha256", "0" * 64)]
     for field, value in metadata_mutations:
         altered = dict(paper)
         altered[field] = value

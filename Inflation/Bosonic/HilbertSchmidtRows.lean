@@ -41,7 +41,7 @@ lemma fock_row_vector_bound {ι κ : Type*} (r : ι → FockSpace κ)
   rw [← hsqrt,← mul_pow] at hs
   exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg x))).mp hs
 
-/-- The continuous operator is CONSTRUCTED from its square-summable rows. -/
+/-- The continuous operator is constructed from its square-summable rows. -/
 def fockRowOperator {ι κ : Type*} (r : ι → FockSpace κ)
     (hr : Summable (fun i=>‖r i‖^2)) : FockSpace κ →L[ℂ] FockSpace ι :=
   ({toFun:=fockRowVector r hr,

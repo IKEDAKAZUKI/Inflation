@@ -1,7 +1,7 @@
 import Inflation.Bosonic.ExponentialLadder
 import Mathlib.Analysis.Complex.RealDeriv
 
-/-! Strong infinitesimal action of the SAME constructed displacement.
+/-! Strong infinitesimal action of the same constructed displacement.
 
 The domain below is defined by an actual Hilbert-norm derivative.  Its density
 is proved from explicit exponential vectors.  No bounded generator, unproved
@@ -67,7 +67,7 @@ theorem displacement_generator_image_unique (α : ℂ) {x y z : FockSpace ℕ}
     (hz : HasDisplacementGeneratorImage α x z) : y = z := hy.unique hz
 
 /-- Once a strong derivative exists at zero, the group law gives it at every
-real time, for that SAME vector and SAME displacement. -/
+real time, for that same vector and same displacement. -/
 theorem displacement_generator_all_times (α : ℂ) {x y : FockSpace ℕ}
     (h : HasDisplacementGeneratorImage α x y) (s : ℝ) :
     HasDerivAt (fun t : ℝ => displacement ((t : ℂ)*α) x)

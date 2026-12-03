@@ -76,7 +76,7 @@ open FockTraceClass
         (symplecticVacuumCovariance (W x*(W initial)⁻¹)) :=
   implemented_reference_moments _ _ (frame_two_time_implements W hW V hV x initial)
 
-/-- Actual retained marginal of the SAME uninterrupted reference evolution. -/
+/-- Actual retained marginal of the same uninterrupted reference evolution. -/
  theorem frame_retained_environment_finite {ι : Type*} (W : ι → JointPhaseMatrix)
     (V : ι → JointFockUnitary) (hV : ∀ x, ImplementsJoint (V x) (W x)) (t : ι) :
     HasFiniteOneModeEnergy (retainedEnvironmentDensity (gaussianReferenceDensity (V t))).operator :=

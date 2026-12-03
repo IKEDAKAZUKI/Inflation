@@ -2,7 +2,7 @@ import Inflation.Bosonic.Weyl
 import Inflation.Bosonic.PureLossExponential
 import Inflation.Bosonic.ExponentialTraceDensity
 
-/-! Full-input characteristic action of the SAME original pure-loss channel.
+/-! Full-input characteristic action of the same original pure-loss channel.
 No Gaussianity, positivity, normalization, centering or finite-energy condition
 is imposed on the trace-class input. -/
 noncomputable section

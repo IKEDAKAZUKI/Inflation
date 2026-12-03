@@ -1,0 +1,37 @@
+{
+  "description": "Finite sampling recipe for Gaussian lower bounds on scalar stochastic-approximation error.",
+  "one_time_observations": [
+    "N",
+    "min(N + 1, N_max)",
+    "N_max"
+  ],
+  "joint_observations": [
+    [
+      "N",
+      "N_max"
+    ]
+  ],
+  "coherent_probe": {
+    "count": 1,
+    "direction": "Unit right singular vector associated with the largest singular value of the response difference among the sampled distributions.",
+    "mean": "sqrt(2*n) * v_star",
+    "covariance": "I_2 / 2"
+  },
+  "squeezed_probes": {
+    "count": 4,
+    "angles_in_radians": [
+      "0",
+      "pi/4",
+      "pi/2",
+      "3*pi/4"
+    ],
+    "mean": "0",
+    "squeezing": "arccosh(2*n+1)/2",
+    "covariance": "O(theta) diag(exp(2*s_n), exp(-2*s_n)) O(theta)^T / 2"
+  },
+  "number_of_input_probes": 5,
+  "number_of_distributions": 4,
+  "output": "Maximum of normalized Gaussian Wasserstein distances over the selected probes and distributions.",
+  "source": "Lower bounds and multitime distributions in the manuscript.",
+  "scope": "The sampled maximum is a lower bound on the continuous supremum over allowed inputs and observation times. The benchmark script evaluates the explicitly specified coherent witness."
+}

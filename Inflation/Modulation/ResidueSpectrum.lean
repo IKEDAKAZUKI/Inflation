@@ -13,7 +13,7 @@ def residueFour (r m : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
 theorem residueFour_original_order (r m : ℝ) (i j : Phase) :
     lateResidue r m i j=residueFour r m (phaseIndex i) (phaseIndex j) := rfl
 
-/-- E13 as an actual matrix determinant identity. -/
+/-- The characteristic polynomial of the late-time residue matrix. -/
 theorem residue_characteristic (r m : ℝ) (z : ℂ) :
     Matrix.det (z • (1 : Matrix (Fin 4) (Fin 4) ℂ)-(residueFour r m).map Complex.ofReal)=
       z*(z-3)*(z^2-3*z+(physicalMassSq r m : ℝ)) := by

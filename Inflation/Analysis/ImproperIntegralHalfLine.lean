@@ -10,8 +10,8 @@ def LocallyIntervalIntegrableOnIci
     (f : ℝ → E) (a : ℝ) : Prop :=
   ∀ u ≥ a, ∀ v ≥ a, IntervalIntegrable f volume u v
 
-/-- Safe half-line contract: local interval existence plus the conditional
-limit. The older HasImproperIntegralAtTop is only the limit component. -/
+/-- Local interval integrability and conditional convergence on a half-line.
+The convergence component is expressed by `HasImproperIntegralAtTop`. -/
 structure HasHalfLineImproperIntegral
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℝ → E) (a X : ℝ) (I : E) : Prop where

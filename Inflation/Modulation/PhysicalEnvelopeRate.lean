@@ -114,7 +114,7 @@ theorem physical_envelope_preparation_rate (r m : ℝ) (hr : r ≠ 0)
   convert! herr using 1
   ring
 
-/-- Equations 67-69 as a finite-preparation error estimate for the actual row. -/
+/-- The finite-preparation error estimate for the physical harmonic envelope. -/
 theorem physical_harmonic_envelope_rate (r m : ℝ) (hr : r ≠ 0)
     (W : ℝ → Mat4) (hW : NormalizedPhysicalFlow r m W) (ell : ℝ) (hell : 0<ell) :
     ∃ psi C t0 : ℝ,0≤C ∧ 0<t0 ∧ ∀ t≥t0,

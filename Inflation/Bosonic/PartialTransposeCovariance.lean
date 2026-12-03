@@ -124,7 +124,7 @@ def positivePTDensity (rho : FockDensity (ℕ × ℕ))
   positive := hp
   trace_one := (reference_pt_trace hPT).trans rho.trace_one
 
-/-- The original mixed covariance predicate, now with derived PT moments. -/
+/-- The partial transpose satisfies the mixed covariance predicate. -/
 theorem positive_pt_covariance_transform (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) (T : FockOperator (ℕ × ℕ))
     (hPT : HasReferencePartialTranspose rho.operator T) (hp : 0≤T)

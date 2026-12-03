@@ -68,7 +68,7 @@ lemma centered_density_quadrature_mean (rho : FockDensity (ℕ × ℕ))
     fock_hs_inner_smul_right _ _ _ (density_sqrt_hs rho) (density_sqrt_hs rho),
     density_sqrt_hs_inner,density_mean_as_complex,mul_one,sub_self]
 
-/-- Existence of the ORIGINAL intrinsic mixed covariance predicate, with
+/-- Existence of the original intrinsic mixed covariance predicate, with
 actual means and actual centered images, for every finite-energy density. -/
 theorem finite_energy_density_covariance (rho : FockDensity (ℕ × ℕ))
     (he : HasFiniteFockEnergy rho.operator) :

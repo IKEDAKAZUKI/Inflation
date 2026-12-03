@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parent
-TITLE = "No Unique Quantum-to-Classical Transition: Inflationary Perturbations as Quantum Channels"
-AUTHORS = "Kazuki Ikeda and Yaron Oz"
+SOURCE = (ROOT / "manuscript.tex").read_text()
+TITLE = " ".join(re.search(r"\\title\{([^}]+)\}", SOURCE).group(1).split())
+AUTHOR_NAMES = re.findall(r"\\author\{([^}]+)\}", SOURCE)
+AUTHORS = " and ".join(AUTHOR_NAMES)
 
 
 def page_links(page: fitz.Page) -> list[tuple]:
@@ -75,6 +80,25 @@ def run(command: list[str], directory: Path) -> str:
     return result.stdout
 
 
+def refresh_source_manifest() -> None:
+    """Record the current paper and its semantic proof references."""
+    path = ROOT / "source.json"
+    manifest = json.loads(path.read_text())
+    pdf = ROOT / "manuscript.pdf"
+    manifest.update(title=TITLE, authors=AUTHOR_NAMES, date=date.today().isoformat(),
+                    pdf=pdf.name, sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())
+    with fitz.open(pdf) as document:
+        manifest["pages"] = len(document)
+    files = [ROOT / name for name in
+             ("README.md", "build.py", "manuscript.tex", "manuscript.pdf", "references.bib")]
+    files.extend(sorted((ROOT / "figures").glob("*.pdf")))
+    manifest["sources"] = {
+        str(item.relative_to(ROOT)): hashlib.sha256(item.read_bytes()).hexdigest()
+        for item in files
+    }
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+
 def main() -> None:
     latex = shutil.which("pdflatex")
     bibtex = shutil.which("bibtex.original") or shutil.which("bibtex")
@@ -92,12 +116,17 @@ def main() -> None:
             log = run(command, work)
             if "Rerun to get cross-references right" not in log and "Label(s) may have changed" not in log:
                 break
-        for marker in ("There were undefined references", "multiply defined", r"Overfull \hbox"):
+        for marker in ("There were undefined references", "multiply defined", r"Overfull \hbox",
+                       "Float(s) lost", "A float is stuck"):
             if marker in log:
                 raise RuntimeError(f"Resolve this LaTeX diagnostic: {marker}")
         if re.search(r"(?:Citation|Reference) .+ undefined", log):
             raise RuntimeError("Unresolved citation or cross-reference")
         normalize_pdf(work / "manuscript.pdf", ROOT / "manuscript.pdf")
+    refresh_source_manifest()
+    exporter = ROOT.parent / "scripts/export_figure.py"
+    if exporter.is_file():
+        run([sys.executable, str(exporter)], ROOT.parent)
     output = ROOT / "manuscript.pdf"
     with fitz.open(output) as document:
         print(f"{output.name}: {len(document)} pages")

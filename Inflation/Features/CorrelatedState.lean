@@ -6,7 +6,7 @@ noncomputable section
 set_option autoImplicit false
 namespace Inflation.Features
 
-/-- Equation (61) on the exact transported Bunch-Davies covariance. -/
+/-- The kick-induced change of the exact transported Bunch-Davies covariance. -/
 theorem bd_covariance_change {W : ℝ → Mat4}
     (hW : ∀ x>0,IsPaperSymplectic (W x)) (x : ℝ) {t : ℝ} (ht : 0<t) (g : ℝ) :
     let S := fundamentalFlow W x t
@@ -15,7 +15,7 @@ theorem bd_covariance_change {W : ℝ → Mat4}
       covarianceChange S V g :=
   transported_state_change _ _ _ (general_raw_vacuum_transport hW x ht) g
 
-/-- Equation (62) for that same full, correlated BD input. -/
+/-- The curvature-variance response for the full correlated Bunch-Davies input. -/
 theorem bd_variance_change {W : ℝ → Mat4}
     (hW : ∀ x>0,IsPaperSymplectic (W x)) (x : ℝ) {t : ℝ} (ht : 0<t) (g : ℝ) :
     let S := fundamentalFlow W x t

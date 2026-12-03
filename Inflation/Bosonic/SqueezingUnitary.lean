@@ -139,7 +139,7 @@ open Filter Topology InnerProductSpace
 /-- The scalar relating exponential vectors to displaced vacuum vectors. -/
 def coherentWeight (p : ℂ × ℂ) : ℂ := Complex.exp (amplitudeSquare p / 2)
 
-/-- A family of displaced copies of the ORIGINAL normalized TMSV vector. -/
+/-- A family of displaced copies of the original normalized TMSV vector. -/
 def squeezedCoherent (lam : ℝ) (p : ℂ × ℂ) : FockSpace (ℕ × ℕ) :=
   coherentWeight p •
     jointDisplacement (squeezingAmplitude (squeezingScale lam) lam p).1

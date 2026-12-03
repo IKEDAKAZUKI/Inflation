@@ -12,9 +12,8 @@ negativity and separability are separate semantic obligations. -/
 def FiniteEnergyTMSVPPTThreshold (Φ : OneModeGaussianData) : Prop :=
   GaussianPPTScalar Φ
 
-/-- Proposition 3 at the scalar Gaussian/PPT layer: under complete
-positivity, the scalar TMSV PPT threshold coincides with
-the Gaussian entanglement-breaking threshold. -/
+/-- Under complete positivity, the scalar partial-transpose threshold for a
+two-mode squeezed input equals the Gaussian entanglement-breaking threshold. -/
 theorem finite_energy_tmsv_ppt_threshold_iff_gaussianEB
     (Φ : OneModeGaussianData)
     (hCP : Φ.CPScalar) :

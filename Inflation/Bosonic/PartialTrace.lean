@@ -1,7 +1,7 @@
 import Inflation.Bosonic.FockSlices
 
 /-! The genuine partial trace on the same CFC Banach trace class. The sum
-converges in trace norm for EVERY input, with norm at most one. -/
+converges in trace norm for every input, with norm at most one. -/
 noncomputable section
 namespace Inflation.Bosonic
 open Filter Topology InnerProductSpace

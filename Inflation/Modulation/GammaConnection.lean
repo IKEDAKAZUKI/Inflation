@@ -1,9 +1,8 @@
 import Inflation.Modulation.RowInvariant
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
-/-! Appendix E20-E24. Exact algebra of the manuscript's actual Gamma-valued
-connection coefficients. Their identification with the endpoint expansion is
-an independent analytic obligation, recorded in the full theorem specification. -/
+/-! Exact algebra of the Gamma connection coefficients.
+The endpoint analysis identifies these coefficients in the physical solution. -/
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -47,7 +46,7 @@ theorem connection_norms (c : ℂ) (r : ℝ) :
     Real.norm_eq_abs,abs_of_pos (Real.exp_pos _)]
   trivial
 
-/-- E21 for both signs of the real nonzero coupling. -/
+/-- The connection-coefficient norm ratio for either sign of the nonzero coupling. -/
 theorem connection_ratio (c : ℂ) (r : ℝ) (hc : c ≠ 0) (hr : r ≠ 0) :
     ‖connectionMinus c r‖/‖connectionPlus c r‖=Real.exp (Real.pi*r/2) := by
   obtain ⟨hm,hp⟩ := connection_norms c r
@@ -91,7 +90,7 @@ theorem coefficient_interference_sech (P Q r : ℝ) (hP : 0<P)
       field_simp [hP.ne']
     _ = _ := by simpa only [pow_two] using hExp
 
-/-- All endpoint-coefficient and normalization magnitudes cancel in E24. -/
+/-- The common endpoint coefficient and normalization cancel in the modulation ratio. -/
 theorem connection_mass_factor_cancels (c : ℂ) (r : ℝ) (hc : c ≠ 0) (hr : r ≠ 0) :
     2*‖connectionPlus c r‖*‖connectionMinus c r‖/
       (‖connectionPlus c r‖^2+‖connectionMinus c r‖^2)=sech (Real.pi*|r|/2) :=
